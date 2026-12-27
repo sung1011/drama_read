@@ -433,7 +433,10 @@
     cg_dandre_collapse: "attic",
     bg_tuileries_crisis: "attic",
     cg_legion_cross: "attic",
-    bg_hotel_madrid_door: "attic"
+    bg_hotel_madrid_door: "attic",
+    bg_madrid_confrontation: "attic",
+    cg_noirtier_disguise: "attic",
+    bg_rue_tournon_escape: "attic"
   };
 
   const AMBIENT_PRESETS = {

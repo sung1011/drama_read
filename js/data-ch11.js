@@ -21,8 +21,8 @@ window.DRAMA_CHAPTERS.push({
     { name: "诺瓦蒂埃", meta: "前帝国参议员", src: "./assets/ch11/noirtier_neutral.webp", border: "#4a5d78" },
     { name: "当德雷男爵", meta: "波旁警务大臣", src: "./assets/ch10/dandre_neutral.webp", border: "#6b737d" }
   ],
-  nextChapterId: null,
-  nextChapterPreview: "第十二章《父与子·诺瓦蒂埃》即将推出：男仆热尔曼满脸惊愕退下后，紧闭的马德里旅馆套房内只剩波旁新贵检察官与被全巴黎警方追捕的波拿巴党父亲——这对政见死敌般的父子究竟将展开怎样的惊心动魄对峙？",
+  nextChapterId: "ch12",
+  nextChapterPreview: "第十二章《父与子·诺瓦蒂埃》已解锁：男仆退下之后，马德里旅馆套房门栓骤落——保王新贵与前帝国参议员这对政见水火不容的父子，终于要在密室里展开正面交锋！",
   endingTitle: "第十一章终 · 推门而入",
   endingQuote: "“难道马赛的规矩是让儿子把老子晾在前厅干等吗？”",
   deduceSummary: "看穿惊雷背后的双面杀机：反手救敌、雄鸡街暗影与推门父子",

@@ -4,10 +4,10 @@
    voice casting, and priority multi-bucket Service Worker caching.
    ========================================================================== */
 
-window.DRAMA_CATALOG_VERSION = 16;
+window.DRAMA_CATALOG_VERSION = 17;
 
 window.DRAMA_UPCOMING_CHAPTERS = [
-  { shortLabel: "第十二章", title: "父与子·诺瓦蒂埃", badge: "即将推出" }
+  { shortLabel: "第十三章", title: "百日王朝", badge: "即将推出" }
 ];
 
 window.DRAMA_SHARED_ASSETS = {
@@ -94,6 +94,11 @@ window.DRAMA_SHARED_ASSETS = {
   dandre: [
     "./assets/ch10/dandre_neutral.webp",
     "./assets/ch10/dandre_panic.webp"
+  ],
+  noirtier: [
+    "./assets/ch11/noirtier_neutral.webp",
+    "./assets/ch11/noirtier_amused.webp",
+    "./assets/ch11/noirtier_stern.webp"
   ]
 };
 
@@ -1233,7 +1238,7 @@ window.DRAMA_CATALOG = [
   {
     id: "ch11",
     number: 11,
-    rev: 1,
+    rev: 2,
     scriptUrl: "./js/data-ch11.js",
     sourceUrl: "./data/source-ch11.json",
     shortLabel: "第十一章",
@@ -1244,7 +1249,7 @@ window.DRAMA_CATALOG = [
     sizeLabel: "2.3MB",
     factCount: 20,
     scriptLength: 73,
-    nextChapterId: null,
+    nextChapterId: "ch12",
     arcEvolution: {
       arcTag: "登陆 · 推门",
       conspiracyMilestone: "拿破仑登陆胡安湾惊雷炸响，维尔福反手救敌并获赐军官勋章，却遭雄鸡街凶嫌生父直闯旅馆",
@@ -1265,11 +1270,8 @@ window.DRAMA_CATALOG = [
       { name: "诺瓦蒂埃", meta: "前帝国参议员", src: "./assets/ch11/noirtier_neutral.webp", border: "#4a5d78" },
       { name: "当德雷男爵", meta: "波旁警务大臣", src: "./assets/ch10/dandre_neutral.webp", border: "#6b737d" }
     ],
-    sharedGroups: ["villefort", "louis18", "blacas", "dandre"],
+    sharedGroups: ["villefort", "louis18", "blacas", "dandre", "noirtier"],
     chapterAssets: [
-      "./assets/ch11/noirtier_neutral.webp",
-      "./assets/ch11/noirtier_amused.webp",
-      "./assets/ch11/noirtier_stern.webp",
       "./assets/ch11/germain_neutral.webp",
       "./assets/ch11/bg_tuileries_crisis.webp",
       "./assets/ch11/cg_legion_cross.webp",
@@ -1354,6 +1356,109 @@ window.DRAMA_CATALOG = [
       "./assets/ch11/audio/c11_67.m4a",
       "./assets/ch11/audio/c11_68.m4a",
       "./assets/ch11/audio/c11_69.m4a"
+    ]
+  },
+  {
+    id: "ch12",
+    number: 12,
+    rev: 1,
+    scriptUrl: "./js/data-ch12.js",
+    sourceUrl: "./data/source-ch12.json",
+    shortLabel: "第十二章",
+    title: "父与子·诺瓦蒂埃",
+    fullTitle: "第一卷 第十二章：父与子·诺瓦蒂埃",
+    roadmapBadge: "有声精配 · 易容脱身",
+    cover: "./assets/ch12/bg_madrid_confrontation.webp",
+    sizeLabel: "2.1MB",
+    factCount: 20,
+    scriptLength: 59,
+    nextChapterId: null,
+    arcEvolution: {
+      arcTag: "密谈 · 易容",
+      conspiracyMilestone: "诺瓦蒂埃自承五十三号副主席并当场剃须易容脱险，父子缔结乱世双押互保契约",
+      castEvolution: "铁血父亲一语破壁震碎保王幻梦；维尔福焚杖毁证、途经里昂惊闻波拿巴已入格城"
+    },
+    speakers: [
+      { key: "narrator", gender: "male" },
+      { key: "noirtier", gender: "male" },
+      { key: "villefort", gender: "male" }
+    ],
+    castPreview: [
+      { name: "诺瓦蒂埃", meta: "51岁前帝国参议员", src: "./assets/ch11/noirtier_neutral.webp", border: "#4a5d78" },
+      { name: "维尔福", meta: "27岁代理检察官", src: "./assets/ch06/villefort_neutral.webp", border: "#5c7ca8" }
+    ],
+    sharedGroups: ["villefort", "noirtier"],
+    chapterAssets: [
+      "./assets/ch12/noirtier_disguised.webp",
+      "./assets/ch12/bg_madrid_confrontation.webp",
+      "./assets/ch12/cg_noirtier_disguise.webp",
+      "./assets/ch12/bg_rue_tournon_escape.webp"
+    ],
+    audioAssets: [
+      "./assets/ch12/audio/c12_01.m4a",
+      "./assets/ch12/audio/c12_02.m4a",
+      "./assets/ch12/audio/c12_03.m4a",
+      "./assets/ch12/audio/c12_04.m4a",
+      "./assets/ch12/audio/c12_05.m4a",
+      "./assets/ch12/audio/c12_06.m4a",
+      "./assets/ch12/audio/c12_07.m4a",
+      "./assets/ch12/audio/c12_08.m4a",
+      "./assets/ch12/audio/c12_09.m4a",
+      "./assets/ch12/audio/c12_10.m4a",
+      "./assets/ch12/audio/c12_11.m4a",
+      "./assets/ch12/audio/c12_12.m4a",
+      "./assets/ch12/audio/c12_13.m4a",
+      "./assets/ch12/audio/c12_13__e1_0.m4a",
+      "./assets/ch12/audio/c12_13__e1_1.m4a",
+      "./assets/ch12/audio/c12_13__e1_2.m4a",
+      "./assets/ch12/audio/c12_14.m4a",
+      "./assets/ch12/audio/c12_15.m4a",
+      "./assets/ch12/audio/c12_16.m4a",
+      "./assets/ch12/audio/c12_17.m4a",
+      "./assets/ch12/audio/c12_18.m4a",
+      "./assets/ch12/audio/c12_19.m4a",
+      "./assets/ch12/audio/c12_20.m4a",
+      "./assets/ch12/audio/c12_21.m4a",
+      "./assets/ch12/audio/c12_22.m4a",
+      "./assets/ch12/audio/c12_23.m4a",
+      "./assets/ch12/audio/c12_24.m4a",
+      "./assets/ch12/audio/c12_25.m4a",
+      "./assets/ch12/audio/c12_26.m4a",
+      "./assets/ch12/audio/c12_27.m4a",
+      "./assets/ch12/audio/c12_28.m4a",
+      "./assets/ch12/audio/c12_29.m4a",
+      "./assets/ch12/audio/c12_30.m4a",
+      "./assets/ch12/audio/c12_31.m4a",
+      "./assets/ch12/audio/c12_32.m4a",
+      "./assets/ch12/audio/c12_33.m4a",
+      "./assets/ch12/audio/c12_34.m4a",
+      "./assets/ch12/audio/c12_35.m4a",
+      "./assets/ch12/audio/c12_36.m4a",
+      "./assets/ch12/audio/c12_38.m4a",
+      "./assets/ch12/audio/c12_39.m4a",
+      "./assets/ch12/audio/c12_40.m4a",
+      "./assets/ch12/audio/c12_41.m4a",
+      "./assets/ch12/audio/c12_42.m4a",
+      "./assets/ch12/audio/c12_43.m4a",
+      "./assets/ch12/audio/c12_44.m4a",
+      "./assets/ch12/audio/c12_45.m4a",
+      "./assets/ch12/audio/c12_46.m4a",
+      "./assets/ch12/audio/c12_47.m4a",
+      "./assets/ch12/audio/c12_48.m4a",
+      "./assets/ch12/audio/c12_49.m4a",
+      "./assets/ch12/audio/c12_50.m4a",
+      "./assets/ch12/audio/c12_51.m4a",
+      "./assets/ch12/audio/c12_52.m4a",
+      "./assets/ch12/audio/c12_53.m4a",
+      "./assets/ch12/audio/c12_53__e1_0.m4a",
+      "./assets/ch12/audio/c12_53__e1_1.m4a",
+      "./assets/ch12/audio/c12_53__e1_2.m4a",
+      "./assets/ch12/audio/c12_54.m4a",
+      "./assets/ch12/audio/c12_55.m4a",
+      "./assets/ch12/audio/c12_56.m4a",
+      "./assets/ch12/audio/c12_57.m4a",
+      "./assets/ch12/audio/c12_58.m4a",
+      "./assets/ch12/audio/c12_59.m4a"
     ]
   }
 ];
