@@ -22,7 +22,7 @@ window.DRAMA_CHAPTERS.push({
     { name: "圣梅朗侯爵", meta: "62岁老贵族", src: "./assets/ch06/marquis_neutral.webp", border: "#c9a86a" },
     { name: "萨尔维厄伯爵", meta: "55岁王室侍从官", src: "./assets/ch06/salvieux_neutral.webp", border: "#a0895c" }
   ],
-  nextChapterId: null,
+  nextChapterId: "ch07",
   nextChapterPreview: "第七章：审讯（维尔福连夜赶回宅邸提审爱德蒙·唐泰斯，命运的初审即将开庭）",
   endingTitle: "代理国王检察官 · 满心天堂",
   endingQuote: "“倘若你盼着我早日扶正成为国王检察官，就得盼着我碰上几桩凶险棘手的顽疾。”",

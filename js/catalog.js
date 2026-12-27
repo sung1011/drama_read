@@ -4,10 +4,10 @@
    voice casting, and priority multi-bucket Service Worker caching.
    ========================================================================== */
 
-window.DRAMA_CATALOG_VERSION = 11;
+window.DRAMA_CATALOG_VERSION = 12;
 
 window.DRAMA_UPCOMING_CHAPTERS = [
-  { shortLabel: "第七章", title: "审讯", badge: "即将推出" }
+  { shortLabel: "第八章", title: "伊夫堡", badge: "即将推出" }
 ];
 
 window.DRAMA_SHARED_ASSETS = {
@@ -51,6 +51,17 @@ window.DRAMA_SHARED_ASSETS = {
     "./assets/ch03/fernand_pleading.webp",
     "./assets/ch03/fernand_jealous.webp",
     "./assets/ch03/fernand_dark.webp"
+  ],
+  commissary: [
+    "./assets/ch05/commissary_neutral.webp",
+    "./assets/ch05/commissary_stern.webp",
+    "./assets/ch05/commissary_gentle.webp"
+  ],
+  villefort: [
+    "./assets/ch06/villefort_neutral.webp",
+    "./assets/ch06/villefort_charm.webp",
+    "./assets/ch06/villefort_stern.webp",
+    "./assets/ch06/villefort_panic.webp"
   ]
 };
 
@@ -481,7 +492,7 @@ window.DRAMA_CATALOG = [
   {
     id: "ch05",
     number: 5,
-    rev: 2,
+    rev: 3,
     scriptUrl: "./js/data-ch05.js",
     sourceUrl: "./data/source-ch05.json",
     shortLabel: "第五章",
@@ -516,15 +527,12 @@ window.DRAMA_CATALOG = [
       { name: "莫雷尔", meta: "法老号船东", src: "./assets/ch01/morrel_neutral.webp", border: "#d9a452" },
       { name: "唐格拉尔", meta: "随船会计", src: "./assets/ch01/danglars_neutral.webp", border: "#6b9e8d" }
     ],
-    sharedGroups: ["edmond", "morrel", "danglars", "father", "caderousse", "mercedes", "fernand"],
+    sharedGroups: ["edmond", "morrel", "danglars", "father", "caderousse", "mercedes", "fernand", "commissary"],
     chapterAssets: [
       "./assets/ch05/bg_feast_hall.webp",
       "./assets/ch05/cg_feast_arrest.webp",
       "./assets/ch05/bg_balcony_grief.webp",
-      "./assets/ch05/bg_port_bargain.webp",
-      "./assets/ch05/commissary_neutral.webp",
-      "./assets/ch05/commissary_stern.webp",
-      "./assets/ch05/commissary_gentle.webp"
+      "./assets/ch05/bg_port_bargain.webp"
     ],
     audioAssets: [
       "./assets/ch05/audio/c5_01.m4a",
@@ -627,7 +635,7 @@ window.DRAMA_CATALOG = [
   {
     id: "ch06",
     number: 6,
-    rev: 1,
+    rev: 2,
     scriptUrl: "./js/data-ch06.js",
     sourceUrl: "./data/source-ch06.json",
     shortLabel: "第六章",
@@ -638,7 +646,7 @@ window.DRAMA_CATALOG = [
     sizeLabel: "2.5MB",
     factCount: 20,
     scriptLength: 71,
-    nextChapterId: null,
+    nextChapterId: "ch07",
     arcEvolution: {
       arcTag: "豪宴 · 暗涌",
       conspiracyMilestone: "维尔福切割诺瓦蒂埃旧账并得国王盛赞，匿名密报携人犯径入其宅",
@@ -659,15 +667,11 @@ window.DRAMA_CATALOG = [
       { name: "圣梅朗侯爵", meta: "62岁老贵族", src: "./assets/ch06/marquis_neutral.webp", border: "#c9a86a" },
       { name: "萨尔维厄伯爵", meta: "55岁王室侍从官", src: "./assets/ch06/salvieux_neutral.webp", border: "#a0895c" }
     ],
-    sharedGroups: [],
+    sharedGroups: ["villefort"],
     chapterAssets: [
       "./assets/ch06/bg_puget_banquet.webp",
       "./assets/ch06/bg_salon_politics.webp",
       "./assets/ch06/cg_villefort_letter.webp",
-      "./assets/ch06/villefort_neutral.webp",
-      "./assets/ch06/villefort_charm.webp",
-      "./assets/ch06/villefort_stern.webp",
-      "./assets/ch06/villefort_panic.webp",
       "./assets/ch06/renee_neutral.webp",
       "./assets/ch06/renee_tender.webp",
       "./assets/ch06/renee_alarmed.webp",
@@ -755,6 +759,126 @@ window.DRAMA_CATALOG = [
       "./assets/ch06/audio/c6_66.m4a",
       "./assets/ch06/audio/c6_67.m4a",
       "./assets/ch06/audio/c6_68.m4a"
+    ]
+  },
+  {
+    id: "ch07",
+    number: 7,
+    rev: 1,
+    scriptUrl: "./js/data-ch07.js",
+    sourceUrl: "./data/source-ch07.json",
+    shortLabel: "第七章",
+    title: "审讯",
+    fullTitle: "第一卷 第七章：审讯",
+    roadmapBadge: "有声精配 · 密信互动",
+    cover: "./assets/ch07/bg_villefort_study.webp",
+    sizeLabel: "2.1MB",
+    factCount: 20,
+    scriptLength: 73,
+    nextChapterId: null,
+    arcEvolution: {
+      arcTag: "审讯 · 焚信",
+      conspiracyMilestone: "惊觉厄尔巴岛密信收信人竟是亲父诺瓦蒂埃，维尔福投火焚信、密令押走爱德蒙",
+      castEvolution: "维尔福借祸定攀龙毒计；爱德蒙错把毒蛇当挚友；莫雷尔街角求情反惹疑"
+    },
+    speakers: [
+      { key: "narrator", gender: "male" },
+      { key: "villefort", gender: "male" },
+      { key: "edmond", gender: "male" },
+      { key: "morrel", gender: "male" },
+      { key: "commissary", gender: "male" }
+    ],
+    castPreview: [
+      { name: "维尔福", meta: "27岁代理检察官", src: "./assets/ch06/villefort_neutral.webp", border: "#5c7ca8" },
+      { name: "爱德蒙", meta: "19岁法老号大副", src: "./assets/ch01/edmond_neutral.webp", border: "#d95b5b" },
+      { name: "莫雷尔", meta: "法老号船东", src: "./assets/ch01/morrel_neutral.webp", border: "#d9a452" },
+      { name: "警务专员", meta: "马赛执法警官", src: "./assets/ch05/commissary_neutral.webp", border: "#7e8ea8" }
+    ],
+    sharedGroups: ["edmond", "morrel", "commissary", "villefort"],
+    chapterAssets: [
+      "./assets/ch07/bg_street_morrel_plea.webp",
+      "./assets/ch07/bg_villefort_study.webp",
+      "./assets/ch07/cg_noirtier_letter_fire.webp"
+    ],
+    audioAssets: [
+      "./assets/ch07/audio/c7_01.m4a",
+      "./assets/ch07/audio/c7_02.m4a",
+      "./assets/ch07/audio/c7_03.m4a",
+      "./assets/ch07/audio/c7_04.m4a",
+      "./assets/ch07/audio/c7_05.m4a",
+      "./assets/ch07/audio/c7_06.m4a",
+      "./assets/ch07/audio/c7_07.m4a",
+      "./assets/ch07/audio/c7_08.m4a",
+      "./assets/ch07/audio/c7_09.m4a",
+      "./assets/ch07/audio/c7_10.m4a",
+      "./assets/ch07/audio/c7_11.m4a",
+      "./assets/ch07/audio/c7_11b.m4a",
+      "./assets/ch07/audio/c7_12.m4a",
+      "./assets/ch07/audio/c7_13.m4a",
+      "./assets/ch07/audio/c7_14.m4a",
+      "./assets/ch07/audio/c7_15.m4a",
+      "./assets/ch07/audio/c7_17.m4a",
+      "./assets/ch07/audio/c7_18.m4a",
+      "./assets/ch07/audio/c7_19.m4a",
+      "./assets/ch07/audio/c7_20.m4a",
+      "./assets/ch07/audio/c7_21.m4a",
+      "./assets/ch07/audio/c7_22.m4a",
+      "./assets/ch07/audio/c7_23.m4a",
+      "./assets/ch07/audio/c7_24.m4a",
+      "./assets/ch07/audio/c7_25.m4a",
+      "./assets/ch07/audio/c7_26.m4a",
+      "./assets/ch07/audio/c7_27.m4a",
+      "./assets/ch07/audio/c7_28.m4a",
+      "./assets/ch07/audio/c7_29.m4a",
+      "./assets/ch07/audio/c7_30.m4a",
+      "./assets/ch07/audio/c7_31.m4a",
+      "./assets/ch07/audio/c7_32.m4a",
+      "./assets/ch07/audio/c7_32__e1_0.m4a",
+      "./assets/ch07/audio/c7_32__e1_1.m4a",
+      "./assets/ch07/audio/c7_32__e1_2.m4a",
+      "./assets/ch07/audio/c7_33.m4a",
+      "./assets/ch07/audio/c7_34.m4a",
+      "./assets/ch07/audio/c7_35.m4a",
+      "./assets/ch07/audio/c7_36.m4a",
+      "./assets/ch07/audio/c7_37.m4a",
+      "./assets/ch07/audio/c7_38.m4a",
+      "./assets/ch07/audio/c7_39.m4a",
+      "./assets/ch07/audio/c7_40.m4a",
+      "./assets/ch07/audio/c7_41.m4a",
+      "./assets/ch07/audio/c7_42.m4a",
+      "./assets/ch07/audio/c7_43.m4a",
+      "./assets/ch07/audio/c7_44.m4a",
+      "./assets/ch07/audio/c7_45.m4a",
+      "./assets/ch07/audio/c7_46.m4a",
+      "./assets/ch07/audio/c7_47.m4a",
+      "./assets/ch07/audio/c7_47b.m4a",
+      "./assets/ch07/audio/c7_48.m4a",
+      "./assets/ch07/audio/c7_49.m4a",
+      "./assets/ch07/audio/c7_50.m4a",
+      "./assets/ch07/audio/c7_51.m4a",
+      "./assets/ch07/audio/c7_52.m4a",
+      "./assets/ch07/audio/c7_54.m4a",
+      "./assets/ch07/audio/c7_55.m4a",
+      "./assets/ch07/audio/c7_56.m4a",
+      "./assets/ch07/audio/c7_57.m4a",
+      "./assets/ch07/audio/c7_53.m4a",
+      "./assets/ch07/audio/c7_58.m4a",
+      "./assets/ch07/audio/c7_59.m4a",
+      "./assets/ch07/audio/c7_59__e1_0.m4a",
+      "./assets/ch07/audio/c7_59__e1_1.m4a",
+      "./assets/ch07/audio/c7_59__e1_2.m4a",
+      "./assets/ch07/audio/c7_60.m4a",
+      "./assets/ch07/audio/c7_61.m4a",
+      "./assets/ch07/audio/c7_62.m4a",
+      "./assets/ch07/audio/c7_63.m4a",
+      "./assets/ch07/audio/c7_64.m4a",
+      "./assets/ch07/audio/c7_65.m4a",
+      "./assets/ch07/audio/c7_66.m4a",
+      "./assets/ch07/audio/c7_67.m4a",
+      "./assets/ch07/audio/c7_68.m4a",
+      "./assets/ch07/audio/c7_69.m4a",
+      "./assets/ch07/audio/c7_70.m4a",
+      "./assets/ch07/audio/c7_71.m4a"
     ]
   }
 ];

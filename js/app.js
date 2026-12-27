@@ -418,7 +418,10 @@
     bg_port_bargain: "harbor",
     bg_puget_banquet: "tavern",
     bg_salon_politics: "attic",
-    cg_villefort_letter: "attic"
+    cg_villefort_letter: "attic",
+    bg_street_morrel_plea: "harbor",
+    bg_villefort_study: "attic",
+    cg_noirtier_letter_fire: "attic"
   };
 
   const AMBIENT_PRESETS = {

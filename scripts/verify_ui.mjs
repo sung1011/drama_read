@@ -290,7 +290,8 @@ async function main() {
       }
     });
     cdp.on("Runtime.exceptionThrown", (p) => {
-      pageExceptions.push(p.exceptionDetails?.text || JSON.stringify(p.exceptionDetails));
+      const desc = p.exceptionDetails?.exception?.description || p.exceptionDetails?.text || JSON.stringify(p.exceptionDetails);
+      pageExceptions.push(desc);
     });
     cdp.on("Network.responseReceived", (p) => {
       if (p.response.status >= 400 && p.response.url.startsWith(baseUrl)) {
