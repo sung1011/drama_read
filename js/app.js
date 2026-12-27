@@ -1,0 +1,1437 @@
+/* ==========================================================================
+   剧读 DramaRead — Interactive Theater Engine, Voice Caster & Desktop PWA
+   ========================================================================== */
+
+(() => {
+  const DATA = window.DRAMA_CH01;
+  const {
+    ASSETS, FACT_MANIFEST, ENTITIES, EMOTION_LABELS, SPEAKERS,
+    ACTS, SCRIPT, HISTORICAL_NOTES, SOURCE_SECTIONS, QA_PRESETS
+  } = DATA;
+
+  const SAVE_KEY = "dramaread_ch01_progress_v1";
+  const $ = (id) => document.getElementById(id);
+
+  /* ---------- PWA Registration & Desktop Install Controller ---------- */
+  let deferredInstallPrompt = null;
+
+  function initPWA() {
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+
+    const isStandalone =
+      window.matchMedia("(display-mode: standalone)").matches ||
+      window.navigator.standalone === true;
+
+    if (isStandalone) {
+      $("btn-pwa-install").classList.add("hidden");
+      $("btn-curtain-install").classList.add("hidden");
+    }
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      $("btn-pwa-install").classList.remove("hidden");
+      $("btn-curtain-install").classList.remove("hidden");
+    });
+
+    window.addEventListener("appinstalled", () => {
+      deferredInstallPrompt = null;
+      $("btn-pwa-install").classList.add("hidden");
+      $("btn-curtain-install").classList.add("hidden");
+      showFactToast("桌面应用已安装", "剧读 DramaRead 已加入桌面，支持离线随时续读！");
+    });
+  }
+
+  async function triggerPWAInstall() {
+    if (deferredInstallPrompt) {
+      deferredInstallPrompt.prompt();
+      try { await deferredInstallPrompt.userChoice; } catch (e) {}
+      deferredInstallPrompt = null;
+      return;
+    }
+    // Helpful native instructions for Safari / Firefox / already-supported desktops
+    openDrawer("pwa", "guide");
+  }
+
+  /* ---------- Voice Casting & Offline Soundscape Engine ---------- */
+  const SoundEngine = {
+    ctx: null,
+    ambientNode: null,
+    ambientGain: null,
+    activeAudioEl: null,
+    enabled: false,
+    zhVoices: [],
+    casting: { narrator: null, edmond: null, morrel: null, danglars: null },
+
+    initVoices() {
+      if (!("speechSynthesis" in window)) return;
+      const assign = () => {
+        const all = window.speechSynthesis.getVoices() || [];
+        const zh = all.filter(v => /^zh|cmn|chinese|mandarin/i.test(v.lang || v.name));
+        const score = (v) => {
+          let s = 0;
+          if (/zh[-_]?CN/i.test(v.lang)) s += 30;
+          if (/natural|neural|online|premium|enhanced|wavenet/i.test(v.name)) s += 50;
+          if (/yunxi|yunjian|yunyang|xiaoxiao|yushu|tingting|sinji|meijia|google/i.test(v.name)) s += 20;
+          return s;
+        };
+        zh.sort((a, b) => score(b) - score(a));
+        this.zhVoices = zh;
+
+        const isMale = (v) => /yunxi|yunjian|yunyang|yunze|yushu|kangkang|danny|male|男|eddy|reed|rocko|grandpa|sandy/i.test(v.name);
+        const isFemale = (v) => /xiaoxiao|xiaoyi|xiaochen|xiaohan|tingting|sinji|meijia|yaoyao|huihui|female|女|shelley|flo|grandma/i.test(v.name);
+        const pool = [...zh.filter(isMale), ...zh.filter(v => !isMale(v) && !isFemale(v)), ...zh];
+
+        const used = new Set();
+        const pickUnique = (list) => {
+          for (const v of list) {
+            if (!used.has(v.voiceURI)) { used.add(v.voiceURI); return v.voiceURI; }
+          }
+          return list[0]?.voiceURI || zh[0]?.voiceURI || null;
+        };
+        if (!this.casting.narrator) this.casting.narrator = pickUnique(pool);
+        if (!this.casting.edmond)   this.casting.edmond   = pickUnique(pool);
+        if (!this.casting.morrel)   this.casting.morrel   = pickUnique(pool);
+        if (!this.casting.danglars) this.casting.danglars = pickUnique(pool);
+      };
+      assign();
+      window.speechSynthesis.onvoiceschanged = assign;
+    },
+
+    getVoiceObj(speakerKey) {
+      const uri = this.casting[speakerKey];
+      if (!uri) return this.zhVoices[0] || null;
+      return this.zhVoices.find(v => v.voiceURI === uri) || this.zhVoices[0] || null;
+    },
+
+    startAmbient() {
+      try {
+        if (!this.ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          this.ctx = new AC();
+        }
+        if (this.ctx.state === "suspended") this.ctx.resume();
+        if (this.ambientNode) {
+          this.ambientGain.gain.setTargetAtTime(0.048, this.ctx.currentTime, 0.4);
+          return;
+        }
+        const bufferSize = this.ctx.sampleRate * 4;
+        const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        let lastOut = 0;
+        for (let i = 0; i < bufferSize; i++) {
+          const white = Math.random() * 2 - 1;
+          data[i] = (lastOut + 0.02 * white) / 1.02;
+          lastOut = data[i];
+          data[i] *= 2.8;
+        }
+        const noise = this.ctx.createBufferSource();
+        noise.buffer = buffer;
+        noise.loop = true;
+
+        const filter = this.ctx.createBiquadFilter();
+        filter.type = "lowpass";
+        filter.frequency.value = 320;
+
+        const waveGain = this.ctx.createGain();
+        waveGain.gain.value = 0.042;
+
+        const lfo = this.ctx.createOscillator();
+        lfo.frequency.value = 0.13;
+        const lfoGain = this.ctx.createGain();
+        lfoGain.gain.value = 0.02;
+        lfo.connect(lfoGain);
+        lfoGain.connect(waveGain.gain);
+
+        const master = this.ctx.createGain();
+        master.gain.value = 0.048;
+
+        noise.connect(filter);
+        filter.connect(waveGain);
+        waveGain.connect(master);
+        master.connect(this.ctx.destination);
+        noise.start();
+        lfo.start();
+        this.ambientNode = noise;
+        this.ambientGain = master;
+      } catch (e) {}
+    },
+
+    stopAmbient() {
+      try {
+        if (this.ambientGain && this.ctx) {
+          this.ambientGain.gain.setTargetAtTime(0.0001, this.ctx.currentTime, 0.25);
+        }
+      } catch (e) {}
+    },
+
+    playChime(type = "brass") {
+      if (!this.enabled) return;
+      try {
+        if (!this.ctx) this.startAmbient();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        if (type === "ominous") {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(110, now);
+          osc.frequency.exponentialRampToValueAtTime(80, now + 0.85);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.95);
+        } else if (type === "echo") {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(392, now);
+          osc.frequency.exponentialRampToValueAtTime(311, now + 0.6);
+          gain.gain.setValueAtTime(0.055, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.65);
+        } else {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.exponentialRampToValueAtTime(659.25, now + 0.12);
+          gain.gain.setValueAtTime(0.048, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
+        }
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 1.0);
+      } catch (e) {}
+    },
+
+    stopSpeech() {
+      if (this.activeAudioEl) {
+        try { this.activeAudioEl.pause(); this.activeAudioEl.currentTime = 0; } catch (e) {}
+        this.activeAudioEl = null;
+      }
+      try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch (e) {}
+    },
+
+    // Supports pre-rendered Opus voice clip URL if supplied on node, with seamless TTS fallback
+    speak(text, speakerKey, speedMultiplier, onComplete, forceSpeak = false, audioClipUrl = null) {
+      this.stopSpeech();
+      if (!this.enabled && !forceSpeak) return false;
+
+      if (audioClipUrl) {
+        try {
+          const audio = new Audio(audioClipUrl);
+          audio.playbackRate = speedMultiplier;
+          this.activeAudioEl = audio;
+          let done = false;
+          const finish = () => { if (!done) { done = true; if (onComplete) onComplete(); } };
+          audio.onended = finish;
+          audio.onerror = finish;
+          audio.play().catch(finish);
+          return true;
+        } catch (e) {}
+      }
+
+      if (!("speechSynthesis" in window)) return false;
+      try {
+        const utter = new SpeechSynthesisUtterance(text);
+        const prof = SPEAKERS[speakerKey] || SPEAKERS.narrator;
+        utter.lang = "zh-CN";
+        const voiceObj = this.getVoiceObj(speakerKey);
+        if (voiceObj) utter.voice = voiceObj;
+        const distinctCount = new Set(Object.values(this.casting).filter(Boolean)).size;
+        utter.pitch = distinctCount >= 3 ? Math.min(1.08, Math.max(0.92, prof.defaultPitch)) : prof.defaultPitch;
+        utter.rate  = Math.min(1.55, Math.max(0.72, prof.defaultRate * speedMultiplier));
+        let done = false;
+        const finish = () => { if (!done) { done = true; if (onComplete) onComplete(); } };
+        utter.onend = finish;
+        utter.onerror = finish;
+        window.speechSynthesis.speak(utter);
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+  };
+
+  /* ---------- Inline Entity Linker ---------- */
+  const ALIAS_LIST = (() => {
+    const arr = [];
+    Object.entries(ENTITIES).forEach(([id, ent]) => {
+      ent.aliases.forEach(alias => arr.push({ alias, id, kind: ent.kind }));
+    });
+    arr.sort((a, b) => b.alias.length - a.alias.length);
+    return arr;
+  })();
+
+  const ENTITY_REGEX = new RegExp(
+    "(" + ALIAS_LIST.map(a => a.alias.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")",
+    "g"
+  );
+  const ALIAS_LOOKUP = Object.fromEntries(ALIAS_LIST.map(a => [a.alias, a]));
+
+  function escapeHtml(str) {
+    return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  function renderLinkedSubtitle(text) {
+    return text.split(ENTITY_REGEX).map(part => {
+      const hit = ALIAS_LOOKUP[part];
+      if (!hit) return escapeHtml(part);
+      const cls = hit.kind === "char" ? "entity-link entity-char" : "entity-link entity-lore";
+      return `<span class="${cls}" data-entity-id="${hit.id}" title="点击暂停并查看「${ENTITIES[hit.id].name}」简介">${escapeHtml(part)}</span>`;
+    }).join("");
+  }
+
+  /* ---------- State & Persistence ---------- */
+  const State = {
+    started: false,
+    idx: 0,
+    maxUnlockedAct: 1,
+    autoPlay: true,
+    speed: 1.0,
+    speeds: [1.0, 1.25, 0.85],
+    coveredFacts: new Set(),
+    visitedHotspots: new Set(),
+    unlockedChars: new Set(["edmond"]),
+    unlockedClues: new Set(),
+    unlockedNotes: new Set(["note_1815"]),
+    unlockedRels: new Set(["rel_morrel_owner"]),
+    inEcho: false,
+    echoQueue: [],
+    echoStep: 0,
+    activeDrawer: null,
+    drawerSubTab: null,
+    activePopoverEntity: null,
+    autoTimer: null,
+    autoRaf: null,
+    autoStartTs: 0,
+    pausedByOverlay: false,
+    deductionSolved: false,
+    chatHistory: []
+  };
+
+  function saveProgress() {
+    try {
+      localStorage.setItem(SAVE_KEY, JSON.stringify({
+        idx: State.idx,
+        maxUnlockedAct: State.maxUnlockedAct,
+        coveredFacts: [...State.coveredFacts],
+        visitedHotspots: [...State.visitedHotspots],
+        unlockedChars: [...State.unlockedChars],
+        unlockedClues: [...State.unlockedClues],
+        unlockedNotes: [...State.unlockedNotes],
+        unlockedRels: [...State.unlockedRels]
+      }));
+    } catch (e) {}
+  }
+
+  function loadProgress() {
+    try {
+      const raw = localStorage.getItem(SAVE_KEY);
+      if (!raw) return null;
+      const d = JSON.parse(raw);
+      if (typeof d.idx !== "number" || d.idx <= 0 || d.idx >= SCRIPT.length) return null;
+      return d;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function applySavedProgress(d) {
+    State.maxUnlockedAct = d.maxUnlockedAct || 1;
+    State.coveredFacts = new Set(d.coveredFacts || []);
+    State.visitedHotspots = new Set(d.visitedHotspots || []);
+    State.unlockedChars = new Set(d.unlockedChars || ["edmond"]);
+    State.unlockedClues = new Set(d.unlockedClues || []);
+    State.unlockedNotes = new Set(d.unlockedNotes || ["note_1815"]);
+    State.unlockedRels = new Set(d.unlockedRels || ["rel_morrel_owner"]);
+  }
+
+  /* ---------- Init & Event Wiring ---------- */
+  function init() {
+    initPWA();
+    SoundEngine.initVoices();
+
+    const saved = loadProgress();
+    if (saved) {
+      const actNum = SCRIPT[saved.idx]?.act || 1;
+      const btn = $("btn-resume-saved");
+      btn.textContent = `▶ 继续上次进度（第${actNum}幕 · ${saved.idx + 1}/${SCRIPT.length}）`;
+      btn.classList.remove("hidden");
+      btn.onclick = () => {
+        applySavedProgress(saved);
+        startExperience(true, saved.idx);
+      };
+    }
+
+    renderActPips();
+    bindEvents();
+    updateCoverageUI();
+
+    // Handle PWA shortcut launch (?autoplay=resume)
+    if (new URLSearchParams(window.location.search).get("autoplay") === "resume" && saved) {
+      applySavedProgress(saved);
+      startExperience(false, saved.idx);
+    }
+  }
+
+  function bindEvents() {
+    $("btn-start-audio").onclick  = () => startExperience(true, 0);
+    $("btn-start-silent").onclick = () => startExperience(false, 0);
+    $("btn-pwa-install").onclick     = triggerPWAInstall;
+    $("btn-curtain-install").onclick = triggerPWAInstall;
+
+    $("btn-brand-home").onclick = () => {
+      clearAutoTimer();
+      SoundEngine.stopSpeech();
+      const curtain = $("curtain-screen");
+      const saved = loadProgress();
+      if (saved) {
+        const actNum = SCRIPT[saved.idx]?.act || 1;
+        const btn = $("btn-resume-saved");
+        btn.textContent = `▶ 继续当前进度（第${actNum}幕 · ${saved.idx + 1}/${SCRIPT.length}）`;
+        btn.classList.remove("hidden");
+        btn.onclick = () => {
+          applySavedProgress(saved);
+          startExperience(SoundEngine.enabled, saved.idx);
+        };
+      }
+      curtain.classList.remove("hidden");
+      requestAnimationFrame(() => { curtain.style.opacity = "1"; });
+    };
+
+    $("btn-autoplay").onclick = () => {
+      State.autoPlay = !State.autoPlay;
+      updateAutoplayButton();
+      if (State.autoPlay && !isBlockingPaused()) {
+        scheduleAutoAdvance(getCurrentText(), getCurrentSpeaker(), getCurrentAudioClip());
+      } else {
+        clearAutoTimer();
+      }
+    };
+
+    $("btn-next").onclick = () => advanceStep();
+    $("btn-prev").onclick = () => {
+      if (State.activePopoverEntity) closeEntityPopover();
+      if (State.inEcho) { exitEcho(); return; }
+      if (State.idx > 0) goToNode(State.idx - 1, true);
+    };
+
+    $("dlg-click-area").onclick = (e) => {
+      const link = e.target.closest("[data-entity-id]");
+      if (link) {
+        e.stopPropagation();
+        openEntityPopover(link.getAttribute("data-entity-id"));
+        return;
+      }
+      const node = SCRIPT[State.idx];
+      if (!isBlockingPaused() && (!node || node.type === "BEAT" || State.inEcho)) {
+        advanceStep();
+      }
+    };
+
+    $("dlg-portrait-btn").onclick = () => {
+      const entId = SPEAKERS[getCurrentSpeaker()]?.entityId;
+      if (entId) openEntityPopover(entId);
+    };
+
+    $("ep-close").onclick  = () => closeEntityPopover();
+    $("ep-resume").onclick = () => closeEntityPopover();
+    $("entity-popover-wrap").onclick = (e) => {
+      if (e.target.id === "entity-popover-wrap") closeEntityPopover();
+    };
+    $("ep-open-dossier").onclick = () => {
+      closeEntityPopover(true);
+      openDrawer("dossier", "chars");
+    };
+
+    $("btn-audio-toggle").onclick = () => {
+      SoundEngine.enabled = !SoundEngine.enabled;
+      updateAudioButton();
+      if (SoundEngine.enabled) {
+        SoundEngine.startAmbient();
+        SoundEngine.playChime("brass");
+      } else {
+        SoundEngine.stopSpeech();
+        SoundEngine.stopAmbient();
+      }
+    };
+
+    $("btn-speed").onclick = () => {
+      const nextI = (State.speeds.indexOf(State.speed) + 1) % State.speeds.length;
+      State.speed = State.speeds[nextI];
+      $("btn-speed").textContent = State.speed.toFixed(2).replace(/\.00$/, ".0") + "x";
+    };
+
+    $("btn-inspect-done").onclick = () => { hideInspectUI(); advanceStep(); };
+    $("hc-close").onclick    = () => $("hotspot-card").classList.add("hidden");
+    $("hc-next-btn").onclick = () => $("hotspot-card").classList.add("hidden");
+
+    $("btn-open-dossier").onclick = () => openDrawer("dossier", "chars");
+    $("btn-open-voice").onclick   = () => openDrawer("voice", "cast");
+    $("btn-open-source").onclick  = () => openDrawer("source", "text");
+    $("btn-open-audit").onclick   = () => openDrawer("source", "audit");
+    $("btn-open-ask").onclick     = () => openDrawer("ask", "qa");
+    $("drawer-close").onclick     = closeDrawer;
+    $("drawer-backdrop").onclick  = closeDrawer;
+
+    $("end-btn-audit").onclick   = () => openDrawer("source", "audit");
+    $("end-btn-dossier").onclick = () => openDrawer("dossier", "chars");
+    $("end-btn-replay").onclick  = () => {
+      $("ending-overlay").classList.add("hidden");
+      State.pausedByOverlay = false;
+      State.deductionSolved = false;
+      goToNode(0);
+    };
+
+    window.addEventListener("keydown", (e) => {
+      if (!State.started) return;
+      if (document.activeElement && (document.activeElement.tagName === "INPUT" || document.activeElement.tagName === "SELECT")) return;
+      if (e.code === "Escape") {
+        if (State.activePopoverEntity) { closeEntityPopover(); return; }
+        if (State.activeDrawer) { closeDrawer(); return; }
+      }
+      if (State.activeDrawer || State.activePopoverEntity) return;
+      if (e.code === "Space") { e.preventDefault(); $("btn-autoplay").click(); }
+      else if (e.code === "ArrowRight" && !State.pausedByOverlay) advanceStep();
+      else if (e.code === "ArrowLeft") $("btn-prev").click();
+    });
+  }
+
+  function isBlockingPaused() {
+    return State.pausedByOverlay || !!State.activeDrawer || !!State.activePopoverEntity;
+  }
+
+  function startExperience(withAudio, startIdx = 0) {
+    State.started = true;
+    SoundEngine.enabled = withAudio;
+    updateAudioButton();
+    updateAutoplayButton();
+    if (withAudio) {
+      SoundEngine.startAmbient();
+      SoundEngine.playChime("brass");
+    }
+    const curtain = $("curtain-screen");
+    curtain.style.opacity = "0";
+    setTimeout(() => curtain.classList.add("hidden"), 520);
+    goToNode(startIdx);
+  }
+
+  function updateAudioButton() {
+    $("btn-audio-toggle").textContent = SoundEngine.enabled ? "🔊 声景开" : "🔇 已静音";
+  }
+
+  function updateAutoplayButton() {
+    if (State.autoPlay) {
+      if (State.activePopoverEntity) {
+        $("autoplay-icon").textContent = "📌";
+        $("autoplay-label").textContent = "词条暂停";
+      } else if (State.pausedByOverlay) {
+        $("autoplay-icon").textContent = "⏳";
+        $("autoplay-label").textContent = "等待交互";
+      } else {
+        $("autoplay-icon").textContent = "⏸";
+        $("autoplay-label").textContent = "追番中";
+      }
+    } else {
+      $("autoplay-icon").textContent = "▶";
+      $("autoplay-label").textContent = "已暂停";
+    }
+  }
+
+  function clearAutoTimer() {
+    if (State.autoTimer) { clearTimeout(State.autoTimer); State.autoTimer = null; }
+    if (State.autoRaf) { cancelAnimationFrame(State.autoRaf); State.autoRaf = null; }
+    $("autoplay-bar").style.width = "0%";
+  }
+
+  function getCurrentText() {
+    if (State.inEcho) return State.echoQueue[State.echoStep]?.text || "";
+    return SCRIPT[State.idx]?.text || "";
+  }
+  function getCurrentSpeaker() {
+    if (State.inEcho) return State.echoQueue[State.echoStep]?.speaker || "narrator";
+    return SCRIPT[State.idx]?.speaker || "narrator";
+  }
+  function getCurrentAudioClip() {
+    if (State.inEcho) return State.echoQueue[State.echoStep]?.audioClip || null;
+    return SCRIPT[State.idx]?.audioClip || null;
+  }
+
+  function scheduleAutoAdvance(text, speakerKey, audioClipUrl = null) {
+    clearAutoTimer();
+    if (!State.autoPlay || isBlockingPaused()) return;
+
+    const baseMs = Math.max(3100, Math.min(7600, (text.length * 142 + 1350)));
+    const duration = Math.round(baseMs / State.speed);
+    State.autoStartTs = performance.now();
+
+    let speechFinished = false;
+    let timerFinished = false;
+
+    const tryGo = () => {
+      if (!State.autoPlay || isBlockingPaused()) return;
+      advanceStep();
+    };
+
+    const spoke = SoundEngine.speak(text, speakerKey, State.speed, () => {
+      speechFinished = true;
+      if (timerFinished) setTimeout(tryGo, 420);
+    }, false, audioClipUrl);
+
+    const tick = (now) => {
+      const pct = Math.min(100, ((now - State.autoStartTs) / duration) * 100);
+      $("autoplay-bar").style.width = pct + "%";
+      if (pct < 100) State.autoRaf = requestAnimationFrame(tick);
+    };
+    State.autoRaf = requestAnimationFrame(tick);
+
+    State.autoTimer = setTimeout(() => {
+      timerFinished = true;
+      if (!spoke || speechFinished) {
+        tryGo();
+      } else {
+        State.autoTimer = setTimeout(tryGo, 4500);
+      }
+    }, duration);
+  }
+
+  /* ---------- Inline Entity Popover ---------- */
+  function getSpoilerSafeBio(ent, curAct) {
+    let chosen = ent.bioByAct[0];
+    for (const snap of ent.bioByAct) {
+      if (curAct >= snap.minAct) chosen = snap;
+    }
+    return chosen;
+  }
+
+  function openEntityPopover(entityId) {
+    const ent = ENTITIES[entityId];
+    if (!ent) return;
+
+    clearAutoTimer();
+    SoundEngine.stopSpeech();
+    State.activePopoverEntity = entityId;
+    updateAutoplayButton();
+
+    const curAct = SCRIPT[State.idx]?.act || 1;
+    const snap = getSpoilerSafeBio(ent, curAct);
+
+    const mediaEl = $("ep-media");
+    if (ent.portrait && ASSETS[ent.portrait]) {
+      mediaEl.innerHTML = `<img src="${ASSETS[ent.portrait]}" alt="${ent.name}" class="ep-avatar" />`;
+    } else {
+      mediaEl.innerHTML = `<div class="ep-badge-box">${ent.badge || "📜"}</div>`;
+    }
+
+    $("ep-name").textContent = ent.name;
+    $("ep-en").textContent = ent.en;
+    $("ep-tier").textContent = ent.tier;
+    $("ep-meta").textContent = ent.meta;
+    $("ep-spoiler-lock").textContent = `🛡 锚定第${curAct}幕 · 零剧透`;
+    $("ep-bio").textContent = snap.bio;
+    $("ep-relation").textContent = "当前局势关联：" + snap.rel;
+
+    $("entity-popover-wrap").classList.remove("hidden");
+  }
+
+  function closeEntityPopover(skipResume = false) {
+    State.activePopoverEntity = null;
+    $("entity-popover-wrap").classList.add("hidden");
+    updateAutoplayButton();
+    if (!skipResume && State.autoPlay && !isBlockingPaused() && State.started) {
+      scheduleAutoAdvance(getCurrentText(), getCurrentSpeaker(), getCurrentAudioClip());
+    }
+  }
+
+  /* ---------- Stage & Dialogue Rendering ---------- */
+  let lastStageKey = null;
+  let lastActId = null;
+  let lastPortraitKey = null;
+
+  function goToNode(index, fromBack = false) {
+    clearAutoTimer();
+    SoundEngine.stopSpeech();
+    hideInspectUI();
+    if (State.activePopoverEntity) closeEntityPopover(true);
+    $("interactive-overlay").classList.add("hidden");
+    $("ending-overlay").classList.add("hidden");
+    State.inEcho = false;
+    $("stage-img").classList.remove("stage-echo");
+    $("echo-banner").classList.add("hidden");
+
+    if (index >= SCRIPT.length) { showChapterComplete(); return; }
+
+    State.idx = index;
+    const node = SCRIPT[index];
+
+    if (node.act > State.maxUnlockedAct) State.maxUnlockedAct = node.act;
+    renderActPips();
+
+    $("hdr-location").textContent = node.location;
+    const povEl = $("hdr-pov");
+    povEl.textContent = node.pov;
+    povEl.className = "pov-badge" + (node.pov.includes("暗流") ? " pov-shadow" : node.pov.includes("回忆") ? " pov-memory" : "");
+
+    const actObj = ACTS.find(a => a.id === node.act);
+    if (actObj) {
+      $("act-banner-sub").textContent = `${actObj.label} / 共六幕`;
+      $("act-banner-title").textContent = actObj.title;
+      if (lastActId !== node.act) {
+        lastActId = node.act;
+        if (!fromBack) SoundEngine.playChime(node.act === 3 || node.act === 6 ? "ominous" : "brass");
+      }
+    }
+
+    const img = $("stage-img");
+    if (lastStageKey !== node.stage) {
+      img.style.opacity = "0.25";
+      setTimeout(() => {
+        img.src = ASSETS[node.stage];
+        img.style.opacity = "1";
+      }, 130);
+      lastStageKey = node.stage;
+    }
+    img.className = node.cam || "cam-wide";
+
+    let dossierNotified = false;
+    if (node.covers) node.covers.forEach(f => State.coveredFacts.add(f));
+    if (node.unlockChars) node.unlockChars.forEach(c => { if (!State.unlockedChars.has(c)) { State.unlockedChars.add(c); dossierNotified = true; } });
+    if (node.unlockClue && !State.unlockedClues.has(node.unlockClue)) {
+      State.unlockedClues.add(node.unlockClue);
+      dossierNotified = true;
+      showFactToast("收录关键线索", node.unlockClue);
+    }
+    if (node.unlockNote && !State.unlockedNotes.has(node.unlockNote)) { State.unlockedNotes.add(node.unlockNote); dossierNotified = true; }
+    if (node.unlockRel && !State.unlockedRels.has(node.unlockRel)) { State.unlockedRels.add(node.unlockRel); dossierNotified = true; }
+    if (dossierNotified) $("dossier-dot").classList.remove("hidden");
+    updateCoverageUI();
+    saveProgress();
+
+    renderDialogue(node.speaker, node.emotion || "neutral", node.tone, node.text, `${index + 1} / ${SCRIPT.length}`);
+
+    if (node.type === "BEAT") {
+      State.pausedByOverlay = false;
+      updateAutoplayButton();
+      if (State.autoPlay) {
+        scheduleAutoAdvance(node.text, node.speaker, node.audioClip || null);
+      } else if (SoundEngine.enabled) {
+        SoundEngine.speak(node.text, node.speaker, State.speed, null, false, node.audioClip || null);
+      }
+    } else if (node.type === "INSPECT") {
+      State.pausedByOverlay = true;
+      updateAutoplayButton();
+      renderInspectHotspots(node);
+      if (SoundEngine.enabled) SoundEngine.speak(node.text, node.speaker, State.speed);
+    } else if (node.type === "ECHO_CHOICE") {
+      State.pausedByOverlay = true;
+      updateAutoplayButton();
+      if (SoundEngine.enabled) SoundEngine.speak(node.text, node.speaker, State.speed);
+      setTimeout(() => renderEchoChoice(node), 650);
+    } else if (node.type === "DEDUCE") {
+      State.pausedByOverlay = true;
+      updateAutoplayButton();
+      if (SoundEngine.enabled) SoundEngine.speak(node.text, node.speaker, State.speed);
+      setTimeout(() => renderDeduceModal(node), 650);
+    }
+  }
+
+  function renderDialogue(speakerKey, emotionKey, tone, text, counterLabel) {
+    const prof = SPEAKERS[speakerKey] || SPEAKERS.narrator;
+    $("dlg-speaker").textContent = prof.name;
+    $("dlg-role").textContent = prof.role;
+    $("dlg-tone").textContent = tone || "";
+    $("dlg-tone").classList.toggle("hidden", !tone);
+    $("dlg-voice-tag").textContent = `🎙 ${prof.tier}`;
+    $("dlg-beat-idx").textContent = counterLabel;
+
+    $("dlg-portrait-btn").className = `portrait-btn ${prof.ring}`;
+
+    const pImg = $("dlg-portrait");
+    const crest = $("dlg-narrator-crest");
+    const emoBadge = $("dlg-emotion-badge");
+    const assetKey = `${speakerKey}_${emotionKey}`;
+
+    if (speakerKey !== "narrator" && ASSETS[assetKey]) {
+      if (lastPortraitKey !== assetKey) {
+        pImg.classList.remove("portrait-pop");
+        void pImg.offsetWidth;
+        pImg.src = ASSETS[assetKey];
+        pImg.classList.add("portrait-pop");
+        lastPortraitKey = assetKey;
+      }
+      pImg.classList.remove("hidden");
+      crest.classList.add("hidden");
+      emoBadge.textContent = EMOTION_LABELS[emotionKey] || "平静";
+      emoBadge.classList.remove("hidden");
+    } else {
+      lastPortraitKey = null;
+      pImg.classList.add("hidden");
+      crest.classList.remove("hidden");
+      emoBadge.classList.add("hidden");
+    }
+
+    const txtEl = $("dlg-text");
+    txtEl.classList.remove("line-reveal");
+    void txtEl.offsetWidth;
+    txtEl.innerHTML = `<span>${renderLinkedSubtitle(text)}</span>`;
+    txtEl.classList.add("line-reveal");
+  }
+
+  function advanceStep() {
+    if (State.inEcho) {
+      State.echoStep++;
+      if (State.echoStep < State.echoQueue.length) {
+        playEchoBeat();
+      } else {
+        exitEcho();
+        goToNode(State.idx + 1);
+      }
+      return;
+    }
+    goToNode(State.idx + 1);
+  }
+
+  /* ---------- Interactive Primitives ---------- */
+  function renderInspectHotspots(node) {
+    const layer = $("hotspot-layer");
+    layer.innerHTML = "";
+    layer.classList.remove("hidden");
+    $("inspect-bar").classList.remove("hidden");
+    $("hotspot-card").classList.add("hidden");
+
+    const updateCounter = () => {
+      const done = node.hotspots.filter(h => State.visitedHotspots.has(h.id)).length;
+      $("inspect-progress").textContent = `已勘查 ${done} / ${node.hotspots.length} 处原著细节`;
+    };
+    updateCounter();
+
+    node.hotspots.forEach(h => {
+      const pin = document.createElement("button");
+      const visited = State.visitedHotspots.has(h.id);
+      pin.type = "button";
+      pin.className = `hotspot-pin ${visited ? "visited" : "unvisited"}`;
+      pin.style.left = h.x + "%";
+      pin.style.top  = h.y + "%";
+      pin.innerHTML = `<span>${visited ? "✓" : "🔍"}</span><span>${h.title.split("·")[0].trim()}</span>`;
+      pin.onclick = (e) => {
+        e.stopPropagation();
+        State.visitedHotspots.add(h.id);
+        if (h.covers) h.covers.forEach(f => State.coveredFacts.add(f));
+        if (h.unlockClue) { State.unlockedClues.add(h.unlockClue); $("dossier-dot").classList.remove("hidden"); }
+        if (h.unlockNote) { State.unlockedNotes.add(h.unlockNote); $("dossier-dot").classList.remove("hidden"); }
+        updateCoverageUI();
+        saveProgress();
+        updateCounter();
+        pin.className = "hotspot-pin visited";
+        pin.innerHTML = `<span>✓</span><span>${h.title.split("·")[0].trim()}</span>`;
+        SoundEngine.playChime("brass");
+
+        const cardEl = $("hotspot-card");
+        cardEl.style.left  = h.x > 55 ? "16px" : "auto";
+        cardEl.style.right = h.x > 55 ? "auto" : "16px";
+        $("hc-tag").textContent = h.tag;
+        $("hc-title").textContent = h.title;
+        $("hc-body").textContent = h.body;
+        $("hc-quote").textContent = h.quote;
+        $("hc-fact-badge").textContent = "已收录原子事实: " + (h.covers || []).join(", ");
+        cardEl.classList.remove("hidden");
+        if (SoundEngine.enabled) SoundEngine.speak(h.body, "narrator", State.speed);
+      };
+      layer.appendChild(pin);
+    });
+  }
+
+  function hideInspectUI() {
+    $("hotspot-layer").classList.add("hidden");
+    $("inspect-bar").classList.add("hidden");
+    $("hotspot-card").classList.add("hidden");
+  }
+
+  function renderEchoChoice(node) {
+    const c = node.choice;
+    $("io-eyebrow").textContent = c.eyebrow;
+    $("io-title").textContent = c.title;
+    $("io-desc").textContent = c.desc;
+    $("io-clues").classList.add("hidden");
+    $("io-feedback").classList.add("hidden");
+    $("io-footer").classList.add("hidden");
+
+    const wrap = $("io-options");
+    wrap.innerHTML = "";
+    c.options.forEach(opt => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "choice-btn";
+      btn.innerHTML = `
+        <div class="choice-btn-main">${opt.label}</div>
+        <div class="choice-btn-sub">${opt.sub}</div>
+      `;
+      btn.onclick = () => {
+        $("interactive-overlay").classList.add("hidden");
+        if (opt.covers) opt.covers.forEach(f => State.coveredFacts.add(f));
+        updateCoverageUI();
+        saveProgress();
+        if (opt.isCanon) {
+          SoundEngine.playChime("brass");
+          State.pausedByOverlay = false;
+          goToNode(State.idx + 1);
+        } else {
+          State.inEcho = true;
+          State.echoQueue = opt.echoBeats;
+          State.echoStep = 0;
+          State.pausedByOverlay = false;
+          $("stage-img").classList.add("stage-echo");
+          $("echo-banner").classList.remove("hidden");
+          SoundEngine.playChime("echo");
+          updateAutoplayButton();
+          playEchoBeat();
+        }
+      };
+      wrap.appendChild(btn);
+    });
+    $("interactive-overlay").classList.remove("hidden");
+  }
+
+  function playEchoBeat() {
+    const beat = State.echoQueue[State.echoStep];
+    renderDialogue(beat.speaker, beat.emotion || "neutral", beat.tone, beat.text, `回响 ${State.echoStep + 1}/${State.echoQueue.length}`);
+    if (State.autoPlay) scheduleAutoAdvance(beat.text, beat.speaker);
+    else if (SoundEngine.enabled) SoundEngine.speak(beat.text, beat.speaker, State.speed);
+  }
+
+  function exitEcho() {
+    State.inEcho = false;
+    State.echoQueue = [];
+    $("stage-img").classList.remove("stage-echo");
+    $("echo-banner").classList.add("hidden");
+  }
+
+  function renderDeduceModal(node) {
+    const d = node.deduce;
+    $("io-eyebrow").textContent = d.eyebrow;
+    $("io-title").textContent = d.title;
+    $("io-desc").textContent = d.desc;
+
+    const cluesEl = $("io-clues");
+    cluesEl.innerHTML = "";
+    d.clues.forEach(cl => {
+      const tag = document.createElement("span");
+      tag.className = "clue-chip";
+      tag.textContent = cl;
+      cluesEl.appendChild(tag);
+    });
+    cluesEl.classList.remove("hidden");
+    $("io-feedback").classList.add("hidden");
+    $("io-footer").classList.add("hidden");
+
+    const wrap = $("io-options");
+    wrap.innerHTML = "";
+    d.options.forEach(opt => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "choice-btn";
+      btn.innerHTML = `<div class="choice-btn-main" style="margin:0;">${opt.label}</div>`;
+      btn.onclick = () => {
+        const fb = $("io-feedback");
+        fb.classList.remove("hidden");
+        if (opt.correct) {
+          SoundEngine.playChime("brass");
+          State.deductionSolved = true;
+          State.unlockedRels.add("rel_danglars_plot");
+          $("dossier-dot").classList.remove("hidden");
+          saveProgress();
+          fb.className = "feedback-box ok";
+          fb.innerHTML = `<strong style="color:#7fd4ad;display:block;margin-bottom:4px;">✓ 洞察精准！已点亮马赛关系墙首条暗红阴谋线</strong>${opt.feedback}`;
+          $("io-footer").classList.remove("hidden");
+          $("io-continue").textContent = "合上第一章幕布 · 查看吸收报告 ▶";
+          $("io-continue").onclick = () => {
+            $("interactive-overlay").classList.add("hidden");
+            showChapterComplete();
+          };
+        } else {
+          SoundEngine.playChime("ominous");
+          fb.className = "feedback-box warn";
+          fb.innerHTML = `<strong style="color:#f39ea2;display:block;margin-bottom:4px;">再思索一下</strong>${opt.feedback}`;
+        }
+      };
+      wrap.appendChild(btn);
+    });
+    $("interactive-overlay").classList.remove("hidden");
+  }
+
+  function showChapterComplete() {
+    clearAutoTimer();
+    SoundEngine.stopSpeech();
+    State.pausedByOverlay = true;
+    updateAutoplayButton();
+    const pct = Math.round((State.coveredFacts.size / FACT_MANIFEST.length) * 100);
+    $("end-coverage-badge").textContent = `原著信息吸收度 ${pct}% (${State.coveredFacts.size}/${FACT_MANIFEST.length})`;
+    $("ending-overlay").classList.remove("hidden");
+  }
+
+  /* ---------- Act Pips, Coverage, Toast ---------- */
+  function renderActPips() {
+    const wrap = $("act-pips");
+    wrap.innerHTML = "";
+    const curAct = SCRIPT[State.idx]?.act || 1;
+    ACTS.forEach(a => {
+      const unlocked = a.id <= State.maxUnlockedAct;
+      const isCur = a.id === curAct;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `act-pip ${isCur ? "current" : unlocked ? "unlocked" : "locked"}`;
+      btn.textContent = a.label;
+      btn.title = `${a.label}：${a.title}`;
+      if (unlocked) {
+        btn.onclick = () => {
+          const firstIdx = SCRIPT.findIndex(n => n.act === a.id);
+          if (firstIdx >= 0) goToNode(firstIdx);
+        };
+      }
+      wrap.appendChild(btn);
+    });
+  }
+
+  function updateCoverageUI() {
+    const count = State.coveredFacts.size;
+    const pct = Math.round((count / FACT_MANIFEST.length) * 100);
+    $("hdr-coverage").textContent = `${pct}% (${count}/${FACT_MANIFEST.length})`;
+  }
+
+  let toastTimeout = null;
+  function showFactToast(title, body) {
+    $("fact-toast-title").textContent = "✦ " + title;
+    $("fact-toast-body").textContent = body;
+    const el = $("fact-toast");
+    el.style.opacity = "1";
+    if (toastTimeout) clearTimeout(toastTimeout);
+    toastTimeout = setTimeout(() => { el.style.opacity = "0"; }, 3400);
+  }
+
+  /* ---------- Drawers (Dossier / Voice / Source / Ask / PWA Guide) ---------- */
+  function openDrawer(type, subTab) {
+    clearAutoTimer();
+    SoundEngine.stopSpeech();
+    if (State.activePopoverEntity) closeEntityPopover(true);
+    State.activeDrawer = type;
+    State.drawerSubTab = subTab;
+    if (type === "dossier") $("dossier-dot").classList.add("hidden");
+
+    $("drawer-backdrop").classList.remove("hidden");
+    requestAnimationFrame(() => $("drawer-panel").classList.add("open"));
+    renderDrawer();
+  }
+
+  function closeDrawer() {
+    State.activeDrawer = null;
+    $("drawer-panel").classList.remove("open");
+    $("drawer-backdrop").classList.add("hidden");
+    if (State.autoPlay && !isBlockingPaused() && State.started) {
+      scheduleAutoAdvance(getCurrentText(), getCurrentSpeaker(), getCurrentAudioClip());
+    }
+  }
+
+  function renderDrawer() {
+    const tabsEl = $("drawer-tabs");
+    const bodyEl = $("drawer-body");
+    tabsEl.innerHTML = "";
+    bodyEl.innerHTML = "";
+
+    const makeTab = (id, label) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = `drawer-tab ${State.drawerSubTab === id ? "active" : ""}`;
+      b.textContent = label;
+      b.onclick = () => { State.drawerSubTab = id; renderDrawer(); };
+      tabsEl.appendChild(b);
+    };
+
+    if (State.activeDrawer === "dossier") {
+      $("drawer-icon").textContent = "🗂";
+      $("drawer-title").textContent = "卷宗、多情绪定妆集与关系墙";
+      makeTab("chars", "核心人物与4情绪集");
+      makeTab("graph", "关系网图谱");
+      makeTab("notes", "时代注释与线索");
+      if (State.drawerSubTab === "chars") renderDossierChars(bodyEl);
+      else if (State.drawerSubTab === "graph") renderDossierGraph(bodyEl);
+      else renderDossierNotes(bodyEl);
+    } else if (State.activeDrawer === "voice") {
+      $("drawer-icon").textContent = "🎙";
+      $("drawer-title").textContent = "分角色声优选角台（Voice Bible）";
+      makeTab("cast", "1对1固定声优绑定");
+      renderVoiceDrawer(bodyEl);
+    } else if (State.activeDrawer === "source") {
+      $("drawer-icon").textContent = "📖";
+      $("drawer-title").textContent = "无删节原著对照与保真审计";
+      makeTab("text", "中法双语无删节原文");
+      makeTab("audit", `20/20 覆盖率审计 (${State.coveredFacts.size}/20)`);
+      if (State.drawerSubTab === "text") renderSourceText(bodyEl);
+      else renderAuditTable(bodyEl);
+    } else if (State.activeDrawer === "ask") {
+      $("drawer-icon").textContent = "💬";
+      $("drawer-title").textContent = "随时暂停追问（零剧透书童）";
+      makeTab("qa", "锚定第一章 · 即时答疑");
+      renderAskDrawer(bodyEl);
+    } else if (State.activeDrawer === "pwa") {
+      $("drawer-icon").textContent = "⬇";
+      $("drawer-title").textContent = "安装剧读桌面应用 (PWA)";
+      makeTab("guide", "桌面与移动端安装指引");
+      renderPWAGuideDrawer(bodyEl);
+    }
+  }
+
+  function renderPWAGuideDrawer(container) {
+    container.innerHTML = `
+      <div class="d-card highlight" style="display:flex;align-items:center;gap:14px;">
+        <img src="./assets/icons/icon-192.png" alt="剧读图标" style="width:56px;height:56px;border-radius:12px;border:1px solid rgba(200,162,86,0.5);" />
+        <div>
+          <div class="font-serif-cn" style="font-size:15px;font-weight:700;color:#f5ede0;">剧读 · DramaRead 桌面应用</div>
+          <div style="color:#c9beaa;">独立无边框窗口 · 离线缓存 571KB 轻量化原画 · 自动保存追番进度</div>
+        </div>
+      </div>
+      <div class="d-card">
+        <div style="color:#ebd08c;font-weight:700;margin-bottom:6px;">Chrome / Edge 桌面端（Windows / macOS）</div>
+        <p style="margin:0;color:#d2c6b1;">点击浏览器地址栏右侧的 <strong>「安装 剧读」</strong> 图标（或菜单 → 保存并分享 → 将页面安装为应用），即可生成独立桌面图标与启动窗口。</p>
+      </div>
+      <div class="d-card">
+        <div style="color:#ebd08c;font-weight:700;margin-bottom:6px;">macOS Safari / iPhone / iPad</div>
+        <p style="margin:0;color:#d2c6b1;">macOS Safari 点击菜单栏 <strong>「文件 → 添加到程序坞」</strong>；iOS / iPadOS 点击底部分享按钮 → <strong>「添加到主屏幕」</strong>，即可全屏离线剧读。</p>
+      </div>
+    `;
+  }
+
+  function renderDossierChars(container) {
+    const curAct = SCRIPT[State.idx]?.act || 1;
+    const emotionSets = {
+      edmond:   [["neutral","朝气"],["grief","痛悼"],["serious","肃穆"],["tears","热泪"]],
+      morrel:   [["neutral","宽厚"],["anxious","焦急"],["joy","欣喜"],["suspicious","警觉"]],
+      danglars: [["neutral","冷眼"],["fawn","谄媚"],["venom","阴鸷"],["blush","脸红"]]
+    };
+
+    ["edmond", "morrel", "danglars", "father", "mercedes"].forEach(key => {
+      const ent = ENTITIES[key];
+      const unlocked = State.unlockedChars.has(key);
+      const snap = getSpoilerSafeBio(ent, curAct);
+      const card = document.createElement("div");
+      card.className = `d-card ${unlocked ? "" : "locked"}`;
+
+      if (!unlocked) {
+        card.innerHTML = `<div style="color:#8f8778;">🔒 尚未登场/提及人物 · 随第一章剧情自动解锁</div>`;
+      } else {
+        const emos = emotionSets[key];
+        const emoStrip = emos ? `
+          <div class="emo-grid">
+            ${emos.map(([ek, label]) => `
+              <div class="emo-tile">
+                <img src="${ASSETS[key + '_' + ek]}" alt="${ent.name}-${label}" loading="lazy" />
+                <span>${label}</span>
+              </div>
+            `).join("")}
+          </div>` : "";
+        const headImg = ent.portrait
+          ? `<img src="${ASSETS[ent.portrait]}" alt="${ent.name}" style="width:48px;height:48px;border-radius:50%;object-fit:cover;border:1.5px solid rgba(200,162,86,0.55);flex-shrink:0;" />`
+          : `<div style="width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,0.16);background:#111720;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;">${ent.badge || "📜"}</div>`;
+
+        card.innerHTML = `
+          <div style="display:flex;gap:12px;">
+            ${headImg}
+            <div style="min-width:0;">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span class="font-serif-cn" style="font-size:14.5px;font-weight:700;color:#f7f0e2;">${ent.name}</span>
+                <span class="font-mono" style="font-size:11px;color:#9e9482;">${ent.en}</span>
+              </div>
+              <div style="color:#ebd08c;font-size:11.5px;margin:2px 0 4px;">${ent.meta} · ${ent.tier}</div>
+              <p style="margin:0;color:#cfc5b2;">${snap.bio}</p>
+            </div>
+          </div>
+          ${emoStrip}
+        `;
+      }
+      container.appendChild(card);
+    });
+  }
+
+  function renderDossierGraph(container) {
+    const hasEnvy = State.unlockedRels.has("rel_danglars_envy");
+    const hasPlot = State.unlockedRels.has("rel_danglars_plot");
+    const hasTrust = State.unlockedRels.has("rel_morrel_trust");
+
+    container.innerHTML = `
+      <p style="margin:0;color:#b8ae9c;">告别欧洲长人名脸盲症——随剧情实时点亮的人物立场与暗流关系网：</p>
+      <div class="d-card" style="background:#0f151d;padding:12px;">
+        <svg viewBox="0 0 440 320" style="width:100%;height:auto;display:block;" font-family="system-ui, sans-serif">
+          <line x1="220" y1="160" x2="82" y2="56" stroke="${hasTrust ? '#7fd4ad' : '#6c7a89'}" stroke-width="2" />
+          <line x1="220" y1="160" x2="358" y2="56" stroke="${hasPlot ? '#e05a60' : hasEnvy ? '#b34247' : '#505b66'}" stroke-width="${hasPlot ? 2.6 : 2}" stroke-dasharray="${hasEnvy ? '6 4' : '2 4'}" />
+          <line x1="220" y1="160" x2="82" y2="264" stroke="#c8a256" stroke-width="1.8" stroke-opacity="0.75" />
+          <line x1="220" y1="160" x2="358" y2="264" stroke="#c8a256" stroke-width="1.8" stroke-opacity="0.75" />
+
+          <rect x="96" y="96" width="92" height="20" rx="10" fill="#0f151d" stroke="${hasTrust ? '#7fd4ad' : '#5c6670'}" stroke-opacity="0.5"/>
+          <text x="142" y="110" text-anchor="middle" fill="${hasTrust ? '#7fd4ad' : '#9e9482'}" font-size="11">${hasTrust ? '力挺提拔船长' : '赏识信赖'}</text>
+
+          <rect x="244" y="96" width="118" height="20" rx="10" fill="#1a1114" stroke="${hasEnvy ? '#e05a60' : '#505b66'}" stroke-opacity="0.65"/>
+          <text x="303" y="110" text-anchor="middle" fill="${hasEnvy ? '#f29ea2' : '#7b848e'}" font-size="11">${hasPlot ? '攥密信·暗谋陷害' : hasEnvy ? '嫉恨觊觎船长' : '暗藏敌意'}</text>
+
+          <rect x="108" y="206" width="76" height="20" rx="10" fill="#0f151d" stroke="#c8a256" stroke-opacity="0.45"/>
+          <text x="146" y="220" text-anchor="middle" fill="#e6c67e" font-size="11">挚爱未婚妻</text>
+
+          <rect x="256" y="206" width="88" height="20" rx="10" fill="#0f151d" stroke="#c8a256" stroke-opacity="0.45"/>
+          <text x="300" y="220" text-anchor="middle" fill="#e6c67e" font-size="11">清贫老父·奉养</text>
+
+          <g>
+            <circle cx="220" cy="160" r="36" fill="#1e2a38" stroke="#d95b5b" stroke-width="2.2"/>
+            <text x="220" y="157" text-anchor="middle" fill="#f7f0e2" font-size="13" font-weight="bold">爱德蒙</text>
+            <text x="220" y="173" text-anchor="middle" fill="#e6c67e" font-size="11">19岁大副</text>
+          </g>
+          <g>
+            <circle cx="82" cy="56" r="32" fill="#19242f" stroke="#d9a452" stroke-width="1.8"/>
+            <text x="82" y="53" text-anchor="middle" fill="#f4ecdc" font-size="12" font-weight="bold">莫雷尔</text>
+            <text x="82" y="69" text-anchor="middle" fill="#9e9482" font-size="11">船东</text>
+          </g>
+          <g>
+            <circle cx="358" cy="56" r="32" fill="#26181c" stroke="${hasEnvy ? '#e05a60' : '#6b9e8d'}" stroke-width="1.8"/>
+            <text x="358" y="53" text-anchor="middle" fill="#f4ecdc" font-size="12" font-weight="bold">唐格拉尔</text>
+            <text x="358" y="69" text-anchor="middle" fill="#f29ea2" font-size="11">随船会计</text>
+          </g>
+          <g>
+            <circle cx="82" cy="264" r="32" fill="#1a212a" stroke="#c8a256" stroke-width="1.4"/>
+            <text x="82" y="261" text-anchor="middle" fill="#f4ecdc" font-size="12" font-weight="bold">梅塞苔丝</text>
+            <text x="82" y="277" text-anchor="middle" fill="#9e9482" font-size="10">加泰罗尼亚</text>
+          </g>
+          <g>
+            <circle cx="358" cy="264" r="32" fill="#1a212a" stroke="#c8a256" stroke-width="1.4"/>
+            <text x="358" y="261" text-anchor="middle" fill="#f4ecdc" font-size="12" font-weight="bold">老唐泰斯</text>
+            <text x="358" y="277" text-anchor="middle" fill="#9e9482" font-size="11">父亲</text>
+          </g>
+        </svg>
+      </div>
+      <div class="d-card">
+        <div style="color:#ebd08c;font-weight:700;margin-bottom:8px;">已收录关键伏笔线索（${State.unlockedClues.size} 条）</div>
+        ${State.unlockedClues.size === 0
+          ? '<div style="color:#8f8778;">继续推进剧情或点击画面热点即可收集线索。</div>'
+          : `<div class="clue-chip-row" style="margin:0;">${[...State.unlockedClues].map(c => `<span class="clue-chip">✦ ${c}</span>`).join("")}</div>`}
+      </div>
+    `;
+  }
+
+  function renderDossierNotes(container) {
+    HISTORICAL_NOTES.forEach(n => {
+      const unlocked = State.unlockedNotes.has(n.id);
+      const div = document.createElement("div");
+      div.className = `d-card ${unlocked ? "" : "locked"}`;
+      div.innerHTML = `
+        <div class="font-serif-cn" style="font-size:14px;font-weight:700;color:#ebd08c;margin-bottom:4px;">${unlocked ? "📜 " : "🔒 "}${n.title}</div>
+        <p style="margin:0;color:#d4cab7;">${unlocked ? n.body : "推进到对应幕次后自动解锁本条历史与文本典故。"}</p>
+      `;
+      container.appendChild(div);
+    });
+  }
+
+  function renderVoiceDrawer(container) {
+    const voiceCount = SoundEngine.zhVoices.length;
+    const intro = document.createElement("div");
+    intro.className = "d-card highlight";
+    intro.innerHTML = `
+      <div style="font-weight:700;color:#ebd08c;margin-bottom:4px;">🎙 分角色声优架构（当前设备检测到 ${voiceCount} 个中文语音）</div>
+      <p style="margin:0;color:#d8ccb4;">
+        已实现<strong>独立旁白 + 核心角色 1-to-1 固定声优绑定 + 龙套按性别/年龄防错池</strong>，并在引擎底层预留 <code class="font-mono" style="color:#ebd08c;">audioClip</code>（24kbps Opus）离线情感配音音轨接口。
+      </p>
+    `;
+    container.appendChild(intro);
+
+    const samples = {
+      narrator: "1815年2月24日，守护圣母院瞭望台打出旗号：三桅帆船法老号回来了。",
+      edmond:   "不是情妇，莫雷尔先生——梅塞苔丝是我的未婚妻。",
+      morrel:   "嘘！小声点孩子！这时候提拿破仑可是会招来灭顶之灾的！",
+      danglars: "您瞧，船长刚死他便擅自掌权，还在厄尔巴岛白白耽搁了一天半。"
+    };
+
+    Object.entries(SPEAKERS).forEach(([key, sp]) => {
+      const card = document.createElement("div");
+      card.className = "d-card";
+      const imgHtml = key !== "narrator"
+        ? `<img src="${ASSETS[key + '_neutral']}" alt="${sp.name}" class="${sp.ring}" style="width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid;flex-shrink:0;" />`
+        : `<div style="width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(200,162,86,0.45);background:#121821;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;">🧭</div>`;
+
+      const optionsHtml = voiceCount > 0
+        ? SoundEngine.zhVoices.map(v => `<option value="${escapeHtml(v.voiceURI)}" ${SoundEngine.casting[key] === v.voiceURI ? "selected" : ""}>${escapeHtml(v.name)} (${v.lang})</option>`).join("")
+        : `<option value="">浏览器默认中文合成（支持后续离线 Opus 情感配音替换）</option>`;
+
+      card.innerHTML = `
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px;">
+          ${imgHtml}
+          <div style="min-width:0;flex:1;">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span class="font-serif-cn" style="font-size:14px;font-weight:700;color:#f7f0e2;">${sp.name}</span>
+              <span style="padding:1px 6px;border-radius:4px;background:rgba(200,162,86,0.16);color:#ebd08c;font-size:11px;">${sp.tier}</span>
+            </div>
+            <div style="color:#9e9482;font-size:11.5px;">${sp.age} · ${sp.voiceNote}</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <select data-cast-key="${key}" class="voice-select">${optionsHtml}</select>
+          <button data-test-key="${key}" type="button" class="btn btn-brass-soft">🔊 试听</button>
+        </div>
+      `;
+      container.appendChild(card);
+    });
+
+    container.querySelectorAll("select[data-cast-key]").forEach(sel => {
+      sel.onchange = () => { SoundEngine.casting[sel.getAttribute("data-cast-key")] = sel.value; };
+    });
+    container.querySelectorAll("button[data-test-key]").forEach(btn => {
+      btn.onclick = () => {
+        const k = btn.getAttribute("data-test-key");
+        SoundEngine.speak(samples[k], k, State.speed, null, true);
+      };
+    });
+  }
+
+  function renderSourceText(container) {
+    const curSourceIdx = SCRIPT[State.idx]?.sourceIdx ?? 0;
+    let showFr = false;
+
+    const ctrl = document.createElement("div");
+    ctrl.style.cssText = "display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,0.1);";
+    ctrl.innerHTML = `
+      <span style="color:#b8ae9c;">1889 年法文公版原著直译 · 自动高亮当前幕</span>
+      <button id="toggle-fr-btn" type="button" class="btn btn-secondary" style="padding:4px 10px;font-size:11.5px;">显示法文原句对照</button>
+    `;
+    container.appendChild(ctrl);
+
+    const list = document.createElement("div");
+    list.style.cssText = "display:flex;flex-direction:column;gap:14px;";
+    container.appendChild(list);
+
+    const draw = () => {
+      list.innerHTML = "";
+      SOURCE_SECTIONS.forEach((sec, i) => {
+        const active = i === curSourceIdx;
+        const box = document.createElement("div");
+        box.className = `d-card ${active ? "highlight" : ""}`;
+        box.innerHTML = `
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+            <span class="font-serif-cn" style="font-size:14px;font-weight:700;color:${active ? '#ebd08c' : '#d8ccb4'};">${sec.title}</span>
+            ${active ? '<span style="padding:2px 7px;border-radius:4px;background:rgba(200,162,86,0.2);color:#ebd08c;font-size:11px;">当前播放段落</span>' : ''}
+          </div>
+          <div class="font-serif-cn source-cn">${sec.cn}</div>
+          ${showFr ? `<div class="source-fr">${sec.fr}</div>` : ''}
+        `;
+        list.appendChild(box);
+        if (active) setTimeout(() => box.scrollIntoView({ behavior: "smooth", block: "nearest" }), 60);
+      });
+    };
+    draw();
+
+    ctrl.querySelector("#toggle-fr-btn").onclick = (e) => {
+      showFr = !showFr;
+      e.target.textContent = showFr ? "隐藏法文原句" : "显示法文原句对照";
+      draw();
+    };
+  }
+
+  function renderAuditTable(container) {
+    const covered = State.coveredFacts.size;
+    const pct = Math.round((covered / FACT_MANIFEST.length) * 100);
+    container.innerHTML = `
+      <div class="d-card highlight">
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <span style="font-weight:700;color:#f5ede0;">离线编译管线 · 原著信息保真审计</span>
+          <span class="font-mono" style="font-weight:700;color:#7fd4ad;">${pct}% (${covered}/20)</span>
+        </div>
+        <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:${pct}%;"></div></div>
+        <p style="margin:0;color:#b8ae9c;">第一章法文原著共拆解为 20 条不可删减的原子事实。点击任意尚未点亮的条目可直接补读并记入吸收度。</p>
+      </div>
+    `;
+
+    FACT_MANIFEST.forEach(f => {
+      const done = State.coveredFacts.has(f.id);
+      const row = document.createElement("div");
+      row.className = `d-card ${done ? "done" : ""}`;
+      if (!done) row.style.cursor = "pointer";
+      row.innerHTML = `
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="font-mono" style="font-size:11px;padding:1px 6px;border-radius:4px;background:${done ? 'rgba(127,212,173,0.2)' : 'rgba(255,255,255,0.1)'};color:${done ? '#7fd4ad' : '#9e9482'};">${f.id}</span>
+            <span style="font-weight:600;color:${done ? '#f5ede0' : '#c8bda8'};">${f.label}</span>
+          </div>
+          <span style="font-size:11px;color:${done ? '#7fd4ad' : '#ebd08c'};">${done ? "✓ 已吸收" : `第${f.act}幕 · ${f.mode}`}</span>
+        </div>
+        <p style="margin:0;color:#c5bba8;">${f.detail}</p>
+      `;
+      if (!done) {
+        row.onclick = () => { State.coveredFacts.add(f.id); updateCoverageUI(); saveProgress(); renderDrawer(); };
+      }
+      container.appendChild(row);
+    });
+  }
+
+  function renderAskDrawer(container) {
+    container.innerHTML = `
+      <div class="d-card highlight">
+        <strong style="color:#ebd08c;display:block;margin-bottom:4px;">零剧透随停随问（实时 Token 唯一入口）</strong>
+        内置第一章高频历史与伏笔知识库，点击快捷问题或输入关键词即可即时解答，严格不剧透后续章节。
+      </div>
+      <div id="qa-chips" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
+      <div id="qa-thread" style="display:flex;flex-direction:column;gap:10px;min-height:150px;"></div>
+      <form id="qa-form" class="qa-form">
+        <input id="qa-input" type="text" class="qa-input" placeholder="例如：拿破仑、密信、基督山岛、莫雷尔…" />
+        <button type="submit" class="btn btn-primary" style="padding:7px 14px;font-size:12px;">提问</button>
+      </form>
+    `;
+
+    const chips = container.querySelector("#qa-chips");
+    QA_PRESETS.forEach(item => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "btn btn-ghost";
+      b.style.whiteSpace = "normal";
+      b.style.textAlign = "left";
+      b.textContent = "✦ " + item.q;
+      b.onclick = () => pushQA(item.q, item.a);
+      chips.appendChild(b);
+    });
+
+    const renderThread = () => {
+      const thread = container.querySelector("#qa-thread");
+      thread.innerHTML = "";
+      if (State.chatHistory.length === 0) {
+        thread.innerHTML = `<div style="text-align:center;color:#7f796e;padding:28px 0;">点击上方问题，或在下方输入任何第一章相关的历史/人物疑问。</div>`;
+        return;
+      }
+      State.chatHistory.forEach(msg => {
+        const box = document.createElement("div");
+        box.className = `d-card ${msg.role === "user" ? "highlight" : ""}`;
+        box.style.marginLeft = msg.role === "user" ? "28px" : "0";
+        box.style.marginRight = msg.role === "user" ? "0" : "14px";
+        box.innerHTML = msg.role === "user"
+          ? `<div style="font-size:11px;color:#ebd08c;margin-bottom:2px;">你的追问</div>${escapeHtml(msg.text)}`
+          : `<div style="font-size:11px;color:#7fd4ad;margin-bottom:2px;">📜 零剧透书童（锚定第一章）</div>${escapeHtml(msg.text)}`;
+        thread.appendChild(box);
+      });
+    };
+
+    const pushQA = (q, a) => {
+      State.chatHistory.push({ role: "user", text: q });
+      State.chatHistory.push({ role: "bot", text: a });
+      renderThread();
+    };
+
+    container.querySelector("#qa-form").onsubmit = (e) => {
+      e.preventDefault();
+      const inp = container.querySelector("#qa-input");
+      const q = inp.value.trim();
+      if (!q) return;
+      inp.value = "";
+      const hit = QA_PRESETS.find(p => p.keywords.some(k => q.includes(k)));
+      const ans = hit
+        ? hit.a
+        : `关于“${q}”：在第一章《马赛——抵港》语境下，建议直接点击台词中的金色人名或打开「📖 原文」核对；也可以提问：拿破仑、密信、基督山岛或莫雷尔！`;
+      pushQA(q, ans);
+    };
+
+    renderThread();
+  }
+
+  window.addEventListener("DOMContentLoaded", init);
+})();
