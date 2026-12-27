@@ -21,6 +21,10 @@ window.DRAMA_CHAPTERS.push({
   ],
   nextChapterId: "ch02",
   nextChapterPreview: "第二章：父与子（路易·唐泰斯与卡德鲁斯登场）",
+  endingTitle: "马赛——抵港 · 暗流初生",
+  endingQuote: "“法老号平安归港，船长之位近在眼前——可卡纳比埃尔码头的阴影里，早已有一双眼睛盯上了厄尔巴岛的那封信。”",
+  deduceSummary: "识破唐格拉尔藏锋设局：借厄尔巴岛密信埋下政治杀机",
+  endingPlate: "bg_harbor",
   endingCopy: "你刚刚零删减读完了大仲马《基督山伯爵》第一章全部 20 处原著关键情节：从法老号擦过伊夫堡入港、老船长海葬遗物、厄尔巴岛偶遇拿破仑、半开舱门窥见的密信，到第一章便已埋下的“基督山岛”伏笔与卡纳比埃尔码头的双重视线。",
   endingHighlights: [
     { label: "已收录关键线索", value: "厄尔巴岛 · 密信 · 巴黎之行" },
@@ -785,6 +789,7 @@ window.DRAMA_CHAPTERS.push({
       text: "合上第一章的幕布前，串联刚收集到的三条线索，识破唐格拉尔眼神里的杀机。",
       sourceIdx: 5,
       deduce: {
+        unlockRel: "rel_danglars_plot",
         eyebrow: "第一章轻推理 · 识破暗流",
         title: "唐格拉尔为什么要先点破‘厄尔巴岛’与‘密信’，随后又急着叫莫雷尔千万别问唐泰斯？",
         desc: "把第一章里看似随口带过的三条线索拼在一起，你会瞬间看穿大仲马埋下的惊天伏笔：",

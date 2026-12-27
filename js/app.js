@@ -1153,6 +1153,7 @@
       const card = document.createElement("button");
       card.type = "button";
       card.className = `chapter-card ${isSelected ? "selected" : ""}`;
+      card.setAttribute("aria-pressed", isSelected ? "true" : "false");
       card.innerHTML = `
         <img src="${c.cover}" alt="${c.title}" class="chapter-card-thumb" loading="${isSelected ? "eager" : "lazy"}" decoding="async" />
         <div class="chapter-card-info">
@@ -1258,12 +1259,14 @@
       });
       roadmapEl.innerHTML = [summaryPill, ...upcomingPills].join("");
     }
+    renderCurtainBookProgress();
   }
 
   function populateHeaderChapterSelect() {
     const sel = $("hdr-chapter-select");
     sel.innerHTML = CATALOG.map(c => `<option value="${c.id}">${c.shortLabel} · ${c.title}</option>`).join("");
     sel.onchange = async () => {
+      flushReadingTimer();
       saveProgress();
       const targetId = sel.value;
       const ok = await loadChapter(targetId, true);
@@ -1322,6 +1325,8 @@
   /* ---------- Init & Event Wiring ---------- */
   async function init() {
     loadPrefs();
+    loadBookStats();
+    initReadingTimer();
     updateSpeedButton();
     initPWA();
     SoundEngine.initVoices();
@@ -1349,6 +1354,7 @@
     if ($("btn-curtain-install")) $("btn-curtain-install").onclick = triggerPWAInstall;
 
     $("btn-brand-home").onclick = () => {
+      flushReadingTimer();
       State.started = false;
       clearAutoTimer();
       clearOverlayTimer();
@@ -1477,8 +1483,9 @@
     bindSwipe($("stage-frame"));
     bindSwipe($("dlg-click-area"));
 
+    if ($("end-btn-share")) $("end-btn-share").onclick = () => openSharePosterModal();
     $("end-btn-audit").onclick   = () => openDrawer("source", "audit");
-    $("end-btn-dossier").onclick = () => openDrawer("dossier", "chars");
+    $("end-btn-dossier").onclick = () => openDrawer("dossier", "overview");
     $("end-btn-replay").onclick  = () => {
       $("ending-overlay").classList.add("hidden");
       State.pausedByOverlay = false;
@@ -1487,6 +1494,7 @@
     };
     $("end-btn-next-ch").onclick = async () => {
       if (CH && CH.nextChapterId && CATALOG_MAP[CH.nextChapterId]) {
+        flushReadingTimer();
         saveProgress();
         const ok = await loadChapter(CH.nextChapterId, false);
         if (ok) {
@@ -1497,10 +1505,59 @@
       }
     };
 
+    if ($("share-poster-close")) $("share-poster-close").onclick = closeSharePosterModal;
+    if ($("share-poster-modal")) {
+      $("share-poster-modal").onclick = (e) => {
+        if (e.target === $("share-poster-modal")) closeSharePosterModal();
+      };
+    }
+    if ($("btn-poster-download")) {
+      $("btn-poster-download").onclick = () => {
+        if (!latestPosterDataUrl || !CH) return;
+        const a = document.createElement("a");
+        a.href = latestPosterDataUrl;
+        a.download = `dramaread-${CH.id}-poster.png`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        showFactToast("海报已保存", `已导出 ${CH.shortLabel}精装竖版海报（900×1600 PNG）。`);
+      };
+    }
+    if ($("btn-poster-share")) {
+      $("btn-poster-share").onclick = async () => {
+        if (!latestPosterDataUrl || !CH || !navigator.share) return;
+        try {
+          const blob = await (await fetch(latestPosterDataUrl)).blob();
+          const file = new File([blob], `dramaread-${CH.id}-poster.png`, { type: "image/png" });
+          const shareText = `我正在用「剧读 DramaRead」无删节剧读《基督山伯爵》${CH.shortLabel}：${CH.endingTitle || CH.title}`;
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            await navigator.share({ title: `剧读 · ${CH.fullTitle}`, text: shareText, files: [file] });
+          } else {
+            await navigator.share({ title: `剧读 · ${CH.fullTitle}`, text: shareText, url: location.href });
+          }
+        } catch (e) {}
+      };
+    }
+    if ($("btn-poster-copy")) {
+      $("btn-poster-copy").onclick = async () => {
+        if (!CH) return;
+        const pct = Math.round((State.coveredFacts.size / CH.FACT_MANIFEST.length) * 100);
+        const txt = `我正在用「剧读 DramaRead」零删减剧读《基督山伯爵》${CH.shortLabel}《${CH.title}》\n${CH.endingQuote || ""}\n原著吸收度 ${pct}% · ${State.deductionSolved ? "已破获本章暗流推理" : "正在探索暗流线索"}\n👉 https://sung1011.github.io/drama_read/`;
+        try {
+          await navigator.clipboard.writeText(txt);
+          showFactToast("已复制分享文案", "可直接粘贴至朋友圈、小红书或聊天分享。");
+        } catch (e) {
+          showFactToast("复制提示", "请长按保存海报图片并分享链接。");
+        }
+      };
+    }
+
     window.addEventListener("keydown", (e) => {
       if (!State.started) return;
       if (document.activeElement && (document.activeElement.tagName === "INPUT" || document.activeElement.tagName === "SELECT")) return;
       if (e.code === "Escape") {
+        const posterModal = $("share-poster-modal");
+        if (posterModal && !posterModal.classList.contains("hidden")) { closeSharePosterModal(); return; }
         if (State.activePopoverEntity) { closeEntityPopover(); return; }
         if (State.activeDrawer) { closeDrawer(); return; }
       }
@@ -1555,6 +1612,7 @@
 
   function startExperience(withAudio, startIdx = 0) {
     State.started = true;
+    readingTimerLastTs = Date.now();
     SoundEngine.enabled = withAudio;
     updateAudioButton();
     updateAutoplayButton();
@@ -2526,8 +2584,9 @@
         if (opt.correct) {
           SoundEngine.playChime("brass");
           State.deductionSolved = true;
-          if (CH.deduceUnlockRel) {
-            State.unlockedRels.add(CH.deduceUnlockRel);
+          const relKey = d.unlockRel || CH.deduceUnlockRel;
+          if (relKey) {
+            State.unlockedRels.add(relKey);
           }
           setDossierDot(true);
           saveProgress();
@@ -2554,6 +2613,7 @@
     clearAutoTimer();
     SoundEngine.stopSpeech();
     clearSpotlights();
+    flushReadingTimer();
     State.pausedByOverlay = true;
     updateAutoplayButton();
 
@@ -2561,7 +2621,7 @@
     const pct = Math.round((State.coveredFacts.size / total) * 100);
     $("end-eyebrow").textContent = `剧读 DramaRead · ${CH.fullTitle} 完`;
     $("end-coverage-badge").textContent = `原著信息吸收度 ${pct}% (${State.coveredFacts.size}/${total})`;
-    $("end-title").textContent = `${CH.title} · 暗流已起`;
+    $("end-title").textContent = CH.endingTitle || `${CH.title} · 卷终`;
     $("end-copy").textContent = CH.endingCopy;
 
     const statsEl = $("end-stats");
@@ -2683,12 +2743,14 @@
 
     if (State.activeDrawer === "dossier") {
       $("drawer-icon").textContent = "🗂";
-      $("drawer-title").textContent = `${CH.shortLabel}卷宗、情绪定妆集与关系墙`;
-      makeTab("chars", "人物档案与情绪集");
+      $("drawer-title").textContent = `${CH.shortLabel}卷宗、关系墙与全书总览`;
+      makeTab("chars", "人物档案");
       makeTab("graph", "关系网图谱");
-      makeTab("notes", "时代注释与线索");
+      makeTab("notes", "时代注释");
+      makeTab("overview", "全书总览");
       if (State.drawerSubTab === "chars") renderDossierChars(bodyEl);
       else if (State.drawerSubTab === "graph") renderDossierGraph(bodyEl);
+      else if (State.drawerSubTab === "overview") renderDossierBookOverview(bodyEl);
       else renderDossierNotes(bodyEl);
     } else if (State.activeDrawer === "settings") {
       $("drawer-icon").textContent = "⚙";
@@ -2922,6 +2984,8 @@
         SoundEngine.userOverrides = {};
         SoundEngine.useOfflineAudio = true;
         SoundEngine.ensureCastForAllChapters();
+        BookStats.totalSeconds = 0;
+        BookStats.byChapter = {};
         State.autoPlay = true;
         State.speed = 1.0;
         State.showEnSource = false;
@@ -4046,6 +4110,462 @@
     };
 
     renderThread();
+  }
+
+  /* ---------- Full-Book Growth Tracker & Reading Timer ---------- */
+  const BOOK_STATS_KEY = "dramaread_book_stats_v1";
+  const BookStats = {
+    totalSeconds: 0,
+    byChapter: {}
+  };
+  let readingTimerLastTs = 0;
+  let readingTimerInterval = null;
+
+  function loadBookStats() {
+    try {
+      const raw = localStorage.getItem(BOOK_STATS_KEY);
+      if (!raw) return;
+      const d = JSON.parse(raw);
+      if (typeof d.totalSeconds === "number" && d.totalSeconds >= 0) BookStats.totalSeconds = Math.floor(d.totalSeconds);
+      if (d.byChapter && typeof d.byChapter === "object") BookStats.byChapter = { ...d.byChapter };
+    } catch (e) {}
+  }
+
+  function saveBookStats() {
+    try {
+      localStorage.setItem(BOOK_STATS_KEY, JSON.stringify({
+        totalSeconds: Math.floor(BookStats.totalSeconds),
+        byChapter: BookStats.byChapter
+      }));
+    } catch (e) {}
+  }
+
+  function flushReadingTimer() {
+    const now = Date.now();
+    if (State.started && CH && !document.hidden && readingTimerLastTs > 0) {
+      const deltaSec = Math.min(30, Math.max(0, Math.round((now - readingTimerLastTs) / 1000)));
+      if (deltaSec > 0) {
+        BookStats.totalSeconds += deltaSec;
+        BookStats.byChapter[CH.id] = (BookStats.byChapter[CH.id] || 0) + deltaSec;
+        saveBookStats();
+      }
+    }
+    readingTimerLastTs = now;
+  }
+
+  function initReadingTimer() {
+    readingTimerLastTs = Date.now();
+    if (readingTimerInterval) clearInterval(readingTimerInterval);
+    readingTimerInterval = setInterval(flushReadingTimer, 5000);
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) flushReadingTimer();
+      else readingTimerLastTs = Date.now();
+    });
+    window.addEventListener("pagehide", flushReadingTimer);
+  }
+
+  function formatReadingDuration(totalSecs) {
+    const secs = Math.max(0, Math.floor(totalSecs || 0));
+    if (secs < 60) return `${secs}秒`;
+    const mins = Math.floor(secs / 60);
+    const remS = secs % 60;
+    if (mins < 60) return remS > 0 ? `${mins}分${remS}秒` : `${mins}分钟`;
+    const hrs = Math.floor(mins / 60);
+    const remM = mins % 60;
+    return `${hrs}小时${remM}分`;
+  }
+
+  function getBookOverviewMetrics() {
+    let totalFacts = 0;
+    let coveredFacts = 0;
+    let startedChapters = 0;
+    let completedChapters = 0;
+    let solvedDeductions = 0;
+
+    const chapters = CATALOG.map(meta => {
+      const isCur = CH && meta.id === CH.id;
+      const saved = isCur ? null : loadProgress(meta.id);
+      const cov = isCur ? State.coveredFacts.size : (saved?.coveredFacts?.length || 0);
+      const tot = meta.factCount || 1;
+      const pct = Math.min(100, Math.round((cov / tot) * 100));
+      const solved = isCur ? Boolean(State.deductionSolved) : Boolean(saved?.deductionSolved);
+      const started = cov > 0 || solved || (isCur ? State.maxReachedIdx > 0 : Boolean(saved && saved.idx > 0));
+      const completed = solved || pct >= 90;
+      const seconds = BookStats.byChapter[meta.id] || 0;
+
+      totalFacts += tot;
+      coveredFacts += cov;
+      if (started) startedChapters++;
+      if (completed) completedChapters++;
+      if (solved) solvedDeductions++;
+
+      return { meta, covered: cov, total: tot, pct, solved, started, completed, seconds, isCur };
+    });
+
+    const pct = totalFacts ? Math.round((coveredFacts / totalFacts) * 100) : 0;
+    return {
+      totalFacts,
+      coveredFacts,
+      pct,
+      startedChapters,
+      completedChapters,
+      solvedDeductions,
+      totalSeconds: BookStats.totalSeconds,
+      chapters
+    };
+  }
+
+  function renderCurtainBookProgress() {
+    const el = $("curtain-book-progress");
+    if (!el) return;
+    const m = getBookOverviewMetrics();
+    if (m.coveredFacts === 0 && m.totalSeconds < 10 && m.startedChapters === 0) {
+      el.classList.add("hidden");
+      return;
+    }
+    el.classList.remove("hidden");
+    el.innerHTML = `
+      <div class="curtain-book-stats">
+        <span class="curtain-book-pill">📚 全卷吸收 <strong>${m.pct}%</strong> (${m.coveredFacts}/${m.totalFacts})</span>
+        <span class="curtain-book-pill">🧩 暗流推理 <strong>${m.solvedDeductions}/${CATALOG.length}</strong></span>
+        ${m.totalSeconds > 0 ? `<span class="curtain-book-pill">⏱ 累计剧读 <strong>${formatReadingDuration(m.totalSeconds)}</strong></span>` : ""}
+      </div>
+      <button id="btn-curtain-book-overview" type="button" class="curtain-book-btn">全书卷宗总览 →</button>
+    `;
+    const btn = el.querySelector("#btn-curtain-book-overview");
+    if (btn) {
+      btn.onclick = async () => {
+        const ok = await loadChapter(selectedCurtainId, true);
+        if (ok) {
+          startExperience(false, State.idx);
+          openDrawer("dossier", "overview");
+        }
+      };
+    }
+  }
+
+  function renderDossierBookOverview(container) {
+    flushReadingTimer();
+    const m = getBookOverviewMetrics();
+
+    const hero = document.createElement("div");
+    hero.className = "d-card highlight";
+    hero.innerHTML = `
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+        <span class="font-serif-cn" style="font-size:15px;font-weight:700;color:#f5ede0;">📚 《基督山伯爵》全书卷宗总览</span>
+        <span class="font-mono" style="font-weight:700;color:#7fd4ad;">${m.pct}% (${m.coveredFacts}/${m.totalFacts})</span>
+      </div>
+      <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:${m.pct}%;"></div></div>
+      <div class="book-kpi-grid">
+        <div class="book-kpi-card">
+          <div class="book-kpi-label">全卷无损要点吸收</div>
+          <div class="book-kpi-val font-mono" style="color:#7fd4ad;">${m.coveredFacts} / ${m.totalFacts}</div>
+        </div>
+        <div class="book-kpi-card">
+          <div class="book-kpi-label">累计沉浸剧读时长</div>
+          <div class="book-kpi-val font-mono" style="color:#ebd08c;">${formatReadingDuration(m.totalSeconds)}</div>
+        </div>
+        <div class="book-kpi-card">
+          <div class="book-kpi-label">已破获暗流推理</div>
+          <div class="book-kpi-val font-mono">${m.solvedDeductions} / ${CATALOG.length} 章</div>
+        </div>
+        <div class="book-kpi-card">
+          <div class="book-kpi-label">已完读章节进度</div>
+          <div class="book-kpi-val font-mono">${m.completedChapters} / ${CATALOG.length} 章</div>
+        </div>
+      </div>
+    `;
+    container.appendChild(hero);
+
+    // Chapter-by-Chapter Journey & Cross-Chapter Evolution Timeline (Strictly Zero-Spoiler)
+    const evoTitle = document.createElement("div");
+    evoTitle.className = "font-serif-cn";
+    evoTitle.style.cssText = "font-size:13.5px;font-weight:700;color:#ebd08c;margin:4px 2px 0;";
+    evoTitle.textContent = "🧭 卷次成长档案与人物关系演化（零剧透）";
+    container.appendChild(evoTitle);
+
+    const list = document.createElement("div");
+    list.className = "book-timeline-list";
+    container.appendChild(list);
+
+    m.chapters.forEach(item => {
+      const c = item.meta;
+      const evo = c.arcEvolution || {};
+      const unlockedEvo = item.started || item.solved;
+      const card = document.createElement("div");
+      card.className = `book-timeline-item ${item.solved ? "solved" : unlockedEvo ? "" : "locked"}`;
+      card.innerHTML = `
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span class="font-serif-cn" style="font-size:14px;font-weight:700;color:#f5ede0;">${escapeHtml(c.shortLabel)}：${escapeHtml(c.title)}</span>
+            ${unlockedEvo && evo.arcTag ? `<span style="padding:1px 7px;border-radius:999px;background:rgba(200,162,86,0.16);color:#ebd08c;font-size:10.5px;">${escapeHtml(evo.arcTag)}</span>` : ""}
+          </div>
+          <span class="font-mono" style="font-size:11px;color:${item.solved ? "#7fd4ad" : "#b8ae9c"};">
+            ${item.solved ? "✓ 推理已破" : item.started ? `吸收 ${item.pct}%` : "尚未启幕"}
+          </span>
+        </div>
+        <div class="progress-bar-wrap" style="margin:4px 0 8px;"><div class="progress-bar-fill" style="width:${item.pct}%;"></div></div>
+        ${unlockedEvo
+          ? `<div style="font-size:12px;color:#d8ccb4;line-height:1.6;">
+               <div><strong style="color:#ebd08c;">暗流节点：</strong>${escapeHtml(evo.conspiracyMilestone || c.title)}</div>
+               <div><strong style="color:#b8ae9c;">人物演化：</strong>${escapeHtml(evo.castEvolution || "")}</div>
+             </div>`
+          : `<div style="font-size:12px;color:#8e8678;">🔒 启幕本章节后自动解锁跨章人物关系与暗流演化脉络（严格零剧透）。</div>`}
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;padding-top:7px;border-top:1px solid rgba(255,255,255,0.07);font-size:11px;color:#9e9482;">
+          <span>要点 ${item.covered}/${item.total}${item.seconds > 0 ? ` · 用时 ${formatReadingDuration(item.seconds)}` : ""}</span>
+          ${item.isCur
+            ? `<span style="color:#ebd08c;font-weight:600;">当前所在章节</span>`
+            : `<button type="button" data-jump-ch="${c.id}" class="ask-jump-btn">切换至${escapeHtml(c.shortLabel)} →</button>`}
+        </div>
+      `;
+      const jumpBtn = card.querySelector("[data-jump-ch]");
+      if (jumpBtn) {
+        jumpBtn.onclick = async () => {
+          saveProgress();
+          closeDrawer();
+          const ok = await loadChapter(c.id, true);
+          if (ok) goToNode(State.idx);
+        };
+      }
+      list.appendChild(card);
+    });
+  }
+
+  /* ---------- Canvas Hardcover Share Poster Generator (900x1600 9:16) ---------- */
+  function loadPosterImage(src) {
+    return new Promise((resolve) => {
+      if (!src) { resolve(null); return; }
+      const img = new Image();
+      img.onload = () => resolve(img);
+      img.onerror = () => resolve(null);
+      img.src = src;
+    });
+  }
+
+  function wrapCanvasLines(ctx, text, maxWidth, maxLines = 4) {
+    const clean = String(text || "").replace(/\s+/g, " ").trim();
+    if (!clean) return [];
+    const lines = [];
+    let cur = "";
+    for (const ch of clean) {
+      const test = cur + ch;
+      if (ctx.measureText(test).width > maxWidth && cur) {
+        lines.push(cur);
+        cur = ch;
+        if (lines.length >= maxLines - 1) break;
+      } else {
+        cur = test;
+      }
+    }
+    if (cur) {
+      if (lines.length === maxLines - 1 && clean.length > lines.join("").length + cur.length) {
+        let trimmed = cur;
+        while (trimmed.length > 1 && ctx.measureText(trimmed + "…").width > maxWidth) {
+          trimmed = trimmed.slice(0, -1);
+        }
+        lines.push(trimmed + "…");
+      } else {
+        lines.push(cur);
+      }
+    }
+    return lines;
+  }
+
+  function drawRoundedRectPath(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  async function renderSharePosterCanvas(chapter) {
+    const canvas = $("share-poster-canvas");
+    if (!canvas || !chapter) return null;
+    const ctx = canvas.getContext("2d");
+    const W = 900;
+    const H = 1600;
+    canvas.width = W;
+    canvas.height = H;
+
+    flushReadingTimer();
+    const metrics = getBookOverviewMetrics();
+    const chTotal = chapter.FACT_MANIFEST.length;
+    const chCov = State.coveredFacts.size;
+    const chPct = Math.round((chCov / chTotal) * 100);
+    const serifFont = '"Songti SC", "Noto Serif CJK SC", "STSong", "SimSun", Georgia, serif';
+    const sansFont = '-apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif';
+
+    // 1. Deep Maritime Hardcover Backdrop
+    const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
+    bgGrad.addColorStop(0, "#141d28");
+    bgGrad.addColorStop(0.5, "#0d1218");
+    bgGrad.addColorStop(1, "#090d12");
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle warm brass halo behind plate
+    const halo = ctx.createRadialGradient(W / 2, 560, 40, W / 2, 560, 520);
+    halo.addColorStop(0, "rgba(200, 162, 86, 0.16)");
+    halo.addColorStop(1, "rgba(200, 162, 86, 0)");
+    ctx.fillStyle = halo;
+    ctx.fillRect(0, 0, W, H);
+
+    // 2. Double Hairline Brass Folio Frame
+    ctx.strokeStyle = "rgba(200, 162, 86, 0.52)";
+    ctx.lineWidth = 2;
+    ctx.strokeRect(28, 28, W - 56, H - 56);
+    ctx.strokeStyle = "rgba(200, 162, 86, 0.22)";
+    ctx.lineWidth = 1;
+    ctx.strokeRect(40, 40, W - 80, H - 80);
+
+    // 3. Top Editorial Masthead
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#c8a256";
+    ctx.font = `600 20px ${sansFont}`;
+    ctx.fillText("剧 读  D R A M A R E A D   ·   精 装 有 声 互 动 剧 场", W / 2, 86);
+    ctx.fillStyle = "#e8dcc4";
+    ctx.font = `700 26px ${serifFont}`;
+    ctx.fillText(`《基督山伯爵》 · ${chapter.fullTitle}`, W / 2, 128);
+
+    // 4. Centerpiece 3:4 Hardcover Illustration (zero cropping!)
+    const plateKey = chapter.endingPlate;
+    const plateSrc = (plateKey && chapter.ASSETS?.[plateKey]) || chapter.cover;
+    const plateImg = await loadPosterImage(plateSrc);
+    const px = 132, py = 154, pw = 636, ph = 848; // exact 3:4
+    ctx.save();
+    drawRoundedRectPath(ctx, px, py, pw, ph, 14);
+    ctx.clip();
+    if (plateImg) {
+      ctx.drawImage(plateImg, px, py, pw, ph);
+    } else {
+      ctx.fillStyle = "#182230";
+      ctx.fillRect(px, py, pw, ph);
+    }
+    const vig = ctx.createLinearGradient(0, py + ph - 220, 0, py + ph);
+    vig.addColorStop(0, "rgba(10, 14, 20, 0)");
+    vig.addColorStop(1, "rgba(10, 14, 20, 0.86)");
+    ctx.fillStyle = vig;
+    ctx.fillRect(px, py + ph - 220, pw, 220);
+    ctx.restore();
+
+    ctx.strokeStyle = "rgba(235, 208, 140, 0.65)";
+    ctx.lineWidth = 2.5;
+    drawRoundedRectPath(ctx, px, py, pw, ph, 14);
+    ctx.stroke();
+
+    // Chapter Ending Title over bottom vignette of plate
+    const endTitle = chapter.endingTitle || chapter.title;
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#f9f1e1";
+    ctx.font = `700 42px ${serifFont}`;
+    ctx.fillText(endTitle, W / 2, py + ph - 42);
+
+    // 5. Literary Quote Card
+    const qx = 76, qy = 1028, qw = W - 152, qh = 190;
+    ctx.fillStyle = "rgba(24, 30, 40, 0.88)";
+    drawRoundedRectPath(ctx, qx, qy, qw, qh, 12);
+    ctx.fill();
+    ctx.strokeStyle = "rgba(200, 162, 86, 0.36)";
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#ebd08c";
+    ctx.font = `700 22px ${serifFont}`;
+    ctx.fillText("✦ 本章原著金句", qx + 28, qy + 38);
+
+    ctx.fillStyle = "#efe6d6";
+    ctx.font = `500 25px ${serifFont}`;
+    const quoteLines = wrapCanvasLines(ctx, chapter.endingQuote || chapter.summary, qw - 56, 3);
+    quoteLines.forEach((line, idx) => {
+      ctx.fillText(line, qx + 28, qy + 82 + idx * 38);
+    });
+
+    // 6. Achievement & Deduction Verdict Strip
+    const sx = 76, sy = 1242, sw = W - 152, sh = 212;
+    ctx.fillStyle = "rgba(15, 22, 30, 0.92)";
+    drawRoundedRectPath(ctx, sx, sy, sw, sh, 12);
+    ctx.fill();
+    ctx.strokeStyle = "rgba(127, 212, 173, 0.34)";
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    // Left column: Absorption & Book Progress
+    ctx.fillStyle = "#9e9482";
+    ctx.font = `500 19px ${sansFont}`;
+    ctx.fillText("本章原著信息吸收度", sx + 28, sy + 42);
+    ctx.fillStyle = "#7fd4ad";
+    ctx.font = `700 46px ${sansFont}`;
+    ctx.fillText(`${chPct}%`, sx + 28, sy + 98);
+    ctx.fillStyle = "#cfc5b2";
+    ctx.font = `500 19px ${sansFont}`;
+    ctx.fillText(`${chCov} / ${chTotal} 处核心细节无损收录`, sx + 28, sy + 132);
+    ctx.fillStyle = "#ebd08c";
+    ctx.font = `500 18px ${sansFont}`;
+    ctx.fillText(`全书进度 ${metrics.pct}% · 累计剧读 ${formatReadingDuration(metrics.totalSeconds)}`, sx + 28, sy + 174);
+
+    // Vertical divider
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.1)";
+    ctx.beginPath();
+    ctx.moveTo(sx + 340, sy + 24);
+    ctx.lineTo(sx + 340, sy + sh - 24);
+    ctx.stroke();
+
+    // Right column: Deduction Result
+    const rx = sx + 368;
+    const rw = sw - 392;
+    ctx.fillStyle = State.deductionSolved ? "#7fd4ad" : "#ebd08c";
+    ctx.font = `700 20px ${sansFont}`;
+    ctx.fillText(State.deductionSolved ? "✓ 章末暗流推理 · 已破获" : "✦ 本章暗流线索", rx, sy + 44);
+    ctx.fillStyle = "#f2e9d8";
+    ctx.font = `600 23px ${serifFont}`;
+    const dedLines = wrapCanvasLines(ctx, chapter.deduceSummary || chapter.summary, rw, 3);
+    dedLines.forEach((line, idx) => {
+      ctx.fillText(line, rx, sy + 88 + idx * 36);
+    });
+
+    // 7. Editorial Colophon Footer
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#b8ae9c";
+    ctx.font = `500 19px ${sansFont}`;
+    ctx.fillText("不必啃字，剧读原著  ·  1846 英文公版全译无删节", W / 2, 1502);
+    ctx.fillStyle = "#c8a256";
+    ctx.font = `600 18px monospace`;
+    ctx.fillText("sung1011.github.io/drama_read", W / 2, 1538);
+
+    return canvas.toDataURL("image/png");
+  }
+
+  let latestPosterDataUrl = null;
+
+  async function openSharePosterModal() {
+    if (!CH) return;
+    const modal = $("share-poster-modal");
+    const imgEl = $("share-poster-img");
+    const statusEl = $("share-poster-status");
+    const shareBtn = $("btn-poster-share");
+    if (!modal || !imgEl) return;
+
+    modal.classList.remove("hidden");
+    if (statusEl) statusEl.textContent = "正在渲染 900×1600 高清精装海报…";
+    latestPosterDataUrl = await renderSharePosterCanvas(CH);
+    if (latestPosterDataUrl) {
+      imgEl.src = latestPosterDataUrl;
+      if (statusEl) statusEl.textContent = `已生成 ${CH.shortLabel}《${CH.title}》精装分享海报（900×1600 PNG）`;
+    }
+
+    if (shareBtn) {
+      const canNativeShare = typeof navigator !== "undefined" && typeof navigator.share === "function";
+      shareBtn.classList.toggle("hidden", !canNativeShare);
+    }
+  }
+
+  function closeSharePosterModal() {
+    const modal = $("share-poster-modal");
+    if (modal) modal.classList.add("hidden");
   }
 
   window.addEventListener("DOMContentLoaded", init);

@@ -22,6 +22,10 @@ window.DRAMA_CHAPTERS.push({
   ],
   nextChapterId: "ch03",
   nextChapterPreview: "第三章：加泰罗尼亚人（梅塞苔丝与费尔南登场）",
+  endingTitle: "父与子 · 寒楼与阴谋",
+  endingQuote: "“我怕他们看出我饿着肚子等你回来……如今你平安回来了，什么苦都过去了。”",
+  deduceSummary: "洞悉街角联手：贪婪与妒忌在拉雷泽尔沃酒馆合流",
+  endingPlate: "bg_reserve_tavern",
   endingCopy: "你刚刚零删减读完了大仲马《基督山伯爵》第二章全部 18 处原著关键情节：从梅扬林荫道四楼窗台的旱金莲、老父为保儿子名声仅靠60法郎硬扛三个月、爱德蒙倒空金币护父体面，到塞纳克街角唐格拉尔与卡德鲁斯合谋、初春梧桐小鸟下酒馆守株待兔并牵出21岁加泰罗尼亚表哥的致命伏笔。",
   endingHighlights: [
     { label: "已收录关键线索", value: "140法郎逼债 · 塞纳克街角 · 21岁表哥" },
@@ -655,6 +659,7 @@ window.DRAMA_CHAPTERS.push({
       text: "合上第二章幕布前，串联这三条暗线，看穿唐格拉尔为何宁可自掏腰包也要拉卡德鲁斯守在酒馆！",
       sourceIdx: 4,
       deduce: {
+        unlockRel: "rel_conspiracy_born",
         eyebrow: "第二章轻推理 · 识破借刀之计",
         title: "一向吝啬精明的唐格拉尔，为什么又是街角蹲守、又是主动请喝拉马尔格酒，还要打听梅塞苔丝的表哥？",
         desc: "结合第一章与第二章的暗线，唐格拉尔手里其实已经握着“厄尔巴岛与密信”的核弹，他为什么不自己亲自去举报爱德蒙？",

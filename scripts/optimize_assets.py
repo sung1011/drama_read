@@ -23,6 +23,7 @@ ASSETS_DIR = ROOT / "assets"
 
 # Strict size budgets (KB)
 MAX_STAGE_KB = 150          # 3:4 WebP stage/CG (768x1024 target <= 140KB)
+MAX_SCREENSHOT_KB = 160     # Wide PWA manifest WebP screenshot (1280x720)
 MAX_PORTRAIT_KB = 20        # 1:1 WebP character emotion portrait (256x256 <= 12KB)
 MAX_ICON_KB = 180           # PNG PWA icon
 MAX_AUDIO_CLIP_KB = 95      # Single dialogue/narration clip (24kbps AAC .m4a or Opus)
@@ -57,8 +58,9 @@ def check_budgets() -> int:
             if ext in {".jpg", ".jpeg", ".png"}:
                 errors.append(f"Uncompressed non-WebP scene/portrait image: {rel} ({kb:.1f}KB) — convert to WebP!")
             name = path.name
+            is_screenshot = "screenshots" in path.parts
             is_stage = name.startswith(("bg_", "cg_"))
-            limit = MAX_STAGE_KB if is_stage else MAX_PORTRAIT_KB
+            limit = MAX_SCREENSHOT_KB if is_screenshot else (MAX_STAGE_KB if is_stage else MAX_PORTRAIT_KB)
             if kb > limit:
                 errors.append(f"Image exceeds {limit}KB budget: {rel} ({kb:.1f}KB)")
         elif ext in {".m4a", ".opus", ".ogg", ".webm", ".mp3", ".wav"}:

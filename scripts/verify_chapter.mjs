@@ -379,9 +379,18 @@ for (const ch of chapters) {
     }
   }
 
-  // 7c. Zero-touch RELATION_GRAPH & deduceUnlockRel check
+  // 7c. Zero-touch RELATION_GRAPH, endingTitle/endingQuote & deduceUnlockRel check
   if (!ch.deduceUnlockRel || typeof ch.deduceUnlockRel !== "string") {
     fail(`[Graph] ${id} missing required deduceUnlockRel string`);
+  }
+  if (!ch.endingTitle || typeof ch.endingTitle !== "string") {
+    fail(`[Ending] ${id} missing required declarative endingTitle`);
+  }
+  if (!ch.endingQuote || typeof ch.endingQuote !== "string") {
+    fail(`[Ending] ${id} missing required declarative endingQuote`);
+  }
+  if (ch.endingPlate && (!ch.ASSETS || !ch.ASSETS[ch.endingPlate])) {
+    fail(`[Ending] ${id} endingPlate "${ch.endingPlate}" not found in ASSETS`);
   }
   const graph = ch.RELATION_GRAPH;
   if (!graph || !Array.isArray(graph.nodes) || !Array.isArray(graph.edges) || graph.nodes.length === 0) {
@@ -398,6 +407,27 @@ for (const ch of chapters) {
         fail(`[Graph] ${id} edge "${e.from} -> ${e.to}" references unknown node`);
       }
     }
+  }
+}
+
+// Validate PWA manifest screenshots (must include both wide and narrow existing files)
+const manifestPath = path.join(ROOT, "manifest.webmanifest");
+if (!fs.existsSync(manifestPath)) {
+  fail("[PWA] Missing manifest.webmanifest");
+} else {
+  try {
+    const mf = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
+    const shots = Array.isArray(mf.screenshots) ? mf.screenshots : [];
+    const hasWide = shots.some((s) => s.form_factor === "wide");
+    const hasNarrow = shots.some((s) => s.form_factor === "narrow");
+    const missingShots = shots.filter((s) => !fileExists(s.src)).map((s) => s.src);
+    if (!hasWide || !hasNarrow || missingShots.length) {
+      fail(`[PWA] manifest.webmanifest screenshots invalid (wide=${hasWide}, narrow=${hasNarrow}, missing=${missingShots.join(",")})`);
+    } else {
+      pass(`[PWA] manifest.webmanifest verified (${shots.length} screenshots: wide + narrow)`);
+    }
+  } catch (err) {
+    fail(`[PWA] Invalid JSON in manifest.webmanifest: ${err.message}`);
   }
 }
 

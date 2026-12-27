@@ -316,10 +316,13 @@ async function main() {
       const actualPills = document.querySelectorAll("#curtain-roadmap .roadmap-pill").length;
       const firstCard = document.querySelector("#curtain-chapter-picker .chapter-card");
       const firstThumb = document.querySelector("#curtain-chapter-picker .chapter-card-thumb");
+      const pickerRole = document.getElementById("curtain-chapter-picker")?.getAttribute("role") || "";
+      const cardPressed = firstCard?.getAttribute("aria-pressed");
+      const vpContent = document.querySelector('meta[name="viewport"]')?.getAttribute("content") || "";
       const cardAlign = firstCard ? getComputedStyle(firstCard).textAlign : "";
       const thumbRect = firstThumb ? firstThumb.getBoundingClientRect() : null;
       const thumbRatio = thumbRect && thumbRect.height ? Number((thumbRect.width / thumbRect.height).toFixed(3)) : 0;
-      return { catalogIds, expectedPills, actualPills, cardAlign, thumbRatio };
+      return { catalogIds, expectedPills, actualPills, cardAlign, thumbRatio, pickerRole, cardPressed, vpContent };
     }`);
 
     check(
@@ -331,6 +334,12 @@ async function main() {
       bootInfo.cardAlign === "left" && Math.abs(bootInfo.thumbRatio - 0.75) < 0.05,
       `[Curtain] Chapter cards left-aligned with true 3:4 thumbs (ratio=${bootInfo.thumbRatio})`,
       `[Curtain] Chapter card styling error: align=${bootInfo.cardAlign} thumbRatio=${bootInfo.thumbRatio}`
+    );
+    check(
+      bootInfo.pickerRole === "group" && (bootInfo.cardPressed === "true" || bootInfo.cardPressed === "false") &&
+        !/user-scalable=no|maximum-scale=1/i.test(bootInfo.vpContent),
+      `[A11y] Semantic picker role="${bootInfo.pickerRole}" + aria-pressed & pinch-zoom viewport verified`,
+      `[A11y] Accessibility regression: pickerRole=${bootInfo.pickerRole} cardPressed=${bootInfo.cardPressed} viewport=${bootInfo.vpContent}`
     );
 
     const targetChapters = all
@@ -480,7 +489,7 @@ async function main() {
         }
       }
 
-      // Open Dossier -> Relationship Graph SVG
+      // Open Dossier -> Relationship Graph SVG + Full-Book Overview Tab
       const graphRes = await cdp.evaluate(`async () => {
         const wait = (ms) => new Promise(r => setTimeout(r, ms));
         document.getElementById("btn-open-dossier")?.click();
@@ -489,11 +498,12 @@ async function main() {
         relTab?.click();
         await wait(220);
         const svg = document.querySelector("#drawer-body svg");
-        return {
+        const graphMetrics = {
           hasSvg: Boolean(svg),
           circles: svg ? svg.querySelectorAll("circle").length : 0,
           lines: svg ? svg.querySelectorAll("line").length : 0
         };
+        return graphMetrics;
       }`);
 
       check(
@@ -506,6 +516,51 @@ async function main() {
         const p = path.join(outDir, `desktop_${chId}_graph.png`);
         await cdp.screenshot(p);
         shots.push([`Desktop 1366x800 · ${chId} Relationship Graph`, p]);
+      }
+
+      // Verify Full-Book Overview tab & Canvas 900x1600 Share Poster once (on first verified chapter)
+      if (chId === targetChapters[0]) {
+        const p2Res = await cdp.evaluate(`async () => {
+          const wait = (ms) => new Promise(r => setTimeout(r, ms));
+          const ovTab = [...document.querySelectorAll("#drawer-tabs button")].find(b => b.textContent.includes("全书总览"));
+          ovTab?.click();
+          await wait(200);
+          const kpiCount = document.querySelectorAll("#drawer-body .book-kpi-card").length;
+          const timelineCount = document.querySelectorAll("#drawer-body .book-timeline-item").length;
+          const lockedCount = document.querySelectorAll("#drawer-body .book-timeline-item.locked").length;
+          document.getElementById("drawer-close")?.click();
+          await wait(140);
+          // Trigger share poster directly via #end-btn-share
+          document.getElementById("end-btn-share")?.click();
+          for (let i = 0; i < 20; i++) {
+            const img = document.getElementById("share-poster-img");
+            if (img && img.src && img.src.startsWith("data:image/png") && img.naturalWidth === 900) break;
+            await wait(120);
+          }
+          const img = document.getElementById("share-poster-img");
+          const posterW = img?.naturalWidth || 0;
+          const posterH = img?.naturalHeight || 0;
+          const posterDataUrl = (posterW === 900 && posterH === 1600) ? img.src : "";
+          document.getElementById("share-poster-close")?.click();
+          await wait(120);
+          return { kpiCount, timelineCount, lockedCount, posterW, posterH, posterDataUrl };
+        }`);
+        check(
+          p2Res.kpiCount === 4 && p2Res.timelineCount === bootInfo.catalogIds.length && p2Res.lockedCount >= 1,
+          `[BookOverview:${chId}] Full-book overview live (4 KPIs, ${p2Res.timelineCount} chapters, ${p2Res.lockedCount} unread zero-spoiler masked)`,
+          `[BookOverview:${chId}] Full-book overview check failed: ${JSON.stringify({ ...p2Res, posterDataUrl: Boolean(p2Res.posterDataUrl) })}`
+        );
+        check(
+          p2Res.posterW === 900 && p2Res.posterH === 1600,
+          `[SharePoster:${chId}] Canvas hardcover poster rendered (${p2Res.posterW}x${p2Res.posterH} PNG)`,
+          `[SharePoster:${chId}] Share poster render failed: ${p2Res.posterW}x${p2Res.posterH}`
+        );
+        if (outDir && p2Res.posterDataUrl) {
+          const posterOut = path.join(outDir, `poster_${chId}.png`);
+          fs.mkdirSync(outDir, { recursive: true });
+          fs.writeFileSync(posterOut, Buffer.from(p2Res.posterDataUrl.split(",")[1], "base64"));
+          passes.push(`[SharePoster:${chId}] Exported poster proof -> ${posterOut}`);
+        }
       }
 
       // Verify offline neural audio clip decoding (if chapter includes audioAssets) & Voice Studio switcher

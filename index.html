@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>剧读 DramaRead — 《基督山伯爵》互动剧场</title>
   <meta name="description" content="剧读 (DramaRead)：不必啃字，剧读原著。3:4 精装有声互动剧场，含离线多角色情感配音、场景声景与 1846 英文公版中英无删节全文对照。" />
   <meta name="theme-color" content="#0d1218" />
@@ -15,7 +15,7 @@
   <link rel="icon" href="./favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="32x32" href="./assets/icons/favicon-32.png" />
   <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png" />
-  <link rel="stylesheet" href="./css/styles.css?v=2.6.0" />
+  <link rel="stylesheet" href="./css/styles.css?v=2.7.0" />
 </head>
 <body>
   <div id="app" class="theater-shell">
@@ -37,8 +37,11 @@
         <h1 class="curtain-title font-serif-cn">基督山伯爵</h1>
         <p id="curtain-chapter-title" class="curtain-chapter font-serif-cn">第一卷 第一章：马赛——抵港</p>
 
+        <!-- Full-Book Cumulative Reading Progress Strip (auto-shown when reader has progress) -->
+        <div id="curtain-book-progress" class="curtain-book-progress hidden" aria-label="全书累计阅读成长"></div>
+
         <!-- Dynamic Multi-Chapter Selector -->
-        <div id="curtain-chapter-picker" class="chapter-picker" role="listbox" aria-label="选择章节"></div>
+        <div id="curtain-chapter-picker" class="chapter-picker" role="group" aria-label="选择章节"></div>
 
         <!-- Cast Lineup Strip (updates dynamically for selected chapter) -->
         <div id="curtain-cast-strip" class="cast-preview-strip"></div>
@@ -93,7 +96,7 @@
             <span id="hdr-coverage" class="font-mono">0%</span>
           </button>
 
-          <button id="btn-audio-mobile" class="btn-audio-mobile" type="button" title="开关语音与声景">🔊</button>
+          <button id="btn-audio-mobile" class="btn-audio-mobile" type="button" title="开关语音与声景" aria-label="开关语音与声景">🔊</button>
 
           <div class="dossier-btn-wrap hdr-tool-desktop">
             <button id="btn-open-dossier" class="btn btn-ghost" type="button">
@@ -171,7 +174,7 @@
               <div id="hc-tag" class="hc-tag">原著画面细节</div>
               <h3 id="hc-title" class="hc-title font-serif-cn"></h3>
             </div>
-            <button id="hc-close" type="button" style="background:none;border:none;color:#5e4d38;cursor:pointer;font-size:15px;" title="关闭卡片">✕</button>
+            <button id="hc-close" type="button" style="background:none;border:none;color:#5e4d38;cursor:pointer;font-size:15px;" title="关闭卡片" aria-label="关闭画面细节卡片">✕</button>
           </div>
           <p id="hc-body" class="hc-body"></p>
           <div id="hc-quote" class="hc-quote font-serif-cn"></div>
@@ -210,7 +213,7 @@
                     <span id="ep-name" class="ep-name font-serif-cn"></span>
                     <span id="ep-en" class="ep-en font-mono"></span>
                   </div>
-                  <button id="ep-close" type="button" style="background:none;border:none;color:#5a4631;font-weight:700;cursor:pointer;font-size:14px;" title="关闭并继续追番">✕</button>
+                  <button id="ep-close" type="button" style="background:none;border:none;color:#5a4631;font-weight:700;cursor:pointer;font-size:14px;" title="关闭并继续追番" aria-label="关闭人物简介并继续追番">✕</button>
                 </div>
                 <div class="ep-tags">
                   <span id="ep-tier" class="ep-tag-dark"></span>
@@ -247,11 +250,14 @@
             <div id="end-stats" class="ending-stats"></div>
             <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.1);">
               <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button id="end-btn-share" class="btn btn-brass-soft" type="button" style="padding:7px 14px;font-size:12px;">
+                  🖼 生成精装分享卡
+                </button>
                 <button id="end-btn-audit" class="btn btn-secondary" type="button" style="padding:7px 14px;font-size:12px;">
                   查看保真审计表
                 </button>
                 <button id="end-btn-dossier" class="btn btn-ghost" type="button" style="padding:7px 14px;">
-                  人物情绪集与关系墙
+                  卷宗与全书总览
                 </button>
                 <button id="end-btn-replay" class="btn btn-ghost" type="button" style="padding:7px 14px;">
                   ↺ 重温本章
@@ -273,7 +279,7 @@
 
         <div class="deck-inner">
           <div class="deck-speaker-head">
-            <button id="dlg-portrait-btn" class="portrait-btn ring-narrator" type="button" title="点击查看当前说话人物简介">
+            <button id="dlg-portrait-btn" class="portrait-btn ring-narrator" type="button" title="点击查看当前说话人物简介" aria-label="查看当前说话人物简介">
               <img id="dlg-portrait" alt="角色情绪头像" class="hidden" />
               <div id="dlg-narrator-crest" class="narrator-crest">
                 <svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
@@ -308,8 +314,8 @@
 
           <div class="deck-controls">
             <div class="deck-ctrl-row deck-ctrl-primary">
-              <button id="btn-prev" class="btn btn-ghost" type="button" title="上一拍 (←)">◀</button>
-              <button id="btn-replay-beat" class="btn btn-ghost btn-quick-replay" type="button" title="重听本句 (R)">↻<span class="replay-label-desktop"> 重听</span></button>
+              <button id="btn-prev" class="btn btn-ghost" type="button" title="上一拍 (←)" aria-label="上一拍">◀</button>
+              <button id="btn-replay-beat" class="btn btn-ghost btn-quick-replay" type="button" title="重听本句 (R)" aria-label="重听本句">↻<span class="replay-label-desktop"> 重听</span></button>
               <button id="btn-autoplay" class="btn btn-brass-soft" type="button" style="min-width:92px;" title="切换半自动追番 (空格)">
                 <span id="autoplay-icon">⏸</span>
                 <span id="autoplay-label">追番中</span>
@@ -317,7 +323,7 @@
               <button id="btn-next" class="btn btn-primary" type="button" style="padding:6px 14px;font-size:12.5px;" title="下一拍 (→)">
                 下一拍 ▶
               </button>
-              <button id="btn-speed-cycle" class="btn btn-ghost btn-speed-pill font-mono" type="button" title="快捷切换朗读倍速">1.0x</button>
+              <button id="btn-speed-cycle" class="btn btn-ghost btn-speed-pill font-mono" type="button" title="快捷切换朗读倍速" aria-label="切换朗读倍速">1.0x</button>
             </div>
             <div class="deck-ctrl-row deck-ctrl-secondary">
               <button id="btn-audio-toggle" class="btn btn-ghost" type="button" style="padding:5px 11px;" title="开关语音与场景声景">
@@ -368,7 +374,7 @@
       </nav>
     </main>
 
-    <!-- ==================== SLIDE-OVER / BOTTOM-SHEET DRAWER SYSTEM ==================== -->
+      <!-- ==================== SLIDE-OVER / BOTTOM-SHEET DRAWER SYSTEM ==================== -->
     <div id="drawer-backdrop" class="drawer-backdrop hidden"></div>
     <aside id="drawer-panel" class="drawer-panel" aria-label="卷宗与工具抽屉">
       <div class="sheet-handle drawer-handle" aria-hidden="true"></div>
@@ -377,15 +383,35 @@
           <span id="drawer-icon">🗂</span>
           <span id="drawer-title">卷宗与人物关系墙</span>
         </h2>
-        <button id="drawer-close" class="btn btn-ghost" type="button">返回剧场 ✕</button>
+        <button id="drawer-close" class="btn btn-ghost" type="button" aria-label="关闭抽屉并返回剧场">返回剧场 ✕</button>
       </div>
       <div id="drawer-tabs" class="drawer-tabs"></div>
       <div id="drawer-body" class="drawer-body"></div>
     </aside>
 
+    <!-- ==================== CHAPTER HARDCOVER SHARE POSTER MODAL ==================== -->
+    <div id="share-poster-modal" class="share-poster-modal hidden" role="dialog" aria-modal="true" aria-labelledby="share-poster-title">
+      <div class="share-poster-dialog">
+        <div class="share-poster-head">
+          <h2 id="share-poster-title" class="font-serif-cn" style="margin:0;font-size:16px;color:#ebd08c;">🖼 本章精装阅读海报</h2>
+          <button id="share-poster-close" class="btn btn-ghost" type="button" aria-label="关闭分享海报">✕ 关闭</button>
+        </div>
+        <div class="share-poster-preview-wrap">
+          <canvas id="share-poster-canvas" width="900" height="1600" class="hidden" aria-hidden="true"></canvas>
+          <img id="share-poster-img" class="share-poster-img" alt="本章精装分享海报预览" />
+        </div>
+        <div id="share-poster-status" class="share-poster-status">高清竖版 9:16 精装海报 · 适合朋友圈 / 小红书分享</div>
+        <div class="share-poster-actions">
+          <button id="btn-poster-download" class="btn btn-primary" type="button">⬇ 保存高清海报</button>
+          <button id="btn-poster-share" class="btn btn-brass-soft hidden" type="button">📤 系统分享</button>
+          <button id="btn-poster-copy" class="btn btn-secondary" type="button">📋 复制分享文案</button>
+        </div>
+      </div>
+    </div>
+
   </div>
 
-  <script src="./js/catalog.js?v=2.6.0"></script>
-  <script src="./js/app.js?v=2.6.0"></script>
+  <script src="./js/catalog.js?v=2.7.0"></script>
+  <script src="./js/app.js?v=2.7.0"></script>
 </body>
 </html>

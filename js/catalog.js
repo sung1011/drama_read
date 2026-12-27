@@ -4,7 +4,7 @@
    voice casting, and priority multi-bucket Service Worker caching.
    ========================================================================== */
 
-window.DRAMA_CATALOG_VERSION = 7;
+window.DRAMA_CATALOG_VERSION = 8;
 
 window.DRAMA_UPCOMING_CHAPTERS = [
   { shortLabel: "第四章", title: "阴谋", badge: "即将推出" }
@@ -35,7 +35,7 @@ window.DRAMA_CATALOG = [
   {
     id: "ch01",
     number: 1,
-    rev: 7,
+    rev: 8,
     scriptUrl: "./js/data-ch01.js",
     sourceUrl: "./data/source-ch01.json",
     shortLabel: "第一章",
@@ -47,6 +47,11 @@ window.DRAMA_CATALOG = [
     factCount: 20,
     scriptLength: 50,
     nextChapterId: "ch02",
+    arcEvolution: {
+      arcTag: "抵港 · 暗种",
+      conspiracyMilestone: "唐格拉尔自半开舱门窥见厄尔巴岛包裹与密信",
+      castEvolution: "爱德蒙获船东莫雷尔力荐任船长；唐格拉尔嫉恨藏锋"
+    },
     speakers: [
       { key: "narrator", gender: "male" },
       { key: "edmond", gender: "male" },
@@ -127,7 +132,7 @@ window.DRAMA_CATALOG = [
   {
     id: "ch02",
     number: 2,
-    rev: 6,
+    rev: 7,
     scriptUrl: "./js/data-ch02.js",
     sourceUrl: "./data/source-ch02.json",
     shortLabel: "第二章",
@@ -139,6 +144,11 @@ window.DRAMA_CATALOG = [
     factCount: 18,
     scriptLength: 39,
     nextChapterId: "ch03",
+    arcEvolution: {
+      arcTag: "寒楼 · 结盟",
+      conspiracyMilestone: "塞纳克街角合谋，梧桐树下酒馆设伏并引出加泰罗尼亚表哥",
+      castEvolution: "老唐泰斯宁饿护子体面；卡德鲁斯与唐格拉尔结成妒恨同盟"
+    },
     speakers: [
       { key: "narrator", gender: "male" },
       { key: "edmond", gender: "male" },
@@ -209,7 +219,7 @@ window.DRAMA_CATALOG = [
   {
     id: "ch03",
     number: 3,
-    rev: 6,
+    rev: 7,
     scriptUrl: "./js/data-ch03.js",
     sourceUrl: "./data/source-ch03.json",
     shortLabel: "第三章",
@@ -221,6 +231,11 @@ window.DRAMA_CATALOG = [
     factCount: 20,
     scriptLength: 64,
     nextChapterId: null,
+    arcEvolution: {
+      arcTag: "孤村 · 落子",
+      conspiracyMilestone: "爱德蒙幸福失言暴露巴黎之行，三路嫉妒正式合流",
+      castEvolution: "梅塞苔丝铁誓拒婚；费尔南碎杯怨毒；唐格拉尔拼齐毁灭毒计"
+    },
     speakers: [
       { key: "narrator", gender: "male" },
       { key: "mercedes", gender: "female" },

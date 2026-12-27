@@ -34,6 +34,13 @@
   ],
   "screenshots": [
     {
+      "src": "./assets/screenshots/desktop_folio_wide.webp",
+      "sizes": "1280x720",
+      "type": "image/webp",
+      "form_factor": "wide",
+      "label": "剧读 DramaRead — 桌面精装双栏剧场（3:4 全幅插画 + 台词回看与原著对照）"
+    },
+    {
       "src": "./assets/ch01/bg_quay.webp",
       "sizes": "768x1024",
       "type": "image/webp",
