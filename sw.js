@@ -1,11 +1,12 @@
 /* ==========================================================================
-   DramaRead Priority Multi-Bucket Service Worker (v2.1.0 — 3:4 Folio Master)
+   DramaRead Priority Multi-Bucket Service Worker (v2.1.1 — 3:4 Folio Master)
    - SHELL_CACHE   : App Shell only (~500KB); code updates never wipe chapters
    - SHARED_CACHE  : Recurring cross-chapter character portraits
    - CHAPTER_CACHE : Per-chapter isolated buckets (dramaread-ch-<id>-v<rev>)
    ========================================================================== */
 
-const SHELL_CACHE = "dramaread-shell-v2.1.0";
+const SHELL_VERSION = "2.1.1";
+const SHELL_CACHE = `dramaread-shell-v${SHELL_VERSION}`;
 const SHARED_CACHE = "dramaread-shared-v1";
 const CHAPTER_CACHE_PREFIX = "dramaread-ch-";
 
@@ -14,15 +15,17 @@ const SHELL_URLS = [
   "./index.html",
   "./manifest.webmanifest",
   "./favicon.ico",
-  "./css/styles.css",
-  "./js/catalog.js",
-  "./js/app.js",
+  `./css/styles.css?v=${SHELL_VERSION}`,
+  `./js/catalog.js?v=${SHELL_VERSION}`,
+  `./js/app.js?v=${SHELL_VERSION}`,
   "./assets/icons/icon-192.png",
   "./assets/icons/icon-512.png",
   "./assets/icons/icon-maskable-512.png",
   "./assets/icons/apple-touch-icon.png",
   "./assets/icons/favicon-32.png"
 ];
+
+const SHELL_CODE_PATTERN = /\/(?:css\/styles\.css|js\/(?:catalog|app)\.js)$/i;
 
 const SHARED_ASSET_PATTERNS = [
   /\/assets\/ch01\/(?:edmond|danglars)_[^/]+\.webp$/i,
@@ -196,9 +199,24 @@ self.addEventListener("message", (event) => {
   const data = event.data;
   if (!data || typeof data !== "object") return;
   if (data.type === "SYNC_REVS" && data.revs && typeof data.revs === "object") {
-    Object.entries(data.revs).forEach(([id, rev]) => {
+    const entries = Object.entries(data.revs);
+    entries.forEach(([id, rev]) => {
       chapterRevMap[String(id).toLowerCase()] = Number(rev) || 1;
     });
+    event.waitUntil(
+      caches.keys().then((keys) =>
+        Promise.all(
+          entries.flatMap(([id, rev]) => {
+            const safeId = String(id).toLowerCase();
+            const prefix = `${CHAPTER_CACHE_PREFIX}${safeId}-v`;
+            const target = getChapterBucketName(safeId, Number(rev) || 1);
+            return keys
+              .filter((k) => k.startsWith(prefix) && k !== target)
+              .map((k) => caches.delete(k));
+          })
+        )
+      )
+    );
   } else if (data.type === "CACHE_CHAPTER") {
     event.waitUntil(handleCacheChapter(data));
   } else if (data.type === "DELETE_CHAPTER_CACHE") {
@@ -223,6 +241,23 @@ self.addEventListener("fetch", (event) => {
           return res;
         })
         .catch(() => caches.match("./index.html"))
+    );
+    return;
+  }
+
+  if (SHELL_CODE_PATTERN.test(url.pathname)) {
+    event.respondWith(
+      fetch(req)
+        .then((res) => {
+          if (res && res.status === 200) {
+            const copy = res.clone();
+            caches.open(SHELL_CACHE).then((cache) => cache.put(req, copy));
+          }
+          return res;
+        })
+        .catch(() =>
+          caches.match(req).then((hit) => hit || caches.match(req, { ignoreSearch: true }))
+        )
     );
     return;
   }

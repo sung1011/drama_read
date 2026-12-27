@@ -302,19 +302,26 @@
 
   function initPWA() {
     if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").then(() => {
+      const registerSW = () => {
+        navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" }).then((reg) => {
+          reg.update().catch(() => {});
           syncChapterRevsWithSW();
           if (CH) {
             scheduleIdle(() => requestChapterCache(CH.id, "active"), 900);
           }
         }).catch(() => {});
-      });
+      };
+      if (document.readyState === "complete") {
+        registerSW();
+      } else {
+        window.addEventListener("load", registerSW);
+      }
 
       navigator.serviceWorker.addEventListener("controllerchange", () => {
+        activeCacheRequests.clear();
         syncChapterRevsWithSW();
         if (CH) {
-          scheduleIdle(() => requestChapterCache(CH.id, "active"), 600);
+          scheduleIdle(() => requestChapterCache(CH.id, "active", true), 500);
         }
       });
 
