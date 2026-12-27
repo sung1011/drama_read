@@ -20,8 +20,8 @@ window.DRAMA_CHAPTERS.push({
     { name: "押解宪兵", meta: "持卡宾枪护卫", src: "./assets/ch08/gendarme_neutral.webp", border: "#6d88a8" },
     { name: "伊夫堡副狱卒", meta: "阴郁守门狱吏", src: "./assets/ch08/jailer_neutral.webp", border: "#8f816d" }
   ],
-  nextChapterId: null,
-  nextChapterPreview: "第九章《订婚之夜》制作中：铁门轰然锁死，爱德蒙沉入十五级石阶下的漆黑地牢——而在灯火未熄的马赛城中，急奔圣梅朗府的维尔福、守在孤窗前的梅塞苔丝与暗处窃喜的构陷者们，正步入这个漫长而焦灼的订婚之夜……",
+  nextChapterId: "ch09",
+  nextChapterPreview: "第九章《订婚之夜》已上线：铁门轰然锁死，爱德蒙沉入十五级石阶下的漆黑地牢——而在灯火未熄的马赛城中，急奔圣梅朗府的维尔福、守在孤窗前的梅塞苔丝与暗处窃喜的构陷者们，正步入这个漫长而焦灼的订婚之夜……",
   endingTitle: "第八章终 · 十五级石阶之下",
   endingQuote: "“对；咱们得把疯子跟疯子关在一块儿。”",
   deduceSummary: "看清活埋逻辑：借政治黑牢彻底封死唯一活口",

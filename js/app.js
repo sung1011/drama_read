@@ -424,7 +424,10 @@
     cg_noirtier_letter_fire: "attic",
     bg_night_boat_dif: "harbor",
     cg_boat_carbine: "harbor",
-    bg_dif_cell_dungeon: "attic"
+    bg_dif_cell_dungeon: "attic",
+    bg_saint_meran_library: "attic",
+    cg_mercedes_doorway: "harbor",
+    bg_catalans_dawn_vigil: "catalan"
   };
 
   const AMBIENT_PRESETS = {

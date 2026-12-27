@@ -4,10 +4,10 @@
    voice casting, and priority multi-bucket Service Worker caching.
    ========================================================================== */
 
-window.DRAMA_CATALOG_VERSION = 13;
+window.DRAMA_CATALOG_VERSION = 14;
 
 window.DRAMA_UPCOMING_CHAPTERS = [
-  { shortLabel: "第九章", title: "订婚之夜", badge: "即将推出" }
+  { shortLabel: "第十章", title: "杜伊勒里宫的国王密室", badge: "即将推出" }
 ];
 
 window.DRAMA_SHARED_ASSETS = {
@@ -62,6 +62,23 @@ window.DRAMA_SHARED_ASSETS = {
     "./assets/ch06/villefort_charm.webp",
     "./assets/ch06/villefort_stern.webp",
     "./assets/ch06/villefort_panic.webp"
+  ],
+  renee: [
+    "./assets/ch06/renee_neutral.webp",
+    "./assets/ch06/renee_tender.webp",
+    "./assets/ch06/renee_alarmed.webp"
+  ],
+  marquise: [
+    "./assets/ch06/marquise_neutral.webp",
+    "./assets/ch06/marquise_stern.webp",
+    "./assets/ch06/marquise_tender.webp"
+  ],
+  marquis: [
+    "./assets/ch06/marquis_neutral.webp",
+    "./assets/ch06/marquis_joy.webp"
+  ],
+  salvieux: [
+    "./assets/ch06/salvieux_neutral.webp"
   ]
 };
 
@@ -635,7 +652,7 @@ window.DRAMA_CATALOG = [
   {
     id: "ch06",
     number: 6,
-    rev: 2,
+    rev: 3,
     scriptUrl: "./js/data-ch06.js",
     sourceUrl: "./data/source-ch06.json",
     shortLabel: "第六章",
@@ -667,20 +684,11 @@ window.DRAMA_CATALOG = [
       { name: "圣梅朗侯爵", meta: "62岁老贵族", src: "./assets/ch06/marquis_neutral.webp", border: "#c9a86a" },
       { name: "萨尔维厄伯爵", meta: "55岁王室侍从官", src: "./assets/ch06/salvieux_neutral.webp", border: "#a0895c" }
     ],
-    sharedGroups: ["villefort"],
+    sharedGroups: ["villefort", "renee", "marquise", "marquis", "salvieux"],
     chapterAssets: [
       "./assets/ch06/bg_puget_banquet.webp",
       "./assets/ch06/bg_salon_politics.webp",
-      "./assets/ch06/cg_villefort_letter.webp",
-      "./assets/ch06/renee_neutral.webp",
-      "./assets/ch06/renee_tender.webp",
-      "./assets/ch06/renee_alarmed.webp",
-      "./assets/ch06/marquise_neutral.webp",
-      "./assets/ch06/marquise_stern.webp",
-      "./assets/ch06/marquise_tender.webp",
-      "./assets/ch06/marquis_neutral.webp",
-      "./assets/ch06/marquis_joy.webp",
-      "./assets/ch06/salvieux_neutral.webp"
+      "./assets/ch06/cg_villefort_letter.webp"
     ],
     audioAssets: [
       "./assets/ch06/audio/c6_01.m4a",
@@ -884,7 +892,7 @@ window.DRAMA_CATALOG = [
   {
     id: "ch08",
     number: 8,
-    rev: 1,
+    rev: 2,
     scriptUrl: "./js/data-ch08.js",
     sourceUrl: "./data/source-ch08.json",
     shortLabel: "第八章",
@@ -895,7 +903,7 @@ window.DRAMA_CATALOG = [
     sizeLabel: "2.2MB",
     factCount: 20,
     scriptLength: 67,
-    nextChapterId: null,
+    nextChapterId: "ch09",
     arcEvolution: {
       arcTag: "黑岩 · 活埋",
       conspiracyMilestone: "跳过公开审理夜渡弗里乌尔外海，爱德蒙终因抡凳反抗被押下十五级石阶推入漆黑地牢",
@@ -997,6 +1005,101 @@ window.DRAMA_CATALOG = [
       "./assets/ch08/audio/c8_65.m4a",
       "./assets/ch08/audio/c8_66.m4a",
       "./assets/ch08/audio/c8_67.m4a"
+    ]
+  },
+  {
+    id: "ch09",
+    number: 9,
+    rev: 1,
+    scriptUrl: "./js/data-ch09.js",
+    sourceUrl: "./data/source-ch09.json",
+    shortLabel: "第九章",
+    title: "订婚之夜",
+    fullTitle: "第一卷 第九章：订婚之夜",
+    roadmapBadge: "有声精配 · 双函互动",
+    cover: "./assets/ch09/bg_saint_meran_library.webp",
+    sizeLabel: "1.6MB",
+    factCount: 18,
+    scriptLength: 45,
+    nextChapterId: null,
+    arcEvolution: {
+      arcTag: "长夜 · 驰京",
+      conspiracyMilestone: "抛售七八十万公债并索得萨尔维厄御前荐信，维尔福压下门前悔恨驰赴巴黎",
+      castEvolution: "梅塞苔丝枯灯至天明、费尔南彻夜跪守；莫雷尔碰壁、卡德鲁斯醉影、唐格拉尔安眠"
+    },
+    speakers: [
+      { key: "narrator", gender: "male" },
+      { key: "villefort", gender: "male" },
+      { key: "marquis", gender: "male" },
+      { key: "marquise", gender: "female" },
+      { key: "renee", gender: "female" },
+      { key: "mercedes", gender: "female" },
+      { key: "fernand", gender: "male" }
+    ],
+    castPreview: [
+      { name: "维尔福", meta: "27岁代理检察官", src: "./assets/ch06/villefort_neutral.webp", border: "#5c7ca8" },
+      { name: "圣梅朗侯爵", meta: "62岁老贵族", src: "./assets/ch06/marquis_neutral.webp", border: "#c9a86a" },
+      { name: "勒内", meta: "19岁贵族未婚妻", src: "./assets/ch06/renee_neutral.webp", border: "#d69eb8" },
+      { name: "梅塞苔丝", meta: "17岁孤女未婚妻", src: "./assets/ch03/mercedes_neutral.webp", border: "#3ba89c" },
+      { name: "费尔南", meta: "21岁加泰罗尼亚渔夫", src: "./assets/ch03/fernand_neutral.webp", border: "#a8425c" }
+    ],
+    sharedGroups: ["villefort", "renee", "marquise", "marquis", "salvieux", "mercedes", "fernand"],
+    chapterAssets: [
+      "./assets/ch09/bg_saint_meran_library.webp",
+      "./assets/ch09/cg_mercedes_doorway.webp",
+      "./assets/ch09/bg_catalans_dawn_vigil.webp"
+    ],
+    audioAssets: [
+      "./assets/ch09/audio/c9_01.m4a",
+      "./assets/ch09/audio/c9_02.m4a",
+      "./assets/ch09/audio/c9_03.m4a",
+      "./assets/ch09/audio/c9_04.m4a",
+      "./assets/ch09/audio/c9_05.m4a",
+      "./assets/ch09/audio/c9_06.m4a",
+      "./assets/ch09/audio/c9_07.m4a",
+      "./assets/ch09/audio/c9_08.m4a",
+      "./assets/ch09/audio/c9_09.m4a",
+      "./assets/ch09/audio/c9_10.m4a",
+      "./assets/ch09/audio/c9_11.m4a",
+      "./assets/ch09/audio/c9_12.m4a",
+      "./assets/ch09/audio/c9_13.m4a",
+      "./assets/ch09/audio/c9_14.m4a",
+      "./assets/ch09/audio/c9_15.m4a",
+      "./assets/ch09/audio/c9_15__e1_0.m4a",
+      "./assets/ch09/audio/c9_15__e1_1.m4a",
+      "./assets/ch09/audio/c9_15__e1_2.m4a",
+      "./assets/ch09/audio/c9_16.m4a",
+      "./assets/ch09/audio/c9_17.m4a",
+      "./assets/ch09/audio/c9_18.m4a",
+      "./assets/ch09/audio/c9_20.m4a",
+      "./assets/ch09/audio/c9_21.m4a",
+      "./assets/ch09/audio/c9_22.m4a",
+      "./assets/ch09/audio/c9_23.m4a",
+      "./assets/ch09/audio/c9_24.m4a",
+      "./assets/ch09/audio/c9_25.m4a",
+      "./assets/ch09/audio/c9_26.m4a",
+      "./assets/ch09/audio/c9_27.m4a",
+      "./assets/ch09/audio/c9_28.m4a",
+      "./assets/ch09/audio/c9_29.m4a",
+      "./assets/ch09/audio/c9_29__e1_0.m4a",
+      "./assets/ch09/audio/c9_29__e1_1.m4a",
+      "./assets/ch09/audio/c9_29__e1_2.m4a",
+      "./assets/ch09/audio/c9_30.m4a",
+      "./assets/ch09/audio/c9_31.m4a",
+      "./assets/ch09/audio/c9_32.m4a",
+      "./assets/ch09/audio/c9_33.m4a",
+      "./assets/ch09/audio/c9_34.m4a",
+      "./assets/ch09/audio/c9_35.m4a",
+      "./assets/ch09/audio/c9_36.m4a",
+      "./assets/ch09/audio/c9_37.m4a",
+      "./assets/ch09/audio/c9_38.m4a",
+      "./assets/ch09/audio/c9_39.m4a",
+      "./assets/ch09/audio/c9_40.m4a",
+      "./assets/ch09/audio/c9_41.m4a",
+      "./assets/ch09/audio/c9_42.m4a",
+      "./assets/ch09/audio/c9_43.m4a",
+      "./assets/ch09/audio/c9_44.m4a",
+      "./assets/ch09/audio/c9_45.m4a"
     ]
   }
 ];
