@@ -1257,6 +1257,102 @@ button, input, select {
   to   { opacity: 1; transform: translateY(0); }
 }
 
+/* ---------- Settings Center Controls ---------- */
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.setting-row:first-child { padding-top: 2px; }
+.setting-row:last-child { padding-bottom: 2px; border-bottom: none; }
+.setting-info { min-width: 0; flex: 1; }
+.setting-label { font-size: 13.5px; font-weight: 600; color: var(--parchment); }
+.setting-desc  { font-size: 11.5px; color: var(--parchment-muted); margin-top: 2px; }
+
+.toggle-pill {
+  min-width: 64px;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: #141c26;
+  color: var(--parchment-muted);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+.toggle-pill.on {
+  background: rgba(74, 154, 118, 0.24);
+  border-color: rgba(127, 212, 173, 0.58);
+  color: #9be8c3;
+}
+
+.speed-seg-group {
+  display: inline-flex;
+  gap: 5px;
+  flex-shrink: 0;
+}
+.speed-seg-btn {
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #121821;
+  color: var(--parchment-muted);
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+.speed-seg-btn.active {
+  background: rgba(200, 162, 86, 0.24);
+  border-color: var(--brass);
+  color: var(--brass-bright);
+  font-weight: 700;
+}
+
+.d-card.danger-card {
+  border-color: rgba(184, 68, 73, 0.42);
+  background: rgba(38, 22, 26, 0.56);
+}
+.storage-stat-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0 12px;
+}
+.storage-stat-pill {
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  color: #d8ccb4;
+  font-size: 11.5px;
+}
+.settings-action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.btn-danger-outline {
+  background: rgba(184, 68, 73, 0.14);
+  border: 1px solid rgba(217, 91, 91, 0.52);
+  color: #f4a8ac;
+  font-size: 12px;
+  padding: 7px 13px;
+}
+.btn-danger-outline:hover { background: rgba(184, 68, 73, 0.28); }
+.btn-danger-solid {
+  background: #b83c42;
+  border: 1px solid #e05a60;
+  color: #fff5f5;
+  font-size: 12px;
+  padding: 7px 13px;
+}
+.btn-danger-solid:hover { background: #cc444b; }
+
 /* ---------- Responsive Breakpoints ---------- */
 @media (max-width: 1120px) {
   .act-pips { display: none; }
@@ -1597,16 +1693,7 @@ button, input, select {
     padding: 0 12px !important;
   }
   .deck-ctrl-secondary {
-    flex-shrink: 0;
-  }
-  #btn-audio-toggle {
     display: none;
-  }
-  #btn-speed {
-    height: 38px;
-    border-radius: 999px;
-    padding: 0 11px !important;
-    font-size: 12px;
   }
 
   /* Zone 4: Portrait Bottom 4-Tab Dock */

@@ -87,10 +87,6 @@
         <nav id="act-pips" class="act-pips" aria-label="章节幕次导航"></nav>
 
         <div class="header-right">
-          <button id="btn-pwa-install" class="btn btn-install" type="button" title="安装剧读桌面应用 (PWA)">
-            <span>⬇</span><span class="hdr-label-desktop">安装应用</span>
-          </button>
-
           <button id="btn-open-audit" class="btn-coverage" type="button" title="查看原著无损覆盖率与审计表">
             <span class="hdr-label-desktop" style="color:#b8ae9c;">吸收</span>
             <span id="hdr-coverage" class="font-mono">0%</span>
@@ -105,16 +101,16 @@
             <span id="dossier-dot" class="notify-dot hidden"></span>
           </div>
 
-          <button id="btn-open-voice" class="btn btn-ghost hdr-tool-desktop" type="button" title="分角色声优选角台">
-            <span>🎙</span><span class="hdr-label-desktop">声优台</span>
-          </button>
-
           <button id="btn-open-ask" class="btn btn-ghost hdr-tool-desktop" type="button">
             <span>💬</span><span class="hdr-label-desktop">追问</span>
           </button>
 
           <button id="btn-open-source" class="btn btn-ghost hdr-tool-desktop" type="button">
             <span>📖</span><span class="hdr-label-desktop">原文</span>
+          </button>
+
+          <button id="btn-open-settings" class="btn btn-ghost hdr-tool-desktop" type="button" title="播放偏好、声优选角、进度初始化与离线缓存管理">
+            <span>⚙</span><span class="hdr-label-desktop">设置</span>
           </button>
         </div>
       </div>
@@ -310,11 +306,8 @@
               </button>
             </div>
             <div class="deck-ctrl-row deck-ctrl-secondary">
-              <button id="btn-audio-toggle" class="btn btn-ghost" type="button" style="padding:4px 9px;" title="开关语音与海港声景">
+              <button id="btn-audio-toggle" class="btn btn-ghost" type="button" style="padding:4px 10px;" title="开关语音与海港声景">
                 🔊 声景开
-              </button>
-              <button id="btn-speed" class="btn btn-ghost font-mono" type="button" style="padding:4px 9px;" title="切换自动推进语速">
-                1.0x
               </button>
             </div>
           </div>
@@ -327,10 +320,6 @@
           <span class="mob-tab-icon">🗂<span id="mob-dossier-dot" class="notify-dot hidden"></span></span>
           <span class="mob-tab-label">卷宗</span>
         </button>
-        <button id="mob-tab-voice" class="mob-tab-btn" type="button">
-          <span class="mob-tab-icon">🎙</span>
-          <span class="mob-tab-label">声优</span>
-        </button>
         <button id="mob-tab-ask" class="mob-tab-btn" type="button">
           <span class="mob-tab-icon">💬</span>
           <span class="mob-tab-label">追问</span>
@@ -338,6 +327,10 @@
         <button id="mob-tab-source" class="mob-tab-btn" type="button">
           <span class="mob-tab-icon">📖</span>
           <span class="mob-tab-label">原文</span>
+        </button>
+        <button id="mob-tab-settings" class="mob-tab-btn" type="button">
+          <span class="mob-tab-icon">⚙</span>
+          <span class="mob-tab-label">设置</span>
         </button>
       </nav>
     </main>

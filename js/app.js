@@ -42,6 +42,8 @@
     }).join("");
   }
 
+  const PREFS_KEY = "dramaread_prefs_v1";
+
   /* ---------- PWA Registration & Desktop Install Controller ---------- */
   let deferredInstallPrompt = null;
 
@@ -57,22 +59,21 @@
       window.navigator.standalone === true;
 
     if (isStandalone) {
-      $("btn-pwa-install").classList.add("hidden");
-      $("btn-curtain-install").classList.add("hidden");
+      if ($("btn-curtain-install")) $("btn-curtain-install").classList.add("hidden");
     }
 
     window.addEventListener("beforeinstallprompt", (e) => {
       e.preventDefault();
       deferredInstallPrompt = e;
-      $("btn-pwa-install").classList.remove("hidden");
-      $("btn-curtain-install").classList.remove("hidden");
+      if ($("btn-curtain-install")) $("btn-curtain-install").classList.remove("hidden");
+      if (State.activeDrawer === "settings" && State.drawerSubTab === "prefs") renderDrawer();
     });
 
     window.addEventListener("appinstalled", () => {
       deferredInstallPrompt = null;
-      $("btn-pwa-install").classList.add("hidden");
-      $("btn-curtain-install").classList.add("hidden");
+      if ($("btn-curtain-install")) $("btn-curtain-install").classList.add("hidden");
       showFactToast("桌面应用已安装", "剧读 DramaRead 已加入桌面，支持离线随时续读！");
+      if (State.activeDrawer === "settings" && State.drawerSubTab === "prefs") renderDrawer();
     });
   }
 
@@ -83,7 +84,7 @@
       deferredInstallPrompt = null;
       return;
     }
-    openDrawer("pwa", "guide");
+    openDrawer("settings", "prefs");
   }
 
   /* ---------- Voice Casting & Offline Soundscape Engine ---------- */
@@ -122,7 +123,9 @@
         zh.sort((a, b) => score(b) - score(a));
         this.zhVoices = zh;
         this.ensureCastForAllChapters();
-        if (State.activeDrawer === "voice") renderDrawer();
+        if (State.activeDrawer === "voice" || (State.activeDrawer === "settings" && State.drawerSubTab === "voice")) {
+          renderDrawer();
+        }
       };
       assign();
       window.speechSynthesis.onvoiceschanged = assign;
@@ -502,8 +505,41 @@
     };
   }
 
+  /* ---------- User Preferences Persistence ---------- */
+  function savePrefs() {
+    try {
+      localStorage.setItem(PREFS_KEY, JSON.stringify({
+        autoPlay: State.autoPlay,
+        speed: State.speed
+      }));
+    } catch (e) {}
+  }
+
+  function loadPrefs() {
+    try {
+      const raw = localStorage.getItem(PREFS_KEY);
+      if (!raw) return;
+      const p = JSON.parse(raw);
+      if (typeof p.autoPlay === "boolean") State.autoPlay = p.autoPlay;
+      if (typeof p.speed === "number" && State.speeds.includes(p.speed)) State.speed = p.speed;
+    } catch (e) {}
+  }
+
+  function setAudioEnabled(nextVal) {
+    SoundEngine.enabled = !!nextVal;
+    updateAudioButton();
+    if (SoundEngine.enabled) {
+      SoundEngine.startAmbient();
+      SoundEngine.playChime("brass");
+    } else {
+      SoundEngine.stopSpeech();
+      SoundEngine.stopAmbient();
+    }
+  }
+
   /* ---------- Init & Event Wiring ---------- */
   function init() {
+    loadPrefs();
     initPWA();
     SoundEngine.initVoices();
     populateHeaderChapterSelect();
@@ -526,11 +562,11 @@
   function bindEvents() {
     $("btn-start-audio").onclick  = () => { loadChapter(selectedCurtainId, false); startExperience(true, 0); };
     $("btn-start-silent").onclick = () => { loadChapter(selectedCurtainId, false); startExperience(false, 0); };
-    $("btn-pwa-install").onclick     = triggerPWAInstall;
-    $("btn-curtain-install").onclick = triggerPWAInstall;
+    if ($("btn-curtain-install")) $("btn-curtain-install").onclick = triggerPWAInstall;
 
     $("btn-brand-home").onclick = () => {
       clearAutoTimer();
+      clearOverlayTimer();
       SoundEngine.stopSpeech();
       saveProgress();
       selectedCurtainId = CH.id;
@@ -542,6 +578,7 @@
 
     $("btn-autoplay").onclick = () => {
       State.autoPlay = !State.autoPlay;
+      savePrefs();
       updateAutoplayButton();
       if (State.autoPlay && !isBlockingPaused()) {
         scheduleAutoAdvance(getCurrentText(), getCurrentSpeaker(), getCurrentAudioClip());
@@ -585,39 +622,23 @@
       openDrawer("dossier", "chars");
     };
 
-    const toggleAudio = () => {
-      SoundEngine.enabled = !SoundEngine.enabled;
-      updateAudioButton();
-      if (SoundEngine.enabled) {
-        SoundEngine.startAmbient();
-        SoundEngine.playChime("brass");
-      } else {
-        SoundEngine.stopSpeech();
-        SoundEngine.stopAmbient();
-      }
-    };
+    const toggleAudio = () => setAudioEnabled(!SoundEngine.enabled);
     $("btn-audio-toggle").onclick = toggleAudio;
     if ($("btn-audio-mobile")) $("btn-audio-mobile").onclick = toggleAudio;
-
-    $("btn-speed").onclick = () => {
-      const nextI = (State.speeds.indexOf(State.speed) + 1) % State.speeds.length;
-      State.speed = State.speeds[nextI];
-      $("btn-speed").textContent = State.speed.toFixed(2).replace(/\.00$/, ".0") + "x";
-    };
 
     $("btn-inspect-done").onclick = () => { hideInspectUI(); advanceStep(); };
     $("hc-close").onclick    = () => $("hotspot-card").classList.add("hidden");
     $("hc-next-btn").onclick = () => $("hotspot-card").classList.add("hidden");
 
     $("btn-open-dossier").onclick = () => openDrawer("dossier", "chars");
-    $("btn-open-voice").onclick   = () => openDrawer("voice", "cast");
     $("btn-open-source").onclick  = () => openDrawer("source", "text");
     $("btn-open-audit").onclick   = () => openDrawer("source", "audit");
     $("btn-open-ask").onclick     = () => openDrawer("ask", "qa");
-    if ($("mob-tab-dossier")) $("mob-tab-dossier").onclick = () => openDrawer("dossier", "chars");
-    if ($("mob-tab-voice"))   $("mob-tab-voice").onclick   = () => openDrawer("voice", "cast");
-    if ($("mob-tab-ask"))     $("mob-tab-ask").onclick     = () => openDrawer("ask", "qa");
-    if ($("mob-tab-source"))  $("mob-tab-source").onclick  = () => openDrawer("source", "text");
+    if ($("btn-open-settings")) $("btn-open-settings").onclick = () => openDrawer("settings", "prefs");
+    if ($("mob-tab-dossier"))   $("mob-tab-dossier").onclick   = () => openDrawer("dossier", "chars");
+    if ($("mob-tab-ask"))       $("mob-tab-ask").onclick       = () => openDrawer("ask", "qa");
+    if ($("mob-tab-source"))    $("mob-tab-source").onclick    = () => openDrawer("source", "text");
+    if ($("mob-tab-settings"))  $("mob-tab-settings").onclick  = () => openDrawer("settings", "prefs");
     $("drawer-close").onclick     = closeDrawer;
     $("drawer-backdrop").onclick  = closeDrawer;
 
@@ -1331,6 +1352,15 @@
       if (State.drawerSubTab === "chars") renderDossierChars(bodyEl);
       else if (State.drawerSubTab === "graph") renderDossierGraph(bodyEl);
       else renderDossierNotes(bodyEl);
+    } else if (State.activeDrawer === "settings") {
+      $("drawer-icon").textContent = "⚙";
+      $("drawer-title").textContent = "剧读设置中心";
+      makeTab("prefs", "偏好设置");
+      makeTab("voice", "声优选角");
+      makeTab("storage", "进度与缓存");
+      if (State.drawerSubTab === "voice") renderVoiceDrawer(bodyEl);
+      else if (State.drawerSubTab === "storage") renderSettingsStorage(bodyEl);
+      else renderSettingsPrefs(bodyEl);
     } else if (State.activeDrawer === "voice") {
       $("drawer-icon").textContent = "🎙";
       $("drawer-title").textContent = `分角色声优选角台（${CH.shortLabel}阵容）`;
@@ -1354,6 +1384,292 @@
       makeTab("guide", "桌面与移动端安装指引");
       renderPWAGuideDrawer(bodyEl);
     }
+  }
+
+  function bindTwoStepButton(btn, idleLabel, confirmLabel, onConfirm) {
+    let armed = false;
+    let timer = null;
+    const reset = () => {
+      armed = false;
+      btn.textContent = idleLabel;
+      btn.classList.remove("btn-danger-solid");
+      btn.classList.add("btn-danger-outline");
+      if (timer) { clearTimeout(timer); timer = null; }
+    };
+    btn.onclick = () => {
+      if (!armed) {
+        armed = true;
+        btn.textContent = confirmLabel;
+        btn.classList.remove("btn-danger-outline");
+        btn.classList.add("btn-danger-solid");
+        timer = setTimeout(reset, 3800);
+      } else {
+        if (timer) { clearTimeout(timer); timer = null; }
+        armed = false;
+        onConfirm();
+      }
+    };
+  }
+
+  function renderSettingsPrefs(container) {
+    const speedOpts = [
+      { val: 0.85, label: "0.85x 舒缓" },
+      { val: 1.0,  label: "1.0x 标准" },
+      { val: 1.25, label: "1.25x 轻快" }
+    ];
+
+    const prefsCard = document.createElement("div");
+    prefsCard.className = "d-card";
+    prefsCard.innerHTML = `
+      <div class="font-serif-cn" style="font-size:14.5px;font-weight:700;color:#ebd08c;margin-bottom:8px;">🎬 追番与声音偏好</div>
+      <div class="setting-row">
+        <div class="setting-info">
+          <div class="setting-label">半自动追番模式</div>
+          <div class="setting-desc">台词播完自动切下一拍，遇热点、抉择或点击人名自动暂停</div>
+        </div>
+        <button id="set-toggle-autoplay" type="button" class="toggle-pill ${State.autoPlay ? "on" : ""}">
+          ${State.autoPlay ? "已开启" : "已关闭"}
+        </button>
+      </div>
+      <div class="setting-row">
+        <div class="setting-info">
+          <div class="setting-label">配音与海港声景</div>
+          <div class="setting-desc">控制独立旁白、角色分声优朗读与地中海海浪环境音</div>
+        </div>
+        <button id="set-toggle-audio" type="button" class="toggle-pill ${SoundEngine.enabled ? "on" : ""}">
+          ${SoundEngine.enabled ? "已开启" : "已静音"}
+        </button>
+      </div>
+      <div class="setting-row">
+        <div class="setting-info">
+          <div class="setting-label">朗读与推进语速</div>
+          <div class="setting-desc">同时调节自动推进节拍与语音朗读速度</div>
+        </div>
+        <div class="speed-seg-group">
+          ${speedOpts.map(o => `
+            <button type="button" data-speed-val="${o.val}" class="speed-seg-btn ${State.speed === o.val ? "active" : ""}">${o.label}</button>
+          `).join("")}
+        </div>
+      </div>
+    `;
+    container.appendChild(prefsCard);
+
+    prefsCard.querySelector("#set-toggle-autoplay").onclick = () => {
+      State.autoPlay = !State.autoPlay;
+      savePrefs();
+      updateAutoplayButton();
+      renderDrawer();
+    };
+    prefsCard.querySelector("#set-toggle-audio").onclick = () => {
+      setAudioEnabled(!SoundEngine.enabled);
+      renderDrawer();
+    };
+    prefsCard.querySelectorAll("[data-speed-val]").forEach(btn => {
+      btn.onclick = () => {
+        State.speed = parseFloat(btn.getAttribute("data-speed-val")) || 1.0;
+        savePrefs();
+        renderDrawer();
+      };
+    });
+
+    // Quick jump to Voice Casting & Storage tabs
+    const shortcutsCard = document.createElement("div");
+    shortcutsCard.className = "d-card";
+    shortcutsCard.innerHTML = `
+      <div class="setting-row">
+        <div class="setting-info">
+          <div class="setting-label">🎙 分角色声优选角</div>
+          <div class="setting-desc">旁白默认使用 Google 普通话，可自定义各角色语音并试听</div>
+        </div>
+        <button id="set-go-voice" type="button" class="btn btn-brass-soft">去配置 →</button>
+      </div>
+      <div class="setting-row">
+        <div class="setting-info">
+          <div class="setting-label">🧹 进度初始化与离线缓存</div>
+          <div class="setting-desc">重置单章/全部阅读进度，或清空 PWA 离线缓存重新拉取</div>
+        </div>
+        <button id="set-go-storage" type="button" class="btn btn-ghost">去管理 →</button>
+      </div>
+    `;
+    container.appendChild(shortcutsCard);
+    shortcutsCard.querySelector("#set-go-voice").onclick = () => { State.drawerSubTab = "voice"; renderDrawer(); };
+    shortcutsCard.querySelector("#set-go-storage").onclick = () => { State.drawerSubTab = "storage"; renderDrawer(); };
+
+    // Desktop / Mobile PWA install block
+    const isStandalone =
+      window.matchMedia("(display-mode: standalone)").matches ||
+      window.navigator.standalone === true;
+    const pwaCard = document.createElement("div");
+    pwaCard.className = "d-card highlight";
+    pwaCard.innerHTML = `
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px;">
+        <img src="./assets/icons/icon-192.png" alt="剧读图标" style="width:44px;height:44px;border-radius:10px;border:1px solid rgba(200,162,86,0.5);" />
+        <div style="flex:1;min-width:0;">
+          <div class="font-serif-cn" style="font-size:14px;font-weight:700;color:#f5ede0;">安装剧读应用（支持离线追番）</div>
+          <div style="color:#c9beaa;font-size:11.5px;">${isStandalone ? "当前已处于独立应用模式运行" : "支持 Chrome / Edge 桌面安装与 Safari 添加到主屏幕"}</div>
+        </div>
+      </div>
+      ${!isStandalone && deferredInstallPrompt
+        ? `<button id="set-btn-pwa" type="button" class="btn btn-install" style="width:100%;">⬇ 立即安装到桌面 / 主屏幕</button>`
+        : `<p style="margin:0;color:#bfb49f;font-size:11.5px;">桌面 Chrome / Edge 点击地址栏右侧安装图标；iOS Safari 点击分享 →「添加到主屏幕」即可全屏离线剧读。</p>`}
+    `;
+    container.appendChild(pwaCard);
+    const pwaBtn = pwaCard.querySelector("#set-btn-pwa");
+    if (pwaBtn) pwaBtn.onclick = triggerPWAInstall;
+  }
+
+  function renderSettingsStorage(container) {
+    // 1. Progress Reset Card
+    const progressStatsHtml = CHAPTERS.map(c => {
+      const isCur = c.id === CH.id;
+      const saved = isCur ? null : loadProgress(c.id);
+      const count = isCur ? State.coveredFacts.size : (saved?.coveredFacts?.length || 0);
+      const total = c.FACT_MANIFEST.length;
+      const pct = Math.round((count / total) * 100);
+      return `<span class="storage-stat-pill">${c.shortLabel}：${count > 0 ? `${pct}% (${count}/${total})` : "未开始"}</span>`;
+    }).join("");
+
+    const progCard = document.createElement("div");
+    progCard.className = "d-card danger-card";
+    progCard.innerHTML = `
+      <div class="font-serif-cn" style="font-size:14.5px;font-weight:700;color:#f4c6c8;margin-bottom:4px;">↺ 初始化阅读进度</div>
+      <p style="margin:0;color:#d6c8c9;font-size:12px;">
+        可仅重置当前章节，或一次性初始化全部章节进度、解锁线索与偏好设置（回到初见状态）。
+      </p>
+      <div class="storage-stat-list">${progressStatsHtml}</div>
+      <div class="settings-action-row">
+        <button id="btn-reset-current" type="button" class="btn btn-danger-outline">↺ 重置${CH.shortLabel}进度</button>
+        <button id="btn-reset-all" type="button" class="btn btn-danger-outline">⚠ 初始化全部进度</button>
+      </div>
+    `;
+    container.appendChild(progCard);
+
+    bindTwoStepButton(
+      progCard.querySelector("#btn-reset-current"),
+      `↺ 重置${CH.shortLabel}进度`,
+      `确认重置${CH.shortLabel}？（再点一次）`,
+      () => {
+        try { localStorage.removeItem(SAVE_PREFIX + CH.id); } catch (e) {}
+        closeDrawer();
+        State.pausedByOverlay = false;
+        loadChapter(CH.id, false);
+        goToNode(0);
+        showFactToast("进度已重置", `${CH.shortLabel}《${CH.title}》已回到第 1 拍初始状态。`);
+      }
+    );
+
+    bindTwoStepButton(
+      progCard.querySelector("#btn-reset-all"),
+      "⚠ 初始化全部进度",
+      "确认清空全部章节进度？（再点一次）",
+      () => {
+        try {
+          Object.keys(localStorage).forEach(k => {
+            if (k.startsWith("dramaread_")) localStorage.removeItem(k);
+          });
+        } catch (e) {}
+        clearAutoTimer();
+        clearOverlayTimer();
+        SoundEngine.stopSpeech();
+        SoundEngine.userOverrides = {};
+        SoundEngine.ensureCastForAllChapters();
+        State.autoPlay = true;
+        State.speed = 1.0;
+        State.pausedByOverlay = false;
+        State.started = false;
+        setDossierDot(false);
+        closeDrawer();
+        loadChapter(CHAPTERS[0].id, false);
+        renderCurtainPicker();
+        const curtain = $("curtain-screen");
+        curtain.classList.remove("hidden");
+        requestAnimationFrame(() => { curtain.style.opacity = "1"; });
+        showFactToast("已初始化全部进度", "所有章节存档与偏好已恢复初始状态。");
+      }
+    );
+
+    // 2. Offline Cache Clear Card
+    const cacheCard = document.createElement("div");
+    cacheCard.className = "d-card";
+    cacheCard.innerHTML = `
+      <div class="font-serif-cn" style="font-size:14.5px;font-weight:700;color:#ebd08c;margin-bottom:4px;">🧹 清空离线缓存（PWA）</div>
+      <p style="margin:0;color:#c9beaa;font-size:12px;">
+        清理 Service Worker 离线预缓存的图片与脚本文件，便于强制获取最新版本。<strong style="color:#9be8c3;">清空缓存不会删除您的阅读进度。</strong>
+      </p>
+      <div id="cache-status-line" class="storage-stat-list">
+        <span class="storage-stat-pill">正在检测本地离线缓存…</span>
+      </div>
+      <div class="settings-action-row">
+        <button id="btn-clear-cache" type="button" class="btn btn-danger-outline">🧹 清空离线缓存</button>
+        <button id="btn-reload-after-cache" type="button" class="btn btn-primary hidden" style="padding:7px 14px;font-size:12px;">↻ 立即刷新重新加载</button>
+      </div>
+    `;
+    container.appendChild(cacheCard);
+
+    const statusEl = cacheCard.querySelector("#cache-status-line");
+    const refreshCacheStatus = async () => {
+      try {
+        if (!("caches" in window)) {
+          statusEl.innerHTML = `<span class="storage-stat-pill">当前浏览器环境未启用 Cache Storage</span>`;
+          return;
+        }
+        const keys = await caches.keys();
+        if (!keys.length) {
+          statusEl.innerHTML = `<span class="storage-stat-pill" style="color:#9be8c3;">当前无离线缓存（0 项）</span>`;
+          return;
+        }
+        let itemCount = 0;
+        for (const k of keys) {
+          const c = await caches.open(k);
+          itemCount += (await c.keys()).length;
+        }
+        statusEl.innerHTML = `
+          <span class="storage-stat-pill">缓存版本：${escapeHtml(keys.join(", "))}</span>
+          <span class="storage-stat-pill">已离线缓存 ${itemCount} 个资源</span>
+        `;
+      } catch (e) {
+        statusEl.innerHTML = `<span class="storage-stat-pill">无法读取缓存状态</span>`;
+      }
+    };
+    refreshCacheStatus();
+
+    const clearBtn = cacheCard.querySelector("#btn-clear-cache");
+    const reloadBtn = cacheCard.querySelector("#btn-reload-after-cache");
+    reloadBtn.onclick = () => location.reload();
+
+    bindTwoStepButton(
+      clearBtn,
+      "🧹 清空离线缓存",
+      "确认清空全部离线缓存？（再点一次）",
+      async () => {
+        clearBtn.disabled = true;
+        clearBtn.textContent = "正在清理…";
+        let deletedCaches = 0;
+        let deletedEntries = 0;
+        try {
+          if ("caches" in window) {
+            const keys = await caches.keys();
+            for (const k of keys) {
+              const c = await caches.open(k);
+              deletedEntries += (await c.keys()).length;
+              await caches.delete(k);
+              deletedCaches++;
+            }
+          }
+          if ("serviceWorker" in navigator) {
+            const regs = await navigator.serviceWorker.getRegistrations();
+            for (const r of regs) await r.unregister();
+          }
+        } catch (e) {}
+        clearBtn.disabled = false;
+        clearBtn.classList.remove("btn-danger-solid");
+        clearBtn.classList.add("btn-danger-outline");
+        clearBtn.textContent = "✓ 缓存已清空";
+        statusEl.innerHTML = `<span class="storage-stat-pill" style="color:#9be8c3;">✓ 已清理 ${deletedCaches} 个缓存库（共 ${deletedEntries} 项资源），阅读进度已保留</span>`;
+        reloadBtn.classList.remove("hidden");
+        showFactToast("离线缓存已清空", `已清理 ${deletedEntries} 项离线资源，可点击刷新重新加载。`);
+      }
+    );
   }
 
   function renderPWAGuideDrawer(container) {
