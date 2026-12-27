@@ -585,7 +585,7 @@
       openDrawer("dossier", "chars");
     };
 
-    $("btn-audio-toggle").onclick = () => {
+    const toggleAudio = () => {
       SoundEngine.enabled = !SoundEngine.enabled;
       updateAudioButton();
       if (SoundEngine.enabled) {
@@ -596,6 +596,8 @@
         SoundEngine.stopAmbient();
       }
     };
+    $("btn-audio-toggle").onclick = toggleAudio;
+    if ($("btn-audio-mobile")) $("btn-audio-mobile").onclick = toggleAudio;
 
     $("btn-speed").onclick = () => {
       const nextI = (State.speeds.indexOf(State.speed) + 1) % State.speeds.length;
@@ -612,8 +614,46 @@
     $("btn-open-source").onclick  = () => openDrawer("source", "text");
     $("btn-open-audit").onclick   = () => openDrawer("source", "audit");
     $("btn-open-ask").onclick     = () => openDrawer("ask", "qa");
+    if ($("mob-tab-dossier")) $("mob-tab-dossier").onclick = () => openDrawer("dossier", "chars");
+    if ($("mob-tab-voice"))   $("mob-tab-voice").onclick   = () => openDrawer("voice", "cast");
+    if ($("mob-tab-ask"))     $("mob-tab-ask").onclick     = () => openDrawer("ask", "qa");
+    if ($("mob-tab-source"))  $("mob-tab-source").onclick  = () => openDrawer("source", "text");
     $("drawer-close").onclick     = closeDrawer;
     $("drawer-backdrop").onclick  = closeDrawer;
+
+    // Hide panoramic inspect hint once user actually touches/drags the panoramic stage
+    const panVp = $("stage-pan-viewport");
+    if (panVp) {
+      const dismissHint = () => {
+        if ($("inspect-pan-hint")) $("inspect-pan-hint").classList.add("hidden");
+      };
+      panVp.addEventListener("touchstart", dismissHint, { passive: true });
+      panVp.addEventListener("pointerdown", dismissHint, { passive: true });
+    }
+
+    // Touch swipe left/right on stage & dialogue deck for one-handed portrait navigation
+    let touchStartX = 0, touchStartY = 0;
+    const bindSwipe = (el) => {
+      if (!el) return;
+      el.addEventListener("touchstart", (e) => {
+        if (e.touches.length !== 1) return;
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      }, { passive: true });
+      el.addEventListener("touchend", (e) => {
+        if (!State.started || isBlockingPaused()) return;
+        if ($("stage-frame")?.classList.contains("is-inspecting")) return;
+        const t = e.changedTouches?.[0];
+        if (!t) return;
+        const dx = t.clientX - touchStartX;
+        const dy = t.clientY - touchStartY;
+        if (Math.abs(dx) < 52 || Math.abs(dx) < Math.abs(dy) * 1.45) return;
+        if (dx < 0) advanceStep();
+        else $("btn-prev").click();
+      }, { passive: true });
+    };
+    bindSwipe($("stage-frame"));
+    bindSwipe($("dlg-click-area"));
 
     $("end-btn-audit").onclick   = () => openDrawer("source", "audit");
     $("end-btn-dossier").onclick = () => openDrawer("dossier", "chars");
@@ -668,6 +708,9 @@
 
   function updateAudioButton() {
     $("btn-audio-toggle").textContent = SoundEngine.enabled ? "🔊 声景开" : "🔇 已静音";
+    if ($("btn-audio-mobile")) {
+      $("btn-audio-mobile").textContent = SoundEngine.enabled ? "🔊" : "🔇";
+    }
   }
 
   function updateAutoplayButton() {
@@ -781,6 +824,26 @@
     $("ep-bio").textContent = snap.bio;
     $("ep-relation").textContent = "当前局势关联：" + snap.rel;
 
+    const emoWrap = $("ep-emotions-wrap");
+    const emos = CH.emotionSets?.[entityId];
+    if (emoWrap && emos && emos.length) {
+      emoWrap.innerHTML = `
+        <div class="ep-emo-title">情绪图鉴预览</div>
+        <div class="ep-emo-grid" style="grid-template-columns:repeat(${emos.length}, minmax(0, 1fr));">
+          ${emos.map(([ek, label]) => `
+            <div class="ep-emo-tile">
+              <img src="${CH.ASSETS[entityId + '_' + ek]}" alt="${ent.name}-${label}" loading="lazy" />
+              <span>${label}</span>
+            </div>
+          `).join("")}
+        </div>
+      `;
+      emoWrap.classList.remove("hidden");
+    } else if (emoWrap) {
+      emoWrap.innerHTML = "";
+      emoWrap.classList.add("hidden");
+    }
+
     $("entity-popover-wrap").classList.remove("hidden");
   }
 
@@ -850,7 +913,7 @@
     }
     if (node.unlockNote && !State.unlockedNotes.has(node.unlockNote)) { State.unlockedNotes.add(node.unlockNote); dossierNotified = true; }
     if (node.unlockRel && !State.unlockedRels.has(node.unlockRel)) { State.unlockedRels.add(node.unlockRel); dossierNotified = true; }
-    if (dossierNotified) $("dossier-dot").classList.remove("hidden");
+    if (dossierNotified) setDossierDot(true);
     updateCoverageUI();
     saveProgress();
 
@@ -945,12 +1008,25 @@
   }
 
   /* ---------- Interactive Primitives ---------- */
+  function setDossierDot(show) {
+    $("dossier-dot").classList.toggle("hidden", !show);
+    if ($("mob-dossier-dot")) $("mob-dossier-dot").classList.toggle("hidden", !show);
+  }
+
   function renderInspectHotspots(node) {
     const layer = $("hotspot-layer");
     layer.innerHTML = "";
     layer.classList.remove("hidden");
+    $("stage-frame").classList.add("is-inspecting");
     $("inspect-bar").classList.remove("hidden");
     $("hotspot-card").classList.add("hidden");
+    if ($("inspect-pan-hint")) $("inspect-pan-hint").classList.remove("hidden");
+    requestAnimationFrame(() => {
+      const vp = $("stage-pan-viewport");
+      if (vp && vp.scrollWidth > vp.clientWidth) {
+        vp.scrollLeft = Math.round((vp.scrollWidth - vp.clientWidth) * 0.35);
+      }
+    });
 
     const updateCounter = () => {
       const done = node.hotspots.filter(h => State.visitedHotspots.has(h.id)).length;
@@ -970,8 +1046,8 @@
         e.stopPropagation();
         State.visitedHotspots.add(h.id);
         if (h.covers) h.covers.forEach(f => State.coveredFacts.add(f));
-        if (h.unlockClue) { State.unlockedClues.add(h.unlockClue); $("dossier-dot").classList.remove("hidden"); }
-        if (h.unlockNote) { State.unlockedNotes.add(h.unlockNote); $("dossier-dot").classList.remove("hidden"); }
+        if (h.unlockClue) { State.unlockedClues.add(h.unlockClue); setDossierDot(true); }
+        if (h.unlockNote) { State.unlockedNotes.add(h.unlockNote); setDossierDot(true); }
         updateCoverageUI();
         saveProgress();
         updateCounter();
@@ -996,8 +1072,12 @@
 
   function hideInspectUI() {
     $("hotspot-layer").classList.add("hidden");
+    $("stage-frame").classList.remove("is-inspecting");
     $("inspect-bar").classList.add("hidden");
     $("hotspot-card").classList.add("hidden");
+    if ($("inspect-pan-hint")) $("inspect-pan-hint").classList.add("hidden");
+    const vp = $("stage-pan-viewport");
+    if (vp) vp.scrollLeft = 0;
   }
 
   function renderEchoChoice(node) {
@@ -1093,7 +1173,7 @@
           State.unlockedRels.add(
             CH.id === "ch01" ? "rel_danglars_plot" : CH.id === "ch02" ? "rel_conspiracy_born" : "rel_paris_trap"
           );
-          $("dossier-dot").classList.remove("hidden");
+          setDossierDot(true);
           saveProgress();
           fb.className = "feedback-box ok";
           fb.innerHTML = `<strong style="color:#7fd4ad;display:block;margin-bottom:4px;">✓ 洞察精准！已点亮本章关系墙暗红阴谋线</strong>${opt.feedback}`;
@@ -1157,22 +1237,33 @@
   function renderActPips() {
     const wrap = $("act-pips");
     wrap.innerHTML = "";
+    const mobTrack = $("mobile-act-track");
+    if (mobTrack) mobTrack.innerHTML = "";
     const curAct = CH.SCRIPT[State.idx]?.act || 1;
     CH.ACTS.forEach(a => {
       const unlocked = a.id <= State.maxUnlockedAct;
       const isCur = a.id === curAct;
+      const jumpToAct = () => {
+        const firstIdx = CH.SCRIPT.findIndex(n => n.act === a.id);
+        if (firstIdx >= 0) goToNode(firstIdx);
+      };
+
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = `act-pip ${isCur ? "current" : unlocked ? "unlocked" : "locked"}`;
       btn.textContent = a.label;
       btn.title = `${a.label}：${a.title}`;
-      if (unlocked) {
-        btn.onclick = () => {
-          const firstIdx = CH.SCRIPT.findIndex(n => n.act === a.id);
-          if (firstIdx >= 0) goToNode(firstIdx);
-        };
-      }
+      if (unlocked) btn.onclick = jumpToAct;
       wrap.appendChild(btn);
+
+      if (mobTrack) {
+        const seg = document.createElement("button");
+        seg.type = "button";
+        seg.className = `mob-act-seg ${isCur ? "current" : a.id < curAct ? "done" : unlocked ? "done" : "locked"}`;
+        seg.title = `${a.label}：${a.title}`;
+        if (unlocked) seg.onclick = jumpToAct;
+        mobTrack.appendChild(seg);
+      }
     });
   }
 
@@ -1180,7 +1271,7 @@
     const count = State.coveredFacts.size;
     const total = CH.FACT_MANIFEST.length;
     const pct = Math.round((count / total) * 100);
-    $("hdr-coverage").textContent = `${pct}% (${count}/${total})`;
+    $("hdr-coverage").innerHTML = `${pct}%<span class="hdr-label-desktop"> (${count}/${total})</span>`;
   }
 
   let toastTimeout = null;
@@ -1200,7 +1291,7 @@
     if (State.activePopoverEntity) closeEntityPopover(true);
     State.activeDrawer = type;
     State.drawerSubTab = subTab;
-    if (type === "dossier") $("dossier-dot").classList.add("hidden");
+    if (type === "dossier") setDossierDot(false);
 
     $("drawer-backdrop").classList.remove("hidden");
     requestAnimationFrame(() => $("drawer-panel").classList.add("open"));

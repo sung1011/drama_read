@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>剧读 DramaRead — 《基督山伯爵》互动剧场</title>
   <meta name="description" content="剧读 (DramaRead)：不必啃字，剧读原著。将世界经典无损编译为横屏有声互动戏剧绘本，书中的内容和信息并不减少。" />
   <meta name="theme-color" content="#0d1218" />
@@ -96,32 +96,42 @@
             <span id="hdr-coverage" class="font-mono">0%</span>
           </button>
 
-          <div class="dossier-btn-wrap">
+          <button id="btn-audio-mobile" class="btn-audio-mobile" type="button" title="开关语音与声景">🔊</button>
+
+          <div class="dossier-btn-wrap hdr-tool-desktop">
             <button id="btn-open-dossier" class="btn btn-ghost" type="button">
               <span>🗂</span><span class="hdr-label-desktop">卷宗关系墙</span>
             </button>
             <span id="dossier-dot" class="notify-dot hidden"></span>
           </div>
 
-          <button id="btn-open-voice" class="btn btn-ghost" type="button" title="分角色声优选角台">
+          <button id="btn-open-voice" class="btn btn-ghost hdr-tool-desktop" type="button" title="分角色声优选角台">
             <span>🎙</span><span class="hdr-label-desktop">声优台</span>
           </button>
 
-          <button id="btn-open-ask" class="btn btn-ghost" type="button">
+          <button id="btn-open-ask" class="btn btn-ghost hdr-tool-desktop" type="button">
             <span>💬</span><span class="hdr-label-desktop">追问</span>
           </button>
 
-          <button id="btn-open-source" class="btn btn-ghost" type="button">
+          <button id="btn-open-source" class="btn btn-ghost hdr-tool-desktop" type="button">
             <span>📖</span><span class="hdr-label-desktop">原文</span>
           </button>
         </div>
       </div>
+      <!-- Portrait 5-Segment Act Progress Strip -->
+      <div id="mobile-act-track" class="mobile-act-track" aria-hidden="true"></div>
     </header>
 
-    <!-- ==================== MAIN 16:9 CINEMA STAGE ==================== -->
+    <!-- ==================== MAIN 16:9 / PORTRAIT CINEMA STAGE ==================== -->
     <main class="theater-main">
       <div id="stage-frame" class="stage-frame">
-        <img id="stage-img" src="./assets/ch01/bg_harbor.webp" alt="场景插画" class="cam-wide" />
+        <div id="stage-pan-viewport" class="stage-pan-viewport">
+          <div id="stage-pan-canvas" class="stage-pan-canvas">
+            <img id="stage-img" src="./assets/ch01/bg_harbor.webp" alt="场景插画" class="cam-wide" />
+            <!-- Hotspot Layer (pixel-locked inside panoramic canvas) -->
+            <div id="hotspot-layer" class="hotspot-layer hidden"></div>
+          </div>
+        </div>
         <div class="stage-vignette"></div>
 
         <!-- Act Banner -->
@@ -141,8 +151,8 @@
           <div id="fact-toast-body" class="fact-toast-body"></div>
         </div>
 
-        <!-- Hotspot Layer -->
-        <div id="hotspot-layer" class="hotspot-layer hidden"></div>
+        <!-- Portrait Panoramic Inspect Hint -->
+        <div id="inspect-pan-hint" class="inspect-pan-hint hidden">← 左右滑动画面查看全部热点 →</div>
 
         <!-- Inspect Prompt Bar -->
         <div id="inspect-bar" class="inspect-bar hidden">
@@ -187,9 +197,10 @@
           </div>
         </div>
 
-        <!-- Inline Entity Bio Popover -->
+        <!-- Inline Entity Bio Popover (Bottom Sheet on Portrait) -->
         <div id="entity-popover-wrap" class="entity-popover-wrap hidden">
           <div class="parchment-card entity-popover-card">
+            <div class="sheet-handle" aria-hidden="true"></div>
             <div class="ep-layout">
               <div id="ep-media"></div>
               <div class="ep-body">
@@ -207,15 +218,16 @@
                 </div>
                 <p id="ep-bio" class="ep-bio"></p>
                 <div id="ep-relation" class="ep-rel"></div>
-                <div class="ep-footer">
-                  <button id="ep-open-dossier" type="button" style="background:none;border:none;color:#784e18;font-weight:700;cursor:pointer;">
-                    查看人物情绪集与关系墙 →
-                  </button>
-                  <button id="ep-resume" type="button" style="padding:5px 12px;border-radius:5px;border:none;background:#241b12;color:#f5e7c9;font-weight:600;cursor:pointer;">
-                    关闭并继续追番 ▶
-                  </button>
-                </div>
               </div>
+            </div>
+            <div id="ep-emotions-wrap" class="ep-emotions-wrap hidden"></div>
+            <div class="ep-footer">
+              <button id="ep-open-dossier" type="button" style="background:none;border:none;color:#784e18;font-weight:700;cursor:pointer;">
+                查看人物情绪集与关系墙 →
+              </button>
+              <button id="ep-resume" type="button" style="padding:7px 14px;border-radius:7px;border:none;background:#241b12;color:#f5e7c9;font-weight:600;cursor:pointer;">
+                关闭并继续追番 ▶
+              </button>
             </div>
           </div>
         </div>
@@ -287,7 +299,7 @@
           </div>
 
           <div class="deck-controls">
-            <div class="deck-ctrl-row">
+            <div class="deck-ctrl-row deck-ctrl-primary">
               <button id="btn-prev" class="btn btn-ghost" type="button" title="上一拍 (←)">◀</button>
               <button id="btn-autoplay" class="btn btn-brass-soft" type="button" style="min-width:96px;" title="切换半自动追番 (空格)">
                 <span id="autoplay-icon">⏸</span>
@@ -297,7 +309,7 @@
                 下一拍 ▶
               </button>
             </div>
-            <div class="deck-ctrl-row">
+            <div class="deck-ctrl-row deck-ctrl-secondary">
               <button id="btn-audio-toggle" class="btn btn-ghost" type="button" style="padding:4px 9px;" title="开关语音与海港声景">
                 🔊 声景开
               </button>
@@ -308,11 +320,32 @@
           </div>
         </div>
       </section>
+
+      <!-- ==================== PORTRAIT BOTTOM 4-TAB DOCK ==================== -->
+      <nav id="mobile-tabbar" class="mobile-tabbar" aria-label="移动端工具栏">
+        <button id="mob-tab-dossier" class="mob-tab-btn" type="button">
+          <span class="mob-tab-icon">🗂<span id="mob-dossier-dot" class="notify-dot hidden"></span></span>
+          <span class="mob-tab-label">卷宗</span>
+        </button>
+        <button id="mob-tab-voice" class="mob-tab-btn" type="button">
+          <span class="mob-tab-icon">🎙</span>
+          <span class="mob-tab-label">声优</span>
+        </button>
+        <button id="mob-tab-ask" class="mob-tab-btn" type="button">
+          <span class="mob-tab-icon">💬</span>
+          <span class="mob-tab-label">追问</span>
+        </button>
+        <button id="mob-tab-source" class="mob-tab-btn" type="button">
+          <span class="mob-tab-icon">📖</span>
+          <span class="mob-tab-label">原文</span>
+        </button>
+      </nav>
     </main>
 
-    <!-- ==================== SLIDE-OVER DRAWER SYSTEM ==================== -->
+    <!-- ==================== SLIDE-OVER / BOTTOM-SHEET DRAWER SYSTEM ==================== -->
     <div id="drawer-backdrop" class="drawer-backdrop hidden"></div>
     <aside id="drawer-panel" class="drawer-panel" aria-label="卷宗与工具抽屉">
+      <div class="sheet-handle drawer-handle" aria-hidden="true"></div>
       <div class="drawer-header">
         <h2 class="drawer-header-title font-serif-cn">
           <span id="drawer-icon">🗂</span>
