@@ -1799,7 +1799,7 @@
 
     const actObj = CH.ACTS.find(a => a.id === node.act);
     if (actObj) {
-      $("act-banner-sub").textContent = `${CH.shortLabel} · ${actObj.label} / 共${CH.ACTS.length}幕`;
+      $("act-banner-sub").textContent = `${CH.shortLabel} · 第${actObj.id}/${CH.ACTS.length}幕`;
       $("act-banner-title").textContent = actObj.title;
       if (lastActId !== node.act) {
         lastActId = node.act;
