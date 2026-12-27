@@ -82,12 +82,10 @@
    - **多图锁脸**：场景中尽量让当前对话人物同框出现，生成场景图时**必须把出场主要角色的 `neutral`（或对应情绪）高分原图传入 `ImagePaths`（最多 3 张）**，保证场景人物与对话头像高度一致。
    - **画风统一**：19 世纪欧洲钢笔淡彩水彩插画风（细棕墨勾线、温暖地中海自然光、无文字、无对白气泡、无外框）。
    - **压缩规格**：使用 Pillow `LANCZOS` 缩放为 **`768×1024` WebP**（`method=6`，质量自适应压至 `≤ 140 KB`，硬预算 `≤ 150 KB`）。
-4. **视觉审图与像素级坐标标定（`STAGE_ANCHORS` & `INSPECT`）**：
-   - 逐张肉眼/VLM 审图：确认人脸未崩、服饰标志物准确、剧本提及的关键道具/地标全部入画；不合格立即重画。
-   - 对照最终成图逐个量取 `3:4` 画面百分比坐标 `(x, y, w, h)`：
-     - `STAGE_ANCHORS[stageKey].chars`：场景中可见角色的中心点、椭圆宽高、标签与旁白触发别名 `aliases`；
-     - `STAGE_ANCHORS[stageKey].props`：场景中可见地标/道具的坐标与台词触发关键词 `keywords`；
-     - `INSPECT` 节点 `hotspots` 的 `(x, y)` 精确落点于实景物件中心。
+4. **网格标尺标定与锚点回画验收（[`scripts/grid_preview.py`](../scripts/grid_preview.py)）**：
+   - **成图质检**：逐张肉眼/VLM 审图，确认人脸未崩、服饰标志物准确、剧本提及的关键道具/地标全部入画；不合格立即重画。
+   - **10% 标尺网格读数**：生成 `3:4` 场景图后，先运行 `python3 scripts/grid_preview.py --grid <img_path> --out <scratch/grid.png>` 叠加 10%/5% 坐标刻度尺，让 VLM 直接照尺读出精确百分比坐标 `(x, y, w, h)`（误差压至 `±1%`），填入 `STAGE_ANCHORS[stageKey].chars` / `.props` 与 `INSPECT` `hotspots`。
+   - **锚点回画验收拼图**：写入 `data-chXX.js` 后，运行 `python3 scripts/grid_preview.py --anchors --chapter chXX --out <scratch/anchors_proof>` 自动把金框（角色）、青框（景物）与红点（勘查热点）回画到 `3:4` 场景图上并拼成整章验收表，**不开浏览器即可一键肉眼核准全部落位**（预览图统一输出到临时目录，严禁提交进 Git）。
 
 ### Stage 4 · 声优编排与音画同步规范
 1. **固定声线表**：在 `SPEAKERS` 中登记本章所有发言人，跨章老角色严格沿用 [`docs/STORY_BIBLE.json`](./STORY_BIBLE.json) 与前章一致的 `defaultPitch`、`defaultRate`、`ring` 与 `gender`（新角色可直接填写 `ringColor` 与 `sampleLine`，无需改 `css/styles.css` 或 `js/app.js`）。
@@ -96,11 +94,13 @@
 
 ### Stage 5 · 独立无损保真审计（机审 + 独立子 Agent 智审）
 1. **确定性机审（0 误差）**：先执行 `node scripts/verify_chapter.mjs`，由程序精确核验 100% 原子事实覆盖、资源零缺失零孤儿、追光命中率 `≥ 90%`、跨章声线防漂移、`RELATION_GRAPH` 节点边完整性及 `STORY_BIBLE.json` 同步。
-2. **独立语义保真审计（必须隔离上下文）**：**严禁编剧自审！** 必须调用独立子 Agent（`invoke_subagent`），传入「1889 法文原著全文 + `docs/STORY_BIBLE.json` 防剧透红线 + `js/data-chXX.js`」，专门审查只有 AI 能判定的高价值语义项：
-   - 核查是否遗漏原著关键细节、潜台词、情感张力或时代礼节；
-   - 排查 `ENTITIES[*].bioByAct`、`QA_PRESETS` 与 `HISTORICAL_NOTES` 中任何隐性超前剧透；
-   - 核查台词中所有人名/地标是否已录入 `ENTITIES.aliases`、`ECHO_CHOICE` 假如分支是否贴合人设并自然收束。
-3. **打回机制**：机审或独立子 Agent 审计发现任何问题，立即退回 Stage 2/3 修复并复审，直到全部 PASS。
+2. **导出精简审计包（去噪 + 启发式剧透扫描）**：
+   ```bash
+   node scripts/export_audit_pack.mjs chXX --out <scratch/chXX_audit_pack.md>
+   ```
+   自动剔除坐标/路径噪声，并在顶部列出启发式剧透词命中清单与潜在漏链人名清单，把子 Agent 的上下文 100% 聚焦在语义审查上。
+3. **独立语义保真审计（必须隔离上下文）**：**严禁编剧自审！** 必须调用独立子 Agent（`invoke_subagent`），传入「1889 法文原著全文 + [`docs/AUDIT_RUBRIC.md`](./AUDIT_RUBRIC.md) 五维评分标准 + 导出的审计包」，逐项出具结构化 `PASS / REJECT` 结论。
+4. **打回机制**：机审或独立子 Agent 审计发现任何 Blocking Issue，立即退回 Stage 2/3 修复并复审，直到五维全部 PASS。
 
 ### Stage 6 · 零硬编码工程装配、实机验收与部署上线
 自 `v2.2` 起，引擎已全面数据驱动化。**新增常规章节时，无需修改 `js/app.js`、`index.html`、`css/styles.css` 或 `sw.js`**，只需完成以下 4 项数据登记：
@@ -113,20 +113,19 @@
    - **[`js/catalog.js`](../js/catalog.js)**：新增新章目录对象（含精确 `sizeLabel`、`rev: 1`、`roadmapBadge`、`scriptUrl`、`speakers`、`castPreview`、`sharedGroups`、`chapterAssets`），更新上一章 `nextChapterId` 与 `rev`，更新 `DRAMA_UPCOMING_CHAPTERS` 路线图预告，递增 `DRAMA_CATALOG_VERSION`。如新角色将在多章复用，将其头像组加入 `DRAMA_SHARED_ASSETS`（`sw.js` 通过 `SYNC_REVS` 动态同步共享缓存，无需手改正则）。
    - **[`docs/STORY_BIBLE.json`](./STORY_BIBLE.json)**：将 `chXX` 追加到 `book.completedChapters`，更新 `nextChapter`、`currentTimeline`、`antiSpoilerBoundary`、新角色档案与伏笔台账。
    - *(仅当额外改动了 App Shell 代码 `index.html` / `css/styles.css` / `js/app.js` / `js/catalog.js` 时)*：**同步递增 [`sw.js`](../sw.js) 的 `SHELL_VERSION` 与 [`index.html`](../index.html) 的 `?v=` 版本参数**（`verify_chapter.mjs` 会强制校验二者一致）。
-3. **强制预推送本地一键门禁（全部绿灯才允许 commit，同时挂入 CI `.github/workflows/deploy.yml`）**：
+3. **强制预推送本地一键门禁（全部绿灯才允许 commit，前两项同时挂入 CI `.github/workflows/deploy.yml`）**：
    ```bash
    # 1) 8 大自动化门禁（语法 / Shell版本同步 / 目录链与体积 / 无孤儿资源 / 100%事实 / 追光命中率 / 声线防漂移 / Story Bible 同步）
    node scripts/verify_chapter.mjs
 
    # 2) 全库 WebP / 图标 / 音频体积预算审计
    python3 scripts/optimize_assets.py --check
+
+   # 3) 双端无头 Chrome 自动化布局与视觉回归（桌面 1366x800 + 手机 390x844，自动出 2x2 拼图并关闭临时服务）
+   node scripts/verify_ui.mjs --chapter chXX --out <scratch/ui_proof>
    ```
-4. **双端无头 Chrome 实机截图验收**：
-   - 本地临时起静态服务，用 Chrome DevTools MCP 分别在 **桌面端 `1366×800`** 与 **手机竖屏 `390×844`** 实测新章：
-     - 验证首映幕布动态路线图与按章懒加载切换成功；
-     - 截取并肉眼检查至少 2 张核心场景（含人物/景物黄铜追光落点准确、双栏等高无重叠、竖屏零裁剪）、1 张 `INSPECT` 热点图及 1 张数据驱动关系墙 SVG；
-     - 确认浏览器控制台（`error` / `warn`）**零报错**；
-     - 验收完毕立即关闭临时本地服务。
+4. **肉眼终审拼图**：
+   - 用多模态识图（`view_file`）打开 `verify_ui.mjs` 生成的 `ui_regression_chXX.png` 2×2 回归拼图（桌面追光舞台、桌面 `INSPECT` 热点、桌面数据驱动关系墙、手机竖屏无裁剪舞台）以及 `grid_preview.py` 生成的 `chXX_anchors_sheet.png`，确认视觉观感全部过关。
 5. **直接推送与线上部署验收**：
    - 提交全部更改并 `git push origin main`（严禁对 `main` 强推；若远端有新提交先 `git fetch` 安全变基并复测）。
    - 使用 `gh run list` / `gh run watch --exit-status` 确认 GitHub Actions `Deploy DramaRead to GitHub Pages`（含自动跑 `optimize_assets.py --check` 与 `verify_chapter.mjs`）绿灯通过后再向用户汇报提交哈希与线上状态。
@@ -142,3 +141,4 @@
 | **v2.1** | 2026-12-27 | 全书统一切换为 **`3:4` 竖屏纵深单母版**（`768×1024` WebP）+ 桌面端「左画右文」精装双栏剧场 + 移动端零裁剪全幅舞台；正式建立本多 Agent 章节编译流水线文档与配套可执行技能。 |
 | **v2.1.1** | 2026-12-27 | App Shell 静态资源接入 `SHELL_VERSION` + `?v=` 版本戳、`updateViaCache: "none"` 注册、Shell 代码网络优先路由及 `SYNC_REVS` 自动淘汰旧章节缓存桶，杜绝老客户端 SW 错配。 |
 | **v2.2** | 2026-12-27 | **P0 流水线工程化升级**：① 零硬编码引擎（关系墙 `RELATION_GRAPH`、章末解锁 `deduceUnlockRel`、首映动态路线图、`sw.js` 动态共享缓存、`SPEAKERS.ringColor`/`sampleLine` 全部数据驱动，新增章节无需改动引擎/HTML/CSS/SW）；② 新增一键自动化门禁 [`scripts/verify_chapter.mjs`](../scripts/verify_chapter.mjs) 并接入 GitHub Actions CI；③ 建立跨章连续性防剧透账本 [`docs/STORY_BIBLE.json`](./STORY_BIBLE.json)。 |
+| **v2.3** | 2026-12-27 | **P1 视觉精度与自动化回归套件**：① 新增 [`scripts/grid_preview.py`](../scripts/grid_preview.py)（10%/5% 坐标标尺叠图 + 全章金/青/红锚点回画验收拼图）；② 新增 Stage 5 语义审计包导出器 [`scripts/export_audit_pack.mjs`](../scripts/export_audit_pack.mjs)（去噪 + 启发式剧透与漏链扫描）与五维评分标准 [`docs/AUDIT_RUBRIC.md`](./AUDIT_RUBRIC.md)；③ 新增零外部依赖双端无头 Chrome 回归测试器 [`scripts/verify_ui.mjs`](../scripts/verify_ui.mjs)（`1366×800` + `390×844` 25 项断言 + 自动 2×2 拼图）。 |

@@ -1,0 +1,563 @@
+#!/usr/bin/env node
+/**
+ * DramaRead Dual-Viewport Automated UI & Visual Regression Verifier (v2.3)
+ *
+ * Zero external npm dependencies (uses Node 22 built-in http/WebSocket/fetch + headless Chrome CDP).
+ *
+ * Verifies on BOTH Desktop (1366x800) and Mobile Portrait (390x844):
+ *  - Zero console errors, zero uncaught page exceptions, zero HTTP >= 400 requests
+ *  - Dynamic curtain roadmap matches DRAMA_CATALOG + DRAMA_UPCOMING_CHAPTERS
+ *  - Lazy chapter switching loads 3:4 plates uncropped (natural aspect ~0.75)
+ *  - Desktop symmetrical folio columns (|stageH - deckH| <= 2px, zero horizontal overlap)
+ *  - Spotlight pulse targeting & INSPECT hotspot pin visibility inside stage bounds
+ *  - Data-driven RELATION_GRAPH SVG node/edge rendering
+ *  - Mobile zero horizontal overflow & stage/deck non-overlapping vertical flow
+ *  - Captures per-viewport screenshots + optional 2x2 visual proof sheet when `--out <dir>` is set
+ *
+ * Usage:
+ *   node scripts/verify_ui.mjs --chapter ch03 --out /tmp/ui_proof
+ *   node scripts/verify_ui.mjs --all --out /tmp/ui_proof
+ */
+
+import fs from "node:fs";
+import http from "node:http";
+import os from "node:os";
+import path from "node:path";
+import { spawn, spawnSync } from "node:child_process";
+
+const ROOT = process.cwd();
+
+const MIME_TYPES = {
+  ".html": "text/html; charset=utf-8",
+  ".css": "text/css; charset=utf-8",
+  ".js": "application/javascript; charset=utf-8",
+  ".mjs": "application/javascript; charset=utf-8",
+  ".json": "application/json; charset=utf-8",
+  ".webmanifest": "application/manifest+json; charset=utf-8",
+  ".webp": "image/webp",
+  ".png": "image/png",
+  ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
+  ".ico": "image/x-icon",
+  ".svg": "image/svg+xml",
+  ".opus": "audio/ogg",
+  ".ogg": "audio/ogg"
+};
+
+function parseArgs(argv) {
+  const chapters = [];
+  let all = false;
+  let outDir = null;
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i];
+    if (a === "--chapter" && argv[i + 1]) chapters.push(argv[++i]);
+    else if (a === "--all") all = true;
+    else if (a === "--out" && argv[i + 1]) outDir = argv[++i];
+  }
+  return { chapters, all, outDir };
+}
+
+function findChromeBinary() {
+  const candidates = [
+    process.env.CHROME_PATH,
+    "/usr/bin/google-chrome",
+    "/usr/bin/chromium",
+    "/usr/bin/chromium-browser",
+    "/opt/google/chrome/chrome"
+  ].filter(Boolean);
+  for (const c of candidates) {
+    if (fs.existsSync(c)) return c;
+  }
+  throw new Error("Could not find headless Chrome/Chromium binary (set CHROME_PATH)");
+}
+
+function startStaticServer() {
+  return new Promise((resolve, reject) => {
+    const server = http.createServer((req, res) => {
+      try {
+        const cleanUrl = (req.url || "/").split("?")[0];
+        let rel = decodeURIComponent(cleanUrl);
+        if (rel === "/") rel = "/index.html";
+        const filePath = path.normalize(path.join(ROOT, rel));
+        if (!filePath.startsWith(ROOT) || !fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
+          res.writeHead(404, { "Content-Type": "text/plain" });
+          res.end("Not Found");
+          return;
+        }
+        const ext = path.extname(filePath).toLowerCase();
+        res.writeHead(200, { "Content-Type": MIME_TYPES[ext] || "application/octet-stream" });
+        fs.createReadStream(filePath).pipe(res);
+      } catch (err) {
+        res.writeHead(500);
+        res.end(String(err));
+      }
+    });
+    server.on("error", reject);
+    server.listen(0, "127.0.0.1", () => {
+      const addr = server.address();
+      resolve({ server, port: addr.port, baseUrl: `http://127.0.0.1:${addr.port}` });
+    });
+  });
+}
+
+async function launchChrome() {
+  const bin = findChromeBinary();
+  const profileDir = fs.mkdtempSync(path.join(os.tmpdir(), "dramaread-chrome-"));
+  const proc = spawn(
+    bin,
+    [
+      "--headless=new",
+      "--disable-gpu",
+      "--no-sandbox",
+      "--disable-dev-shm-usage",
+      "--disable-extensions",
+      "--mute-audio",
+      "--remote-debugging-port=0",
+      `--user-data-dir=${profileDir}`,
+      "about:blank"
+    ],
+    { stdio: ["ignore", "pipe", "pipe"] }
+  );
+
+  const wsUrl = await new Promise((resolve, reject) => {
+    let stderrBuf = "";
+    const timer = setTimeout(() => reject(new Error(`Timed out waiting for Chrome DevTools WS. stderr:\n${stderrBuf}`)), 15000);
+    proc.stderr.on("data", (chunk) => {
+      stderrBuf += chunk.toString();
+      const m = stderrBuf.match(/DevTools listening on (ws:\/\/[^\s]+)/);
+      if (m) {
+        clearTimeout(timer);
+        resolve(m[1]);
+      }
+    });
+    proc.once("exit", (code) => {
+      clearTimeout(timer);
+      reject(new Error(`Chrome exited prematurely (${code}). stderr:\n${stderrBuf}`));
+    });
+  });
+
+  // Discover the page target WebSocket URL via HTTP /json/list
+  const parsed = new URL(wsUrl);
+  const listRes = await fetch(`http://${parsed.host}/json/list`);
+  const targets = await listRes.json();
+  const pageTarget = targets.find((t) => t.type === "page" && t.webSocketDebuggerUrl);
+  if (!pageTarget) throw new Error("No page target found in headless Chrome");
+
+  const cleanup = () => {
+    try { proc.kill("SIGTERM"); } catch {}
+    setTimeout(() => { try { proc.kill("SIGKILL"); } catch {} }, 1500).unref();
+    try { fs.rmSync(profileDir, { recursive: true, force: true }); } catch {}
+  };
+
+  return { proc, pageWsUrl: pageTarget.webSocketDebuggerUrl, cleanup };
+}
+
+class CDPClient {
+  constructor(wsUrl) {
+    this.wsUrl = wsUrl;
+    this.nextId = 1;
+    this.pending = new Map();
+    this.handlers = new Map();
+  }
+
+  async connect() {
+    await new Promise((resolve, reject) => {
+      this.ws = new WebSocket(this.wsUrl);
+      this.ws.addEventListener("open", () => resolve());
+      this.ws.addEventListener("error", (e) => reject(new Error(`WebSocket error: ${e.message || e}`)));
+      this.ws.addEventListener("message", (ev) => {
+        const msg = JSON.parse(String(ev.data));
+        if (msg.id && this.pending.has(msg.id)) {
+          const { resolve: res, reject: rej } = this.pending.get(msg.id);
+          this.pending.delete(msg.id);
+          if (msg.error) rej(new Error(`CDP ${msg.error.code}: ${msg.error.message}`));
+          else res(msg.result);
+        } else if (msg.method && this.handlers.has(msg.method)) {
+          for (const fn of this.handlers.get(msg.method)) fn(msg.params);
+        }
+      });
+    });
+  }
+
+  on(method, fn) {
+    if (!this.handlers.has(method)) this.handlers.set(method, []);
+    this.handlers.get(method).push(fn);
+  }
+
+  send(method, params = {}) {
+    const id = this.nextId++;
+    return new Promise((resolve, reject) => {
+      const timer = setTimeout(() => {
+        this.pending.delete(id);
+        reject(new Error(`CDP call timed out: ${method}`));
+      }, 20000);
+      this.pending.set(id, {
+        resolve: (val) => { clearTimeout(timer); resolve(val); },
+        reject: (err) => { clearTimeout(timer); reject(err); }
+      });
+      this.ws.send(JSON.stringify({ id, method, params }));
+    });
+  }
+
+  async evaluate(fnSource) {
+    const res = await this.send("Runtime.evaluate", {
+      expression: `(${fnSource})()`,
+      awaitPromise: true,
+      returnByValue: true
+    });
+    if (res.exceptionDetails) {
+      throw new Error(`Page eval error: ${res.exceptionDetails.text || JSON.stringify(res.exceptionDetails)}`);
+    }
+    return res.result?.value;
+  }
+
+  async screenshot(outPath) {
+    const { data } = await this.send("Page.captureScreenshot", { format: "png" });
+    fs.mkdirSync(path.dirname(outPath), { recursive: true });
+    fs.writeFileSync(outPath, Buffer.from(data, "base64"));
+  }
+
+  close() {
+    try { this.ws?.close(); } catch {}
+  }
+}
+
+function stitchUiSheet(shotPaths, title, outPath) {
+  const py = `
+import sys, os
+from PIL import Image, ImageDraw, ImageFont
+title, out_path = sys.argv[1], sys.argv[2]
+items = [tuple(x.split("::", 1)) for x in sys.argv[3:]]
+imgs = []
+for lbl, p in items:
+    if os.path.exists(p):
+        imgs.append((lbl, Image.open(p).convert("RGB")))
+if not imgs:
+    sys.exit(0)
+font_path = "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"
+font = ImageFont.truetype(font_path, 20) if os.path.exists(font_path) else ImageFont.load_default()
+small = ImageFont.truetype(font_path, 15) if os.path.exists(font_path) else ImageFont.load_default()
+cell_w, cell_h, pad, hdr, cap = 680, 440, 16, 48, 28
+cols = 2
+rows = (len(imgs) + 1) // 2
+sheet = Image.new("RGB", (cols * cell_w + (cols + 1) * pad, hdr + rows * (cell_h + cap) + (rows + 1) * pad), (12, 16, 24))
+draw = ImageDraw.Draw(sheet)
+draw.text((pad, 12), title, font=font, fill=(235, 208, 140))
+for i, (lbl, im) in enumerate(imgs):
+    r, c = divmod(i, cols)
+    x = pad + c * (cell_w + pad)
+    y = hdr + pad + r * (cell_h + cap + pad)
+    scale = min(cell_w / im.width, cell_h / im.height)
+    nw, nh = int(im.width * scale), int(im.height * scale)
+    resized = im.resize((nw, nh), Image.Resampling.LANCZOS)
+    draw.rectangle([x, y, x + cell_w, y + cell_h], fill=(8, 11, 16), outline=(200, 162, 86), width=2)
+    sheet.paste(resized, (x + (cell_w - nw) // 2, y + (cell_h - nh) // 2))
+    draw.text((x + 6, y + cell_h + 5), lbl, font=small, fill=(215, 205, 185))
+sheet.save(out_path, format="PNG")
+`;
+  const args = ["-c", py, title, outPath, ...shotPaths.map(([l, p]) => `${l}::${p}`)];
+  spawnSync("python3", args, { stdio: "pipe" });
+}
+
+async function main() {
+  const { chapters: requestedChapters, all, outDir } = parseArgs(process.argv.slice(2));
+  const failures = [];
+  const passes = [];
+  const check = (cond, okMsg, failMsg) => {
+    if (cond) passes.push(okMsg);
+    else failures.push(failMsg);
+  };
+
+  const { server, baseUrl } = await startStaticServer();
+  const chrome = await launchChrome();
+  const cdp = new CDPClient(chrome.pageWsUrl);
+
+  const consoleErrors = [];
+  const pageExceptions = [];
+  const badResponses = [];
+
+  try {
+    await cdp.connect();
+    await cdp.send("Page.enable");
+    await cdp.send("Runtime.enable");
+    await cdp.send("Network.enable");
+
+    cdp.on("Runtime.consoleAPICalled", (p) => {
+      if (p.type === "error" || p.type === "warning") {
+        const text = (p.args || []).map((a) => a.value ?? a.description ?? "").join(" ");
+        consoleErrors.push(`[${p.type}] ${text}`);
+      }
+    });
+    cdp.on("Runtime.exceptionThrown", (p) => {
+      pageExceptions.push(p.exceptionDetails?.text || JSON.stringify(p.exceptionDetails));
+    });
+    cdp.on("Network.responseReceived", (p) => {
+      if (p.response.status >= 400 && p.response.url.startsWith(baseUrl)) {
+        badResponses.push(`${p.response.status} ${p.response.url}`);
+      }
+    });
+
+    // 1. Load on Desktop 1366x800
+    await cdp.send("Emulation.setDeviceMetricsOverride", {
+      width: 1366, height: 800, deviceScaleFactor: 1, mobile: false
+    });
+    await cdp.send("Page.navigate", { url: `${baseUrl}/` });
+    await new Promise((r) => setTimeout(r, 900));
+
+    const bootInfo = await cdp.evaluate(`async () => {
+      const wait = (ms) => new Promise(r => setTimeout(r, ms));
+      for (let i = 0; i < 20; i++) {
+        if (document.querySelectorAll("#curtain-roadmap .roadmap-pill").length > 0) break;
+        await wait(100);
+      }
+      const catalogIds = (window.DRAMA_CATALOG || []).map(c => c.id);
+      const expectedPills = catalogIds.length + (window.DRAMA_UPCOMING_CHAPTERS || []).length;
+      const actualPills = document.querySelectorAll("#curtain-roadmap .roadmap-pill").length;
+      return { catalogIds, expectedPills, actualPills };
+    }`);
+
+    check(
+      bootInfo.actualPills === bootInfo.expectedPills && bootInfo.actualPills > 0,
+      `[Curtain] Dynamic roadmap rendered ${bootInfo.actualPills}/${bootInfo.expectedPills} pills`,
+      `[Curtain] Roadmap pill mismatch: got ${bootInfo.actualPills}, expected ${bootInfo.expectedPills}`
+    );
+
+    const targetChapters = all
+      ? bootInfo.catalogIds
+      : (requestedChapters.length ? requestedChapters : [bootInfo.catalogIds[bootInfo.catalogIds.length - 1]]);
+
+    // Enter silently once
+    await cdp.evaluate(`async () => {
+      document.getElementById("btn-start-silent")?.click();
+      await new Promise(r => setTimeout(r, 650));
+      return true;
+    }`);
+
+    for (const chId of targetChapters) {
+      const shots = [];
+
+      // Switch to chapter on Desktop 1366x800
+      await cdp.send("Emulation.setDeviceMetricsOverride", {
+        width: 1366, height: 800, deviceScaleFactor: 1, mobile: false
+      });
+
+      const deskState = await cdp.evaluate(`async () => {
+        const wait = (ms) => new Promise(r => setTimeout(r, ms));
+        const sel = document.getElementById("hdr-chapter-select");
+        if (sel.value !== ${JSON.stringify(chId)}) {
+          sel.value = ${JSON.stringify(chId)};
+          sel.dispatchEvent(new Event("change"));
+          await wait(750);
+        }
+        // Wait for stage image decode
+        const img = document.getElementById("stage-img");
+        for (let i = 0; i < 20; i++) {
+          if (img && img.complete && img.naturalWidth > 100) break;
+          await wait(100);
+        }
+        // Step up to 4 beats if needed so at least one spotlight target is active
+        for (let step = 0; step < 4; step++) {
+          if (document.querySelectorAll("#spotlight-layer .spot-target").length > 0) break;
+          document.getElementById("btn-next")?.click();
+          await wait(220);
+        }
+        const stageRect = document.querySelector(".stage-frame")?.getBoundingClientRect();
+        const deckRect = document.querySelector(".dialogue-deck")?.getBoundingClientRect();
+        const spotLayer = document.getElementById("spotlight-layer")?.getBoundingClientRect();
+        return {
+          naturalW: img?.naturalWidth || 0,
+          naturalH: img?.naturalHeight || 0,
+          stageH: Math.round(stageRect?.height || 0),
+          deckH: Math.round(deckRect?.height || 0),
+          stageRight: Math.round(stageRect?.right || 0),
+          deckLeft: Math.round(deckRect?.left || 0),
+          overflowX: document.documentElement.scrollWidth > window.innerWidth,
+          spotlightCount: document.querySelectorAll("#spotlight-layer .spot-target").length,
+          spotLayerRatio: spotLayer && spotLayer.height ? Number((spotLayer.width / spotLayer.height).toFixed(3)) : 0
+        };
+      }`);
+
+      const natRatio = deskState.naturalH ? deskState.naturalW / deskState.naturalH : 0;
+      check(
+        Math.abs(natRatio - 0.75) < 0.02,
+        `[Desktop:${chId}] 3:4 master plate loaded (${deskState.naturalW}x${deskState.naturalH})`,
+        `[Desktop:${chId}] Stage aspect ratio mismatch: ${deskState.naturalW}x${deskState.naturalH}`
+      );
+      check(
+        Math.abs(deskState.stageH - deskState.deckH) <= 2 && deskState.stageRight <= deskState.deckLeft + 1 && !deskState.overflowX,
+        `[Desktop:${chId}] Folio equal-height (${deskState.stageH}px/${deskState.deckH}px), zero overlap, zero overflow`,
+        `[Desktop:${chId}] Layout error: stageH=${deskState.stageH} deckH=${deskState.deckH} stageRight=${deskState.stageRight} deckLeft=${deskState.deckLeft} overflowX=${deskState.overflowX}`
+      );
+      check(
+        deskState.spotlightCount > 0 && Math.abs(deskState.spotLayerRatio - 0.75) < 0.03,
+        `[Desktop:${chId}] Spotlight active (${deskState.spotlightCount} target) on 3:4 locked layer (${deskState.spotLayerRatio})`,
+        `[Desktop:${chId}] Spotlight check failed: count=${deskState.spotlightCount} layerRatio=${deskState.spotLayerRatio}`
+      );
+
+      if (outDir) {
+        const p = path.join(outDir, `desktop_${chId}_stage.png`);
+        await cdp.screenshot(p);
+        shots.push([`Desktop 1366x800 · ${chId} Stage & Spotlight`, p]);
+      }
+
+      // Advance to first visible INSPECT beat in this chapter (if present)
+      const inspectRes = await cdp.evaluate(`async () => {
+        const wait = (ms) => new Promise(r => setTimeout(r, ms));
+        const acts = [...document.querySelectorAll("#act-rail button")];
+        const findInspect = async () => {
+          for (let step = 0; step < 18; step++) {
+            const hl = document.getElementById("hotspot-layer");
+            const visible = hl && !hl.classList.contains("hidden") && getComputedStyle(hl).display !== "none";
+            const pins = visible ? [...hl.querySelectorAll(".hotspot-pin")].filter(p => p.getBoundingClientRect().width > 0) : [];
+            if (pins.length > 0) {
+              const stageRect = document.querySelector(".stage-frame").getBoundingClientRect();
+              const allInside = pins.every(p => {
+                const r = p.getBoundingClientRect();
+                const cx = (r.left + r.right) / 2;
+                const cy = (r.top + r.bottom) / 2;
+                return cx >= stageRect.left && cx <= stageRect.right && cy >= stageRect.top && cy <= stageRect.bottom;
+              });
+              return { found: true, pinCount: pins.length, allInside };
+            }
+            const nextBtn = document.getElementById("btn-next");
+            if (!nextBtn || nextBtn.disabled) break;
+            nextBtn.click();
+            await wait(110);
+          }
+          return { found: false, pinCount: 0, allInside: false };
+        };
+        let res = await findInspect();
+        for (let ai = 1; !res.found && ai < acts.length; ai++) {
+          acts[ai].click();
+          await wait(240);
+          res = await findInspect();
+        }
+        return res;
+      }`);
+
+      if (inspectRes.found) {
+        check(
+          inspectRes.pinCount >= 3 && inspectRes.allInside,
+          `[Desktop:${chId}] INSPECT overlay rendered ${inspectRes.pinCount} hotspots inside 3:4 stage`,
+          `[Desktop:${chId}] INSPECT hotspot check failed: pinCount=${inspectRes.pinCount} allInside=${inspectRes.allInside}`
+        );
+        if (outDir) {
+          const p = path.join(outDir, `desktop_${chId}_inspect.png`);
+          await cdp.screenshot(p);
+          shots.push([`Desktop 1366x800 · ${chId} INSPECT Hotspots (${inspectRes.pinCount})`, p]);
+        }
+      }
+
+      // Open Dossier -> Relationship Graph SVG
+      const graphRes = await cdp.evaluate(`async () => {
+        const wait = (ms) => new Promise(r => setTimeout(r, ms));
+        document.getElementById("btn-open-dossier")?.click();
+        await wait(250);
+        const relTab = [...document.querySelectorAll("#drawer-tabs button")].find(b => b.textContent.includes("关系"));
+        relTab?.click();
+        await wait(220);
+        const svg = document.querySelector("#drawer-body svg");
+        return {
+          hasSvg: Boolean(svg),
+          circles: svg ? svg.querySelectorAll("circle").length : 0,
+          lines: svg ? svg.querySelectorAll("line").length : 0
+        };
+      }`);
+
+      check(
+        graphRes.hasSvg && graphRes.circles >= 4 && graphRes.lines >= 4,
+        `[Desktop:${chId}] Data-driven RELATION_GRAPH rendered (${graphRes.circles} nodes, ${graphRes.lines} edges)`,
+        `[Desktop:${chId}] RELATION_GRAPH render error: ${JSON.stringify(graphRes)}`
+      );
+
+      if (outDir) {
+        const p = path.join(outDir, `desktop_${chId}_graph.png`);
+        await cdp.screenshot(p);
+        shots.push([`Desktop 1366x800 · ${chId} Relationship Graph`, p]);
+      }
+
+      // Close drawer & switch to Mobile Portrait 390x844
+      await cdp.evaluate(`async () => {
+        document.getElementById("drawer-close")?.click();
+        const act1 = document.querySelector("#act-rail button");
+        act1?.click();
+        await new Promise(r => setTimeout(r, 250));
+        return true;
+      }`);
+
+      await cdp.send("Emulation.setDeviceMetricsOverride", {
+        width: 390, height: 844, deviceScaleFactor: 2, mobile: true
+      });
+      await new Promise((r) => setTimeout(r, 350));
+
+      const mobState = await cdp.evaluate(`async () => {
+        const wait = (ms) => new Promise(r => setTimeout(r, ms));
+        window.dispatchEvent(new Event("resize"));
+        await wait(250);
+        const stageRect = document.querySelector(".stage-frame")?.getBoundingClientRect();
+        const deckRect = document.querySelector(".dialogue-deck")?.getBoundingClientRect();
+        const spotLayer = document.getElementById("spotlight-layer")?.getBoundingClientRect();
+        return {
+          overflowX: document.documentElement.scrollWidth > window.innerWidth,
+          stageW: Math.round(stageRect?.width || 0),
+          stageH: Math.round(stageRect?.height || 0),
+          stageBottom: Math.round(stageRect?.bottom || 0),
+          deckTop: Math.round(deckRect?.top || 0),
+          deckH: Math.round(deckRect?.height || 0),
+          spotLayerRatio: spotLayer && spotLayer.height ? Number((spotLayer.width / spotLayer.height).toFixed(3)) : 0
+        };
+      }`);
+
+      check(
+        !mobState.overflowX && mobState.stageW >= 360 && mobState.stageH >= 400 && mobState.deckTop >= mobState.stageBottom - 4,
+        `[Mobile:${chId}] Portrait 390x844 clean (${mobState.stageW}x${mobState.stageH} stage, zero overlap, zero overflow)`,
+        `[Mobile:${chId}] Portrait layout error: ${JSON.stringify(mobState)}`
+      );
+
+      if (outDir) {
+        const p = path.join(outDir, `mobile_${chId}_stage.png`);
+        await cdp.screenshot(p);
+        shots.push([`Mobile 390x844 · ${chId} Uncropped Stage`, p]);
+
+        const sheetPath = path.join(outDir, `ui_regression_${chId}.png`);
+        stitchUiSheet(shots, `DramaRead Dual-Viewport Regression Proof · ${chId}`, sheetPath);
+        passes.push(`[Screenshots:${chId}] Saved 2x2 regression sheet -> ${sheetPath}`);
+      }
+    }
+
+    check(
+      consoleErrors.length === 0,
+      "[Console] Zero browser console errors/warnings",
+      `[Console] Found ${consoleErrors.length} console message(s): ${consoleErrors.join(" | ")}`
+    );
+    check(
+      pageExceptions.length === 0,
+      "[Runtime] Zero uncaught page exceptions",
+      `[Runtime] Uncaught exception(s): ${pageExceptions.join(" | ")}`
+    );
+    check(
+      badResponses.length === 0,
+      "[Network] Zero HTTP >= 400 local responses",
+      `[Network] Failed request(s): ${badResponses.join(" | ")}`
+    );
+  } finally {
+    cdp.close();
+    chrome.cleanup();
+    server.close();
+  }
+
+  console.log("=== DramaRead Dual-Viewport UI Regression Report ===");
+  for (const p of passes) console.log(`  PASS  ${p}`);
+  if (failures.length) {
+    console.error("");
+    for (const f of failures) console.error(`  FAIL  ${f}`);
+    console.error(`\n[FAIL] ${failures.length} UI regression assertion(s) failed.`);
+    process.exit(1);
+  }
+  console.log(`\n[PASS] All ${passes.length} dual-viewport UI regression checks passed.`);
+}
+
+main().catch((err) => {
+  console.error("[FATAL]", err);
+  process.exit(1);
+});
