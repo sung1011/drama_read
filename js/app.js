@@ -517,8 +517,12 @@
       const malePool = [...nonNarratorMandarin.filter(isMale), ...nonNarratorMandarin.filter(v => !isMale(v) && !isFemale(v)), ...nonNarratorMandarin, ...zh];
       const femalePool = [...nonNarratorMandarin.filter(isFemale), ...nonNarratorMandarin, ...zh];
 
-      // Start from manual overrides so async Google voices can cleanly upgrade auto-cast narrator
-      const nextCast = { ...this.userOverrides };
+      // Start from valid manual overrides so persisted selections survive reload and async voice loads
+      const validUris = new Set(zh.map(v => v.voiceURI));
+      const nextCast = {};
+      Object.entries(this.userOverrides || {}).forEach(([k, uri]) => {
+        if (uri && validUris.has(uri)) nextCast[k] = uri;
+      });
       const used = new Set(Object.values(nextCast).filter(Boolean));
       const pickUnique = (list) => {
         for (const v of list) {
@@ -968,6 +972,7 @@
   const State = {
     started: false,
     idx: 0,
+    maxReachedIdx: 0,
     maxUnlockedAct: 1,
     autoPlay: true,
     speed: 1.0,
@@ -993,6 +998,7 @@
     pausedByOverlay: false,
     deductionSolved: false,
     showEnSource: false,
+    sourceTargetAct: null,
     stageObjPos: { x: 50, y: 42 },
     chatHistory: []
   };
@@ -1014,6 +1020,7 @@
     try {
       localStorage.setItem(SAVE_PREFIX + CH.id, JSON.stringify({
         idx: State.idx,
+        maxReachedIdx: Math.max(State.idx, State.maxReachedIdx || 0),
         act: CH.SCRIPT[State.idx]?.act || 1,
         maxUnlockedAct: State.maxUnlockedAct,
         coveredFacts: [...State.coveredFacts],
@@ -1093,10 +1100,12 @@
     State.inEcho = false;
     State.echoQueue = [];
     State.activePopoverEntity = null;
+    State.sourceTargetAct = null;
 
     const saved = useSaved ? loadProgress(CH.id) : null;
     if (saved) {
       State.idx = saved.idx;
+      State.maxReachedIdx = Math.min(CH.SCRIPT.length - 1, Math.max(saved.idx || 0, saved.maxReachedIdx || 0));
       State.maxUnlockedAct = saved.maxUnlockedAct || 1;
       State.coveredFacts = new Set(saved.coveredFacts || []);
       State.visitedHotspots = new Set(saved.visitedHotspots || []);
@@ -1107,6 +1116,7 @@
       State.deductionSolved = !!saved.deductionSolved;
     } else {
       State.idx = 0;
+      State.maxReachedIdx = 0;
       State.maxUnlockedAct = 1;
       State.coveredFacts = new Set();
       State.visitedHotspots = new Set();
@@ -1138,6 +1148,7 @@
     CATALOG.forEach(c => {
       const saved = loadProgress(c.id);
       const pct = saved ? Math.round(((saved.coveredFacts || []).length / c.factCount) * 100) : 0;
+      const estMin = Math.max(4, Math.round((c.scriptLength || 45) * 0.12));
       const isSelected = c.id === selectedCurtainId;
       const card = document.createElement("button");
       card.type = "button";
@@ -1146,7 +1157,7 @@
         <img src="${c.cover}" alt="${c.title}" class="chapter-card-thumb" loading="${isSelected ? "eager" : "lazy"}" decoding="async" />
         <div class="chapter-card-info">
           <div class="chapter-card-title font-serif-cn">${c.shortLabel}：${c.title}</div>
-          <div class="chapter-card-meta">${c.factCount}条无损事实 · ${pct > 0 ? `已吸收 ${pct}%` : c.sizeLabel}</div>
+          <div class="chapter-card-meta">约 ${estMin} 分钟 · ${pct > 0 ? `已探索 ${pct}%` : "原著无删节"}</div>
         </div>
       `;
       card.onclick = () => {
@@ -1240,15 +1251,12 @@
 
     const roadmapEl = $("curtain-roadmap");
     if (roadmapEl) {
-      const livePills = CATALOG.map(c => {
-        const badge = c.roadmapBadge ? `（${escapeHtml(c.roadmapBadge)}）` : "";
-        return `<span class="roadmap-pill live">✓ ${escapeHtml(c.shortLabel)}：${escapeHtml(c.title)}${badge}</span>`;
-      });
+      const summaryPill = `<span class="roadmap-pill live">第一卷 · 马赛与伊夫堡篇 · 已上线 ${CATALOG.length} 章（全角色精配 · 中英无删节）</span>`;
       const upcomingPills = (window.DRAMA_UPCOMING_CHAPTERS || []).map(u => {
         const badge = u.badge ? `（${escapeHtml(u.badge)}）` : "";
-        return `<span class="roadmap-pill">${escapeHtml(u.shortLabel)}：${escapeHtml(u.title)}${badge}</span>`;
+        return `<span class="roadmap-pill">预告 · ${escapeHtml(u.shortLabel)}：${escapeHtml(u.title)}${badge}</span>`;
       });
-      roadmapEl.innerHTML = [...livePills, ...upcomingPills].join("");
+      roadmapEl.innerHTML = [summaryPill, ...upcomingPills].join("");
     }
   }
 
@@ -1314,6 +1322,7 @@
   /* ---------- Init & Event Wiring ---------- */
   async function init() {
     loadPrefs();
+    updateSpeedButton();
     initPWA();
     SoundEngine.initVoices();
     populateHeaderChapterSelect();
@@ -1369,6 +1378,20 @@
       if (State.inEcho) { exitEcho(); return; }
       if (State.idx > 0) goToNode(State.idx - 1, true);
     };
+    const replayBtn = $("btn-replay-beat");
+    if (replayBtn) replayBtn.onclick = () => replayCurrentBeat();
+    const speedBtn = $("btn-speed-cycle");
+    if (speedBtn) {
+      speedBtn.onclick = () => {
+        const curIdx = State.speeds.indexOf(State.speed);
+        State.speed = State.speeds[(curIdx + 1) % State.speeds.length];
+        savePrefs();
+        updateSpeedButton();
+        if (SoundEngine.activeAudioEl) {
+          try { SoundEngine.activeAudioEl.playbackRate = Math.min(1.6, Math.max(0.75, State.speed)); } catch (e) {}
+        }
+      };
+    }
 
     $("dlg-click-area").onclick = (e) => {
       const link = e.target.closest("[data-entity-id]");
@@ -1483,6 +1506,7 @@
       }
       if (State.activeDrawer || State.activePopoverEntity) return;
       if (e.code === "Space") { e.preventDefault(); $("btn-autoplay").click(); }
+      else if (e.code === "KeyR") { e.preventDefault(); replayCurrentBeat(); }
       else if (e.code === "ArrowRight" && !State.pausedByOverlay) advanceStep();
       else if (e.code === "ArrowLeft") $("btn-prev").click();
     });
@@ -1505,11 +1529,36 @@
     return State.pausedByOverlay || !!State.activeDrawer || !!State.activePopoverEntity;
   }
 
+  function replayCurrentBeat() {
+    if (!CH) return;
+    if (!SoundEngine.enabled) {
+      SoundEngine.enabled = true;
+      updateAudioButton();
+      SoundEngine.startAmbient();
+    }
+    const text = getCurrentText();
+    const sp = getCurrentSpeaker();
+    const clip = getCurrentAudioClip();
+    if (!text) return;
+    clearAutoTimer();
+    if (State.autoPlay && !isBlockingPaused()) {
+      scheduleAutoAdvance(text, sp, clip);
+    } else {
+      SoundEngine.speak(text, sp, State.speed, null, true, clip);
+    }
+  }
+
+  function updateSpeedButton() {
+    const btn = $("btn-speed-cycle");
+    if (btn) btn.textContent = State.speed === 1 ? "1.0x" : `${State.speed}x`;
+  }
+
   function startExperience(withAudio, startIdx = 0) {
     State.started = true;
     SoundEngine.enabled = withAudio;
     updateAudioButton();
     updateAutoplayButton();
+    updateSpeedButton();
     if (withAudio) {
       SoundEngine.startAmbient();
       SoundEngine.playChime("brass");
@@ -2027,6 +2076,57 @@
     });
   }
 
+  const SPEAKER_COLOR_FALLBACK = {
+    narrator: "#c8a256",
+    edmond: "#d95b5b",
+    morrel: "#d9a452",
+    danglars: "#6b9e8d",
+    father: "#c7b292",
+    caderousse: "#d48a42",
+    mercedes: "#3ba89c",
+    fernand: "#a8425c"
+  };
+
+  function getSpeakerAccentColor(speakerKey) {
+    const sp = CH?.SPEAKERS?.[speakerKey];
+    return sp?.ringColor || SPEAKER_COLOR_FALLBACK[speakerKey] || "#c8a256";
+  }
+
+  function renderDialogueBacklog(currentIndex) {
+    const listEl = $("dialogue-backlog-list");
+    if (!listEl || !CH) return;
+    const recent = [];
+    for (let i = currentIndex - 1; i >= 0 && recent.length < 3; i--) {
+      const b = CH.SCRIPT[i];
+      if (!b || !b.text) continue;
+      recent.push({ idx: i, node: b });
+    }
+    listEl.innerHTML = "";
+    if (!recent.length) {
+      listEl.innerHTML = `<div class="backlog-empty">追番推进后，这里会保留近 3 拍台词流；分神时点击任意前文即可回跳重听。</div>`;
+      return;
+    }
+    const opacities = [0.92, 0.72, 0.54];
+    recent.forEach(({ idx, node }, pos) => {
+      const sp = CH.SPEAKERS?.[node.speaker] || CH.SPEAKERS?.narrator || { name: "旁白" };
+      const shortName = (sp.name || "旁白").split("·")[0];
+      const color = getSpeakerAccentColor(node.speaker);
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "backlog-item";
+      btn.style.opacity = String(opacities[pos] ?? 0.5);
+      btn.style.setProperty("--sp-color", color);
+      btn.title = `点击回跳至第 ${idx + 1} 拍并重听`;
+      btn.innerHTML = `
+        <span class="backlog-sp font-serif-cn">${escapeHtml(shortName)}</span>
+        <span class="backlog-txt">${escapeHtml(node.text)}</span>
+        <span class="backlog-replay">↺</span>
+      `;
+      btn.onclick = () => goToNode(idx, true);
+      listEl.appendChild(btn);
+    });
+  }
+
   /* ---------- Stage & Dialogue Rendering ---------- */
   function goToNode(index, fromBack = false) {
     clearAutoTimer();
@@ -2043,12 +2143,14 @@
     if (index >= CH.SCRIPT.length) { showChapterComplete(); return; }
 
     State.idx = index;
+    if (index > State.maxReachedIdx) State.maxReachedIdx = index;
     const node = CH.SCRIPT[index];
 
     if (node.stage) SoundEngine.setAmbientScene(node.stage);
 
     if (node.act > State.maxUnlockedAct) State.maxUnlockedAct = node.act;
     renderActPips();
+    renderDialogueBacklog(index);
 
     $("hdr-location").textContent = node.location;
     const povEl = $("hdr-pov");
@@ -2304,7 +2406,7 @@
         $("hc-title").textContent = h.title;
         $("hc-body").textContent = h.body;
         $("hc-quote").textContent = h.quote;
-        $("hc-fact-badge").textContent = "已收录原子事实: " + (h.covers || []).join(", ");
+        $("hc-fact-badge").textContent = "✓ 已收录原著细节";
         cardEl.classList.remove("hidden");
         if (SoundEngine.enabled) SoundEngine.speak(h.body, "narrator", State.speed);
       };
@@ -2604,15 +2706,17 @@
       renderVoiceDrawer(bodyEl);
     } else if (State.activeDrawer === "source") {
       $("drawer-icon").textContent = "📖";
-      $("drawer-title").textContent = `${CH.shortLabel}无删节原著对照与保真审计`;
-      makeTab("text", "中法双语无删节原文");
+      $("drawer-title").textContent = `${CH.shortLabel}无删节原著、台词回看与保真审计`;
+      makeTab("text", "中英双语全文");
+      makeTab("backlog", "台词回看");
       makeTab("audit", `覆盖率审计 (${State.coveredFacts.size}/${CH.FACT_MANIFEST.length})`);
       if (State.drawerSubTab === "text") renderSourceText(bodyEl);
+      else if (State.drawerSubTab === "backlog") renderBacklogDrawer(bodyEl);
       else renderAuditTable(bodyEl);
     } else if (State.activeDrawer === "ask") {
-      $("drawer-icon").textContent = "💬";
-      $("drawer-title").textContent = `随时暂停追问（零剧透书童 · ${CH.shortLabel}）`;
-      makeTab("qa", `锚定${CH.shortLabel} · 即时答疑`);
+      $("drawer-icon").textContent = "🔍";
+      $("drawer-title").textContent = `离线零剧透检索（锚定${CH.shortLabel}）`;
+      makeTab("qa", "查人物 · 查情节 · 查时代背景");
       renderAskDrawer(bodyEl);
     } else if (State.activeDrawer === "pwa") {
       $("drawer-icon").textContent = "⬇";
@@ -2669,8 +2773,8 @@
       </div>
       <div class="setting-row">
         <div class="setting-info">
-          <div class="setting-label">配音与海港声景</div>
-          <div class="setting-desc">控制独立旁白、角色分声优朗读与地中海海浪环境音</div>
+          <div class="setting-label">配音与场景声景</div>
+          <div class="setting-desc">控制全角色离线神经精配朗读与 4 套场景自适应环境音</div>
         </div>
         <button id="set-toggle-audio" type="button" class="toggle-pill ${SoundEngine.enabled ? "on" : ""}">
           ${SoundEngine.enabled ? "已开启" : "已静音"}
@@ -2704,6 +2808,10 @@
       btn.onclick = () => {
         State.speed = parseFloat(btn.getAttribute("data-speed-val")) || 1.0;
         savePrefs();
+        updateSpeedButton();
+        if (SoundEngine.activeAudioEl) {
+          try { SoundEngine.activeAudioEl.playbackRate = Math.min(1.6, Math.max(0.75, State.speed)); } catch (e) {}
+        }
         renderDrawer();
       };
     });
@@ -2715,7 +2823,7 @@
       <div class="setting-row">
         <div class="setting-info">
           <div class="setting-label">🎙 分角色声优选角</div>
-          <div class="setting-desc">旁白默认使用 Google 普通话，可自定义各角色语音并试听</div>
+          <div class="setting-desc">内置全角色离线神经精配音轨，也可切换或自定义设备系统语音试听</div>
         </div>
         <button id="set-go-voice" type="button" class="btn btn-brass-soft">去配置 →</button>
       </div>
@@ -2812,11 +2920,15 @@
         clearOverlayTimer();
         SoundEngine.stopSpeech();
         SoundEngine.userOverrides = {};
+        SoundEngine.useOfflineAudio = true;
         SoundEngine.ensureCastForAllChapters();
         State.autoPlay = true;
         State.speed = 1.0;
+        State.showEnSource = false;
         State.pausedByOverlay = false;
         State.started = false;
+        updateSpeedButton();
+        updateAutoplayButton();
         setDossierDot(false);
         closeDrawer();
         selectedCurtainId = CATALOG[0]?.id || "ch01";
@@ -3187,21 +3299,31 @@
       <p style="margin:0 0 10px;color:#d8ccb4;">
         已为旁白与全部主要角色预渲染 <strong>24kbps AAC 神经拟真情感配音（全端一致听感，iOS/微信/桌面通用）</strong>，并在离线或弱网未缓存时自动无缝降级回设备系统语音（检测到 ${voiceCount} 个中文语音）。
       </p>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
         <button id="btn-voice-src-offline" type="button" class="btn ${SoundEngine.useOfflineAudio ? "btn-primary" : "btn-ghost"}" style="font-size:12px;padding:6px 12px;">
           ✦ 离线神经精配（推荐）
         </button>
         <button id="btn-voice-src-system" type="button" class="btn ${!SoundEngine.useOfflineAudio ? "btn-primary" : "btn-ghost"}" style="font-size:12px;padding:6px 12px;">
           设备系统语音（降级）
         </button>
+        ${Object.keys(SoundEngine.userOverrides || {}).length > 0
+          ? `<button id="btn-voice-reset-overrides" type="button" class="btn btn-ghost" style="font-size:11.5px;padding:5px 10px;">↺ 恢复默认声优</button>`
+          : ""}
       </div>
     `;
     container.appendChild(intro);
 
     const offBtn = intro.querySelector("#btn-voice-src-offline");
     const sysBtn = intro.querySelector("#btn-voice-src-system");
+    const resetOvBtn = intro.querySelector("#btn-voice-reset-overrides");
     if (offBtn) offBtn.onclick = () => { SoundEngine.setUseOfflineAudio(true); renderDrawer(); };
     if (sysBtn) sysBtn.onclick = () => { SoundEngine.setUseOfflineAudio(false); renderDrawer(); };
+    if (resetOvBtn) resetOvBtn.onclick = () => {
+      SoundEngine.userOverrides = {};
+      SoundEngine.ensureCastForAllChapters();
+      savePrefs();
+      renderDrawer();
+    };
 
     const sampleLines = {
       narrator:  "1815年2月24日，马赛初春晴空下，暗流正在悄然涌动。",
@@ -3274,13 +3396,16 @@
     const activeChapterId = CH.id;
     const curSourceIdx = CH.SCRIPT[State.idx]?.sourceIdx ?? 0;
     const curAct = CH.SCRIPT[State.idx]?.act ?? 1;
+    const targetAct = State.sourceTargetAct || curAct;
+    const jumpedFromSearch = Boolean(State.sourceTargetAct);
+    State.sourceTargetAct = null;
 
     const ctrl = document.createElement("div");
     ctrl.className = "source-meta-bar";
     ctrl.innerHTML = `
       <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
         <span id="source-edition-badge" class="source-badge">1846 英文公版全译 · 加载中…</span>
-        <span style="color:#b8ae9c;font-size:12px;">自动定位当前幕</span>
+        <span style="color:#b8ae9c;font-size:12px;">${jumpedFromSearch ? `已定位至第${targetAct}幕` : "自动定位当前幕"}</span>
       </div>
       <button id="toggle-en-btn" type="button" class="btn btn-secondary" style="padding:4px 10px;font-size:11.5px;">
         ${State.showEnSource ? "隐藏英文原著" : "显示英文原著对照"}
@@ -3302,7 +3427,7 @@
         if (badgeEl) badgeEl.textContent = `1846 英文公版无删节全文 · 共 ${totalParas} 段`;
 
         fullSource.sections.forEach((sec, i) => {
-          const active = (sec.act ? sec.act === curAct : i === curSourceIdx);
+          const active = (sec.act ? sec.act === targetAct : i === curSourceIdx);
           const box = document.createElement("div");
           box.className = `d-card ${active ? "highlight" : ""}`;
           const pairsHtml = (sec.paragraphs || []).map(p => `
@@ -3314,7 +3439,7 @@
           box.innerHTML = `
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
               <span class="font-serif-cn" style="font-size:14px;font-weight:700;color:${active ? "#ebd08c" : "#d8ccb4"};">${escapeHtml(sec.title || `第${sec.act || i + 1}幕`)}</span>
-              ${active ? '<span style="padding:2px 7px;border-radius:4px;background:rgba(200,162,86,0.2);color:#ebd08c;font-size:11px;flex-shrink:0;">当前播放幕</span>' : ""}
+              ${active ? `<span style="padding:2px 7px;border-radius:4px;background:rgba(200,162,86,0.2);color:#ebd08c;font-size:11px;flex-shrink:0;">${jumpedFromSearch ? "检索定位幕" : "当前播放幕"}</span>` : ""}
             </div>
             <div class="source-para-list">${pairsHtml}</div>
           `;
@@ -3324,13 +3449,13 @@
       } else {
         if (badgeEl) badgeEl.textContent = "1846 英文公版原著直译 · 离线摘录";
         (CH.SOURCE_SECTIONS || []).forEach((sec, i) => {
-          const active = i === curSourceIdx;
+          const active = sec.act ? sec.act === targetAct : i === curSourceIdx;
           const box = document.createElement("div");
           box.className = `d-card ${active ? "highlight" : ""}`;
           box.innerHTML = `
             <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
               <span class="font-serif-cn" style="font-size:14px;font-weight:700;color:${active ? "#ebd08c" : "#d8ccb4"};">${escapeHtml(sec.title)}</span>
-              ${active ? '<span style="padding:2px 7px;border-radius:4px;background:rgba(200,162,86,0.2);color:#ebd08c;font-size:11px;">当前播放段落</span>' : ""}
+              ${active ? `<span style="padding:2px 7px;border-radius:4px;background:rgba(200,162,86,0.2);color:#ebd08c;font-size:11px;">${jumpedFromSearch ? "检索定位段" : "当前播放段落"}</span>` : ""}
             </div>
             <div class="font-serif-cn source-cn">${escapeHtml(sec.cn || "")}</div>
             ${State.showEnSource && sec.en ? `<div class="source-en">${formatEnSource(sec.en)}</div>` : ""}
@@ -3357,6 +3482,70 @@
       e.target.textContent = State.showEnSource ? "隐藏英文原著" : "显示英文原著对照";
       draw();
     };
+  }
+
+  function renderBacklogDrawer(container) {
+    const frontierIdx = Math.min(CH.SCRIPT.length - 1, Math.max(State.idx, State.maxReachedIdx || 0));
+    const intro = document.createElement("div");
+    intro.className = "d-card highlight";
+    intro.innerHTML = `
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;">
+        <span class="font-serif-cn" style="font-weight:700;color:#ebd08c;">📜 本章已读台词回看</span>
+        <span class="font-mono" style="font-size:11px;color:#b8ae9c;">第 ${State.idx + 1} / ${CH.SCRIPT.length} 拍</span>
+      </div>
+      <p style="margin:0;color:#c9beaa;font-size:12px;">仅展示已推进到的台词（严格零剧透）。点击任意一句即可回跳至该拍并重新朗读。</p>
+    `;
+    container.appendChild(intro);
+
+    const list = document.createElement("div");
+    list.style.cssText = "display:flex;flex-direction:column;gap:8px;";
+    container.appendChild(list);
+
+    let lastAct = null;
+    let currentCard = null;
+    for (let i = 0; i <= frontierIdx; i++) {
+      const node = CH.SCRIPT[i];
+      if (!node || !node.text) continue;
+      if (node.act !== lastAct) {
+        lastAct = node.act;
+        const actObj = CH.ACTS.find(a => a.id === node.act);
+        const hdr = document.createElement("div");
+        hdr.style.cssText = "font-size:11.5px;color:#ebd08c;font-weight:700;padding:6px 2px 2px;letter-spacing:0.06em;";
+        hdr.textContent = actObj ? `${actObj.label} · ${actObj.title}` : `第${node.act}幕`;
+        list.appendChild(hdr);
+      }
+
+      const sp = CH.SPEAKERS?.[node.speaker] || CH.SPEAKERS?.narrator || { name: "旁白" };
+      const shortName = (sp.name || "旁白").split("·")[0];
+      const color = getSpeakerAccentColor(node.speaker);
+      const isCur = i === State.idx;
+      const item = document.createElement("button");
+      item.type = "button";
+      item.className = `backlog-item${isCur ? " current" : ""}`;
+      item.style.setProperty("--sp-color", color);
+      item.style.textAlign = "left";
+      item.style.width = "100%";
+      item.style.opacity = isCur ? "1" : "0.92";
+      if (isCur) {
+        item.style.borderColor = "rgba(235, 208, 140, 0.55)";
+        item.style.background = "rgba(200, 162, 86, 0.14)";
+        currentCard = item;
+      }
+      item.innerHTML = `
+        <span class="backlog-sp font-serif-cn" style="min-width:62px;">${escapeHtml(shortName)}</span>
+        <span class="backlog-txt" style="white-space:normal;overflow:visible;text-overflow:clip;line-height:1.55;">${escapeHtml(node.text)}</span>
+        <span class="backlog-replay" style="opacity:0.85;flex-shrink:0;">${isCur ? "当前" : `↺ #${i + 1}`}</span>
+      `;
+      item.onclick = () => {
+        closeDrawer();
+        goToNode(i, true);
+      };
+      list.appendChild(item);
+    }
+
+    if (currentCard) {
+      setTimeout(() => currentCard.scrollIntoView({ behavior: "smooth", block: "center" }), 60);
+    }
   }
 
   function renderAuditTable(container) {
@@ -3396,18 +3585,302 @@
     });
   }
 
+  /* ---------- Zero-Spoiler Local Full-Corpus Knowledge Search ---------- */
+  function isEntityUnlockedForSearch(entId, ent, frontierAct, frontierIdx) {
+    if (!ent) return false;
+    if (Array.isArray(ent.bioByAct) && ent.bioByAct.length > 0) {
+      if (!ent.bioByAct.some(t => t.minAct <= frontierAct)) return false;
+    }
+    if (ent.kind === "char" && ent.portrait && CH.ASSETS[ent.portrait]) {
+      if (State.unlockedChars.has(entId)) return true;
+      const aliases = ent.aliases || [ent.name];
+      for (let i = 0; i <= frontierIdx && i < CH.SCRIPT.length; i++) {
+        const b = CH.SCRIPT[i];
+        if (!b || b.act > frontierAct) continue;
+        if (b.speaker === entId) return true;
+        if (b.text && aliases.some(al => b.text.includes(al))) return true;
+      }
+      return false;
+    }
+    return true;
+  }
+
+  function getUnlockedSearchEntities(frontierAct, frontierIdx) {
+    return Object.entries(CH.ENTITIES || {}).filter(([id, ent]) =>
+      isEntityUnlockedForSearch(id, ent, frontierAct, frontierIdx)
+    );
+  }
+
+  function searchChapterKnowledge(rawQuery) {
+    const query = String(rawQuery || "").trim();
+    const frontierAct = State.maxUnlockedAct || 1;
+    const frontierIdx = Math.min(CH.SCRIPT.length - 1, Math.max(State.idx, State.maxReachedIdx || 0));
+    const qClean = query.toLowerCase().replace(/[？?!！。，,、·《》“”"'()（）\s]+/g, "");
+    if (!qClean) return { results: [], lockedHint: null, frontierAct };
+
+    const intents = {
+      age: /几岁|多大|年龄|年纪|岁数/.test(qClean),
+      money: /多少钱|几多|欠|债|法郎|路易|钱|薪|工资|收入|借|金币|银币/.test(qClean),
+      origin: /从哪|哪来|哪里来|去哪|航线|经过|驶|停靠|来自|在哪|地点|地方/.test(qClean),
+      who: /是谁|什么人|身份|干嘛|干什么|关系|介绍/.test(qClean),
+      why: /为什么|为何|怎么会|原因|动机|阴谋|目的/.test(qClean)
+    };
+
+    // Match entity aliases (both unlocked and locked, so locked entities trigger zero-spoiler notice instead of leaking)
+    const matchedEntityIds = new Set();
+    const matchedEntityTerms = [];
+    const lockedMentions = [];
+    Object.entries(CH.ENTITIES || {}).forEach(([entId, ent]) => {
+      const terms = [ent.name, ent.en, ...(ent.aliases || [])].filter(Boolean);
+      const hitTerm = terms.find(t => t.length >= 2 && qClean.includes(String(t).toLowerCase()));
+      if (hitTerm) {
+        if (isEntityUnlockedForSearch(entId, ent, frontierAct, frontierIdx)) {
+          matchedEntityIds.add(entId);
+          matchedEntityTerms.push(hitTerm.toLowerCase());
+        } else {
+          lockedMentions.push(ent.name);
+        }
+      }
+    });
+
+    if (lockedMentions.length > 0 && matchedEntityIds.size === 0) {
+      return {
+        results: [],
+        lockedHint: `「${lockedMentions.join("、")}」尚未在当前已推进的第 1–${frontierAct} 幕登场，离线零剧透知识库已自动屏蔽后续剧透，继续追番解锁后即可检索。`,
+        frontierAct
+      };
+    }
+
+    // Build semantic query tokens (entity terms + stripped content terms + CJK 2-grams)
+    const stripped = qClean
+      .replace(/请问|一下|是谁|什么人|几岁|多大|年龄|年纪|岁数|多少钱|多少|从哪|哪里来|哪来|哪里|为什么|为何|怎么会|怎么|什么|了吗|欠了|说了|干了/g, " ")
+      .replace(/[的了呢吗啊吧呀在有是和与给把被向到里中这那个位条些]/g, " ")
+      .trim();
+    const rawTokens = new Set();
+    matchedEntityTerms.forEach(t => rawTokens.add(t));
+    stripped.split(/\s+/).filter(Boolean).forEach(seg => {
+      if (seg.length >= 2) rawTokens.add(seg);
+      if (/^[\u4e00-\u9fa5]{3,}$/.test(seg)) {
+        for (let i = 0; i < seg.length - 1; i++) rawTokens.add(seg.slice(i, i + 2));
+      }
+    });
+    if (intents.money) ["法郎", "路易", "欠", "债", "薪", "币", "钱"].forEach(w => { if (qClean.includes(w)) rawTokens.add(w); });
+    if (intents.origin) ["士麦那", "斯米尔纳", "那不勒斯", "厄尔巴", "马赛", "港", "村", "街"].forEach(w => { if (qClean.includes(w)) rawTokens.add(w); });
+    const tokens = [...rawTokens].filter(t => t.length >= 2 || /^[欠债钱岁鱼酒信船]$/.test(t));
+
+    const scoreText = (haystack, baseWeight = 1) => {
+      const low = String(haystack || "").toLowerCase();
+      if (!low) return 0;
+      let sc = 0;
+      if (qClean.length >= 2 && low.includes(qClean)) sc += 26 * baseWeight;
+      for (const et of matchedEntityTerms) {
+        if (low.includes(et)) sc += 14 * baseWeight;
+      }
+      for (const tk of tokens) {
+        if (matchedEntityTerms.includes(tk)) continue;
+        if (low.includes(tk)) sc += (tk.length >= 3 ? 8 : 5) * baseWeight;
+      }
+      return sc;
+    };
+
+    const findBeatForFact = (factId) => {
+      for (let i = 0; i <= frontierIdx && i < CH.SCRIPT.length; i++) {
+        const b = CH.SCRIPT[i];
+        if (!b || b.act > frontierAct) continue;
+        if ((b.covers || []).includes(factId)) return i;
+        if ((b.hotspots || []).some(h => (h.covers || []).includes(factId))) return i;
+        if ((b.choice?.options || []).some(o => (o.covers || []).includes(factId))) return i;
+      }
+      return -1;
+    };
+
+    const candidates = [];
+
+    // 1. Unlocked ENTITIES (strictly bioByAct <= frontierAct)
+    getUnlockedSearchEntities(frontierAct, frontierIdx).forEach(([entId, ent]) => {
+      const snap = getSpoilerSafeBio(ent, frontierAct);
+      let sc = 0;
+      if (matchedEntityIds.has(entId)) sc += 32;
+      sc += scoreText(`${ent.name} ${ent.en || ""} ${(ent.aliases || []).join(" ")}`, 1.4);
+      sc += scoreText(`${ent.meta || ""} ${snap.bio || ""} ${snap.rel || ""}`, 0.9);
+      if (matchedEntityIds.has(entId) && intents.age && /岁/.test(ent.meta || "")) sc += 28;
+      if (matchedEntityIds.has(entId) && intents.who) sc += 16;
+      if (matchedEntityIds.has(entId) && intents.origin && /港|村|街|岛|堡|商船|酒馆|马赛|士麦那|斯米尔纳|的里雅斯特|那不勒斯|厄尔巴/.test(`${ent.meta || ""} ${snap.bio || ""}`)) sc += 16;
+      if (intents.money && /法郎|路易|欠|债|薪|币|钱/.test(`${ent.meta || ""} ${snap.bio || ""} ${snap.rel || ""}`)) sc += 12;
+
+      if (sc >= 12) {
+        const firstMentionIdx = (() => {
+          const als = ent.aliases || [ent.name];
+          for (let i = 0; i <= frontierIdx && i < CH.SCRIPT.length; i++) {
+            const b = CH.SCRIPT[i];
+            if (b && b.act <= frontierAct && (b.speaker === entId || (b.text && als.some(a => b.text.includes(a))))) return i;
+          }
+          return -1;
+        })();
+        const actions = [{ label: `查看「${ent.name}」档案`, type: "entity", entityId: entId }];
+        if (firstMentionIdx >= 0) {
+          actions.push({ label: `↺ 回听第${firstMentionIdx + 1}拍`, type: "beat", beatIdx: firstMentionIdx });
+        }
+        candidates.push({
+          score: sc,
+          sourceType: "entity",
+          badge: ent.kind === "char" ? "人物档案" : "地点与名词",
+          title: `${ent.name}${ent.meta ? `（${ent.meta}）` : ""}`,
+          body: `${snap.bio}${snap.rel ? `\n当前局势：${snap.rel}` : ""}`,
+          actions
+        });
+      }
+    });
+
+    // 2. Unlocked FACT_MANIFEST (strictly act <= frontierAct)
+    let lockedFactHit = false;
+    (CH.FACT_MANIFEST || []).forEach(f => {
+      const factHay = `${f.label} ${f.detail}`;
+      const isUnlocked = f.act <= frontierAct;
+      let sc = scoreText(factHay, 1.15);
+      if (intents.money && /法郎|路易|欠|债|薪|币|钱|\d+/.test(factHay)) sc += (sc > 0 ? 22 : 0);
+      if (intents.origin && /驶|停靠|起航|返航|士麦那|斯米尔纳|的里雅斯特|那不勒斯|厄尔巴|港|岛|街|村|酒馆|来自|前往/.test(factHay)) sc += (sc > 0 ? 20 : 0);
+      if (intents.age && /岁/.test(factHay)) sc += (sc > 0 ? 18 : 0);
+      if (intents.why && sc > 0) sc += 6;
+
+      if (!isUnlocked) {
+        if (sc >= 18) lockedFactHit = true;
+        return;
+      }
+      if (sc >= 11) {
+        const beatIdx = findBeatForFact(f.id);
+        const actions = [{ label: `📖 查看第${f.act}幕原文`, type: "source", act: f.act }];
+        if (beatIdx >= 0) actions.push({ label: `↺ 回听第${beatIdx + 1}拍`, type: "beat", beatIdx });
+        candidates.push({
+          score: sc,
+          sourceType: "fact",
+          badge: `原著要点 · 第${f.act}幕`,
+          title: f.label,
+          body: f.detail,
+          actions
+        });
+      }
+    });
+
+    // 3. QA_PRESETS (chapter-anchored curated Q&As)
+    (CH.QA_PRESETS || []).forEach(p => {
+      let sc = scoreText(`${p.q} ${p.a}`, 1.0);
+      const kwHits = (p.keywords || []).filter(k => k && qClean.includes(String(k).toLowerCase())).length;
+      if (kwHits > 0) sc += kwHits * 14;
+      if (intents.why && sc > 0) sc += 10;
+      if (intents.money && /法郎|路易|欠|债|60|140|金币|钱/.test(`${p.q} ${p.a}`) && sc > 0) sc += 12;
+      if (sc >= 14) {
+        candidates.push({
+          score: sc,
+          sourceType: "preset",
+          badge: "核心导读",
+          title: p.q,
+          body: p.a,
+          actions: [{ label: "📖 对照本章原文", type: "source", act: CH.SCRIPT[State.idx]?.act || 1 }]
+        });
+      }
+    });
+
+    // 4. Unlocked HISTORICAL_NOTES
+    (CH.HISTORICAL_NOTES || []).forEach(n => {
+      if (!State.unlockedNotes.has(n.id)) return;
+      const sc = scoreText(`${n.title} ${n.body}`, 1.05);
+      if (sc >= 12) {
+        candidates.push({
+          score: sc,
+          sourceType: "note",
+          badge: "时代考据",
+          title: n.title,
+          body: n.body,
+          actions: [{ label: "🗂 打开时代注释", type: "notes" }]
+        });
+      }
+    });
+
+    // 5. Already-reached SCRIPT beats (strictly idx <= frontierIdx && act <= frontierAct)
+    for (let i = 0; i <= frontierIdx && i < CH.SCRIPT.length; i++) {
+      const b = CH.SCRIPT[i];
+      if (!b || b.act > frontierAct || !b.text) continue;
+      const spName = (CH.SPEAKERS?.[b.speaker]?.name || "旁白").split("·")[0];
+      let sc = scoreText(`${spName} ${b.text}`, 0.9);
+      if (intents.money && /法郎|路易|欠|债|薪|币|钱/.test(b.text) && sc > 0) sc += 12;
+      if (intents.origin && /斯米尔纳|的里雅斯特|那不勒斯|厄尔巴|港|驶|停靠|来自|返航/.test(b.text) && sc > 0) sc += 14;
+      if (intents.age && /岁/.test(b.text) && sc > 0) sc += 12;
+
+      if (sc >= 12) {
+        candidates.push({
+          score: sc,
+          sourceType: "beat",
+          badge: `已读台词 · 第${i + 1}拍`,
+          title: `${spName}（第${b.act}幕 · ${b.location || ""}）`,
+          body: b.text,
+          actions: [
+            { label: `↺ 回听第${i + 1}拍`, type: "beat", beatIdx: i },
+            { label: `📖 第${b.act}幕原文`, type: "source", act: b.act }
+          ]
+        });
+      }
+
+      if (b.type === "INSPECT" && Array.isArray(b.hotspots)) {
+        b.hotspots.forEach(h => {
+          const hsc = scoreText(`${h.title} ${h.detail}`, 0.95);
+          if (hsc >= 12) {
+            candidates.push({
+              score: hsc,
+              sourceType: "beat",
+              badge: `场景细节 · 第${b.act}幕`,
+              title: h.title,
+              body: h.detail,
+              actions: [{ label: `↺ 回到场景勘察`, type: "beat", beatIdx: i }]
+            });
+          }
+        });
+      }
+    }
+
+    candidates.sort((a, b) => b.score - a.score);
+
+    // Deduplicate & cap at 4 diverse high-signal cards (at most 2 beat cards)
+    const results = [];
+    const seenKeys = new Set();
+    let beatCount = 0;
+    for (const c of candidates) {
+      const k = `${c.sourceType}:${c.title}`;
+      if (seenKeys.has(k)) continue;
+      if (c.sourceType === "beat") {
+        if (beatCount >= 2) continue;
+        beatCount++;
+      }
+      seenKeys.add(k);
+      results.push(c);
+      if (results.length >= 4) break;
+    }
+
+    const lockedHint = results.length === 0 && (lockedMentions.length > 0 || lockedFactHit)
+      ? (lockedMentions.length
+          ? `「${lockedMentions.join("、")}」尚未在当前已推进的第 1–${frontierAct} 幕登场，离线零剧透知识库已自动屏蔽后续剧透，继续追番解锁后即可检索。`
+          : `你查询的细节涉及尚未推进到的后续幕次，离线零剧透知识库已自动屏蔽，继续追番解锁后即可检索。`)
+      : null;
+
+    return { results, lockedHint, frontierAct };
+  }
+
   function renderAskDrawer(container) {
+    const frontierAct = State.maxUnlockedAct || 1;
+    const frontierIdx = Math.min(CH.SCRIPT.length - 1, Math.max(State.idx, State.maxReachedIdx || 0));
+    const unlockedEnts = getUnlockedSearchEntities(frontierAct, frontierIdx);
+
     container.innerHTML = `
       <div class="d-card highlight">
-        <strong style="color:#ebd08c;display:block;margin-bottom:4px;">零剧透随停随问（锚定${CH.shortLabel}）</strong>
-        内置${CH.shortLabel}高频历史与伏笔知识库，点击快捷问题或输入关键词即可即时解答，严格不剧透后续章节。
+        <strong style="color:#ebd08c;display:block;margin-bottom:4px;">🔍 离线零剧透知识库（锚定${CH.shortLabel} · 第 1–${frontierAct} 幕）</strong>
+        纯本地即时检索，自动检索已解锁人物档案、原著要点、时代考据与已读台词，严格屏蔽未读幕次防剧透（非联网 AI）。
       </div>
+      <form id="qa-form" class="qa-form">
+        <input id="qa-input" type="text" class="qa-input" placeholder="试试搜：人物年龄、欠款金额、航线地名或台词关键词…" />
+        <button type="submit" class="btn btn-primary" style="padding:7px 14px;font-size:12px;">检索</button>
+      </form>
       <div id="qa-chips" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
       <div id="qa-thread" style="display:flex;flex-direction:column;gap:10px;min-height:150px;"></div>
-      <form id="qa-form" class="qa-form">
-        <input id="qa-input" type="text" class="qa-input" placeholder="输入本章相关人物、地标或历史疑问…" />
-        <button type="submit" class="btn btn-primary" style="padding:7px 14px;font-size:12px;">提问</button>
-      </form>
     `;
 
     const chips = container.querySelector("#qa-chips");
@@ -3418,33 +3891,149 @@
       b.style.whiteSpace = "normal";
       b.style.textAlign = "left";
       b.textContent = "✦ " + item.q;
-      b.onclick = () => pushQA(item.q, item.a);
+      b.onclick = () => {
+        State.chatHistory.push({ role: "user", text: item.q });
+        State.chatHistory.push({
+          role: "bot",
+          results: [{
+            badge: "核心导读",
+            title: item.q,
+            body: item.a,
+            actions: [{ label: "📖 对照本章原文", type: "source", act: CH.SCRIPT[State.idx]?.act || 1 }]
+          }]
+        });
+        renderThread();
+      };
       chips.appendChild(b);
     });
+
+    const executeAction = (act) => {
+      if (!act) return;
+      if (act.type === "entity" && act.entityId) {
+        closeDrawer();
+        openEntityPopover(act.entityId);
+      } else if (act.type === "source") {
+        State.sourceTargetAct = act.act || (CH.SCRIPT[State.idx]?.act || 1);
+        State.activeDrawer = "source";
+        State.drawerSubTab = "text";
+        renderDrawer();
+      } else if (act.type === "beat" && typeof act.beatIdx === "number") {
+        closeDrawer();
+        goToNode(act.beatIdx, true);
+      } else if (act.type === "notes") {
+        State.activeDrawer = "dossier";
+        State.drawerSubTab = "notes";
+        renderDrawer();
+      }
+    };
+
+    const runQuery = (q) => {
+      const clean = String(q || "").trim();
+      if (!clean) return;
+      const out = searchChapterKnowledge(clean);
+      State.chatHistory.push({ role: "user", text: clean });
+      State.chatHistory.push({
+        role: "bot",
+        query: clean,
+        results: out.results,
+        lockedHint: out.lockedHint,
+        frontierAct: out.frontierAct
+      });
+      renderThread();
+    };
 
     const renderThread = () => {
       const thread = container.querySelector("#qa-thread");
       thread.innerHTML = "";
       if (State.chatHistory.length === 0) {
-        thread.innerHTML = `<div style="text-align:center;color:#7f796e;padding:28px 0;">点击上方问题，或在下方输入任何${CH.shortLabel}相关的历史/人物疑问。</div>`;
+        const empty = document.createElement("div");
+        empty.className = "d-card";
+        empty.style.color = "#b8ae9c";
+        empty.innerHTML = `
+          <div style="font-size:12px;color:#ebd08c;font-weight:700;margin-bottom:6px;">已解锁快速检索词条（点击直达）</div>
+          <div class="ask-entity-row" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
+        `;
+        const row = empty.querySelector(".ask-entity-row");
+        unlockedEnts.slice(0, 12).forEach(([entId, ent]) => {
+          const chip = document.createElement("button");
+          chip.type = "button";
+          chip.className = "ask-jump-btn";
+          chip.textContent = ent.name;
+          chip.onclick = () => runQuery(ent.name);
+          row.appendChild(chip);
+        });
+        thread.appendChild(empty);
         return;
       }
-      State.chatHistory.forEach(msg => {
-        const box = document.createElement("div");
-        box.className = `d-card ${msg.role === "user" ? "highlight" : ""}`;
-        box.style.marginLeft = msg.role === "user" ? "28px" : "0";
-        box.style.marginRight = msg.role === "user" ? "0" : "14px";
-        box.innerHTML = msg.role === "user"
-          ? `<div style="font-size:11px;color:#ebd08c;margin-bottom:2px;">你的追问</div>${escapeHtml(msg.text)}`
-          : `<div style="font-size:11px;color:#7fd4ad;margin-bottom:2px;">📜 零剧透书童（锚定${CH.shortLabel}）</div>${escapeHtml(msg.text)}`;
-        thread.appendChild(box);
-      });
-    };
 
-    const pushQA = (q, a) => {
-      State.chatHistory.push({ role: "user", text: q });
-      State.chatHistory.push({ role: "bot", text: a });
-      renderThread();
+      State.chatHistory.forEach(msg => {
+        if (msg.role === "user") {
+          const box = document.createElement("div");
+          box.className = "d-card highlight";
+          box.style.marginLeft = "28px";
+          box.innerHTML = `<div style="font-size:11px;color:#ebd08c;margin-bottom:2px;">你的检索</div>${escapeHtml(msg.text)}`;
+          thread.appendChild(box);
+          return;
+        }
+
+        const wrap = document.createElement("div");
+        wrap.style.cssText = "display:flex;flex-direction:column;gap:8px;margin-right:8px;";
+
+        if (Array.isArray(msg.results) && msg.results.length > 0) {
+          msg.results.forEach(res => {
+            const card = document.createElement("div");
+            card.className = "ask-result-card";
+            card.innerHTML = `
+              <div class="ask-result-head">
+                <span class="ask-source-badge">${escapeHtml(res.badge || "知识库")}</span>
+                <span class="ask-result-title font-serif-cn">${escapeHtml(res.title || "")}</span>
+              </div>
+              <div class="ask-result-body">${escapeHtml(res.body || "").replace(/\n/g, "<br/>")}</div>
+              <div class="ask-result-actions"></div>
+            `;
+            const actWrap = card.querySelector(".ask-result-actions");
+            (res.actions || []).forEach(a => {
+              const btn = document.createElement("button");
+              btn.type = "button";
+              btn.className = "ask-jump-btn";
+              btn.textContent = a.label;
+              btn.onclick = () => executeAction(a);
+              actWrap.appendChild(btn);
+            });
+            wrap.appendChild(card);
+          });
+        } else {
+          const miss = document.createElement("div");
+          miss.className = "ask-result-card ask-miss-card";
+          const noticeText = msg.lockedHint
+            ? msg.lockedHint
+            : `当前为离线零剧透知识库（非联网 AI），仅检索本章已解锁至第 ${msg.frontierAct || frontierAct} 幕的人物档案、原著要点、时代考据与已读台词，暂未找到与「${msg.query || ""}」直接匹配的条目。`;
+          miss.innerHTML = `
+            <div class="ask-result-head">
+              <span class="ask-source-badge">离线零剧透知识库</span>
+              <span class="ask-result-title font-serif-cn">${msg.lockedHint ? "尚未解锁该幕内容" : "未命中直接词条"}</span>
+            </div>
+            <div class="ask-result-body">${escapeHtml(noticeText)}</div>
+            <div style="font-size:11px;color:#b8ae9c;margin-top:8px;margin-bottom:5px;">可直接点击已解锁人物/词条查阅：</div>
+            <div class="ask-result-actions"></div>
+          `;
+          const actWrap = miss.querySelector(".ask-result-actions");
+          unlockedEnts.slice(0, 8).forEach(([entId, ent]) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "ask-jump-btn";
+            btn.textContent = `查看「${ent.name}」`;
+            btn.onclick = () => executeAction({ type: "entity", entityId: entId });
+            actWrap.appendChild(btn);
+          });
+          wrap.appendChild(miss);
+        }
+
+        thread.appendChild(wrap);
+      });
+
+      const lastChild = thread.lastElementChild;
+      if (lastChild) setTimeout(() => lastChild.scrollIntoView({ behavior: "smooth", block: "nearest" }), 40);
     };
 
     container.querySelector("#qa-form").onsubmit = (e) => {
@@ -3453,11 +4042,7 @@
       const q = inp.value.trim();
       if (!q) return;
       inp.value = "";
-      const hit = CH.QA_PRESETS.find(p => p.keywords.some(k => q.includes(k)));
-      const ans = hit
-        ? hit.a
-        : `关于“${q}”：在${CH.shortLabel}《${CH.title}》语境下，建议直接点击台词中的金色人名或打开「📖 原文」核对；也可以直接点击上方快捷问题！`;
-      pushQA(q, ans);
+      runQuery(q);
     };
 
     renderThread();

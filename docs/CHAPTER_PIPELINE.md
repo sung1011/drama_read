@@ -45,10 +45,10 @@
 | 编号 | Agent 角色 | 推荐执行方式 | 核心职责 | 不可妥协的红线（Hard Gate） |
 | :---: | :--- | :--- | :--- | :--- |
 | **①** | **考据拆解 Agent** | 强推理 LLM / `research` 子 Agent | 拉取权威 1846 英文公版全译本（Project Gutenberg #1184）；拆解原子事实 `FACT_MANIFEST`；产出按幕分段的 100% 无删节逐段中英全文 `data/source-chXX.json`、离线回退摘录 `SOURCE_SECTIONS`（`cn`+`en`）与 `HISTORICAL_NOTES`；维护跨章防剧透边界 | 不允许自行编造原著不存在的剧情；`data/source-chXX.json` 必须 100% 保留全部英文段落并逐段完整直译中文（严禁法文、严禁省略号与缩略） |
-| **②** | **编剧与交互导演 Agent** | 文学型主 Agent | 将原著编排为 4–6 幕可演出剧本 `SCRIPT`，设计 `INSPECT`、`ECHO_CHOICE`、`DEDUCE`、实体词条 `ENTITIES` 与 `QA_PRESETS` | 每条 `FACT_MANIFEST` 至少被 1 个主线/热点/抉择节点 `covers` 覆盖；`ECHO_CHOICE` 分支必须在 2–4 拍内收束回原著正史 |
+| **②** | **编剧与交互导演 Agent** | 文学型主 Agent | 将原著编排为 4–6 幕可演出剧本 `SCRIPT`，设计 `INSPECT`、`ECHO_CHOICE`、`DEDUCE`、实体词条 `ENTITIES` 与 `QA_PRESETS` | **单拍硬门禁 `≤ 48` 字**（`verify_chapter.mjs` 强制拦截超长拍）；每条 `FACT_MANIFEST` 至少被 1 个主线/热点/抉择节点 `covers` 覆盖；面向读者文案严禁暴露 `Tier 1/4套情绪/锁脸/原子事实` 等内部研发黑话；`ECHO_CHOICE` 分支必须在 2–4 拍内收束回原著正史 |
 | **③** | **美术总监 + 生图 + VLM 质检** | 图像生成模型 + 多模态视觉审图 | 共享立绘复用检查；新角色 5 维防撞脸基准像 + 3–4 情绪锁脸头像；群像拼版与 `3:4` 纵深构图多图锁脸场景图；网格标尺读数与回画验收 | 场景人物必须与对话头像同一张脸；老角色严禁重画变脸；单张图绝不出现文字/气泡/边框；看图逐个核准 `STAGE_ANCHORS` 与 `INSPECT` 坐标 |
 | **④** | **声优与音画编排 Agent** | `scripts/synthesize_voices.py` + `ffmpeg` + 声景编排 | 为本章新角色在 `SPEAKERS` 与 `STORY_BIBLE.json` 登记跨章固定声线；批量合成 24kbps 全端通用 AAC（`.m4a`）神经拟真情感音轨；为新舞台映射 `AMBIENT_SCENE_MAP` 场景声景 | 仅使用纯正 `zh-CN` 普通话 Neural 声线（不混粤语/台湾腔）；单句 `≤ 95 KB`、单章 `≤ 2200 KB`；音频完播是自动推进唯一真相源，保留 Web Speech 无缝降级 |
-| **⑤** | **独立无损保真审计 Agent** | **独立子 Agent**（`invoke_subagent`，隔离上下文） | 对照 1846 英文原著全文与 `data/source-chXX.json` 独立审查 `FACT_MANIFEST`、`SCRIPT`、`ENTITIES.bioByAct` 与 `STAGE_ANCHORS` | **严禁编剧自审！** 必须确认 100% 事实覆盖、零超前剧透、别名无漏链、人物性格与原著一致；不达标打回 ② 修正 |
+| **⑤** | **独立无损保真审计 Agent** | **独立子 Agent**（`invoke_subagent`，隔离上下文） | 对照 1846 英文原著全文与 `data/source-chXX.json` 独立审查 `FACT_MANIFEST`、`SCRIPT`、`ENTITIES.bioByAct` 与 `STAGE_ANCHORS` | **严禁编剧自审！** 必须确认 100% 事实覆盖、单拍 `≤ 48` 字、零超前剧透、别名无漏链、人物性格与原著一致；不达标打回 ② 修正 |
 | **⑥** | **工程装配与实机验收 Agent** | 主 Agent + 自动化脚本 + Chrome DevTools MCP | 压缩 WebP、生成 `data-chXX.js` / `data/source-chXX.json` / `assets/chXX/audio/*.m4a`、更新 `catalog.js` / `STORY_BIBLE.json`、跑自动化门禁与双端回归拼图验收并部署 | `verify_chapter.mjs`、`optimize_assets.py --check`、`verify_ui.mjs` 全绿灯、控制台零报错、GitHub Actions 绿灯 |
 
 ---
@@ -62,13 +62,13 @@
 4. **产出按需懒加载无删节全文 `data/source-chXX.json`**：按幕次切分、逐段配对 `{ "cn": "...", "en": "..." }`（剔除 Gutenberg 原始图版号如 `0023m`，保留 100% 全部正文段落、零省略号），供「📖 原文」抽屉中英逐段对照（支持 `_italic_` 斜体与粘性中英开关）；同时在 `data-chXX.js` 的 `SOURCE_SECTIONS` 中保留轻量 `cn` + `en` 离线回退摘录，供桌面端「本幕原著对照」卡片与离线兜底展示。
 
 ### Stage 2 · 编剧与交互导演
-1. **节奏与字数**：主线台词（`BEAT`）保持戏剧化口语节奏，避免大段说教；单句较长时依靠云端标点无损分片平滑播报（见 `SoundEngine.splitForRemoteTTS`）。
+1. **单拍字数硬门禁（`≤ 48` 字）**：主线台词与旁白（`SCRIPT[].text`）必须保持明快戏剧口语节拍，**严格控制在 `≤ 48` 字/拍**（由 `scripts/verify_chapter.mjs` `MAX_BEAT_CHARS = 48` 自动强制验收，长句须按戏剧停顿拆分并在 `synthesize_voices.py` 中分别配音），确保桌面与手机竖屏单眼可读、绝不撑破对话槽。
 2. **每章标准交互配比**：
    - **画面勘查（`INSPECT`）**：1–2 处，每处 3–4 个实景细节热点（`hotspots`），承载环境描写与隐性伏笔。
    - **命运回响（`ECHO_CHOICE`）**：1–2 处，提供 1 个原著正史选项（`isCanon: true`）与 1–2 个「假如」短分支（`echoBeats` 演完自动收束回正史，不改写原著主干）。
    - **章末洞察推理（`DEDUCE`）**：1 处，串联本章收集的 3 条暗线，答对后按 `deduceUnlockRel` 自动点亮本章 `RELATION_GRAPH` 暗红阴谋线并进入结幕吸收报告。
-3. **内联实体词条（`ENTITIES`）**：所有人名与关键地标/典故必须录入 `aliases`（按长词优先自动超链），并按 `bioByAct: [{ minAct, ... }]` 实现**随幕次推进解锁、绝不超前剧透**。
-4. **追问预设（`QA_PRESETS`）**：围绕本章最容易让读者好奇的 3–5 个核心动机/时代背景撰写深度解答与关键词触发列表。
+3. **内联实体词条与离线零剧透检索（`ENTITIES` / `QA_PRESETS`）**：所有人名与关键地标/典故必须录入 `aliases`（按长词优先自动超链）、准确的 `meta`（含年龄/身份/地标属性供本地知识库精确检索）与按幕推进的 `bioByAct: [{ minAct, ... }]`，严禁超前剧透；撰写 3–5 条 `QA_PRESETS` 供「🔍 检索」抽屉与离线知识库联合检索。
+4. **读者友好文学文案规范**：面向读者的章节卡、角色 `tier`/`castPreview[].meta`、结幕文案与热点提示一律使用自然文学表述，**禁止暴露 `Tier 1/2/3`、`4套情绪`、`锁脸`、`原子事实: FXX`、原始字节体积等内部工程黑话**（技术审计指标仅保留在「覆盖率审计」与「进度与缓存」抽屉内）。
 
 ### Stage 3 · 美术生图、锁脸规范与 VLM 质检
 1. **资产复用优先原则**：
@@ -107,7 +107,7 @@
    - `SoundEngine` 内置下 2 拍零延迟预加载；当弱网/离线未缓存、浏览器解码异常或用户在「声优设置」切换为系统语音时，自动无缝降级回 Web Speech API（旁白锁定 `Google 普通话（中国大陆）` `pitch = 1.0`），并将用户选角 `userOverrides`、音源模式与中英开关持久化至 `localStorage`。
 
 ### Stage 5 · 独立无损保真审计（机审 + 独立子 Agent 智审）
-1. **确定性机审（0 误差）**：先执行 `node scripts/verify_chapter.mjs`，由程序精确核验 100% 原子事实覆盖、资源（含 `.m4a` 音轨与 `data/source-chXX.json` 无删节中英段落）零缺失零孤儿、追光命中率 `≥ 90%`、跨章声线防漂移、`RELATION_GRAPH` 节点边完整性及 `STORY_BIBLE.json` 同步。
+1. **确定性机审（0 误差）**：先执行 `node scripts/verify_chapter.mjs`，由程序精确核验 100% 原子事实覆盖、单拍字数 `≤ 48` 字硬门禁、资源（含 `.m4a` 音轨与 `data/source-chXX.json` 无删节中英段落）零缺失零孤儿、追光命中率 `≥ 90%`、跨章声线防漂移、`RELATION_GRAPH` 节点边完整性及 `STORY_BIBLE.json` 同步。
 2. **导出精简审计包（去噪 + 启发式剧透扫描）**：
    ```bash
    node scripts/export_audit_pack.mjs chXX --out <scratch/chXX_audit_pack.md>
@@ -119,26 +119,26 @@
 ### Stage 6 · 零硬编码工程装配、实机验收与部署上线
 自 `v2.2` 起，引擎已全面数据驱动化。**新增常规章节时，无需修改 `index.html`、`css/styles.css` 或 `sw.js`**（仅新增全新环境声景时在 `js/app.js` 补一行 `AMBIENT_SCENE_MAP`），只需完成以下数据登记：
 1. **编写章节数据与无删节中英全文**：
-   - `js/data-chXX.js`：按标准 Schema 挂载到 `window.DRAMA_CHAPTERS.push({ ... })`，包含 `FACT_MANIFEST`, `ENTITIES`, `EMOTION_LABELS`, `SPEAKERS`（支持 `ringColor` / `sampleLine`）, `STAGE_ANCHORS`, `ACTS`, `SCRIPT`, `HISTORICAL_NOTES`, `SOURCE_SECTIONS`（`cn` + `en` 离线回退）, `QA_PRESETS`, `AUDIO_CLIPS`（由 `synthesize_voices.py --sync` 自动写入）, `deduceUnlockRel`, `RELATION_GRAPH`（`{ viewBox, nodes, edges }`）。
+   - `js/data-chXX.js`：按标准 Schema 挂载到 `window.DRAMA_CHAPTERS.push({ ... })`，包含 `FACT_MANIFEST`, `ENTITIES`, `EMOTION_LABELS`, `SPEAKERS`（支持 `ringColor` / `sampleLine`）, `STAGE_ANCHORS`, `ACTS`, `SCRIPT`（全拍 `≤ 48` 字）, `HISTORICAL_NOTES`, `SOURCE_SECTIONS`（`cn` + `en` 离线回退）, `QA_PRESETS`, `AUDIO_CLIPS`（由 `synthesize_voices.py --sync` 自动写入）, `deduceUnlockRel`, `RELATION_GRAPH`（`{ viewBox, nodes, edges }`）。
    - `data/source-chXX.json`：按需懒加载的 100% 无删节逐段中英全文（`.github/workflows/deploy.yml` 已自动打包 `data/`，`sw.js` 自动归入对应章节缓存桶）。
 2. **联动更新 3 处数据清单**：
    - **上一章 `js/data-ch(XX-1).js`**：将 `nextChapterId` 指向上线的新章 `chXX`。
-   - **[`js/catalog.js`](../js/catalog.js)**：新增新章目录对象（含精确 `sizeLabel`、`rev: 1`、`roadmapBadge: "精绘·精配·中英"`、`scriptUrl`、`sourceUrl`、`speakers`、`castPreview`、`sharedGroups`、`chapterAssets`、`audioAssets`），更新上一章 `nextChapterId` 与 `rev`，更新 `DRAMA_UPCOMING_CHAPTERS` 路线图预告，递增 `DRAMA_CATALOG_VERSION`。如新角色将在多章复用，将其头像组加入 `DRAMA_SHARED_ASSETS`（`sw.js` 通过 `SYNC_REVS` 动态同步共享缓存，无需手改正则）。
+   - **[`js/catalog.js`](../js/catalog.js)**：新增新章目录对象（含精确 `sizeLabel`、`rev: 1`、面向读者的角色身份 `castPreview[].meta`、`scriptUrl`、`sourceUrl`、`speakers`、`castPreview`、`sharedGroups`、`chapterAssets`、`audioAssets`），更新上一章 `nextChapterId` 与 `rev`，更新 `DRAMA_UPCOMING_CHAPTERS` 路线图预告，递增 `DRAMA_CATALOG_VERSION`。如新角色将在多章复用，将其头像组加入 `DRAMA_SHARED_ASSETS`（`sw.js` 通过 `SYNC_REVS` 动态同步共享缓存，无需手改正则）。
    - **[`docs/STORY_BIBLE.json`](./STORY_BIBLE.json)**：将 `chXX` 追加到 `book.completedChapters`，更新 `nextChapter`、`currentTimeline`、`antiSpoilerBoundary`、新角色档案（含 `neuralVoice` / `neuralRate` / `neuralPitch`）与伏笔台账。
    - *(仅当额外改动了 App Shell 代码 `index.html` / `css/styles.css` / `js/app.js` / `js/catalog.js` 时)*：**同步递增 [`sw.js`](../sw.js) 的 `SHELL_VERSION` 与 [`index.html`](../index.html) 的 `?v=` 版本参数**（`verify_chapter.mjs` 会强制校验二者一致）。
 3. **强制预推送本地一键门禁（全部绿灯才允许 commit，前两项同时挂入 CI `.github/workflows/deploy.yml`）**：
    ```bash
-   # 1) 自动化门禁（语法 / Shell版本同步 / 目录链与体积 / 无孤儿资源 / 无删节中英全文 / 100%事实 / 追光命中率 / 声线防漂移 / Story Bible 同步）
+   # 1) 自动化门禁（语法 / Shell版本同步 / 单拍<=48字 / 目录链与体积 / 无孤儿资源 / 无删节中英全文 / 100%事实 / 追光命中率 / 声线防漂移 / Story Bible 同步）
    node scripts/verify_chapter.mjs
 
    # 2) 全库 WebP / 图标 / 分章音轨体积预算审计
    python3 scripts/optimize_assets.py --check
 
-   # 3) 双端无头 Chrome 自动化布局、真实 .m4a 解码、懒加载中英全文与幕布存档保护回归测试
+   # 3) 双端无头 Chrome 自动化布局、真实 .m4a 解码、懒加载中英全文、台词回看、离线零剧透检索与幕布存档保护回归测试
    node scripts/verify_ui.mjs --chapter chXX --out <scratch/ui_proof>
    ```
 4. **肉眼终审拼图**：
-   - 用多模态识图（`view_file`）打开 `verify_ui.mjs` 生成的 `ui_regression_chXX.png` 2×2 回归拼图（桌面追光舞台、桌面 `INSPECT` 热点、桌面数据驱动关系墙、手机竖屏无裁剪舞台）以及 `grid_preview.py` 生成的 `chXX_anchors_sheet.png`，确认视觉观感全部过关。
+   - 用多模态识图（`view_file`）打开 `verify_ui.mjs` 生成的 `ui_regression_chXX.png` 2×2 回归拼图（桌面追光舞台与台词回看流、桌面 `INSPECT` 热点、桌面数据驱动关系墙、手机竖屏无裁剪舞台与单行快捷控键）以及 `grid_preview.py` 生成的 `chXX_anchors_sheet.png`，确认视觉观感全部过关。
 5. **直接推送与线上部署验收**：
    - 提交全部更改并 `git push origin main`（严禁对 `main` 强推；若远端有新提交先 `git fetch` 安全变基并复测）。
    - 使用 `gh run list` / `gh run watch --exit-status` 确认 GitHub Actions `Deploy DramaRead to GitHub Pages`（含自动跑 `optimize_assets.py --check` 与 `verify_chapter.mjs`）绿灯通过后再向用户汇报提交哈希与线上状态。
@@ -157,3 +157,4 @@
 | **v2.3** | 2026-12-27 | **P1 视觉精度与自动化回归套件**：① 新增 [`scripts/grid_preview.py`](../scripts/grid_preview.py)（10%/5% 坐标标尺叠图 + 全章金/青/红锚点回画验收拼图）；② 新增 Stage 5 语义审计包导出器 [`scripts/export_audit_pack.mjs`](../scripts/export_audit_pack.mjs)（去噪 + 启发式剧透与漏链扫描）与五维评分标准 [`docs/AUDIT_RUBRIC.md`](./AUDIT_RUBRIC.md)；③ 新增零外部依赖双端无头 Chrome 回归测试器 [`scripts/verify_ui.mjs`](../scripts/verify_ui.mjs)（`1366×800` + `390×844` 25 项断言 + 自动 2×2 拼图）。 |
 | **v2.4** | 2026-12-27 | **P2 群像锁脸与离线神经拟真配音**：① 新增群像定妆拼版工具 [`scripts/make_cast_sheet.py`](../scripts/make_cast_sheet.py)（从 `STORY_BIBLE.json` 自动合成 4–6 人色框拼版图与锁脸提示词，突破 3 参考图限制）；② 新增离线神经拟真配音合成与同步工具 [`scripts/synthesize_voices.py`](../scripts/synthesize_voices.py)（`edge-tts` + `ffmpeg` 响度标准化 + 24kbps 全端通用 AAC `.m4a` + 情绪韵律微调 + 增量缓存），并为第 1–3 章实装全部 **141 条**精配音轨（`3696.2 KB`，按章懒加载）；③ 升级 `SoundEngine` 支持下 2 拍预加载、音源切换与 Web Speech 无缝降级兜底，升级 `verify_ui.mjs` 实测真实 `.m4a` 解码。 |
 | **v2.5.0** | 2026-12-27 | **无删节英文双语原文 + 4 场景声景 + 首映存档保护**：① 全面移除法文、切换为 **1846 英文公版全译本（Project Gutenberg #1184）**，新增按需懒加载无删节中英全文 `data/source-ch01..03.json`（合计 **332 段**逐段中英配对、支持 `_斜体_` 渲染与粘性双语开关，纳入 `sw.js` 章节桶、`.github/workflows/deploy.yml` 打包与 `verify_chapter.mjs` / `verify_ui.mjs` 门禁）；② 升级 4 套场景自适应程序化声景（海港波涛 / 阁楼静室钟摆 / 酒馆喧嚣 / 山坡海风）随舞台平滑过渡，并持久化用户选角与桌面未解锁角色防剧透过滤；③ 上线首映幕布存档防误覆写保护（有进度隐藏从头按钮、默认「继续进度」+「静音继续」+ 二次确认「从头重温」）。 |
+| **v2.6.0** | 2026-12-27 | **P1 体验精修与单拍硬门禁**：① 将「伪 AI 追问框」升级为**离线零剧透全库检索**（贯通已解锁 `ENTITIES` / `FACT_MANIFEST` / `HISTORICAL_NOTES` / `QA_PRESETS` / 已读 `SCRIPT`，支持人物年龄/欠款/航线等具体查询、未解锁幕次零剧透提示、直达档案/原文/回听按钮与坦诚离线未命中兜底）；② 桌面端右栏中段新增可点击渐隐「近 3 拍台词回看流」填补视觉留白，并在「📖 原文」抽屉新增移动端/全端通用「台词回看」标签页（同步修正残留「中法双语」文案）；③ 清理首映幕布与阅读界面全部内部研发黑话，修复章节卡左对齐与真 `3:4` 缩略图并去重底部路线图；④ 新增 **`MAX_BEAT_CHARS = 48` 单拍字数硬门禁**（将 Ch.03 拆分为 64 拍均长 34.7 字并重合成 69 条 `.m4a` 音轨至 1500.3 KB），上线桌面/移动端一触可达的「↻ 重听 (`R`)」与「倍速切换」快捷控键，加固声优覆盖持久化与一键复位。 |

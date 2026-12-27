@@ -1,6 +1,6 @@
 /* ==========================================================================
    剧读 DramaRead — 《基督山伯爵》第一卷 第三章：加泰罗尼亚人
-   Compiled losslessly from 1889 public-domain French original (20/20 facts)
+   Compiled losslessly from 1846 public-domain English translation (PG #1184)
    ========================================================================== */
 
 window.DRAMA_CHAPTERS = window.DRAMA_CHAPTERS || [];
@@ -15,18 +15,18 @@ window.DRAMA_CHAPTERS.push({
   sizeLabel: "467KB",
   summary: "半摩尔半西班牙的百年加泰罗尼亚孤村、枯叶色小屋中梅塞苔丝与费尔南的十年苦恋对峙、烈日重逢与阴影按刀、花棚下的毒酒碎杯，以及爱德蒙一句“要去巴黎”瞬间点亮的致命杀机。",
   castPreview: [
-    { name: "梅塞苔丝", meta: "4套情绪", src: "./assets/ch03/mercedes_neutral.webp", border: "#3ba89c" },
-    { name: "费尔南", meta: "4套情绪", src: "./assets/ch03/fernand_neutral.webp", border: "#a8425c" },
-    { name: "爱德蒙", meta: "4套情绪", src: "./assets/ch01/edmond_neutral.webp", border: "#d95b5b" },
-    { name: "唐格拉尔", meta: "4套情绪", src: "./assets/ch01/danglars_neutral.webp", border: "#6b9e8d" },
-    { name: "卡德鲁斯", meta: "4套情绪", src: "./assets/ch02/caderousse_neutral.webp", border: "#d48a42" }
+    { name: "梅塞苔丝", meta: "17岁未婚妻", src: "./assets/ch03/mercedes_neutral.webp", border: "#3ba89c" },
+    { name: "费尔南", meta: "21岁渔夫", src: "./assets/ch03/fernand_neutral.webp", border: "#a8425c" },
+    { name: "爱德蒙", meta: "19岁大副", src: "./assets/ch01/edmond_neutral.webp", border: "#d95b5b" },
+    { name: "唐格拉尔", meta: "随船会计", src: "./assets/ch01/danglars_neutral.webp", border: "#6b9e8d" },
+    { name: "卡德鲁斯", meta: "裁缝邻居", src: "./assets/ch02/caderousse_neutral.webp", border: "#d48a42" }
   ],
   nextChapterId: null,
   nextChapterPreview: "第四章：阴谋（唐格拉尔执笔诬告信，杀局正式落子）",
-  endingCopy: "你刚刚零删减体验了大仲马《基督山伯爵》第三章全部 20 条原子事实：从百年孤悬的加泰罗尼亚村落、枯叶色小屋中梅塞苔丝对表哥费尔南的坦诚拒绝与莫尔日翁角跳崖铁誓，到拉雷泽尔沃花棚下费尔南怒碎酒杯、唐格拉尔如斗牛士般冷静挑拨，直至爱德蒙幸福失言说出“替勒克莱尔船长去巴黎”，让唐格拉尔脑中电光石火般拼齐了毁灭他的毒计。",
+  endingCopy: "你刚刚零删减读完了大仲马《基督山伯爵》第三章全部 20 处原著关键情节：从百年孤悬的加泰罗尼亚村落、枯叶色小屋中梅塞苔丝对表哥费尔南的坦诚拒绝与莫尔日翁角跳崖铁誓，到拉雷泽尔沃花棚下费尔南怒碎酒杯、唐格拉尔如斗牛士般冷静挑拨，直至爱德蒙幸福失言说出“替勒克莱尔船长去巴黎”，让唐格拉尔脑中电光石火般拼齐了毁灭他的毒计。",
   endingHighlights: [
     { label: "已收录关键线索", value: "莫尔日翁角铁誓 · 碎杯嫉妒 · 巴黎密信泄密" },
-    { label: "视觉与情绪演出", value: "梅塞苔丝4表情 · 费尔南4表情 · 5人同台锁脸" }
+    { label: "剧场声画演出", value: "5 位角色同台飙戏 · 暗流浮出水面" }
   ],
   defaultUnlockedChars: ["mercedes", "fernand"],
   defaultUnlockedNotes: ["note_catalans"],
@@ -92,7 +92,7 @@ window.DRAMA_CHAPTERS.push({
   ENTITIES: {
     mercedes: {
       kind: "char", name: "梅塞苔丝", en: "Mercédès",
-      tier: "Tier 1 核心女主 · 4套情绪头像", meta: "女 · 17岁 · 加泰罗尼亚孤女",
+      tier: "核心女主", meta: "女 · 17岁 · 加泰罗尼亚孤女",
       portrait: "mercedes_neutral", aliases: ["梅塞苔丝", "唐泰斯夫人", "加泰罗尼亚女郎"],
       bioByAct: [
         { minAct: 1, bio: "居住在马赛加泰罗尼亚村的十七岁绝色少女，漆黑长发插象牙发梳与红石竹、羚羊般丝绒黑眸。母亲去世刚满一年，赤贫却极具骄傲与坦诚，明确告知苦恋十年的表哥费尔南“此生非爱德蒙不嫁”。", rel: "爱德蒙挚爱的未婚妻，视费尔南为兄长" },
@@ -102,7 +102,7 @@ window.DRAMA_CHAPTERS.push({
     },
     fernand: {
       kind: "char", name: "费尔南·蒙代戈", en: "Fernand Mondego",
-      tier: "Tier 1 核心反派 · 4套情绪头像", meta: "男 · 21岁 · 加泰罗尼亚渔夫",
+      tier: "核心反派", meta: "男 · 21岁 · 加泰罗尼亚渔夫",
       portrait: "fernand_neutral", aliases: ["费尔南·蒙代戈", "费尔南", "加泰罗尼亚人", "表哥"],
       bioByAct: [
         { minAct: 1, bio: "高大精悍的二十一岁加泰罗尼亚渔夫，古铜肤色、无须利落颌线、头戴紫红加泰罗尼亚渔夫软帽。已抽中兵役签暂缓入伍，苦恋堂妹梅塞苔丝整整十年，被拒绝百次仍痴狂不放手。", rel: "梅塞苔丝的堂兄，深陷痴恋与嫉妒" },
@@ -112,7 +112,7 @@ window.DRAMA_CHAPTERS.push({
     },
     edmond: {
       kind: "char", name: "爱德蒙·唐泰斯", en: "Edmond Dantès",
-      tier: "Tier 1 核心主角 · 4套情绪头像", meta: "男 · 19岁 · 法老号大副",
+      tier: "核心主角", meta: "男 · 19岁 · 法老号大副",
       portrait: "edmond_neutral", aliases: ["爱德蒙·唐泰斯", "爱德蒙", "唐泰斯"],
       bioByAct: [
         { minAct: 1, bio: "刚安顿好老父亲便马不停蹄奔向加泰罗尼亚村探望未婚妻梅塞苔丝，离家四个月归来满心欢喜。", rel: "梅塞苔丝深爱并苦等四个月的未婚夫" },
@@ -122,7 +122,7 @@ window.DRAMA_CHAPTERS.push({
     },
     danglars: {
       kind: "char", name: "唐格拉尔", en: "Danglars",
-      tier: "Tier 1 核心反派 · 4套情绪头像", meta: "男 · 26岁 · 法老号随船会计",
+      tier: "核心反派", meta: "男 · 26岁 · 法老号随船会计",
       portrait: "danglars_neutral", aliases: ["唐格拉尔"],
       bioByAct: [
         { minAct: 3, bio: "坐在拉雷泽尔沃花棚下几乎滴酒未沾，冷眼观察卡德鲁斯醉酒激将与费尔南痛苦碎杯，如斗牛投镖手般精准戳刺费尔南痛处。", rel: "全程冷静控场的幕后毒蛇" },
@@ -131,14 +131,14 @@ window.DRAMA_CHAPTERS.push({
     },
     caderousse: {
       kind: "char", name: "加斯帕尔·卡德鲁斯", en: "Gaspard Caderousse",
-      tier: "Tier 1 高频人物 · 4套情绪头像", meta: "男 · 26岁 · 马赛裁缝邻居",
+      tier: "活跃人物", meta: "男 · 26岁 · 马赛裁缝邻居",
       portrait: "caderousse_neutral", aliases: ["加斯帕尔·卡德鲁斯", "卡德鲁斯"],
       bioByAct: [
         { minAct: 3, bio: "在拉雷泽尔沃花棚下连灌八至十杯拉马尔格烈酒，借着酒劲粗鄙大笑打趣失恋的费尔南、拿加泰罗尼亚复仇传说火上浇油，甚至大喊山丘上的恋人过来喝酒。", rel: "耳软嘴碎、无意中推波助澜的醉汉邻居" }
       ]
     },
     leclere: {
-      kind: "char", name: "勒克莱尔船长", en: "Capitaine Leclère",
+      kind: "char", name: "勒克莱尔船长", en: "Captain Leclère",
       tier: "关键已故人物（第一章伏笔）", meta: "法老号前船长 · 航程中病逝",
       badge: "⚓", aliases: ["勒克莱尔船长", "勒克莱尔"],
       bioByAct: [
@@ -147,14 +147,14 @@ window.DRAMA_CHAPTERS.push({
     },
     father: {
       kind: "char", name: "路易·唐泰斯", en: "Louis Dantès",
-      tier: "Tier 2 核心配角（第二章登场）", meta: "男 · 64岁 · 爱德蒙之父",
+      tier: "重要配角（第二章登场）", meta: "男 · 64岁 · 爱德蒙之父",
       badge: "🌿", aliases: ["老唐泰斯", "唐泰斯老爹"],
       bioByAct: [
         { minAct: 1, bio: "独居在梅扬林荫道四楼的爱德蒙老父。爱德蒙计划今日便带梅塞苔丝回老父家正式敲定婚约。", rel: "翘首盼望儿媳过门的慈爱老人" }
       ]
     },
     catalans: {
-      kind: "lore", name: "加泰罗尼亚村", en: "Le village des Catalans",
+      kind: "lore", name: "加泰罗尼亚村", en: "Village of the Catalans",
       tier: "核心地标 · 百年文化孤岛", meta: "距拉雷泽尔沃百步外的海角渔村",
       badge: "🏘", aliases: ["加泰罗尼亚村", "加泰罗尼亚"],
       bioByAct: [
@@ -162,7 +162,7 @@ window.DRAMA_CHAPTERS.push({
       ]
     },
     morgion: {
-      kind: "lore", name: "莫尔日翁角", en: "Cap de Morgion",
+      kind: "lore", name: "莫尔日翁角", en: "Cape Morgion",
       tier: "关键地标 · 殉情铁誓", meta: "马赛近郊险峻临海悬崖海角",
       badge: "⛰", aliases: ["莫尔日翁角"],
       bioByAct: [
@@ -178,7 +178,7 @@ window.DRAMA_CHAPTERS.push({
       ]
     },
     lamalgue: {
-      kind: "lore", name: "拉马尔格葡萄酒", en: "Vin de La Malgue",
+      kind: "lore", name: "拉马尔格葡萄酒", en: "La Malgue Wine",
       tier: "时代风物 · 普罗旺斯烈红酒", meta: "法国土伦一带产的浓烈起泡红酒",
       badge: "🍾", aliases: ["拉马尔格酒", "拉马尔格"],
       bioByAct: [
@@ -186,7 +186,7 @@ window.DRAMA_CHAPTERS.push({
       ]
     },
     pharaon: {
-      kind: "lore", name: "法老号", en: "Le Pharaon",
+      kind: "lore", name: "法老号", en: "The Pharaon",
       tier: "核心线索 · 莫雷尔商船", meta: "三桅远洋商船 · 三个月内不出海",
       badge: "⛵", aliases: ["法老号"],
       bioByAct: [
@@ -194,7 +194,7 @@ window.DRAMA_CHAPTERS.push({
       ]
     },
     paris: {
-      kind: "lore", name: "巴黎之行（大元帅密信）", en: "Voyage à Paris",
+      kind: "lore", name: "巴黎之行（大元帅密信）", en: "Journey to Paris",
       tier: "致命伏笔 · 政治陷阱", meta: "1815年波旁复辟首都 · 拿破仑旧部密信",
       badge: "✉", aliases: ["巴黎", "大元帅"],
       bioByAct: [
@@ -224,43 +224,43 @@ window.DRAMA_CHAPTERS.push({
 
   SPEAKERS: {
     narrator: {
-      name: "全知旁白", role: "独立叙事声优 · 1815年马赛",
-      tier: "独立旁白", gender: "male", age: "沉稳中低音",
+      name: "全知旁白", role: "全书旁白 · 1815年马赛",
+      tier: "专属旁白", gender: "male", age: "沉稳中低音",
       ring: "ring-narrator", entityId: null,
       defaultPitch: 0.94, defaultRate: 0.96,
       voiceNote: "整书唯一独立旁白音色，描绘加泰罗尼亚异域风情与剑拔弩张的静默暗流"
     },
     mercedes: {
       name: "梅塞苔丝", role: "17岁 · 加泰罗尼亚少女",
-      tier: "Tier 1 固定专属", gender: "female", age: "清亮坚毅少女女声",
+      tier: "主角专属声线", gender: "female", age: "清亮坚毅少女女声",
       ring: "ring-mercedes", entityId: "mercedes",
       defaultPitch: 1.14, defaultRate: 0.98,
       voiceNote: "全书首位固定女性专属声优，柔情时清澈动人，立誓斥责时铿锵凛然"
     },
     fernand: {
       name: "费尔南·蒙代戈", role: "21岁 · 加泰罗尼亚渔夫",
-      tier: "Tier 1 固定专属", gender: "male", age: "炽烈低哑青年男声",
+      tier: "主角专属声线", gender: "male", age: "炽烈低哑青年男声",
       ring: "ring-fernand", entityId: "fernand",
       defaultPitch: 0.90, defaultRate: 1.02,
       voiceNote: "压抑中藏着地中海火山般的偏执与窒息感，哀求与暴怒反差极强"
     },
     edmond: {
       name: "爱德蒙·唐泰斯", role: "19岁 · 法老号大副",
-      tier: "Tier 1 固定专属", gender: "male", age: "清朗青年男声",
+      tier: "主角专属声线", gender: "male", age: "清朗青年男声",
       ring: "ring-edmond", entityId: "edmond",
       defaultPitch: 1.12, defaultRate: 1.06,
       voiceNote: "沿用前两章专属声线，重逢时明朗欢欣、毫不知身旁暗流"
     },
     caderousse: {
       name: "加斯帕尔·卡德鲁斯", role: "26岁 · 马赛裁缝邻居",
-      tier: "Tier 1 固定专属", gender: "male", age: "粗犷圆滑醉意男声",
+      tier: "主角专属声线", gender: "male", age: "粗犷圆滑醉意男声",
       ring: "ring-danglars", entityId: "caderousse",
       defaultPitch: 1.00, defaultRate: 1.08,
       voiceNote: "沿用第二章专属声线，拉马尔格烈酒下肚后愈发大嗓门、口无遮拦"
     },
     danglars: {
       name: "唐格拉尔", role: "26岁 · 法老号随船会计",
-      tier: "Tier 1 固定专属", gender: "male", age: "冷涩阴滑青年男声",
+      tier: "主角专属声线", gender: "male", age: "冷涩阴滑青年男声",
       ring: "ring-danglars", entityId: "danglars",
       defaultPitch: 0.96, defaultRate: 0.90,
       voiceNote: "沿用前两章专属声线，滴酒未沾、语速慢而淬毒"
@@ -275,8 +275,8 @@ window.DRAMA_CHAPTERS.push({
       },
       props: [
         { id: "dagger",   x: 69, y: 69, w: 22, h: 14, label: "腰间短刀", keywords: ["短刀", "拼命"] },
-        { id: "nets",     x: 93, y: 48, w: 14, h: 42, label: "旧渔网与绳索", keywords: ["旧网", "破屋", "分来的鱼"] },
-        { id: "door_sea", x: 72, y: 44, w: 24, h: 32, label: "加泰罗尼亚海角", keywords: ["海角", "小村", "大海", "出海", "西班牙"] }
+        { id: "nets",     x: 93, y: 48, w: 14, h: 42, label: "旧渔网与绳索", keywords: ["旧网", "破屋", "分来的鱼", "小屋"] },
+        { id: "door_sea", x: 72, y: 44, w: 24, h: 32, label: "加泰罗尼亚海角", keywords: ["海角", "小村", "大海", "出海", "西班牙", "荒丘", "拉雷泽尔沃"] }
       ]
     },
     cg_sunlit_reunion: {
@@ -321,49 +321,98 @@ window.DRAMA_CHAPTERS.push({
       id: "c3_01", act: 1, type: "BEAT", stage: "bg_catalan_cottage", cam: "cam-wide",
       location: "1815.2.24 · 加泰罗尼亚村", pov: "全知海港",
       speaker: "narrator", emotion: "neutral", tone: "异域渔村开幕",
-      text: "距拉雷泽尔沃仅百步，越过被烈日与密史脱拉风啃噬的荒丘，便是三四百年前西班牙移民乘十二至十五艘船建起的加泰罗尼亚村。",
+      text: "距拉雷泽尔沃仅百步，越过被烈日与密史脱拉风啃噬的荒丘——",
       covers: ["F03_01"], sourceIdx: 0, unlockNote: "note_catalans"
+    },
+    {
+      id: "c3_01b", act: 1, type: "BEAT", stage: "bg_catalan_cottage", cam: "cam-wide",
+      location: "1815.2.24 · 加泰罗尼亚村", pov: "全知海港",
+      speaker: "narrator", emotion: "neutral", tone: "异域渔村开幕",
+      text: "便是三四百年前西班牙移民乘十二至十五艘船建起的加泰罗尼亚村。",
+      covers: ["F03_01"], sourceIdx: 0
     },
     {
       id: "c3_02", act: 1, type: "BEAT", stage: "bg_catalan_cottage", cam: "cam-wide",
       location: "1815.2.24 · 加泰罗尼亚村", pov: "全知海港",
       speaker: "narrator", emotion: "neutral", tone: "半摩尔半西班牙孤岛",
-      text: "马赛市政当年将这片光秃海角划给这些“海上吉普赛人”；三个月建成的半摩尔半西班牙小村世代族内通婚，至今保留着故国语言、习俗与服饰。",
+      text: "马赛市政当年将这片光秃海角划给这些“海上吉普赛人”，三个月建成。",
+      covers: ["F03_01"], sourceIdx: 0
+    },
+    {
+      id: "c3_02b", act: 1, type: "BEAT", stage: "bg_catalan_cottage", cam: "cam-wide",
+      location: "1815.2.24 · 加泰罗尼亚村", pov: "全知海港",
+      speaker: "narrator", emotion: "neutral", tone: "半摩尔半西班牙孤岛",
+      text: "这座半摩尔半西班牙小村世代族内通婚，至今保留着故国语言、习俗与服饰。",
       covers: ["F03_01"], sourceIdx: 0
     },
     {
       id: "c3_03", act: 1, type: "BEAT", stage: "bg_catalan_cottage", cam: "cam-if",
       location: "1815.2.24 · 梅塞苔丝的枯叶色小屋", pov: "视角：梅塞苔丝",
       speaker: "narrator", emotion: "neutral", tone: "主角定格特写",
-      text: "村中唯一街道一间外墙晒成枯叶色、内壁刷着西班牙客栈式白灰的小屋里，漆黑长发、羚羊般丝绒黑眸的梅塞苔丝靠墙而立，烦躁地撕碎手里一枝欧石楠。",
+      text: "村中唯一街道上，一间外墙晒成枯叶色、内壁刷着西班牙客栈式白灰的小屋里——",
+      covers: ["F03_02"], sourceIdx: 0
+    },
+    {
+      id: "c3_03b", act: 1, type: "BEAT", stage: "bg_catalan_cottage", cam: "cam-if",
+      location: "1815.2.24 · 梅塞苔丝的枯叶色小屋", pov: "视角：梅塞苔丝",
+      speaker: "narrator", emotion: "neutral", tone: "主角定格特写",
+      text: "漆黑长发、羚羊般丝绒黑眸的梅塞苔丝靠墙而立，烦躁地撕碎手里一枝欧石楠。",
       covers: ["F03_02"], sourceIdx: 0
     },
     {
       id: "c3_04", act: 1, type: "BEAT", stage: "bg_catalan_cottage", cam: "cam-fort",
       location: "1815.2.24 · 梅塞苔丝的小屋", pov: "视角：梅塞苔丝",
       speaker: "fernand", emotion: "pleading", tone: "焦躁地摇晃木椅，手肘支在虫蛀旧柜上",
-      text: "梅塞苔丝，复活节就要到了，正是办喜事的时候！我苦恋整整十年、你亡母也首肯的爱，你就真要再拒绝我第一百次吗？",
+      text: "梅塞苔丝，复活节就要到了，正是办喜事的时候！",
+      covers: ["F03_03"], sourceIdx: 0
+    },
+    {
+      id: "c3_04b", act: 1, type: "BEAT", stage: "bg_catalan_cottage", cam: "cam-fort",
+      location: "1815.2.24 · 梅塞苔丝的小屋", pov: "视角：梅塞苔丝",
+      speaker: "fernand", emotion: "pleading", tone: "焦躁地摇晃木椅，手肘支在虫蛀旧柜上",
+      text: "我苦恋整整十年、你亡母也首肯的爱，你就真要再拒绝我第一百次吗？",
       covers: ["F03_03"], sourceIdx: 0
     },
     {
       id: "c3_05", act: 1, type: "BEAT", stage: "bg_catalan_cottage", cam: "cam-if",
       location: "1815.2.24 · 梅塞苔丝的小屋", pov: "视角：梅塞苔丝",
       speaker: "mercedes", emotion: "neutral", tone: "目光沉静而坚定，直视表哥",
-      text: "费尔南，我从未对你卖弄过半分风情。我一向把你当亲哥哥，可我的心早已属于别人——至于加泰罗尼亚人族内通婚，那是习惯，不是法律。",
+      text: "费尔南，我从未对你卖弄过半分风情。我一向把你当亲哥哥，可我的心早属于别人。",
+      covers: ["F03_04"], sourceIdx: 0
+    },
+    {
+      id: "c3_05b", act: 1, type: "BEAT", stage: "bg_catalan_cottage", cam: "cam-if",
+      location: "1815.2.24 · 梅塞苔丝的小屋", pov: "视角：梅塞苔丝",
+      speaker: "mercedes", emotion: "neutral", tone: "目光沉静而坚定，直视表哥",
+      text: "至于加泰罗尼亚人族内通婚，那是习惯，不是法律。",
       covers: ["F03_04"], sourceIdx: 0
     },
     {
       id: "c3_06", act: 1, type: "BEAT", stage: "bg_catalan_cottage", cam: "cam-if",
       location: "1815.2.24 · 梅塞苔丝的小屋", pov: "视角：梅塞苔丝",
       speaker: "mercedes", emotion: "tender", tone: "语重心长，戳破残酷现实",
-      text: "况且你征兵抽签已中签，随时可能被征入伍；我母亲去世一年，孤女一枚仅剩破屋旧网，连卖你分来的鱼买麻纺纱，我也知道那是你顾全我体面的接济。",
+      text: "况且你征兵抽签已中签，随时可能入伍；我母亲去世一年，孤女一枚仅剩破屋旧网。",
       covers: ["F03_05"], sourceIdx: 0, unlockNote: "note_conscription"
+    },
+    {
+      id: "c3_06b", act: 1, type: "BEAT", stage: "bg_catalan_cottage", cam: "cam-if",
+      location: "1815.2.24 · 梅塞苔丝的小屋", pov: "视角：梅塞苔丝",
+      speaker: "mercedes", emotion: "tender", tone: "语重心长，戳破残酷现实",
+      text: "连我卖掉你分来的鱼去买麻纺纱，我也知道那是你顾全我体面的接济。",
+      covers: ["F03_05"], sourceIdx: 0
     },
     {
       id: "c3_07", act: 1, type: "BEAT", stage: "bg_catalan_cottage", cam: "cam-fort",
       location: "1815.2.24 · 梅塞苔丝的小屋", pov: "视角：梅塞苔丝",
       speaker: "fernand", emotion: "jealous", tone: "发誓扩大捕鱼经商遭劝后，骤然冷笑讥讽",
-      text: "好啊，你嫌我没前程——那我也去当水手！换下你瞧不起的祖辈衣服，戴漆皮帽、穿条纹衫和带锚扣的蓝夹克！可你等的那人或许变心，就算他不变，大海也无常！",
+      text: "好啊，你嫌我没前程——那我也去当水手！换下祖辈衣服，戴漆皮帽、穿条纹衫和带锚扣的蓝夹克！",
+      covers: ["F03_06"], sourceIdx: 1
+    },
+    {
+      id: "c3_07b", act: 1, type: "BEAT", stage: "bg_catalan_cottage", cam: "cam-fort",
+      location: "1815.2.24 · 梅塞苔丝的小屋", pov: "视角：梅塞苔丝",
+      speaker: "fernand", emotion: "jealous", tone: "发誓扩大捕鱼经商遭劝后，骤然冷笑讥讽",
+      text: "可你苦等的那人或许早就变心；就算他不变，大海也无常！",
       covers: ["F03_06"], sourceIdx: 1
     },
     {
@@ -400,21 +449,42 @@ window.DRAMA_CHAPTERS.push({
       id: "c3_09", act: 1, type: "BEAT", stage: "bg_catalan_cottage", cam: "cam-if",
       location: "1815.2.24 · 梅塞苔丝的小屋", pov: "视角：梅塞苔丝",
       speaker: "mercedes", emotion: "firm", tone: "杏眼圆睁，凛然斥责",
-      text: "费尔南，我原以为你心地善良，原来你竟狠心祈求上天降灾来成全嫉妒！不错，我爱着并等着他——哪怕他不归来，我也只信他死时仍爱着我！",
+      text: "费尔南，我原以为你心地善良，原来你竟狠心祈求上天降灾来成全嫉妒！",
+      covers: ["F03_07"], sourceIdx: 1
+    },
+    {
+      id: "c3_09b", act: 1, type: "BEAT", stage: "bg_catalan_cottage", cam: "cam-if",
+      location: "1815.2.24 · 梅塞苔丝的小屋", pov: "视角：梅塞苔丝",
+      speaker: "mercedes", emotion: "firm", tone: "杏眼圆睁，凛然斥责",
+      text: "不错，我爱着并等着他——哪怕他不归来，我也只信他死时仍爱着我！",
       covers: ["F03_07"], sourceIdx: 1
     },
     {
       id: "c3_10", act: 1, type: "BEAT", stage: "bg_catalan_cottage", cam: "cam-if",
       location: "1815.2.24 · 梅塞苔丝的小屋", pov: "视角：梅塞苔丝",
       speaker: "mercedes", emotion: "tender", tone: "点破短刀决斗之愚，转而落泪轻叹",
-      text: "你拿短刀找他拼命又能怎样？败则失我友谊，胜则化友为仇！……等着吧，费尔南，他已出海四个月，这四个月我数过了多少场海上风暴啊。",
+      text: "你拿短刀找他拼命又能怎样？败则失我友谊，胜则化友为仇！",
+      covers: ["F03_07"], sourceIdx: 1
+    },
+    {
+      id: "c3_10b", act: 1, type: "BEAT", stage: "bg_catalan_cottage", cam: "cam-if",
+      location: "1815.2.24 · 梅塞苔丝的小屋", pov: "视角：梅塞苔丝",
+      speaker: "mercedes", emotion: "tender", tone: "点破短刀决斗之愚，转而落泪轻叹",
+      text: "……等着吧，费尔南，他已出海四个月，这四个月我数过了多少场海上风暴啊。",
       covers: ["F03_07"], sourceIdx: 1
     },
     {
       id: "c3_11", act: 1, type: "BEAT", stage: "bg_catalan_cottage", cam: "cam-fort",
       location: "1815.2.24 · 梅塞苔丝的小屋", pov: "视角：梅塞苔丝",
       speaker: "narrator", emotion: "neutral", tone: "冷酷定格，生死问答",
-      text: "费尔南愿为她每滴泪献出一杯热血，却因这泪为别人而流竟纹丝不动。他拳头紧攥逼问：“若他死了？”梅塞苔丝冷然答：“我爱爱德蒙·唐泰斯，他若死，我便随他死！”",
+      text: "费尔南愿为她每滴泪献出一杯热血，却因这泪为别人而流竟纹丝不动。",
+      covers: ["F03_08"], sourceIdx: 1
+    },
+    {
+      id: "c3_11b", act: 1, type: "BEAT", stage: "bg_catalan_cottage", cam: "cam-fort",
+      location: "1815.2.24 · 梅塞苔丝的小屋", pov: "视角：梅塞苔丝",
+      speaker: "narrator", emotion: "neutral", tone: "冷酷定格，生死问答",
+      text: "他拳头紧攥逼问：“若他死了？”梅塞苔丝冷然答：“我爱爱德蒙·唐泰斯，他若死，我便随他死！”",
       covers: ["F03_08"], sourceIdx: 1
     },
 
@@ -444,14 +514,21 @@ window.DRAMA_CHAPTERS.push({
       id: "c3_15", act: 2, type: "BEAT", stage: "cg_sunlit_reunion", cam: "cam-fort",
       location: "1815.2.24 · 枯叶色小屋阴影处", pov: "视角：爱德蒙",
       speaker: "narrator", emotion: "neutral", tone: "光影骤切：天堂光瀑与阴影杀机",
-      text: "马赛炙烈阳光涌进房门，将紧紧相拥的恋人笼罩在光海里。骤然间，爱德蒙瞥见暗处如遇毒蛇般惨白跌坐椅上的费尔南——他的右手正下意识按在腰间短刀刀柄上！",
+      text: "马赛炙烈阳光涌进房门，将紧紧相拥的恋人笼罩在耀眼光海里。",
+      covers: ["F03_09"], sourceIdx: 2
+    },
+    {
+      id: "c3_15b", act: 2, type: "BEAT", stage: "cg_sunlit_reunion", cam: "cam-fort",
+      location: "1815.2.24 · 枯叶色小屋阴影处", pov: "视角：爱德蒙",
+      speaker: "narrator", emotion: "neutral", tone: "光影骤切：天堂光瀑与阴影杀机",
+      text: "骤然间，爱德蒙瞥见暗处如遇毒蛇般惨白跌坐的费尔南——右手正下意识按在腰间短刀刀柄上！",
       covers: ["F03_09"], sourceIdx: 2
     },
     {
       id: "c3_16", act: 2, type: "ECHO_CHOICE", stage: "cg_sunlit_reunion", cam: "cam-wide",
       location: "1815.2.24 · 枯叶色小屋", pov: "视角：爱德蒙",
       speaker: "edmond", emotion: "serious", tone: "左手仍牵梅塞苔丝，右手友善伸出，费尔南却僵如石像拒握",
-      text: "梅塞苔丝急称费尔南是“仅次于你最亲的兄长”，你大方伸手相握，他却面若冰霜纹丝不动——一眼看穿敌意，你如何表态？",
+      text: "梅塞苔丝急称费尔南是最亲兄长，你大方伸手相握，他却僵如石像拒握——看穿敌意，你如何表态？",
       covers: ["F03_10"], sourceIdx: 2,
       choice: {
         eyebrow: "男儿气节抉择 · 弹性体验，收束正史",
@@ -480,21 +557,35 @@ window.DRAMA_CHAPTERS.push({
       id: "c3_17", act: 2, type: "BEAT", stage: "cg_sunlit_reunion", cam: "cam-if",
       location: "1815.2.24 · 枯叶色小屋", pov: "视角：梅塞苔丝",
       speaker: "mercedes", emotion: "firm", tone: "向表哥投去震怒凌厉的一瞥，字字如铁",
-      text: "敌人？爱德蒙，若我家里真有你的敌人，我立刻挽着你去马赛，永不再踏回一步！——费尔南你听好：爱德蒙若遭不测，我必登上莫尔日翁角，一头撞死在礁石上！",
+      text: "敌人？爱德蒙，若我家里真有你的敌人，我立刻挽着你去马赛，永不再踏回一步！",
+      covers: ["F03_10"], sourceIdx: 2
+    },
+    {
+      id: "c3_17b", act: 2, type: "BEAT", stage: "cg_sunlit_reunion", cam: "cam-if",
+      location: "1815.2.24 · 枯叶色小屋", pov: "视角：梅塞苔丝",
+      speaker: "mercedes", emotion: "firm", tone: "向表哥投去震怒凌厉的一瞥，字字如铁",
+      text: "费尔南你听好：爱德蒙若遭不测，我必登上莫尔日翁角，一头撞死在礁石上！",
       covers: ["F03_10"], sourceIdx: 2, unlockClue: "莫尔日翁角跳崖殉情铁誓", unlockRel: "rel_morgion_vow"
     },
     {
       id: "c3_18", act: 2, type: "BEAT", stage: "cg_sunlit_reunion", cam: "cam-fort",
       location: "1815.2.24 · 枯叶色小屋", pov: "视角：梅塞苔丝",
       speaker: "mercedes", emotion: "firm", tone: "目光威严如女王，定定锁住骇然失色的表哥",
-      text: "爱德蒙，你弄错了，这里没有敌人——只有我的好哥哥费尔南，他正要像最忠实的朋友一样，过来和你握手呢。",
+      text: "爱德蒙，这里没有敌人——只有好哥哥费尔南，他正要像最忠实的朋友一样过来和你握手呢。",
       covers: ["F03_11"], sourceIdx: 2
     },
     {
       id: "c3_19", act: 2, type: "BEAT", stage: "cg_sunlit_reunion", cam: "cam-fort",
       location: "1815.2.24 · 枯叶色小屋", pov: "视角：爱德蒙",
       speaker: "narrator", emotion: "neutral", tone: "如无力海浪撞碎在悬崖",
-      text: "费尔南脸色惨白如纸。满腔狂怒恨意在这道威严目光下如无力海浪般碎裂，他像被摄魂般缓步上前，指尖刚一触到爱德蒙的手，便再也撑不住，转身夺门狂奔！",
+      text: "费尔南脸色惨白如纸，满腔狂怒恨意在这道威严目光下如无力海浪般碎裂。",
+      covers: ["F03_11"], sourceIdx: 2
+    },
+    {
+      id: "c3_19b", act: 2, type: "BEAT", stage: "cg_sunlit_reunion", cam: "cam-fort",
+      location: "1815.2.24 · 枯叶色小屋", pov: "视角：爱德蒙",
+      speaker: "narrator", emotion: "neutral", tone: "如无力海浪撞碎在悬崖",
+      text: "他像被摄魂般缓步上前，指尖刚一触到爱德蒙的手，便再也撑不住，转身夺门狂奔！",
       covers: ["F03_11"], sourceIdx: 2
     },
     {
@@ -510,7 +601,7 @@ window.DRAMA_CHAPTERS.push({
       id: "c3_21", act: 3, type: "BEAT", stage: "bg_arbor_conspiracy", cam: "cam-wide",
       location: "1815.2.24 · 拉雷泽尔沃花棚", pov: "暗流视角：花棚",
       speaker: "caderousse", emotion: "neutral", tone: "在葡萄叶花棚下大嗓门挥手拦人",
-      text: "喂！加泰罗尼亚小子！费尔南！跑这么急干嘛？难道连和老朋友打招呼、喝一杯拉马尔格酒的工夫都没有啦？",
+      text: "喂！加泰罗尼亚小子！费尔南！跑这么急干嘛？难道连和老朋友喝一杯拉马尔格酒的工夫都没有啦？",
       covers: ["F03_12"], sourceIdx: 3, unlockChars: ["caderousse", "danglars"]
     },
     {
@@ -524,7 +615,14 @@ window.DRAMA_CHAPTERS.push({
       id: "c3_23", act: 3, type: "BEAT", stage: "bg_arbor_conspiracy", cam: "cam-if",
       location: "1815.2.24 · 拉雷泽尔沃花棚", pov: "暗流视角：花棚",
       speaker: "caderousse", emotion: "sneer", tone: "哈哈大笑，市井粗鄙全无顾忌",
-      text: "我喊你是因为看你疯跑怕你投海喝三四品脱海水！啧啧，你这副德行活脱脱是个失恋情郎——唐格拉尔你看，他看上的美人梅塞苔丝偏偏爱上了法老号大副，今儿船进港，可怜的费尔南吃闭门羹咯！",
+      text: "我喊你是怕你疯跑投海喝三四品脱海水！啧啧，你这副德行活脱脱是个失恋情郎！",
+      covers: ["F03_12"], sourceIdx: 3
+    },
+    {
+      id: "c3_23b", act: 3, type: "BEAT", stage: "bg_arbor_conspiracy", cam: "cam-if",
+      location: "1815.2.24 · 拉雷泽尔沃花棚", pov: "暗流视角：花棚",
+      speaker: "caderousse", emotion: "sneer", tone: "哈哈大笑，市井粗鄙全无顾忌",
+      text: "唐格拉尔你看，他看上的美人梅塞苔丝偏爱法老号大副，今儿船进港，可怜的费尔南吃闭门羹咯！",
       covers: ["F03_12"], sourceIdx: 3
     },
     {
@@ -538,28 +636,49 @@ window.DRAMA_CHAPTERS.push({
       id: "c3_25", act: 3, type: "BEAT", stage: "bg_arbor_conspiracy", cam: "cam-if",
       location: "1815.2.24 · 拉雷泽尔沃花棚", pov: "暗流视角：花棚",
       speaker: "caderousse", emotion: "angry", tone: "已连灌八至十杯烈酒，借醉激将",
-      text: "嘿！我还以为你是真加泰罗尼亚汉子呢！人家都说加泰罗尼亚人绝不让情敌抢走女人，尤其费尔南复仇最狠！……再说，恨唐泰斯回来的又不止你一个，对吧唐格拉尔？",
+      text: "嘿！我还以为你是真加泰罗尼亚汉子呢！都说加泰罗尼亚人绝不让情敌抢走女人，尤其费尔南复仇最狠！",
+      covers: ["F03_13"], sourceIdx: 3
+    },
+    {
+      id: "c3_25b", act: 3, type: "BEAT", stage: "bg_arbor_conspiracy", cam: "cam-if",
+      location: "1815.2.24 · 拉雷泽尔沃花棚", pov: "暗流视角：花棚",
+      speaker: "caderousse", emotion: "angry", tone: "已连灌八至十杯烈酒，借醉激将",
+      text: "……再说，恨唐泰斯回来的又不止你一个，对吧唐格拉尔？",
       covers: ["F03_13"], sourceIdx: 3
     },
     {
       id: "c3_26", act: 3, type: "BEAT", stage: "bg_arbor_conspiracy", cam: "cam-fort",
       location: "1815.2.24 · 拉雷泽尔沃花棚", pov: "暗流视角：花棚",
       speaker: "danglars", emotion: "blush", tone: "杯中酒几乎未动，却被卡德鲁斯一句“像当船长一样板上钉钉”刺得一震",
-      text: "（冷压心惊，假意叹息）可怜的兄弟，定是没料到他骤然归来。既然如此——斟满酒！让我们敬法老号船长爱德蒙·唐泰斯，和美丽的加泰罗尼亚新娘！",
-      covers: ["F03_13", "F03_14"], sourceIdx: 3
+      text: "（冷压心惊，假意叹息）可怜的兄弟，定是没料到他骤然归来。",
+      covers: ["F03_13"], sourceIdx: 3
+    },
+    {
+      id: "c3_26b", act: 3, type: "BEAT", stage: "bg_arbor_conspiracy", cam: "cam-fort",
+      location: "1815.2.24 · 拉雷泽尔沃花棚", pov: "暗流视角：花棚",
+      speaker: "danglars", emotion: "blush", tone: "举杯冷笑试探，句句带刺",
+      text: "既然如此——斟满酒！让我们敬法老号船长爱德蒙·唐泰斯，和美丽的加泰罗尼亚新娘！",
+      covers: ["F03_14"], sourceIdx: 3
     },
     {
       id: "c3_27", act: 3, type: "BEAT", stage: "bg_arbor_conspiracy", cam: "cam-if",
       location: "1815.2.24 · 拉雷泽尔沃花棚", pov: "暗流视角：花棚",
       speaker: "narrator", emotion: "neutral", tone: "清脆炸裂声震碎花棚",
-      text: "卡德鲁斯端起酒杯一饮而尽；费尔南却一把抓起面前的酒杯，狠狠摔碎在石地上！红酒如血般在碎玻璃间四溅开来。",
+      text: "卡德鲁斯端杯一饮而尽；费尔南却抓起酒杯狠狠摔碎在石地上！红酒如血般在碎玻璃间四溅。",
       covers: ["F03_14"], sourceIdx: 3, unlockClue: "花棚碎杯暴露彻骨嫉恨", unlockRel: "rel_arbor_trap"
     },
     {
       id: "c3_28", act: 3, type: "BEAT", stage: "bg_arbor_conspiracy", cam: "cam-wide",
       location: "1815.2.24 · 拉雷泽尔沃花棚", pov: "暗流视角：花棚",
       speaker: "caderousse", emotion: "sneer", tone: "醉眼朦胧指着左上方加泰罗尼亚山丘小径",
-      text: "嘿嘿嘿，山丘上那是什么？费尔南你眼神好，帮我瞧瞧——好像一对恋人手拉手走着呢！天爷饶恕我，他们压根没看见咱们，居然亲上了！",
+      text: "嘿嘿嘿，山丘上那是什么？费尔南你眼神好，帮我瞧瞧——好像一对恋人手拉手走着呢！",
+      covers: ["F03_14"], sourceIdx: 3
+    },
+    {
+      id: "c3_28b", act: 3, type: "BEAT", stage: "bg_arbor_conspiracy", cam: "cam-wide",
+      location: "1815.2.24 · 拉雷泽尔沃花棚", pov: "暗流视角：花棚",
+      speaker: "caderousse", emotion: "sneer", tone: "醉眼朦胧指着左上方加泰罗尼亚山丘小径",
+      text: "天爷饶恕我，他们压根没看见咱们，居然亲上了！",
       covers: ["F03_14"], sourceIdx: 3
     },
     {
@@ -582,7 +701,7 @@ window.DRAMA_CHAPTERS.push({
       id: "c3_31", act: 4, type: "ECHO_CHOICE", stage: "bg_arbor_conspiracy", cam: "cam-if",
       location: "1815.2.24 · 拉雷泽尔沃花棚", pov: "暗流视角：密谋",
       speaker: "fernand", emotion: "jealous", tone: "如被投镖手刺疯的西班牙公牛，已腾身蓄势欲扑上山丘",
-      text: "唐格拉尔的反话像红布一样刺瞎了费尔南的眼！他已经绷紧浑身肌肉准备冲向情敌——就在此时，山坡上的梅塞苔丝回眸一笑，清亮目光正好照进花棚。",
+      text: "唐格拉尔的反话刺瞎了费尔南的眼！他绷紧肌肉欲扑向情敌——此时山坡上的梅塞苔丝恰好回眸一笑。",
       covers: ["F03_15"], sourceIdx: 3,
       choice: {
         eyebrow: "人性枷锁体验 · 弹性体验，收束正史",
@@ -601,7 +720,7 @@ window.DRAMA_CHAPTERS.push({
             echoBeats: [
               { speaker: "fernand", emotion: "jealous", tone: "拔刀暴喝", text: "去死吧唐泰斯！我绝不让你把她带走！" },
               { speaker: "mercedes", emotion: "firm", tone: "毫无惧色迎步挡在爱德蒙身前", text: "你尽管刺下来，费尔南——你这一刀下去，明天莫尔日翁角的礁石上就会多出我的尸骨！" },
-              { speaker: "narrator", emotion: "neutral", tone: "回响收束回正史", text: "他宁可自己碎尸万段，也绝不敢赌梅塞苔丝真的跳崖——正史里，那道清亮目光瞬间便把他死死钉回了座椅上。" }
+              { speaker: "narrator", emotion: "neutral", tone: "回响收束回正史", text: "他宁可碎尸万段，也不敢赌梅塞苔丝真跳崖——正史里，那道清亮目光瞬间把他钉回了座椅上。" }
             ]
           }
         ]
@@ -611,7 +730,14 @@ window.DRAMA_CHAPTERS.push({
       id: "c3_32", act: 4, type: "BEAT", stage: "bg_arbor_conspiracy", cam: "cam-fort",
       location: "1815.2.24 · 拉雷泽尔沃花棚", pov: "暗流视角：密谋",
       speaker: "danglars", emotion: "neutral", tone: "冷眼扫过烂醉的卡德鲁斯与瘫坐的费尔南，心底暗骂",
-      text: "（低语）指望这两个蠢货什么都干不成！一个该用毒胆买醉的嫉妒鬼偏偏拿红酒灌傻自己；一个长着西班牙复仇者烈眼、一拳能砸碎牛头的壮汉，却像孩子一样哭诉！",
+      text: "（低语）指望这两个蠢货什么都干不成！一个该用毒胆买醉的嫉妒鬼偏拿红酒灌傻自己；",
+      covers: ["F03_16"], sourceIdx: 4
+    },
+    {
+      id: "c3_32b", act: 4, type: "BEAT", stage: "bg_arbor_conspiracy", cam: "cam-fort",
+      location: "1815.2.24 · 拉雷泽尔沃花棚", pov: "暗流视角：密谋",
+      speaker: "danglars", emotion: "neutral", tone: "冷眼扫过烂醉的卡德鲁斯与瘫坐的费尔南，心底暗骂",
+      text: "另一个长着西班牙复仇者烈眼、一拳能砸碎牛头的壮汉，却像孩子一样哭诉！",
       covers: ["F03_16"], sourceIdx: 4
     },
     {
@@ -641,14 +767,21 @@ window.DRAMA_CHAPTERS.push({
       id: "c3_36", act: 5, type: "BEAT", stage: "bg_arbor_conspiracy", cam: "cam-if",
       location: "1815.2.24 · 拉雷泽尔沃花棚外", pov: "视角：梅塞苔丝",
       speaker: "mercedes", emotion: "neutral", tone: "听卡德鲁斯戏呼“唐泰斯夫人”，立刻庄重欠身纠正",
-      text: "那还不是我的姓氏。在我们加泰罗尼亚故乡，婚前就拿未婚夫的姓呼唤姑娘会招来厄运——请仍叫我梅塞苔丝吧。",
+      text: "那还不是我的姓。在加泰罗尼亚故乡，婚前拿未婚夫的姓呼唤姑娘会招厄运——请仍叫我梅塞苔丝吧。",
       covers: ["F03_17"], sourceIdx: 4, unlockNote: "note_catalan_taboo"
     },
     {
       id: "c3_37", act: 5, type: "BEAT", stage: "bg_arbor_conspiracy", cam: "cam-wide",
       location: "1815.2.24 · 拉雷泽尔沃花棚外", pov: "视角：爱德蒙",
       speaker: "edmond", emotion: "neutral", tone: "喜气洋洋，盛情邀请在座三人",
-      text: "今天就在老唐泰斯家定好婚约，最迟明后天就在这儿拉雷泽尔沃摆订婚宴！唐格拉尔先生、卡德鲁斯，我都请你们来——妻之兄即我之兄，费尔南你一定要来！",
+      text: "今天就在老唐泰斯家定婚约，最迟明后天就在拉雷泽尔沃摆订婚宴！",
+      covers: ["F03_18"], sourceIdx: 4
+    },
+    {
+      id: "c3_37b", act: 5, type: "BEAT", stage: "bg_arbor_conspiracy", cam: "cam-wide",
+      location: "1815.2.24 · 拉雷泽尔沃花棚外", pov: "视角：爱德蒙",
+      speaker: "edmond", emotion: "neutral", tone: "喜气洋洋，盛情邀请在座三人",
+      text: "唐格拉尔先生、卡德鲁斯，我都请你们来——妻之兄即我之兄，费尔南你一定要来！",
       covers: ["F03_18"], sourceIdx: 4
     },
     {
@@ -662,28 +795,49 @@ window.DRAMA_CHAPTERS.push({
       id: "c3_39", act: 5, type: "BEAT", stage: "bg_arbor_conspiracy", cam: "cam-wide",
       location: "1815.2.24 · 拉雷泽尔沃花棚外", pov: "视角：爱德蒙",
       speaker: "edmond", emotion: "serious", tone: "效仿未婚妻婉拒提前称船长以免招厄运，随即坦诚相告",
-      text: "别提前叫我船长，免得也招来厄运！急着办喜事，一是因为受过苦的人总怕幸福溜走，二来我生平头一回得赶去巴黎——替亡故的勒克莱尔船长办一件神圣遗命，办完立刻赶回。",
+      text: "别提前叫我船长，免得也招厄运！急着办喜事，一是因为受过苦的人总怕幸福溜走，",
+      covers: ["F03_19"], sourceIdx: 4
+    },
+    {
+      id: "c3_39b", act: 5, type: "BEAT", stage: "bg_arbor_conspiracy", cam: "cam-wide",
+      location: "1815.2.24 · 拉雷泽尔沃花棚外", pov: "视角：爱德蒙",
+      speaker: "edmond", emotion: "serious", tone: "坦诚道出神圣遗命，丝毫不觉危险已至",
+      text: "二来我生平头一回得赶去巴黎——替亡故的勒克莱尔船长办一件神圣遗命，办完立刻赶回。",
       covers: ["F03_19"], sourceIdx: 4, unlockChars: ["leclere"], unlockClue: "爱德蒙脱口说出赴巴黎完成船长遗命"
     },
     {
       id: "c3_40", act: 5, type: "BEAT", stage: "bg_arbor_conspiracy", cam: "cam-fort",
       location: "1815.2.24 · 拉雷泽尔沃花棚", pov: "暗流视角：密谋",
       speaker: "danglars", emotion: "venom", tone: "嘴上温和应诺，心底骤然电光石火闪出致命毒计",
-      text: "（暗忖）去巴黎——八成是去送厄尔巴岛大元帅交给他的那封密信！天哪，这封信给了我一个绝妙主意！好朋友唐泰斯，你还没稳稳写进法老号花名册第一号呢！",
+      text: "（暗忖）去巴黎——八成是去送厄尔巴岛大元帅交给他的那封密信！这封信给了我绝妙主意！",
       covers: ["F03_20"], sourceIdx: 4, unlockRel: "rel_paris_trap"
+    },
+    {
+      id: "c3_40b", act: 5, type: "BEAT", stage: "bg_arbor_conspiracy", cam: "cam-fort",
+      location: "1815.2.24 · 拉雷泽尔沃花棚", pov: "暗流视角：密谋",
+      speaker: "danglars", emotion: "venom", tone: "毒计已成，冷笑低语",
+      text: "好朋友唐泰斯，你还没稳稳写进法老号花名册第一号呢！",
+      covers: ["F03_20"], sourceIdx: 4
     },
     {
       id: "c3_41", act: 5, type: "BEAT", stage: "bg_arbor_conspiracy", cam: "cam-wide",
       location: "1815.2.24 · 拉雷泽尔沃海滨小径", pov: "全知海港",
       speaker: "narrator", emotion: "neutral", tone: "光明与深渊的终极对照",
-      text: "唐格拉尔转身冲着走远的爱德蒙高喊一声“一路顺风！”爱德蒙回头友善挥手致谢。一对恋人继续沿着阳光海径走去，安详欢欣得宛如两位蒙恩升天的选民。",
+      text: "唐格拉尔转身冲走远的爱德蒙高喊“一路顺风！”爱德蒙回头友善挥手致谢。",
+      covers: ["F03_20"], sourceIdx: 4
+    },
+    {
+      id: "c3_41b", act: 5, type: "BEAT", stage: "bg_arbor_conspiracy", cam: "cam-wide",
+      location: "1815.2.24 · 拉雷泽尔沃海滨小径", pov: "全知海港",
+      speaker: "narrator", emotion: "neutral", tone: "光明与深渊的终极对照",
+      text: "一对恋人继续沿着阳光海径走去，安详欢欣得宛如两位蒙恩升天的选民。",
       covers: ["F03_20"], sourceIdx: 4
     },
     {
       id: "c3_42", act: 5, type: "DEDUCE", stage: "bg_arbor_conspiracy", cam: "cam-wide",
       location: "第三章终幕 · 暗流推理", pov: "读者洞察",
       speaker: "narrator", emotion: "neutral", tone: "章末收束",
-      text: "合上第三章幕布前，把前三章所有散落的棋子拼在一起——识破唐格拉尔脑中那道“绝妙主意”的真正杀招！",
+      text: "合上第三章幕布前，把前三章散落的棋子拼在一起——识破唐格拉尔“绝妙主意”的真正杀招！",
       sourceIdx: 4,
       deduce: {
         eyebrow: "第三章终幕推理 · 拼齐三章杀局",
@@ -784,35 +938,52 @@ window.DRAMA_CHAPTERS.push({
   // AUTO-GENERATED AUDIO_CLIPS START
   AUDIO_CLIPS: {
     "c3_01": "./assets/ch03/audio/c3_01.m4a",
+    "c3_01b": "./assets/ch03/audio/c3_01b.m4a",
     "c3_02": "./assets/ch03/audio/c3_02.m4a",
+    "c3_02b": "./assets/ch03/audio/c3_02b.m4a",
     "c3_03": "./assets/ch03/audio/c3_03.m4a",
+    "c3_03b": "./assets/ch03/audio/c3_03b.m4a",
     "c3_04": "./assets/ch03/audio/c3_04.m4a",
+    "c3_04b": "./assets/ch03/audio/c3_04b.m4a",
     "c3_05": "./assets/ch03/audio/c3_05.m4a",
+    "c3_05b": "./assets/ch03/audio/c3_05b.m4a",
     "c3_06": "./assets/ch03/audio/c3_06.m4a",
+    "c3_06b": "./assets/ch03/audio/c3_06b.m4a",
     "c3_07": "./assets/ch03/audio/c3_07.m4a",
+    "c3_07b": "./assets/ch03/audio/c3_07b.m4a",
     "c3_09": "./assets/ch03/audio/c3_09.m4a",
+    "c3_09b": "./assets/ch03/audio/c3_09b.m4a",
     "c3_10": "./assets/ch03/audio/c3_10.m4a",
+    "c3_10b": "./assets/ch03/audio/c3_10b.m4a",
     "c3_11": "./assets/ch03/audio/c3_11.m4a",
+    "c3_11b": "./assets/ch03/audio/c3_11b.m4a",
     "c3_12": "./assets/ch03/audio/c3_12.m4a",
     "c3_13": "./assets/ch03/audio/c3_13.m4a",
     "c3_14": "./assets/ch03/audio/c3_14.m4a",
     "c3_15": "./assets/ch03/audio/c3_15.m4a",
+    "c3_15b": "./assets/ch03/audio/c3_15b.m4a",
     "c3_16": "./assets/ch03/audio/c3_16.m4a",
     "c3_16__e1_0": "./assets/ch03/audio/c3_16__e1_0.m4a",
     "c3_16__e1_1": "./assets/ch03/audio/c3_16__e1_1.m4a",
     "c3_16__e1_2": "./assets/ch03/audio/c3_16__e1_2.m4a",
     "c3_17": "./assets/ch03/audio/c3_17.m4a",
+    "c3_17b": "./assets/ch03/audio/c3_17b.m4a",
     "c3_18": "./assets/ch03/audio/c3_18.m4a",
     "c3_19": "./assets/ch03/audio/c3_19.m4a",
+    "c3_19b": "./assets/ch03/audio/c3_19b.m4a",
     "c3_20": "./assets/ch03/audio/c3_20.m4a",
     "c3_21": "./assets/ch03/audio/c3_21.m4a",
     "c3_22": "./assets/ch03/audio/c3_22.m4a",
     "c3_23": "./assets/ch03/audio/c3_23.m4a",
+    "c3_23b": "./assets/ch03/audio/c3_23b.m4a",
     "c3_24": "./assets/ch03/audio/c3_24.m4a",
     "c3_25": "./assets/ch03/audio/c3_25.m4a",
+    "c3_25b": "./assets/ch03/audio/c3_25b.m4a",
     "c3_26": "./assets/ch03/audio/c3_26.m4a",
+    "c3_26b": "./assets/ch03/audio/c3_26b.m4a",
     "c3_27": "./assets/ch03/audio/c3_27.m4a",
     "c3_28": "./assets/ch03/audio/c3_28.m4a",
+    "c3_28b": "./assets/ch03/audio/c3_28b.m4a",
     "c3_29": "./assets/ch03/audio/c3_29.m4a",
     "c3_30": "./assets/ch03/audio/c3_30.m4a",
     "c3_31": "./assets/ch03/audio/c3_31.m4a",
@@ -820,15 +991,20 @@ window.DRAMA_CHAPTERS.push({
     "c3_31__e1_1": "./assets/ch03/audio/c3_31__e1_1.m4a",
     "c3_31__e1_2": "./assets/ch03/audio/c3_31__e1_2.m4a",
     "c3_32": "./assets/ch03/audio/c3_32.m4a",
+    "c3_32b": "./assets/ch03/audio/c3_32b.m4a",
     "c3_33": "./assets/ch03/audio/c3_33.m4a",
     "c3_34": "./assets/ch03/audio/c3_34.m4a",
     "c3_35": "./assets/ch03/audio/c3_35.m4a",
     "c3_36": "./assets/ch03/audio/c3_36.m4a",
     "c3_37": "./assets/ch03/audio/c3_37.m4a",
+    "c3_37b": "./assets/ch03/audio/c3_37b.m4a",
     "c3_38": "./assets/ch03/audio/c3_38.m4a",
     "c3_39": "./assets/ch03/audio/c3_39.m4a",
+    "c3_39b": "./assets/ch03/audio/c3_39b.m4a",
     "c3_40": "./assets/ch03/audio/c3_40.m4a",
+    "c3_40b": "./assets/ch03/audio/c3_40b.m4a",
     "c3_41": "./assets/ch03/audio/c3_41.m4a",
+    "c3_41b": "./assets/ch03/audio/c3_41b.m4a",
     "c3_42": "./assets/ch03/audio/c3_42.m4a"
   },
   // AUTO-GENERATED AUDIO_CLIPS END

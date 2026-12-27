@@ -312,15 +312,25 @@ async function main() {
         await wait(100);
       }
       const catalogIds = (window.DRAMA_CATALOG || []).map(c => c.id);
-      const expectedPills = catalogIds.length + (window.DRAMA_UPCOMING_CHAPTERS || []).length;
+      const expectedPills = 1 + (window.DRAMA_UPCOMING_CHAPTERS || []).length;
       const actualPills = document.querySelectorAll("#curtain-roadmap .roadmap-pill").length;
-      return { catalogIds, expectedPills, actualPills };
+      const firstCard = document.querySelector("#curtain-chapter-picker .chapter-card");
+      const firstThumb = document.querySelector("#curtain-chapter-picker .chapter-card-thumb");
+      const cardAlign = firstCard ? getComputedStyle(firstCard).textAlign : "";
+      const thumbRect = firstThumb ? firstThumb.getBoundingClientRect() : null;
+      const thumbRatio = thumbRect && thumbRect.height ? Number((thumbRect.width / thumbRect.height).toFixed(3)) : 0;
+      return { catalogIds, expectedPills, actualPills, cardAlign, thumbRatio };
     }`);
 
     check(
       bootInfo.actualPills === bootInfo.expectedPills && bootInfo.actualPills > 0,
-      `[Curtain] Dynamic roadmap rendered ${bootInfo.actualPills}/${bootInfo.expectedPills} pills`,
+      `[Curtain] Deduplicated roadmap rendered ${bootInfo.actualPills}/${bootInfo.expectedPills} pills`,
       `[Curtain] Roadmap pill mismatch: got ${bootInfo.actualPills}, expected ${bootInfo.expectedPills}`
+    );
+    check(
+      bootInfo.cardAlign === "left" && Math.abs(bootInfo.thumbRatio - 0.75) < 0.05,
+      `[Curtain] Chapter cards left-aligned with true 3:4 thumbs (ratio=${bootInfo.thumbRatio})`,
+      `[Curtain] Chapter card styling error: align=${bootInfo.cardAlign} thumbRatio=${bootInfo.thumbRatio}`
     );
 
     const targetChapters = all
@@ -356,15 +366,28 @@ async function main() {
           if (img && img.complete && img.naturalWidth > 100) break;
           await wait(100);
         }
-        // Step up to 4 beats if needed so at least one spotlight target is active
+        // Step up to 4 beats so both spotlight targets AND desktop dialogue backlog populate
         for (let step = 0; step < 4; step++) {
-          if (document.querySelectorAll("#spotlight-layer .spot-target").length > 0) break;
+          const hasSpot = document.querySelectorAll("#spotlight-layer .spot-target").length > 0;
+          const hasBacklog = document.querySelectorAll("#dialogue-backlog-list .backlog-item").length >= 2;
+          if (hasSpot && hasBacklog) break;
           document.getElementById("btn-next")?.click();
           await wait(220);
         }
         const stageRect = document.querySelector(".stage-frame")?.getBoundingClientRect();
         const deckRect = document.querySelector(".dialogue-deck")?.getBoundingClientRect();
         const spotLayer = document.getElementById("spotlight-layer")?.getBoundingClientRect();
+        const backlogCount = document.querySelectorAll("#dialogue-backlog-list .backlog-item").length;
+        const speedBtn = document.getElementById("btn-speed-cycle");
+        const speedBefore = speedBtn?.textContent?.trim() || "";
+        speedBtn?.click();
+        await wait(80);
+        const speedAfter = speedBtn?.textContent?.trim() || "";
+        // Cycle back to 1.0x
+        speedBtn?.click();
+        await wait(60);
+        speedBtn?.click();
+        await wait(60);
         return {
           naturalW: img?.naturalWidth || 0,
           naturalH: img?.naturalHeight || 0,
@@ -374,7 +397,10 @@ async function main() {
           deckLeft: Math.round(deckRect?.left || 0),
           overflowX: document.documentElement.scrollWidth > window.innerWidth,
           spotlightCount: document.querySelectorAll("#spotlight-layer .spot-target").length,
-          spotLayerRatio: spotLayer && spotLayer.height ? Number((spotLayer.width / spotLayer.height).toFixed(3)) : 0
+          spotLayerRatio: spotLayer && spotLayer.height ? Number((spotLayer.width / spotLayer.height).toFixed(3)) : 0,
+          backlogCount,
+          speedBefore,
+          speedAfter
         };
       }`);
 
@@ -394,11 +420,16 @@ async function main() {
         `[Desktop:${chId}] Spotlight active (${deskState.spotlightCount} target) on 3:4 locked layer (${deskState.spotLayerRatio})`,
         `[Desktop:${chId}] Spotlight check failed: count=${deskState.spotlightCount} layerRatio=${deskState.spotLayerRatio}`
       );
+      check(
+        deskState.backlogCount >= 2 && deskState.speedBefore === "1.0x" && deskState.speedAfter === "1.25x",
+        `[Desktop:${chId}] Fading backlog (${deskState.backlogCount} items) & quick speed cycle (${deskState.speedBefore}->${deskState.speedAfter}) active`,
+        `[Desktop:${chId}] Backlog/speed check failed: backlogCount=${deskState.backlogCount} speed=${deskState.speedBefore}->${deskState.speedAfter}`
+      );
 
       if (outDir) {
         const p = path.join(outDir, `desktop_${chId}_stage.png`);
         await cdp.screenshot(p);
-        shots.push([`Desktop 1366x800 · ${chId} Stage & Spotlight`, p]);
+        shots.push([`Desktop 1366x800 · ${chId} Stage & Backlog`, p]);
       }
 
       // Advance to first visible INSPECT beat in this chapter (if present)
@@ -513,7 +544,7 @@ async function main() {
         );
       }
 
-      // Verify lazy unabridged EN-CN bilingual source drawer (zero French)
+      // Verify lazy unabridged EN-CN bilingual source drawer (zero French) + 台词回看 tab
       const sourceRes = await cdp.evaluate(`async () => {
         const wait = (ms) => new Promise(r => setTimeout(r, ms));
         document.getElementById("drawer-close")?.click();
@@ -523,6 +554,7 @@ async function main() {
           if (document.querySelectorAll("#drawer-body .source-para-pair").length >= 20) break;
           await wait(120);
         }
+        const tabLabels = [...document.querySelectorAll("#drawer-tabs button")].map(b => b.textContent.trim());
         const pairCount = document.querySelectorAll("#drawer-body .source-para-pair").length;
         const toggleBtn = document.getElementById("toggle-en-btn");
         const beforeEn = document.querySelectorAll("#drawer-body .source-para-en").length;
@@ -533,17 +565,77 @@ async function main() {
         const afterEn = document.querySelectorAll("#drawer-body .source-para-en").length;
         const badgeText = document.getElementById("source-edition-badge")?.textContent || "";
         const hasFrenchToggle = Boolean(document.getElementById("toggle-fr-btn"));
-        return { pairCount, afterEn, badgeText, hasFrenchToggle };
+        const hasFrenchTab = tabLabels.some(t => t.includes("中法"));
+        const backlogTab = [...document.querySelectorAll("#drawer-tabs button")].find(b => b.textContent.includes("台词回看"));
+        backlogTab?.click();
+        await wait(160);
+        const drawerBacklogItems = document.querySelectorAll("#drawer-body .backlog-item").length;
+        return { pairCount, afterEn, badgeText, hasFrenchToggle, hasFrenchTab, drawerBacklogItems };
       }`);
 
       check(
-        sourceRes.pairCount >= 50 && sourceRes.afterEn === sourceRes.pairCount && !sourceRes.hasFrenchToggle,
-        `[Source:${chId}] Lazy unabridged EN-CN rendered (${sourceRes.pairCount} paired paragraphs, zero French)`,
-        `[Source:${chId}] Unabridged EN-CN drawer check failed: ${JSON.stringify(sourceRes)}`
+        sourceRes.pairCount >= 50 && sourceRes.afterEn === sourceRes.pairCount && !sourceRes.hasFrenchToggle && !sourceRes.hasFrenchTab && sourceRes.drawerBacklogItems >= 2,
+        `[Source:${chId}] Lazy unabridged EN-CN (${sourceRes.pairCount} pairs, zero French) & 台词回看 (${sourceRes.drawerBacklogItems} rows) live`,
+        `[Source:${chId}] Unabridged EN-CN / backlog drawer check failed: ${JSON.stringify(sourceRes)}`
       );
 
-      // Verify Curtain Save-Protection once (on first verified chapter)
+      // Verify Local Full-Corpus Zero-Spoiler Search & Curtain Save-Protection once (on first verified chapter)
       if (chId === targetChapters[0]) {
+        const askRes = await cdp.evaluate(`async () => {
+          const wait = (ms) => new Promise(r => setTimeout(r, ms));
+          const ch = ${JSON.stringify(chId)};
+          document.getElementById("drawer-close")?.click();
+          await wait(140);
+          const submitQ = async (q) => {
+            const inp = document.getElementById("qa-input");
+            const form = document.getElementById("qa-form");
+            inp.value = q;
+            form.dispatchEvent(new Event("submit", { cancelable: true, bubbles: true }));
+            await wait(140);
+          };
+          document.getElementById("btn-open-ask")?.click();
+          await wait(180);
+          if (ch === "ch01") {
+            // 1) In Act 1: "法老号从哪来" must answer from unlocked Act 1 corpus
+            await submitQ("法老号从哪来");
+            const pharaonText = [...document.querySelectorAll("#qa-thread .ask-result-card:not(.ask-miss-card)")].map(c => c.textContent).join(" ");
+            const pharaonHit = pharaonText.includes("士麦那") && pharaonText.includes("马赛");
+            // 2) Still in Act 1 (before Act 2): "莫雷尔几岁" must be zero-spoiler shielded
+            await submitQ("莫雷尔几岁");
+            const lockedShield = [...document.querySelectorAll("#qa-thread .ask-miss-card")].some(c => c.textContent.includes("尚未在当前已推进"));
+            // 3) Advance 1 beat into Act 2 (where Morrel enters) and re-query "莫雷尔几岁"
+            document.getElementById("drawer-close")?.click();
+            await wait(140);
+            document.getElementById("btn-next")?.click();
+            await wait(240);
+            document.getElementById("btn-open-ask")?.click();
+            await wait(180);
+            await submitQ("莫雷尔几岁");
+            const hitCards = [...document.querySelectorAll("#qa-thread .ask-result-card:not(.ask-miss-card)")];
+            const morrelHit = hitCards.map(c => c.textContent).join(" ").includes("48岁");
+            const jumpBtns = document.querySelectorAll("#qa-thread .ask-jump-btn").length;
+            // 4) Nonsense query must show honest offline knowledge base notice
+            await submitQ("火星人太空飞船");
+            const missCards = [...document.querySelectorAll("#qa-thread .ask-miss-card")];
+            const hasOfflineMiss = missCards.some(c => c.textContent.includes("非联网 AI"));
+            return { ok: pharaonHit && lockedShield && morrelHit && jumpBtns >= 2 && hasOfflineMiss, detail: { pharaonHit, lockedShield, morrelHit, jumpBtns, hasOfflineMiss } };
+          }
+          const q = ch === "ch02" ? "卡德鲁斯欠了多少钱" : "梅塞苔丝几岁";
+          const exp = ch === "ch02" ? "140" : "17岁";
+          await submitQ(q);
+          const hitCards = [...document.querySelectorAll("#qa-thread .ask-result-card:not(.ask-miss-card)")];
+          const primaryHit = hitCards.map(c => c.textContent).join(" ").includes(exp);
+          const jumpBtns = document.querySelectorAll("#qa-thread .ask-jump-btn").length;
+          await submitQ("火星人太空飞船");
+          const hasOfflineMiss = [...document.querySelectorAll("#qa-thread .ask-miss-card")].some(c => c.textContent.includes("非联网 AI"));
+          return { ok: primaryHit && jumpBtns >= 1 && hasOfflineMiss, detail: { q, exp, primaryHit, jumpBtns, hasOfflineMiss } };
+        }`);
+        check(
+          askRes.ok,
+          `[Search:${chId}] Zero-spoiler local search verified (${JSON.stringify(askRes.detail)})`,
+          `[Search:${chId}] Offline search check failed: ${JSON.stringify(askRes.detail)}`
+        );
+
         const curtainProt = await cdp.evaluate(`async () => {
           const wait = (ms) => new Promise(r => setTimeout(r, ms));
           document.getElementById("drawer-close")?.click();
@@ -594,6 +686,13 @@ async function main() {
         const stageRect = document.querySelector(".stage-frame")?.getBoundingClientRect();
         const deckRect = document.querySelector(".dialogue-deck")?.getBoundingClientRect();
         const spotLayer = document.getElementById("spotlight-layer")?.getBoundingClientRect();
+        const replayRect = document.getElementById("btn-replay-beat")?.getBoundingClientRect();
+        const speedRect = document.getElementById("btn-speed-cycle")?.getBoundingClientRect();
+        const nextRect = document.getElementById("btn-next")?.getBoundingClientRect();
+        const sameRow = Boolean(replayRect && speedRect && nextRect) &&
+          replayRect.width >= 30 && speedRect.width >= 40 &&
+          Math.abs(replayRect.top - nextRect.top) <= 4 &&
+          Math.abs(speedRect.top - nextRect.top) <= 4;
         return {
           overflowX: document.documentElement.scrollWidth > window.innerWidth,
           stageW: Math.round(stageRect?.width || 0),
@@ -601,13 +700,14 @@ async function main() {
           stageBottom: Math.round(stageRect?.bottom || 0),
           deckTop: Math.round(deckRect?.top || 0),
           deckH: Math.round(deckRect?.height || 0),
-          spotLayerRatio: spotLayer && spotLayer.height ? Number((spotLayer.width / spotLayer.height).toFixed(3)) : 0
+          spotLayerRatio: spotLayer && spotLayer.height ? Number((spotLayer.width / spotLayer.height).toFixed(3)) : 0,
+          sameRow
         };
       }`);
 
       check(
-        !mobState.overflowX && mobState.stageW >= 360 && mobState.stageH >= 400 && mobState.deckTop >= mobState.stageBottom - 4,
-        `[Mobile:${chId}] Portrait 390x844 clean (${mobState.stageW}x${mobState.stageH} stage, zero overlap, zero overflow)`,
+        !mobState.overflowX && mobState.stageW >= 360 && mobState.stageH >= 400 && mobState.deckTop >= mobState.stageBottom - 4 && mobState.sameRow,
+        `[Mobile:${chId}] Portrait 390x844 clean (${mobState.stageW}x${mobState.stageH} stage, 1-row quick replay/speed controls, zero overflow)`,
         `[Mobile:${chId}] Portrait layout error: ${JSON.stringify(mobState)}`
       );
 

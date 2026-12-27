@@ -4,10 +4,10 @@
    voice casting, and priority multi-bucket Service Worker caching.
    ========================================================================== */
 
-window.DRAMA_CATALOG_VERSION = 6;
+window.DRAMA_CATALOG_VERSION = 7;
 
 window.DRAMA_UPCOMING_CHAPTERS = [
-  { shortLabel: "第四章", title: "阴谋", badge: "规划中" }
+  { shortLabel: "第四章", title: "阴谋", badge: "即将推出" }
 ];
 
 window.DRAMA_SHARED_ASSETS = {
@@ -35,13 +35,13 @@ window.DRAMA_CATALOG = [
   {
     id: "ch01",
     number: 1,
-    rev: 6,
+    rev: 7,
     scriptUrl: "./js/data-ch01.js",
     sourceUrl: "./data/source-ch01.json",
     shortLabel: "第一章",
     title: "马赛——抵港",
     fullTitle: "第一卷 第一章：马赛——抵港",
-    roadmapBadge: "精绘·精配·中英",
+    roadmapBadge: "有声精配",
     cover: "./assets/ch01/bg_harbor.webp",
     sizeLabel: "1.8MB",
     factCount: 20,
@@ -54,9 +54,9 @@ window.DRAMA_CATALOG = [
       { key: "danglars", gender: "male" }
     ],
     castPreview: [
-      { name: "爱德蒙", meta: "4套情绪", src: "./assets/ch01/edmond_neutral.webp", border: "#d95b5b" },
-      { name: "莫雷尔", meta: "4套情绪", src: "./assets/ch01/morrel_neutral.webp", border: "#d9a452" },
-      { name: "唐格拉尔", meta: "4套情绪", src: "./assets/ch01/danglars_neutral.webp", border: "#6b9e8d" }
+      { name: "爱德蒙", meta: "19岁大副", src: "./assets/ch01/edmond_neutral.webp", border: "#d95b5b" },
+      { name: "莫雷尔", meta: "法老号船东", src: "./assets/ch01/morrel_neutral.webp", border: "#d9a452" },
+      { name: "唐格拉尔", meta: "随船会计", src: "./assets/ch01/danglars_neutral.webp", border: "#6b9e8d" }
     ],
     sharedGroups: ["edmond", "danglars"],
     chapterAssets: [
@@ -127,13 +127,13 @@ window.DRAMA_CATALOG = [
   {
     id: "ch02",
     number: 2,
-    rev: 5,
+    rev: 6,
     scriptUrl: "./js/data-ch02.js",
     sourceUrl: "./data/source-ch02.json",
     shortLabel: "第二章",
     title: "父与子",
     fullTitle: "第一卷 第二章：父与子",
-    roadmapBadge: "精绘·精配·中英",
+    roadmapBadge: "有声精配",
     cover: "./assets/ch02/bg_reserve_tavern.webp",
     sizeLabel: "1.4MB",
     factCount: 18,
@@ -147,10 +147,10 @@ window.DRAMA_CATALOG = [
       { key: "danglars", gender: "male" }
     ],
     castPreview: [
-      { name: "爱德蒙", meta: "4套情绪", src: "./assets/ch01/edmond_neutral.webp", border: "#d95b5b" },
-      { name: "老唐泰斯", meta: "3套情绪", src: "./assets/ch02/father_neutral.webp", border: "#c7b292" },
-      { name: "卡德鲁斯", meta: "4套情绪", src: "./assets/ch02/caderousse_neutral.webp", border: "#d48a42" },
-      { name: "唐格拉尔", meta: "4套情绪", src: "./assets/ch01/danglars_neutral.webp", border: "#6b9e8d" }
+      { name: "爱德蒙", meta: "19岁大副", src: "./assets/ch01/edmond_neutral.webp", border: "#d95b5b" },
+      { name: "老唐泰斯", meta: "爱德蒙之父", src: "./assets/ch02/father_neutral.webp", border: "#c7b292" },
+      { name: "卡德鲁斯", meta: "裁缝邻居", src: "./assets/ch02/caderousse_neutral.webp", border: "#d48a42" },
+      { name: "唐格拉尔", meta: "随船会计", src: "./assets/ch01/danglars_neutral.webp", border: "#6b9e8d" }
     ],
     sharedGroups: ["edmond", "danglars", "caderousse"],
     chapterAssets: [
@@ -209,17 +209,17 @@ window.DRAMA_CATALOG = [
   {
     id: "ch03",
     number: 3,
-    rev: 5,
+    rev: 6,
     scriptUrl: "./js/data-ch03.js",
     sourceUrl: "./data/source-ch03.json",
     shortLabel: "第三章",
     title: "加泰罗尼亚人",
     fullTitle: "第一卷 第三章：加泰罗尼亚人",
-    roadmapBadge: "精绘·精配·中英",
+    roadmapBadge: "有声精配",
     cover: "./assets/ch03/bg_catalan_cottage.webp",
     sizeLabel: "2.0MB",
     factCount: 20,
-    scriptLength: 42,
+    scriptLength: 64,
     nextChapterId: null,
     speakers: [
       { key: "narrator", gender: "male" },
@@ -230,11 +230,11 @@ window.DRAMA_CATALOG = [
       { key: "danglars", gender: "male" }
     ],
     castPreview: [
-      { name: "梅塞苔丝", meta: "4套情绪", src: "./assets/ch03/mercedes_neutral.webp", border: "#3ba89c" },
-      { name: "费尔南", meta: "4套情绪", src: "./assets/ch03/fernand_neutral.webp", border: "#a8425c" },
-      { name: "爱德蒙", meta: "4套情绪", src: "./assets/ch01/edmond_neutral.webp", border: "#d95b5b" },
-      { name: "唐格拉尔", meta: "4套情绪", src: "./assets/ch01/danglars_neutral.webp", border: "#6b9e8d" },
-      { name: "卡德鲁斯", meta: "4套情绪", src: "./assets/ch02/caderousse_neutral.webp", border: "#d48a42" }
+      { name: "梅塞苔丝", meta: "17岁未婚妻", src: "./assets/ch03/mercedes_neutral.webp", border: "#3ba89c" },
+      { name: "费尔南", meta: "21岁渔夫", src: "./assets/ch03/fernand_neutral.webp", border: "#a8425c" },
+      { name: "爱德蒙", meta: "19岁大副", src: "./assets/ch01/edmond_neutral.webp", border: "#d95b5b" },
+      { name: "唐格拉尔", meta: "随船会计", src: "./assets/ch01/danglars_neutral.webp", border: "#6b9e8d" },
+      { name: "卡德鲁斯", meta: "裁缝邻居", src: "./assets/ch02/caderousse_neutral.webp", border: "#d48a42" }
     ],
     sharedGroups: ["edmond", "danglars", "caderousse"],
     chapterAssets: [
@@ -252,35 +252,52 @@ window.DRAMA_CATALOG = [
     ],
     audioAssets: [
       "./assets/ch03/audio/c3_01.m4a",
+      "./assets/ch03/audio/c3_01b.m4a",
       "./assets/ch03/audio/c3_02.m4a",
+      "./assets/ch03/audio/c3_02b.m4a",
       "./assets/ch03/audio/c3_03.m4a",
+      "./assets/ch03/audio/c3_03b.m4a",
       "./assets/ch03/audio/c3_04.m4a",
+      "./assets/ch03/audio/c3_04b.m4a",
       "./assets/ch03/audio/c3_05.m4a",
+      "./assets/ch03/audio/c3_05b.m4a",
       "./assets/ch03/audio/c3_06.m4a",
+      "./assets/ch03/audio/c3_06b.m4a",
       "./assets/ch03/audio/c3_07.m4a",
+      "./assets/ch03/audio/c3_07b.m4a",
       "./assets/ch03/audio/c3_09.m4a",
+      "./assets/ch03/audio/c3_09b.m4a",
       "./assets/ch03/audio/c3_10.m4a",
+      "./assets/ch03/audio/c3_10b.m4a",
       "./assets/ch03/audio/c3_11.m4a",
+      "./assets/ch03/audio/c3_11b.m4a",
       "./assets/ch03/audio/c3_12.m4a",
       "./assets/ch03/audio/c3_13.m4a",
       "./assets/ch03/audio/c3_14.m4a",
       "./assets/ch03/audio/c3_15.m4a",
+      "./assets/ch03/audio/c3_15b.m4a",
       "./assets/ch03/audio/c3_16.m4a",
       "./assets/ch03/audio/c3_16__e1_0.m4a",
       "./assets/ch03/audio/c3_16__e1_1.m4a",
       "./assets/ch03/audio/c3_16__e1_2.m4a",
       "./assets/ch03/audio/c3_17.m4a",
+      "./assets/ch03/audio/c3_17b.m4a",
       "./assets/ch03/audio/c3_18.m4a",
       "./assets/ch03/audio/c3_19.m4a",
+      "./assets/ch03/audio/c3_19b.m4a",
       "./assets/ch03/audio/c3_20.m4a",
       "./assets/ch03/audio/c3_21.m4a",
       "./assets/ch03/audio/c3_22.m4a",
       "./assets/ch03/audio/c3_23.m4a",
+      "./assets/ch03/audio/c3_23b.m4a",
       "./assets/ch03/audio/c3_24.m4a",
       "./assets/ch03/audio/c3_25.m4a",
+      "./assets/ch03/audio/c3_25b.m4a",
       "./assets/ch03/audio/c3_26.m4a",
+      "./assets/ch03/audio/c3_26b.m4a",
       "./assets/ch03/audio/c3_27.m4a",
       "./assets/ch03/audio/c3_28.m4a",
+      "./assets/ch03/audio/c3_28b.m4a",
       "./assets/ch03/audio/c3_29.m4a",
       "./assets/ch03/audio/c3_30.m4a",
       "./assets/ch03/audio/c3_31.m4a",
@@ -288,15 +305,20 @@ window.DRAMA_CATALOG = [
       "./assets/ch03/audio/c3_31__e1_1.m4a",
       "./assets/ch03/audio/c3_31__e1_2.m4a",
       "./assets/ch03/audio/c3_32.m4a",
+      "./assets/ch03/audio/c3_32b.m4a",
       "./assets/ch03/audio/c3_33.m4a",
       "./assets/ch03/audio/c3_34.m4a",
       "./assets/ch03/audio/c3_35.m4a",
       "./assets/ch03/audio/c3_36.m4a",
       "./assets/ch03/audio/c3_37.m4a",
+      "./assets/ch03/audio/c3_37b.m4a",
       "./assets/ch03/audio/c3_38.m4a",
       "./assets/ch03/audio/c3_39.m4a",
+      "./assets/ch03/audio/c3_39b.m4a",
       "./assets/ch03/audio/c3_40.m4a",
+      "./assets/ch03/audio/c3_40b.m4a",
       "./assets/ch03/audio/c3_41.m4a",
+      "./assets/ch03/audio/c3_41b.m4a",
       "./assets/ch03/audio/c3_42.m4a"
     ]
   }

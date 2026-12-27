@@ -1,6 +1,6 @@
 /* ==========================================================================
    剧读 DramaRead — 《基督山伯爵》第一卷 第二章：父与子
-   Compiled losslessly from 1889 public-domain French original (18/18 facts)
+   Compiled losslessly from 1846 public-domain English translation (PG #1184)
    ========================================================================== */
 
 window.DRAMA_CHAPTERS = window.DRAMA_CHAPTERS || [];
@@ -15,17 +15,17 @@ window.DRAMA_CHAPTERS.push({
   sizeLabel: "381KB",
   summary: "梅扬林荫道四楼的旱金莲、用60法郎硬扛三个月的骄傲老父、贪婪酸讽的裁缝邻居卡德鲁斯，以及初春梧桐树下唐格拉尔布下的第一场杀局。",
   castPreview: [
-    { name: "爱德蒙", meta: "4套情绪", src: "./assets/ch01/edmond_neutral.webp", border: "#d95b5b" },
-    { name: "老唐泰斯", meta: "3套情绪", src: "./assets/ch02/father_neutral.webp", border: "#c7b292" },
-    { name: "卡德鲁斯", meta: "4套情绪", src: "./assets/ch02/caderousse_neutral.webp", border: "#d48a42" },
-    { name: "唐格拉尔", meta: "4套情绪", src: "./assets/ch01/danglars_neutral.webp", border: "#6b9e8d" }
+    { name: "爱德蒙", meta: "19岁大副", src: "./assets/ch01/edmond_neutral.webp", border: "#d95b5b" },
+    { name: "老唐泰斯", meta: "爱德蒙之父", src: "./assets/ch02/father_neutral.webp", border: "#c7b292" },
+    { name: "卡德鲁斯", meta: "裁缝邻居", src: "./assets/ch02/caderousse_neutral.webp", border: "#d48a42" },
+    { name: "唐格拉尔", meta: "随船会计", src: "./assets/ch01/danglars_neutral.webp", border: "#6b9e8d" }
   ],
   nextChapterId: "ch03",
   nextChapterPreview: "第三章：加泰罗尼亚人（梅塞苔丝与费尔南登场）",
-  endingCopy: "你刚刚零删减体验了大仲马《基督山伯爵》第二章全部 18 条原子事实：从梅扬林荫道四楼窗台的旱金莲、老父为保儿子名声仅靠60法郎硬扛三个月、爱德蒙倒空金币护父体面，到塞纳克街角唐格拉尔与卡德鲁斯合谋、初春梧桐小鸟下酒馆守株待兔并牵出21岁加泰罗尼亚表哥的致命伏笔。",
+  endingCopy: "你刚刚零删减读完了大仲马《基督山伯爵》第二章全部 18 处原著关键情节：从梅扬林荫道四楼窗台的旱金莲、老父为保儿子名声仅靠60法郎硬扛三个月、爱德蒙倒空金币护父体面，到塞纳克街角唐格拉尔与卡德鲁斯合谋、初春梧桐小鸟下酒馆守株待兔并牵出21岁加泰罗尼亚表哥的致命伏笔。",
   endingHighlights: [
     { label: "已收录关键线索", value: "140法郎逼债 · 塞纳克街角 · 21岁表哥" },
-    { label: "视觉与情绪演出", value: "老父3表情 · 卡德鲁斯4表情 · 全锁脸场景" }
+    { label: "剧场声画演出", value: "4 位马赛众生相 · 沉浸群像演绎" }
   ],
   defaultUnlockedChars: ["edmond", "father"],
   defaultUnlockedNotes: ["note_100louis"],
@@ -83,7 +83,7 @@ window.DRAMA_CHAPTERS.push({
   ENTITIES: {
     edmond: {
       kind: "char", name: "爱德蒙·唐泰斯", en: "Edmond Dantès",
-      tier: "Tier 1 核心主角 · 4套情绪头像", meta: "男 · 19岁 · 法老号大副",
+      tier: "核心主角", meta: "男 · 19岁 · 法老号大副",
       portrait: "edmond_neutral", aliases: ["爱德蒙·唐泰斯", "爱德蒙", "唐泰斯"],
       bioByAct: [
         { minAct: 1, bio: "十九岁的年轻大副，回港第一站便婉拒船东晚宴，怀着即将出任船长（年薪一百路易）的喜悦奔回梅扬林荫道四楼探望老父。", rel: "深爱并孝敬老父的赤诚青年" },
@@ -92,7 +92,7 @@ window.DRAMA_CHAPTERS.push({
     },
     father: {
       kind: "char", name: "路易·唐泰斯", en: "Louis Dantès",
-      tier: "Tier 2 核心配角 · 3套情绪头像", meta: "男 · 64岁 · 爱德蒙之父",
+      tier: "重要配角", meta: "男 · 64岁 · 爱德蒙之父",
       portrait: "father_neutral", aliases: ["路易·唐泰斯", "老唐泰斯", "父亲", "老人"],
       bioByAct: [
         { minAct: 1, bio: "独居在梅扬林荫道四楼狭小阁楼里的银发老人，穿着手缝补丁的灰褐旧衣，爱在窗台养旱金莲与铁线莲。极有骨气与体面，宁肯忍饥挨饿也不向旁人求助。", rel: "爱德蒙最牵挂的至亲" },
@@ -101,7 +101,7 @@ window.DRAMA_CHAPTERS.push({
     },
     caderousse: {
       kind: "char", name: "加斯帕尔·卡德鲁斯", en: "Gaspard Caderousse",
-      tier: "Tier 1 高频人物 · 4套情绪头像", meta: "男 · 26岁 · 马赛裁缝邻居",
+      tier: "活跃人物", meta: "男 · 26岁 · 马赛裁缝邻居",
       portrait: "caderousse_neutral", aliases: ["加斯帕尔·卡德鲁斯", "卡德鲁斯"],
       bioByAct: [
         { minAct: 1, bio: "住在唐泰斯父子楼下的26岁马赛裁缝，黑卷发蓄大胡子、脖挂亮黄软皮尺。三个月前曾趁爱德蒙出海，拿去船东处告状相逼，从老唐泰斯手里收走了140法郎旧债。", rel: "表面热络、实则爱财多嘴的邻居" },
@@ -111,7 +111,7 @@ window.DRAMA_CHAPTERS.push({
     },
     danglars: {
       kind: "char", name: "唐格拉尔", en: "Danglars",
-      tier: "Tier 1 核心反派 · 4套情绪头像", meta: "男 · 26岁 · 随船会计",
+      tier: "核心反派", meta: "男 · 26岁 · 随船会计",
       portrait: "danglars_neutral", aliases: ["唐格拉尔"],
       bioByAct: [
         { minAct: 1, bio: "法老号随船会计，削瘦阴郁、耳后插着白鹅毛笔。在港口“偶遇”卡德鲁斯，借机把爱德蒙归来与升任船长的风声吹了过去。", rel: "在暗处穿针引线的冷酷算计者" },
@@ -120,15 +120,15 @@ window.DRAMA_CHAPTERS.push({
     },
     morrel: {
       kind: "char", name: "皮埃尔·莫雷尔", en: "Pierre Morrel",
-      tier: "Tier 1 核心人物（第一章登场）", meta: "男 · 48岁 · 法老号船东",
+      tier: "核心人物（第一章登场）", meta: "男 · 48岁 · 法老号船东",
       badge: "👓", aliases: ["莫雷尔先生", "莫雷尔"],
       bioByAct: [
         { minAct: 1, bio: "宽厚精明的马赛大船东，有意提拔20岁的爱德蒙出任法老号船长（年薪一百路易加利润分成），还曾盛情邀爱德蒙去家中吃晚饭。", rel: "赏识爱德蒙的恩人兼雇主" }
       ]
     },
     leclere: {
-      kind: "char", name: "勒克莱尔船长", en: "Capitaine Leclère",
-      tier: "Tier 3 提及人物", meta: "男 · 已故 · 原法老号船长",
+      kind: "char", name: "勒克莱尔船长", en: "Captain Leclère",
+      tier: "提及人物", meta: "男 · 已故 · 原法老号船长",
       badge: "⚓", aliases: ["勒克莱尔船长", "勒克莱尔"],
       bioByAct: [
         { minAct: 1, bio: "在奇维塔韦基亚外海突发脑热病逝的老船长。正因他的辞世，爱德蒙才得以凭出色航海本领有望破格升任法老号船长。", rel: "已故老船长，临终曾托爱德蒙送包裹至厄尔巴岛" }
@@ -136,7 +136,7 @@ window.DRAMA_CHAPTERS.push({
     },
     mercedes: {
       kind: "char", name: "梅塞苔丝", en: "Mercédès",
-      tier: "Tier 1 核心人物（下一章正式登场）", meta: "女 · 17岁 · 加泰罗尼亚村姑娘",
+      tier: "核心人物（下一章正式登场）", meta: "女 · 17岁 · 加泰罗尼亚村姑娘",
       badge: "🌹", aliases: ["梅塞苔丝", "加泰罗尼亚美人"],
       bioByAct: [
         { minAct: 1, bio: "居住在圣尼古拉堡背后加泰罗尼亚村的17岁绝色姑娘，爱德蒙深爱的未婚妻。老唐泰斯由衷祝福她早日过门。", rel: "爱德蒙此刻正快步奔向她" },
@@ -144,7 +144,7 @@ window.DRAMA_CHAPTERS.push({
       ]
     },
     cousin: {
-      kind: "char", name: "神秘的加泰罗尼亚“表哥”", en: "Le cousin catalan",
+      kind: "char", name: "神秘的加泰罗尼亚“表哥”", en: "The Catalan Cousin",
       tier: "伏笔新人物（第三章登场）", meta: "男 · 21岁 · 黑眸古铜肤色",
       badge: "🗡", aliases: ["加泰罗尼亚表哥", "表哥"],
       bioByAct: [
@@ -153,7 +153,7 @@ window.DRAMA_CHAPTERS.push({
     },
     pamphile: {
       kind: "char", name: "潘菲尔老爹", en: "Père Pamphile",
-      tier: "Tier 3 龙套人物", meta: "男 · 老年 · 拉雷泽尔沃酒馆老板",
+      tier: "马赛酒馆店主", meta: "男 · 老年 · 拉雷泽尔沃酒馆老板",
       badge: "🍷", aliases: ["潘菲尔老爹"],
       bioByAct: [
         { minAct: 1, bio: "马赛近郊拉雷泽尔沃海滨酒馆的店主，十分钟前亲眼看见心急如焚的爱德蒙从门前快步经过、直奔加泰罗尼亚村。", rel: "无意间替唐格拉尔确认了爱德蒙的行踪" }
@@ -168,7 +168,7 @@ window.DRAMA_CHAPTERS.push({
       ]
     },
     catalans: {
-      kind: "lore", name: "加泰罗尼亚村", en: "Les Catalans",
+      kind: "lore", name: "加泰罗尼亚村", en: "Village of the Catalans",
       tier: "关键剧情地标", meta: "圣尼古拉堡背后的海滨渔村",
       badge: "🏘", aliases: ["加泰罗尼亚村", "圣尼古拉堡"],
       bioByAct: [
@@ -210,36 +210,36 @@ window.DRAMA_CHAPTERS.push({
 
   SPEAKERS: {
     narrator: {
-      name: "全知旁白", role: "独立叙事声优 · 1815年马赛",
-      tier: "独立旁白", gender: "male", age: "沉稳中低音",
+      name: "全知旁白", role: "全书旁白 · 1815年马赛",
+      tier: "专属旁白", gender: "male", age: "沉稳中低音",
       ring: "ring-narrator", entityId: null,
       defaultPitch: 0.94, defaultRate: 0.96,
       voiceNote: "整书唯一独立旁白音色，语速略缓，带出父子温情与暗流反差"
     },
     edmond: {
       name: "爱德蒙·唐泰斯", role: "19岁 · 法老号大副",
-      tier: "Tier 1 固定专属", gender: "male", age: "清朗青年男声",
+      tier: "主角专属声线", gender: "male", age: "清朗青年男声",
       ring: "ring-edmond", entityId: "edmond",
       defaultPitch: 1.12, defaultRate: 1.06,
       voiceNote: "沿用第一章专属声线，对老父温柔热切，对卡德鲁斯克制有礼"
     },
     father: {
       name: "路易·唐泰斯", role: "64岁 · 爱德蒙之父",
-      tier: "Tier 2 固定专属", gender: "male", age: "苍老慈祥轻缓男声",
+      tier: "人物专属声线", gender: "male", age: "苍老慈祥轻缓男声",
       ring: "ring-morrel", entityId: "father",
       defaultPitch: 0.80, defaultRate: 0.86,
       voiceNote: "略带虚弱气声与老派克制自尊，提到儿子时充满温柔暖意"
     },
     caderousse: {
       name: "加斯帕尔·卡德鲁斯", role: "26岁 · 马赛裁缝邻居",
-      tier: "Tier 1 固定专属", gender: "male", age: "粗犷圆滑大嗓门男声",
+      tier: "主角专属声线", gender: "male", age: "粗犷圆滑大嗓门男声",
       ring: "ring-danglars", entityId: "caderousse",
       defaultPitch: 1.00, defaultRate: 1.08,
       voiceNote: "大嗓门马赛市井腔调，笑声浮夸、酸言酸语时语速上扬"
     },
     danglars: {
       name: "唐格拉尔", role: "26岁 · 法老号随船会计",
-      tier: "Tier 1 固定专属", gender: "male", age: "冷涩阴滑青年男声",
+      tier: "主角专属声线", gender: "male", age: "冷涩阴滑青年男声",
       ring: "ring-danglars", entityId: "danglars",
       defaultPitch: 0.96, defaultRate: 0.90,
       voiceNote: "沿用第一章专属声线，低沉冷静、句句引导他人开口"

@@ -288,8 +288,12 @@ for (const ch of chapters) {
     }
   }
 
+  const MAX_BEAT_CHARS = 48;
   let nonInspectTotal = 0;
   let spotlightHits = 0;
+  let beatTextCount = 0;
+  let beatTextSum = 0;
+  let beatTextMax = 0;
   for (const [idx, n] of (ch.SCRIPT || []).entries()) {
     if (n.stage && (!ch.ASSETS || !ch.ASSETS[n.stage])) {
       fail(`[Script] ${id}.SCRIPT[${idx}] references unknown stage "${n.stage}"`);
@@ -303,6 +307,14 @@ for (const ch of chapters) {
         fail(`[Script] ${id}.SCRIPT[${idx}] references missing portrait ASSETS.${pKey}`);
       }
     }
+    if (typeof n.text === "string" && n.text.length > 0) {
+      beatTextCount++;
+      beatTextSum += n.text.length;
+      if (n.text.length > beatTextMax) beatTextMax = n.text.length;
+      if (n.text.length > MAX_BEAT_CHARS) {
+        fail(`[Pacing] ${id}.SCRIPT[${idx}] exceeds ${MAX_BEAT_CHARS} chars (${n.text.length}): "${n.text.slice(0, 32)}..."`);
+      }
+    }
     if (n.type === "INSPECT") {
       for (const [hi, h] of (n.hotspots || []).entries()) {
         checkCoord(`${id}.SCRIPT[${idx}].hotspots[${hi}].x`, h.x);
@@ -312,6 +324,10 @@ for (const ch of chapters) {
       nonInspectTotal++;
       if (resolveSpotlightCount(ch, n) > 0) spotlightHits++;
     }
+  }
+  const avgBeatChars = beatTextCount ? (beatTextSum / beatTextCount).toFixed(1) : "0.0";
+  if (beatTextMax <= MAX_BEAT_CHARS) {
+    pass(`[Pacing] ${id}: ${beatTextCount} beats, avg=${avgBeatChars} chars, max=${beatTextMax}/${MAX_BEAT_CHARS}`);
   }
   const hitPct = nonInspectTotal ? (spotlightHits / nonInspectTotal) * 100 : 100;
   if (hitPct < 90) {

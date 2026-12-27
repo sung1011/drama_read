@@ -1,6 +1,6 @@
 /* ==========================================================================
    剧读 DramaRead — 《基督山伯爵》第一卷 第一章：马赛——抵港
-   Compiled losslessly from 1889 public-domain French original (20/20 facts)
+   Compiled losslessly from 1846 public-domain English translation (PG #1184)
    ========================================================================== */
 
 window.DRAMA_CHAPTERS = window.DRAMA_CHAPTERS || [];
@@ -15,16 +15,16 @@ window.DRAMA_CHAPTERS.push({
   sizeLabel: "571KB",
   summary: "1815年2月24日法老号挂黑旗归港，老船长病逝海葬、厄尔巴岛偶遇拿破仑、半开舱门窥见的密信，以及第一章便埋下的“基督山岛”伏笔。",
   castPreview: [
-    { name: "爱德蒙", meta: "4套情绪", src: "./assets/ch01/edmond_neutral.webp", border: "#d95b5b" },
-    { name: "莫雷尔", meta: "4套情绪", src: "./assets/ch01/morrel_neutral.webp", border: "#d9a452" },
-    { name: "唐格拉尔", meta: "4套情绪", src: "./assets/ch01/danglars_neutral.webp", border: "#6b9e8d" }
+    { name: "爱德蒙", meta: "19岁大副", src: "./assets/ch01/edmond_neutral.webp", border: "#d95b5b" },
+    { name: "莫雷尔", meta: "法老号船东", src: "./assets/ch01/morrel_neutral.webp", border: "#d9a452" },
+    { name: "唐格拉尔", meta: "随船会计", src: "./assets/ch01/danglars_neutral.webp", border: "#6b9e8d" }
   ],
   nextChapterId: "ch02",
   nextChapterPreview: "第二章：父与子（路易·唐泰斯与卡德鲁斯登场）",
-  endingCopy: "你刚刚零删减体验了大仲马《基督山伯爵》第一章全部 20 条原子事实：从法老号擦过伊夫堡入港、老船长海葬遗物、厄尔巴岛偶遇拿破仑、半开舱门窥见的密信，到第一章便已埋下的“基督山岛”伏笔与卡纳比埃尔码头的双重视线。",
+  endingCopy: "你刚刚零删减读完了大仲马《基督山伯爵》第一章全部 20 处原著关键情节：从法老号擦过伊夫堡入港、老船长海葬遗物、厄尔巴岛偶遇拿破仑、半开舱门窥见的密信，到第一章便已埋下的“基督山岛”伏笔与卡纳比埃尔码头的双重视线。",
   endingHighlights: [
     { label: "已收录关键线索", value: "厄尔巴岛 · 密信 · 巴黎之行" },
-    { label: "视觉与情绪演出", value: "3大主角 × 4套锁脸表情" }
+    { label: "剧场声画演出", value: "3 位核心主角 · 多情绪沉浸演绎" }
   ],
   defaultUnlockedChars: ["edmond"],
   defaultUnlockedNotes: ["note_1815"],
@@ -81,7 +81,7 @@ window.DRAMA_CHAPTERS.push({
   ENTITIES: {
     edmond: {
       kind: "char", name: "爱德蒙·唐泰斯", en: "Edmond Dantès",
-      tier: "Tier 1 核心主角 · 4套情绪头像", meta: "男 · 19岁 · 法老号大副",
+      tier: "核心主角", meta: "男 · 19岁 · 法老号大副",
       portrait: "edmond_neutral", aliases: ["爱德蒙·唐泰斯", "爱德蒙", "唐泰斯"],
       bioByAct: [
         { minAct: 1, bio: "十九岁的年轻大副，身材高瘦、乌发黑眸，系着醒目的红水手领巾。自幼与风浪搏斗炼出沉稳果决的操船本领，深受全船水手爱戴。", rel: "本书主角 · 满怀希望归港的马赛青年" },
@@ -91,7 +91,7 @@ window.DRAMA_CHAPTERS.push({
     },
     morrel: {
       kind: "char", name: "皮埃尔·莫雷尔", en: "Pierre Morrel",
-      tier: "Tier 1 核心人物 · 4套情绪头像", meta: "男 · 48岁 · 马赛大船东",
+      tier: "核心人物", meta: "男 · 48岁 · 马赛大船东",
       portrait: "morrel_neutral", aliases: ["莫雷尔父子公司", "皮埃尔·莫雷尔", "莫雷尔先生", "莫雷尔"],
       bioByAct: [
         { minAct: 1, bio: "马赛知名航运商行“莫雷尔父子公司”掌舵人，体态宽厚微胖、蓄着花白大络腮胡、戴圆框金丝眼镜。商人本色使他先关心船货安危，但为人极重情义。", rel: "爱德蒙的雇主与伯乐" },
@@ -100,7 +100,7 @@ window.DRAMA_CHAPTERS.push({
     },
     danglars: {
       kind: "char", name: "唐格拉尔", en: "Danglars",
-      tier: "Tier 1 核心人物 · 4套情绪头像", meta: "男 · 26岁 · 随船会计",
+      tier: "核心反派", meta: "男 · 26岁 · 随船会计",
       portrait: "danglars_neutral", aliases: ["唐格拉尔"],
       bioByAct: [
         { minAct: 1, bio: "二十五六岁的法老号随船会计，身形削瘦、鹰钩鼻、耳后常插一支白鹅毛笔，账目精准却面色阴沉。", rel: "爱德蒙的船上同僚" },
@@ -109,24 +109,24 @@ window.DRAMA_CHAPTERS.push({
       ]
     },
     leclere: {
-      kind: "char", name: "勒克莱尔船长", en: "Capitaine Leclère",
-      tier: "Tier 3 提及人物", meta: "男 · 已故 · 原法老号船长",
+      kind: "char", name: "勒克莱尔船长", en: "Captain Leclère",
+      tier: "提及人物", meta: "男 · 已故 · 原法老号船长",
       badge: "⚓", aliases: ["勒克莱尔船长", "勒克莱尔", "老船长"],
       bioByAct: [
         { minAct: 1, bio: "在海上与英国人搏杀十年的忠勇老船长，深受爱德蒙敬重。在那不勒斯与港务司令长谈后极度焦虑，24小时内突发脑热、三日病逝，按海礼安葬于吉廖岛外海。", rel: "临终将神秘包裹托付给爱德蒙送往厄尔巴岛" }
       ]
     },
     bertrand: {
-      kind: "char", name: "贝特朗大元帅", en: "Maréchal Bertrand",
-      tier: "Tier 3 历史人物", meta: "男 · 拿破仑忠臣",
+      kind: "char", name: "贝特朗大元帅", en: "Marshal Bertrand",
+      tier: "历史人物", meta: "男 · 拿破仑忠臣",
       badge: "🎖", aliases: ["大元帅贝特朗", "贝特朗元帅", "贝特朗", "元帅"],
       bioByAct: [
-        { minAct: 1, bio: "拿破仑最忠心耿耿的宫廷大总管（Grand Maréchal），1814年皇帝退位后毅然追随其流放至地中海厄尔巴岛，掌管岛上核心联络事务。", rel: "老船长遗命包裹的收件人" }
+        { minAct: 1, bio: "拿破仑最忠心耿耿的宫廷大总管（Grand Marshal），1814年皇帝退位后毅然追随其流放至地中海厄尔巴岛，掌管岛上核心联络事务。", rel: "老船长遗命包裹的收件人" }
       ]
     },
     napoleon: {
-      kind: "char", name: "拿破仑·波拿巴", en: "Napoléon Bonaparte",
-      tier: "Tier 3 历史人物", meta: "男 · 流放中的前皇帝",
+      kind: "char", name: "拿破仑·波拿巴", en: "Napoleon Bonaparte",
+      tier: "历史人物", meta: "男 · 流放中的前皇帝",
       badge: "👑", aliases: ["皇帝陛下", "拿破仑", "皇帝"],
       bioByAct: [
         { minAct: 1, bio: "昔日法兰西第一帝国皇帝，1814年被迫退位流放至意大利外海的厄尔巴岛。在爱德蒙交包裹时偶然现身，仔细盘问法老号船期与航线——历史上的两天后，他便逃离厄尔巴岛重返法国！", rel: "在波旁复辟政府眼里，与他搭话即等同谋反重罪" }
@@ -134,7 +134,7 @@ window.DRAMA_CHAPTERS.push({
     },
     policar: {
       kind: "char", name: "波利卡尔·莫雷尔", en: "Policar Morrel",
-      tier: "Tier 3 提及人物", meta: "男 · 退役老上尉",
+      tier: "提及人物", meta: "男 · 退役老上尉",
       badge: "⚔", aliases: ["波利卡尔上尉", "波利卡尔"],
       bioByAct: [
         { minAct: 1, bio: "船东皮埃尔·莫雷尔的叔父，曾是拿破仑驻防瓦朗斯时的同团旧部，后晋升为上尉。拿破仑一句随口提起，足令这位老近卫军感动落泪。", rel: "船东莫雷尔的叔父 · 暗显莫雷尔家族旧情" }
@@ -142,7 +142,7 @@ window.DRAMA_CHAPTERS.push({
     },
     mercedes: {
       kind: "char", name: "梅塞苔丝", en: "Mercédès",
-      tier: "Tier 1 核心人物（第一章提及）", meta: "女 · 加泰罗尼亚村姑娘",
+      tier: "核心人物（第一章提及）", meta: "女 · 加泰罗尼亚村姑娘",
       badge: "🌹", aliases: ["梅塞苔丝"],
       bioByAct: [
         { minAct: 1, bio: "居住在马赛加泰罗尼亚渔村的美丽姑娘，法老号返航前已三次亲自去商行焦急打听船期。爱德蒙极其郑重地维护她的名节，计划请假两周迎娶她。", rel: "爱德蒙深爱的未婚妻" }
@@ -150,15 +150,15 @@ window.DRAMA_CHAPTERS.push({
     },
     father: {
       kind: "char", name: "路易·唐泰斯", en: "Louis Dantès",
-      tier: "Tier 2 重要配角（第一章提及）", meta: "男 · 爱德蒙之父",
+      tier: "重要配角（第一章提及）", meta: "男 · 爱德蒙之父",
       badge: "🕯", aliases: ["路易·唐泰斯", "老唐泰斯", "父亲"],
       bioByAct: [
         { minAct: 1, bio: "独居在马赛一间简陋小屋里的老人。虽然清贫，却极有骨气与自尊，宁肯挨饿也绝不向旁人开口求助。爱德蒙攒下近三个月全额薪水，回港第一件事就是奔向他。", rel: "爱德蒙最牵挂的至亲（第二章正式登场）" }
       ]
     },
     pilot: {
-      kind: "char", name: "马赛沿海领航员", en: "Pilote côtier",
-      tier: "Tier 3 龙套人物", meta: "男 · 中老年 · 港口引水员",
+      kind: "char", name: "马赛沿海领航员", en: "Coast Pilot",
+      tier: "港口配角", meta: "男 · 中老年 · 港口引水员",
       badge: "🧭", aliases: ["领航员"],
       bioByAct: [
         { minAct: 1, bio: "马赛旧港的熟手领航员，专责划小艇出港擦过伊夫堡迎上返航大船，引导巨轮穿过狭窄险峻的马赛港入口。", rel: "见证了爱德蒙沉稳干练的操船水准" }
@@ -173,7 +173,7 @@ window.DRAMA_CHAPTERS.push({
       ]
     },
     elba: {
-      kind: "lore", name: "厄尔巴岛", en: "Île d'Elbe",
+      kind: "lore", name: "厄尔巴岛", en: "Isle of Elba",
       tier: "历史火药桶", meta: "托斯卡纳外海岛屿 · 费拉约港",
       badge: "🏝", aliases: ["厄尔巴岛", "费拉约港"],
       bioByAct: [
@@ -181,8 +181,8 @@ window.DRAMA_CHAPTERS.push({
       ]
     },
     montecristo: {
-      kind: "lore", name: "基督山岛", en: "Île de Monte-Cristo",
-      tier: "全书书名首现！", meta: "地中海荒岛",
+      kind: "lore", name: "基督山岛", en: "Isle of Monte Cristo",
+      tier: "全书书名首现", meta: "地中海荒岛",
       badge: "💎", aliases: ["基督山岛"],
       bioByAct: [
         { minAct: 1, bio: "位于厄尔巴岛以南的一座无人荒岛。爱德蒙在第一章末随口提起曾冲动约唐格拉尔在此岛停船十分钟决斗——很多缩写本删掉了这句，实则是整部巨著书名的第一次惊鸿一瞥。", rel: "此刻只是荒岛之名，未来将响彻整个欧洲" }
@@ -197,7 +197,7 @@ window.DRAMA_CHAPTERS.push({
       ]
     },
     pharaon: {
-      kind: "lore", name: "法老号", en: "Le Pharaon",
+      kind: "lore", name: "法老号", en: "The Pharaon",
       tier: "关键载体", meta: "三桅远洋商船",
       badge: "⛵", aliases: ["法老号"],
       bioByAct: [
@@ -221,29 +221,29 @@ window.DRAMA_CHAPTERS.push({
 
   SPEAKERS: {
     narrator: {
-      name: "全知旁白", role: "独立叙事声优 · 1815年马赛",
-      tier: "独立旁白", gender: "male", age: "沉稳中低音",
+      name: "全知旁白", role: "全书旁白 · 1815年马赛",
+      tier: "专属旁白", gender: "male", age: "沉稳中低音",
       ring: "ring-narrator", entityId: null,
       defaultPitch: 0.94, defaultRate: 0.96,
       voiceNote: "整书唯一独立旁白音色，语速比对话略慢 5%，建立清晰听觉边界"
     },
     edmond: {
       name: "爱德蒙·唐泰斯", role: "19岁 · 法老号大副",
-      tier: "Tier 1 固定专属", gender: "male", age: "清朗青年男声",
+      tier: "主角专属声线", gender: "male", age: "清朗青年男声",
       ring: "ring-edmond", entityId: "edmond",
       defaultPitch: 1.12, defaultRate: 1.06,
       voiceNote: "清澈朝气、语速微快（14年后出狱切为低沉冷静伯爵声线）"
     },
     morrel: {
       name: "皮埃尔·莫雷尔", role: "48岁 · 莫雷尔父子公司船东",
-      tier: "Tier 1 固定专属", gender: "male", age: "浑厚温热中年男声",
+      tier: "主角专属声线", gender: "male", age: "浑厚温热中年男声",
       ring: "ring-morrel", entityId: "morrel",
       defaultPitch: 0.84, defaultRate: 0.95,
       voiceNote: "嗓音宽厚温暖、笑声爽朗，警告时骤然压低嗓音"
     },
     danglars: {
       name: "唐格拉尔", role: "26岁 · 法老号随船会计",
-      tier: "Tier 1 固定专属", gender: "male", age: "冷涩阴滑青年男声",
+      tier: "主角专属声线", gender: "male", age: "冷涩阴滑青年男声",
       ring: "ring-danglars", entityId: "danglars",
       defaultPitch: 0.96, defaultRate: 0.90,
       voiceNote: "刻意放慢咬字、绵里藏针，被戳穿偷窥时语调发紧"

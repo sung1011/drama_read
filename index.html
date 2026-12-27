@@ -15,7 +15,7 @@
   <link rel="icon" href="./favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="32x32" href="./assets/icons/favicon-32.png" />
   <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png" />
-  <link rel="stylesheet" href="./css/styles.css?v=2.5.0" />
+  <link rel="stylesheet" href="./css/styles.css?v=2.6.0" />
 </head>
 <body>
   <div id="app" class="theater-shell">
@@ -103,7 +103,7 @@
           </div>
 
           <button id="btn-open-ask" class="btn btn-ghost hdr-tool-desktop" type="button">
-            <span>💬</span><span class="hdr-label-desktop">追问</span>
+            <span>🔍</span><span class="hdr-label-desktop">检索</span>
           </button>
 
           <button id="btn-open-source" class="btn btn-ghost hdr-tool-desktop" type="button">
@@ -309,19 +309,30 @@
           <div class="deck-controls">
             <div class="deck-ctrl-row deck-ctrl-primary">
               <button id="btn-prev" class="btn btn-ghost" type="button" title="上一拍 (←)">◀</button>
-              <button id="btn-autoplay" class="btn btn-brass-soft" type="button" style="min-width:96px;" title="切换半自动追番 (空格)">
+              <button id="btn-replay-beat" class="btn btn-ghost btn-quick-replay" type="button" title="重听本句 (R)">↻<span class="replay-label-desktop"> 重听</span></button>
+              <button id="btn-autoplay" class="btn btn-brass-soft" type="button" style="min-width:92px;" title="切换半自动追番 (空格)">
                 <span id="autoplay-icon">⏸</span>
                 <span id="autoplay-label">追番中</span>
               </button>
               <button id="btn-next" class="btn btn-primary" type="button" style="padding:6px 14px;font-size:12.5px;" title="下一拍 (→)">
                 下一拍 ▶
               </button>
+              <button id="btn-speed-cycle" class="btn btn-ghost btn-speed-pill font-mono" type="button" title="快捷切换朗读倍速">1.0x</button>
             </div>
             <div class="deck-ctrl-row deck-ctrl-secondary">
-              <button id="btn-audio-toggle" class="btn btn-ghost" type="button" style="padding:5px 11px;" title="开关语音与海港声景">
-                🔊 声景开
+              <button id="btn-audio-toggle" class="btn btn-ghost" type="button" style="padding:5px 11px;" title="开关语音与场景声景">
+                🔊 海港波涛
               </button>
             </div>
+          </div>
+
+          <!-- Desktop-Only Fading Dialogue Backlog (Click any prior beat to jump/replay) -->
+          <div id="dialogue-backlog" class="dialogue-backlog" aria-label="近拍台词回看流">
+            <div class="backlog-head">
+              <span class="backlog-title">📜 台词回看</span>
+              <span class="backlog-sub">点击任意前文即可回跳重听</span>
+            </div>
+            <div id="dialogue-backlog-list" class="backlog-list"></div>
           </div>
 
           <!-- Desktop-Only Live Hardcover Folio Context Card -->
@@ -343,8 +354,8 @@
           <span class="mob-tab-label">卷宗</span>
         </button>
         <button id="mob-tab-ask" class="mob-tab-btn" type="button">
-          <span class="mob-tab-icon">💬</span>
-          <span class="mob-tab-label">追问</span>
+          <span class="mob-tab-icon">🔍</span>
+          <span class="mob-tab-label">检索</span>
         </button>
         <button id="mob-tab-source" class="mob-tab-btn" type="button">
           <span class="mob-tab-icon">📖</span>
@@ -374,7 +385,7 @@
 
   </div>
 
-  <script src="./js/catalog.js?v=2.5.0"></script>
-  <script src="./js/app.js?v=2.5.0"></script>
+  <script src="./js/catalog.js?v=2.6.0"></script>
+  <script src="./js/app.js?v=2.6.0"></script>
 </body>
 </html>
