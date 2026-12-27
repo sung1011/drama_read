@@ -4,10 +4,10 @@
    voice casting, and priority multi-bucket Service Worker caching.
    ========================================================================== */
 
-window.DRAMA_CATALOG_VERSION = 20;
+window.DRAMA_CATALOG_VERSION = 21;
 
 window.DRAMA_UPCOMING_CHAPTERS = [
-  { shortLabel: "第十六章", title: "意大利学者", badge: "即将推出" }
+  { shortLabel: "第十七章", title: "神父的牢房", badge: "即将推出" }
 ];
 
 window.DRAMA_SHARED_ASSETS = {
@@ -1692,7 +1692,7 @@ window.DRAMA_CATALOG = [
   {
     id: "ch15",
     number: 15,
-    rev: 1,
+    rev: 2,
     scriptUrl: "./js/data-ch15.js",
     sourceUrl: "./data/source-ch15.json",
     shortLabel: "第十五章",
@@ -1703,7 +1703,7 @@ window.DRAMA_CATALOG = [
     sizeLabel: "2.1MB",
     factCount: 20,
     scriptLength: 63,
-    nextChapterId: null,
+    nextChapterId: "ch16",
     arcEvolution: {
       arcTag: "绝境 · 破壁",
       conspiracyMilestone: "34号立誓绝食步入死亡暮色之际忽闻九时刮声，巧借门边碎盘永留铁柄平底锅撬石迎向地底人声",
@@ -1796,6 +1796,111 @@ window.DRAMA_CATALOG = [
       "./assets/ch15/audio/c15_58.m4a",
       "./assets/ch15/audio/c15_59.m4a",
       "./assets/ch15/audio/c15_60.m4a"
+    ]
+  },
+  {
+    id: "ch16",
+    number: 16,
+    rev: 1,
+    scriptUrl: "./js/data-ch16.js",
+    sourceUrl: "./data/source-ch16.json",
+    shortLabel: "第十六章",
+    title: "意大利学者",
+    fullTitle: "第一卷 第十六章：意大利学者",
+    roadmapBadge: "有声精配 · 暗道问道",
+    cover: "./assets/ch16/bg_cell_window_scout.webp",
+    sizeLabel: "2.0MB",
+    factCount: 20,
+    scriptLength: 61,
+    nextChapterId: null,
+    arcEvolution: {
+      arcTag: "暗室 · 启蒙",
+      conspiracyMilestone: "法利亚神父查明五十英尺计算偏差与34号四壁绝路，自陈1807年意大利统一宏图被囚内情并断然拒绝杀哨兵越狱",
+      castEvolution: "爱德蒙灵魂被百五十卷倒背如流与鱼骨血墨巨著彻底点燃，随法利亚神父钻入地下暗道奔赴27号牢房"
+    },
+    speakers: [
+      { key: "narrator", gender: "male" },
+      { key: "edmond", gender: "male" },
+      { key: "faria", gender: "male" }
+    ],
+    castPreview: [
+      { name: "爱德蒙", meta: "34号地牢囚犯", src: "./assets/ch01/edmond_neutral.webp", border: "#d95b5b" },
+      { name: "法利亚神父", meta: "27号意大利学者", src: "./assets/ch14/faria_neutral.webp", border: "#b89658" },
+      { name: "路易十八", meta: "波旁复辟国王", src: "./assets/ch10/louis18_neutral.webp", border: "#3e64a8" }
+    ],
+    sharedGroups: ["edmond", "faria", "louis18"],
+    chapterAssets: [
+      "./assets/ch16/bg_cell_window_scout.webp",
+      "./assets/ch16/bg_cross_tunnel_debate.webp",
+      "./assets/ch16/cg_scholar_revelation.webp"
+    ],
+    audioAssets: [
+      "./assets/ch16/audio/c16_01.m4a",
+      "./assets/ch16/audio/c16_02.m4a",
+      "./assets/ch16/audio/c16_03.m4a",
+      "./assets/ch16/audio/c16_04.m4a",
+      "./assets/ch16/audio/c16_05.m4a",
+      "./assets/ch16/audio/c16_06.m4a",
+      "./assets/ch16/audio/c16_07.m4a",
+      "./assets/ch16/audio/c16_07b.m4a",
+      "./assets/ch16/audio/c16_08.m4a",
+      "./assets/ch16/audio/c16_09.m4a",
+      "./assets/ch16/audio/c16_10.m4a",
+      "./assets/ch16/audio/c16_11.m4a",
+      "./assets/ch16/audio/c16_12.m4a",
+      "./assets/ch16/audio/c16_13.m4a",
+      "./assets/ch16/audio/c16_15.m4a",
+      "./assets/ch16/audio/c16_16.m4a",
+      "./assets/ch16/audio/c16_17.m4a",
+      "./assets/ch16/audio/c16_18.m4a",
+      "./assets/ch16/audio/c16_19.m4a",
+      "./assets/ch16/audio/c16_20.m4a",
+      "./assets/ch16/audio/c16_21.m4a",
+      "./assets/ch16/audio/c16_22.m4a",
+      "./assets/ch16/audio/c16_22b.m4a",
+      "./assets/ch16/audio/c16_23.m4a",
+      "./assets/ch16/audio/c16_24.m4a",
+      "./assets/ch16/audio/c16_25.m4a",
+      "./assets/ch16/audio/c16_26.m4a",
+      "./assets/ch16/audio/c16_27.m4a",
+      "./assets/ch16/audio/c16_28.m4a",
+      "./assets/ch16/audio/c16_29.m4a",
+      "./assets/ch16/audio/c16_30.m4a",
+      "./assets/ch16/audio/c16_31.m4a",
+      "./assets/ch16/audio/c16_32.m4a",
+      "./assets/ch16/audio/c16_32__e1_0.m4a",
+      "./assets/ch16/audio/c16_32__e1_1.m4a",
+      "./assets/ch16/audio/c16_32__e1_2.m4a",
+      "./assets/ch16/audio/c16_33.m4a",
+      "./assets/ch16/audio/c16_34.m4a",
+      "./assets/ch16/audio/c16_35.m4a",
+      "./assets/ch16/audio/c16_36.m4a",
+      "./assets/ch16/audio/c16_37.m4a",
+      "./assets/ch16/audio/c16_38.m4a",
+      "./assets/ch16/audio/c16_39.m4a",
+      "./assets/ch16/audio/c16_40.m4a",
+      "./assets/ch16/audio/c16_41.m4a",
+      "./assets/ch16/audio/c16_42.m4a",
+      "./assets/ch16/audio/c16_43.m4a",
+      "./assets/ch16/audio/c16_44.m4a",
+      "./assets/ch16/audio/c16_44b.m4a",
+      "./assets/ch16/audio/c16_45.m4a",
+      "./assets/ch16/audio/c16_46.m4a",
+      "./assets/ch16/audio/c16_47.m4a",
+      "./assets/ch16/audio/c16_48.m4a",
+      "./assets/ch16/audio/c16_48b.m4a",
+      "./assets/ch16/audio/c16_49.m4a",
+      "./assets/ch16/audio/c16_50.m4a",
+      "./assets/ch16/audio/c16_51.m4a",
+      "./assets/ch16/audio/c16_52.m4a",
+      "./assets/ch16/audio/c16_53.m4a",
+      "./assets/ch16/audio/c16_53__e1_0.m4a",
+      "./assets/ch16/audio/c16_53__e1_1.m4a",
+      "./assets/ch16/audio/c16_53__e1_2.m4a",
+      "./assets/ch16/audio/c16_54.m4a",
+      "./assets/ch16/audio/c16_55.m4a",
+      "./assets/ch16/audio/c16_56.m4a",
+      "./assets/ch16/audio/c16_57.m4a"
     ]
   }
 ];

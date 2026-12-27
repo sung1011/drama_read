@@ -20,8 +20,8 @@ window.DRAMA_CHAPTERS.push({
     { name: "新任狱卒", meta: "沉默的牢房看守", src: "./assets/ch08/jailer_neutral.webp", border: "#8f816d" },
     { name: "法利亚神父", meta: "27号学者囚犯", src: "./assets/ch14/faria_neutral.webp", border: "#b89658" }
   ],
-  nextChapterId: null,
-  nextChapterPreview: "第十六章《意大利学者》即将推出：27号法利亚神父终于身手矫健地跃入34号牢房，这两位隔墙相望的患难囚徒将在暗牢深处展开怎样的彻夜长谈？",
+  nextChapterId: "ch16",
+  nextChapterPreview: "第十六章《意大利学者》已上线：27号法利亚神父终于身手矫健地跃入34号牢房，这两位隔墙相望的患难囚徒将在暗牢深处展开怎样的石室深谈？",
   endingTitle: "第十五章终 · 破土重逢",
   endingQuote: "“是谁把上帝与绝望同时挂在嘴边？”",
   deduceSummary: "34号与27号逆转死局：绝食暮色、三击试探、铁柄撬石与破土重逢",

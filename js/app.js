@@ -445,7 +445,10 @@
     cg_register_nothing_done: "attic",
     bg_starvation_cell: "attic",
     bg_tunnel_digging: "attic",
-    cg_faria_breakthrough: "attic"
+    cg_faria_breakthrough: "attic",
+    bg_cell_window_scout: "attic",
+    bg_cross_tunnel_debate: "attic",
+    cg_scholar_revelation: "attic"
   };
 
   const AMBIENT_PRESETS = {
