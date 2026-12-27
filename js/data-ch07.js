@@ -21,8 +21,8 @@ window.DRAMA_CHAPTERS.push({
     { name: "莫雷尔", meta: "法老号船东", src: "./assets/ch01/morrel_neutral.webp", border: "#d9a452" },
     { name: "警务专员", meta: "马赛执法警官", src: "./assets/ch05/commissary_neutral.webp", border: "#7e8ea8" }
   ],
-  nextChapterId: null,
-  nextChapterPreview: "第八章《伊夫堡》制作中：密信已化灰烬，警探领受维尔福附耳密令带走爱德蒙——夜幕降临后，这位代理检察官“仁慈微笑”背后的真实去处即将揭晓……",
+  nextChapterId: "ch08",
+  nextChapterPreview: "第八章《伊夫堡》已上线：密信已化灰烬，警探领受维尔福附耳密令带走爱德蒙——夜幕降临后，这位代理检察官“仁慈微笑”背后的真实去处即将揭晓……",
   endingTitle: "第七章终 · 灰烬与毒计",
   endingQuote: "“就凭这封险些毁我的密信，我要反手挣来泼天富贵！”",
   deduceSummary: "看穿维尔福焚信真意：毁亲父铁证、封爱德蒙口、借祸攀龙",

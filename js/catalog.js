@@ -4,10 +4,10 @@
    voice casting, and priority multi-bucket Service Worker caching.
    ========================================================================== */
 
-window.DRAMA_CATALOG_VERSION = 12;
+window.DRAMA_CATALOG_VERSION = 13;
 
 window.DRAMA_UPCOMING_CHAPTERS = [
-  { shortLabel: "第八章", title: "伊夫堡", badge: "即将推出" }
+  { shortLabel: "第九章", title: "订婚之夜", badge: "即将推出" }
 ];
 
 window.DRAMA_SHARED_ASSETS = {
@@ -764,7 +764,7 @@ window.DRAMA_CATALOG = [
   {
     id: "ch07",
     number: 7,
-    rev: 1,
+    rev: 2,
     scriptUrl: "./js/data-ch07.js",
     sourceUrl: "./data/source-ch07.json",
     shortLabel: "第七章",
@@ -775,7 +775,7 @@ window.DRAMA_CATALOG = [
     sizeLabel: "2.1MB",
     factCount: 20,
     scriptLength: 73,
-    nextChapterId: null,
+    nextChapterId: "ch08",
     arcEvolution: {
       arcTag: "审讯 · 焚信",
       conspiracyMilestone: "惊觉厄尔巴岛密信收信人竟是亲父诺瓦蒂埃，维尔福投火焚信、密令押走爱德蒙",
@@ -879,6 +879,124 @@ window.DRAMA_CATALOG = [
       "./assets/ch07/audio/c7_69.m4a",
       "./assets/ch07/audio/c7_70.m4a",
       "./assets/ch07/audio/c7_71.m4a"
+    ]
+  },
+  {
+    id: "ch08",
+    number: 8,
+    rev: 1,
+    scriptUrl: "./js/data-ch08.js",
+    sourceUrl: "./data/source-ch08.json",
+    shortLabel: "第八章",
+    title: "伊夫堡",
+    fullTitle: "第一卷 第八章：伊夫堡",
+    roadmapBadge: "有声精配 · 收押簿互动",
+    cover: "./assets/ch08/bg_night_boat_dif.webp",
+    sizeLabel: "2.2MB",
+    factCount: 20,
+    scriptLength: 67,
+    nextChapterId: null,
+    arcEvolution: {
+      arcTag: "黑岩 · 活埋",
+      conspiracyMilestone: "跳过公开审理夜渡弗里乌尔外海，爱德蒙终因抡凳反抗被押下十五级石阶推入漆黑地牢",
+      castEvolution: "爱德蒙痛悔轻信维尔福、濒临崩溃；狱卒透露两年前百万法郎疯神父迁地牢旧事"
+    },
+    speakers: [
+      { key: "narrator", gender: "male" },
+      { key: "edmond", gender: "male" },
+      { key: "gendarme", gender: "male" },
+      { key: "jailer", gender: "male" }
+    ],
+    castPreview: [
+      { name: "爱德蒙", meta: "19岁阶下囚", src: "./assets/ch01/edmond_neutral.webp", border: "#d95b5b" },
+      { name: "押解宪兵", meta: "持卡宾枪护卫", src: "./assets/ch08/gendarme_neutral.webp", border: "#6d88a8" },
+      { name: "伊夫堡副狱卒", meta: "阴郁守门狱吏", src: "./assets/ch08/jailer_neutral.webp", border: "#8f816d" }
+    ],
+    sharedGroups: ["edmond"],
+    chapterAssets: [
+      "./assets/ch08/bg_night_boat_dif.webp",
+      "./assets/ch08/cg_boat_carbine.webp",
+      "./assets/ch08/bg_dif_cell_dungeon.webp",
+      "./assets/ch08/gendarme_neutral.webp",
+      "./assets/ch08/gendarme_stern.webp",
+      "./assets/ch08/gendarme_wry.webp",
+      "./assets/ch08/jailer_neutral.webp",
+      "./assets/ch08/jailer_sullen.webp",
+      "./assets/ch08/jailer_alarmed.webp"
+    ],
+    audioAssets: [
+      "./assets/ch08/audio/c8_01.m4a",
+      "./assets/ch08/audio/c8_02.m4a",
+      "./assets/ch08/audio/c8_03.m4a",
+      "./assets/ch08/audio/c8_04.m4a",
+      "./assets/ch08/audio/c8_05.m4a",
+      "./assets/ch08/audio/c8_06.m4a",
+      "./assets/ch08/audio/c8_07.m4a",
+      "./assets/ch08/audio/c8_08.m4a",
+      "./assets/ch08/audio/c8_09.m4a",
+      "./assets/ch08/audio/c8_10.m4a",
+      "./assets/ch08/audio/c8_11.m4a",
+      "./assets/ch08/audio/c8_12.m4a",
+      "./assets/ch08/audio/c8_13.m4a",
+      "./assets/ch08/audio/c8_14.m4a",
+      "./assets/ch08/audio/c8_15.m4a",
+      "./assets/ch08/audio/c8_16.m4a",
+      "./assets/ch08/audio/c8_18.m4a",
+      "./assets/ch08/audio/c8_19.m4a",
+      "./assets/ch08/audio/c8_20.m4a",
+      "./assets/ch08/audio/c8_21.m4a",
+      "./assets/ch08/audio/c8_22.m4a",
+      "./assets/ch08/audio/c8_23.m4a",
+      "./assets/ch08/audio/c8_24.m4a",
+      "./assets/ch08/audio/c8_25.m4a",
+      "./assets/ch08/audio/c8_26.m4a",
+      "./assets/ch08/audio/c8_27.m4a",
+      "./assets/ch08/audio/c8_27__e1_0.m4a",
+      "./assets/ch08/audio/c8_27__e1_1.m4a",
+      "./assets/ch08/audio/c8_27__e1_2.m4a",
+      "./assets/ch08/audio/c8_28.m4a",
+      "./assets/ch08/audio/c8_29.m4a",
+      "./assets/ch08/audio/c8_30.m4a",
+      "./assets/ch08/audio/c8_31.m4a",
+      "./assets/ch08/audio/c8_32.m4a",
+      "./assets/ch08/audio/c8_33.m4a",
+      "./assets/ch08/audio/c8_34.m4a",
+      "./assets/ch08/audio/c8_35.m4a",
+      "./assets/ch08/audio/c8_36.m4a",
+      "./assets/ch08/audio/c8_37.m4a",
+      "./assets/ch08/audio/c8_38.m4a",
+      "./assets/ch08/audio/c8_39.m4a",
+      "./assets/ch08/audio/c8_40.m4a",
+      "./assets/ch08/audio/c8_41.m4a",
+      "./assets/ch08/audio/c8_42.m4a",
+      "./assets/ch08/audio/c8_43.m4a",
+      "./assets/ch08/audio/c8_44.m4a",
+      "./assets/ch08/audio/c8_45.m4a",
+      "./assets/ch08/audio/c8_46.m4a",
+      "./assets/ch08/audio/c8_47.m4a",
+      "./assets/ch08/audio/c8_48.m4a",
+      "./assets/ch08/audio/c8_49.m4a",
+      "./assets/ch08/audio/c8_50.m4a",
+      "./assets/ch08/audio/c8_51.m4a",
+      "./assets/ch08/audio/c8_52.m4a",
+      "./assets/ch08/audio/c8_53.m4a",
+      "./assets/ch08/audio/c8_54.m4a",
+      "./assets/ch08/audio/c8_55.m4a",
+      "./assets/ch08/audio/c8_56.m4a",
+      "./assets/ch08/audio/c8_57.m4a",
+      "./assets/ch08/audio/c8_58.m4a",
+      "./assets/ch08/audio/c8_59.m4a",
+      "./assets/ch08/audio/c8_60.m4a",
+      "./assets/ch08/audio/c8_60__e1_0.m4a",
+      "./assets/ch08/audio/c8_60__e1_1.m4a",
+      "./assets/ch08/audio/c8_60__e1_2.m4a",
+      "./assets/ch08/audio/c8_61.m4a",
+      "./assets/ch08/audio/c8_62.m4a",
+      "./assets/ch08/audio/c8_63.m4a",
+      "./assets/ch08/audio/c8_64.m4a",
+      "./assets/ch08/audio/c8_65.m4a",
+      "./assets/ch08/audio/c8_66.m4a",
+      "./assets/ch08/audio/c8_67.m4a"
     ]
   }
 ];

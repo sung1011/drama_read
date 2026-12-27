@@ -421,7 +421,10 @@
     cg_villefort_letter: "attic",
     bg_street_morrel_plea: "harbor",
     bg_villefort_study: "attic",
-    cg_noirtier_letter_fire: "attic"
+    cg_noirtier_letter_fire: "attic",
+    bg_night_boat_dif: "harbor",
+    cg_boat_carbine: "harbor",
+    bg_dif_cell_dungeon: "attic"
   };
 
   const AMBIENT_PRESETS = {
@@ -2205,7 +2208,9 @@
     renee: "#d69eb8",
     marquise: "#9c5578",
     marquis: "#c9a86a",
-    salvieux: "#a0895c"
+    salvieux: "#a0895c",
+    gendarme: "#6d88a8",
+    jailer: "#8f816d"
   };
 
   function getSpeakerAccentColor(speakerKey) {

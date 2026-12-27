@@ -63,6 +63,11 @@ EMOTION_DELTAS: dict[str, tuple[int, int]] = {
     "charm": (2, 2),
     "panic": (6, 4),
     "alarmed": (5, 3),
+    "wry": (1, -1),
+    "sullen": (-6, -4),
+    "amused": (3, 2),
+    "shrewd": (-3, -1),
+    "shocked": (7, 5),
 }
 
 
