@@ -4,10 +4,10 @@
    voice casting, and priority multi-bucket Service Worker caching.
    ========================================================================== */
 
-window.DRAMA_CATALOG_VERSION = 15;
+window.DRAMA_CATALOG_VERSION = 16;
 
 window.DRAMA_UPCOMING_CHAPTERS = [
-  { shortLabel: "第十一章", title: "科西嘉食人魔", badge: "即将推出" }
+  { shortLabel: "第十二章", title: "父与子·诺瓦蒂埃", badge: "即将推出" }
 ];
 
 window.DRAMA_SHARED_ASSETS = {
@@ -79,6 +79,21 @@ window.DRAMA_SHARED_ASSETS = {
   ],
   salvieux: [
     "./assets/ch06/salvieux_neutral.webp"
+  ],
+  louis18: [
+    "./assets/ch10/louis18_neutral.webp",
+    "./assets/ch10/louis18_amused.webp",
+    "./assets/ch10/louis18_shrewd.webp",
+    "./assets/ch10/louis18_serious.webp"
+  ],
+  blacas: [
+    "./assets/ch10/blacas_neutral.webp",
+    "./assets/ch10/blacas_anxious.webp",
+    "./assets/ch10/blacas_shocked.webp"
+  ],
+  dandre: [
+    "./assets/ch10/dandre_neutral.webp",
+    "./assets/ch10/dandre_panic.webp"
   ]
 };
 
@@ -1105,7 +1120,7 @@ window.DRAMA_CATALOG = [
   {
     id: "ch10",
     number: 10,
-    rev: 1,
+    rev: 2,
     scriptUrl: "./js/data-ch10.js",
     sourceUrl: "./data/source-ch10.json",
     shortLabel: "第十章",
@@ -1116,7 +1131,7 @@ window.DRAMA_CATALOG = [
     sizeLabel: "2.2MB",
     factCount: 20,
     scriptLength: 66,
-    nextChapterId: null,
+    nextChapterId: "ch11",
     arcEvolution: {
       arcTag: "御前 · 惊雷",
       conspiracyMilestone: "维尔福隐父捏造水手口信直呈路易十八，十分钟后当德雷惨白剧颤现身门廊",
@@ -1135,17 +1150,8 @@ window.DRAMA_CATALOG = [
       { name: "当德雷男爵", meta: "波旁警务大臣", src: "./assets/ch10/dandre_neutral.webp", border: "#6b737d" },
       { name: "维尔福", meta: "27岁代理检察官", src: "./assets/ch06/villefort_neutral.webp", border: "#5c7ca8" }
     ],
-    sharedGroups: ["villefort"],
+    sharedGroups: ["villefort", "louis18", "blacas", "dandre"],
     chapterAssets: [
-      "./assets/ch10/louis18_neutral.webp",
-      "./assets/ch10/louis18_amused.webp",
-      "./assets/ch10/louis18_shrewd.webp",
-      "./assets/ch10/louis18_serious.webp",
-      "./assets/ch10/blacas_neutral.webp",
-      "./assets/ch10/blacas_anxious.webp",
-      "./assets/ch10/blacas_shocked.webp",
-      "./assets/ch10/dandre_neutral.webp",
-      "./assets/ch10/dandre_panic.webp",
       "./assets/ch10/bg_tuileries_closet.webp",
       "./assets/ch10/bg_royal_audience.webp",
       "./assets/ch10/cg_dandre_collapse.webp"
@@ -1222,6 +1228,132 @@ window.DRAMA_CATALOG = [
       "./assets/ch10/audio/c10_64.m4a",
       "./assets/ch10/audio/c10_65.m4a",
       "./assets/ch10/audio/c10_66.m4a"
+    ]
+  },
+  {
+    id: "ch11",
+    number: 11,
+    rev: 1,
+    scriptUrl: "./js/data-ch11.js",
+    sourceUrl: "./data/source-ch11.json",
+    shortLabel: "第十一章",
+    title: "科西嘉食人魔",
+    fullTitle: "第一卷 第十一章：科西嘉食人魔",
+    roadmapBadge: "有声精配 · 御勋堵门",
+    cover: "./assets/ch11/bg_tuileries_crisis.webp",
+    sizeLabel: "2.3MB",
+    factCount: 20,
+    scriptLength: 73,
+    nextChapterId: null,
+    arcEvolution: {
+      arcTag: "登陆 · 推门",
+      conspiracyMilestone: "拿破仑登陆胡安湾惊雷炸响，维尔福反手救敌并获赐军官勋章，却遭雄鸡街凶嫌生父直闯旅馆",
+      castEvolution: "路易十八痛斥诸臣无能却亲解御勋笼络干吏；传奇生父诺瓦蒂埃正式推门亮相"
+    },
+    speakers: [
+      { key: "narrator", gender: "male" },
+      { key: "louis18", gender: "male" },
+      { key: "blacas", gender: "male" },
+      { key: "dandre", gender: "male" },
+      { key: "villefort", gender: "male" },
+      { key: "noirtier", gender: "male" },
+      { key: "germain", gender: "male" }
+    ],
+    castPreview: [
+      { name: "路易十八", meta: "法兰西复辟国王", src: "./assets/ch10/louis18_neutral.webp", border: "#3e64a8" },
+      { name: "维尔福", meta: "27岁代理检察官", src: "./assets/ch06/villefort_neutral.webp", border: "#5c7ca8" },
+      { name: "诺瓦蒂埃", meta: "前帝国参议员", src: "./assets/ch11/noirtier_neutral.webp", border: "#4a5d78" },
+      { name: "当德雷男爵", meta: "波旁警务大臣", src: "./assets/ch10/dandre_neutral.webp", border: "#6b737d" }
+    ],
+    sharedGroups: ["villefort", "louis18", "blacas", "dandre"],
+    chapterAssets: [
+      "./assets/ch11/noirtier_neutral.webp",
+      "./assets/ch11/noirtier_amused.webp",
+      "./assets/ch11/noirtier_stern.webp",
+      "./assets/ch11/germain_neutral.webp",
+      "./assets/ch11/bg_tuileries_crisis.webp",
+      "./assets/ch11/cg_legion_cross.webp",
+      "./assets/ch11/bg_hotel_madrid_door.webp"
+    ],
+    audioAssets: [
+      "./assets/ch11/audio/c11_01.m4a",
+      "./assets/ch11/audio/c11_02.m4a",
+      "./assets/ch11/audio/c11_03.m4a",
+      "./assets/ch11/audio/c11_04.m4a",
+      "./assets/ch11/audio/c11_05.m4a",
+      "./assets/ch11/audio/c11_06.m4a",
+      "./assets/ch11/audio/c11_07.m4a",
+      "./assets/ch11/audio/c11_08.m4a",
+      "./assets/ch11/audio/c11_09.m4a",
+      "./assets/ch11/audio/c11_10.m4a",
+      "./assets/ch11/audio/c11_11.m4a",
+      "./assets/ch11/audio/c11_12.m4a",
+      "./assets/ch11/audio/c11_13.m4a",
+      "./assets/ch11/audio/c11_14.m4a",
+      "./assets/ch11/audio/c11_15.m4a",
+      "./assets/ch11/audio/c11_16.m4a",
+      "./assets/ch11/audio/c11_17.m4a",
+      "./assets/ch11/audio/c11_18.m4a",
+      "./assets/ch11/audio/c11_19.m4a",
+      "./assets/ch11/audio/c11_20.m4a",
+      "./assets/ch11/audio/c11_21.m4a",
+      "./assets/ch11/audio/c11_22.m4a",
+      "./assets/ch11/audio/c11_23.m4a",
+      "./assets/ch11/audio/c11_24.m4a",
+      "./assets/ch11/audio/c11_25.m4a",
+      "./assets/ch11/audio/c11_26.m4a",
+      "./assets/ch11/audio/c11_27.m4a",
+      "./assets/ch11/audio/c11_28.m4a",
+      "./assets/ch11/audio/c11_29.m4a",
+      "./assets/ch11/audio/c11_30.m4a",
+      "./assets/ch11/audio/c11_30__e1_0.m4a",
+      "./assets/ch11/audio/c11_30__e1_1.m4a",
+      "./assets/ch11/audio/c11_30__e1_2.m4a",
+      "./assets/ch11/audio/c11_31.m4a",
+      "./assets/ch11/audio/c11_33.m4a",
+      "./assets/ch11/audio/c11_34.m4a",
+      "./assets/ch11/audio/c11_35.m4a",
+      "./assets/ch11/audio/c11_36.m4a",
+      "./assets/ch11/audio/c11_37.m4a",
+      "./assets/ch11/audio/c11_38.m4a",
+      "./assets/ch11/audio/c11_39.m4a",
+      "./assets/ch11/audio/c11_40.m4a",
+      "./assets/ch11/audio/c11_41.m4a",
+      "./assets/ch11/audio/c11_42.m4a",
+      "./assets/ch11/audio/c11_43.m4a",
+      "./assets/ch11/audio/c11_44.m4a",
+      "./assets/ch11/audio/c11_45.m4a",
+      "./assets/ch11/audio/c11_46.m4a",
+      "./assets/ch11/audio/c11_47.m4a",
+      "./assets/ch11/audio/c11_47__e1_0.m4a",
+      "./assets/ch11/audio/c11_47__e1_1.m4a",
+      "./assets/ch11/audio/c11_47__e1_2.m4a",
+      "./assets/ch11/audio/c11_48.m4a",
+      "./assets/ch11/audio/c11_48b.m4a",
+      "./assets/ch11/audio/c11_48c.m4a",
+      "./assets/ch11/audio/c11_49.m4a",
+      "./assets/ch11/audio/c11_50.m4a",
+      "./assets/ch11/audio/c11_50b.m4a",
+      "./assets/ch11/audio/c11_51.m4a",
+      "./assets/ch11/audio/c11_52.m4a",
+      "./assets/ch11/audio/c11_53.m4a",
+      "./assets/ch11/audio/c11_54.m4a",
+      "./assets/ch11/audio/c11_55.m4a",
+      "./assets/ch11/audio/c11_56.m4a",
+      "./assets/ch11/audio/c11_57.m4a",
+      "./assets/ch11/audio/c11_58.m4a",
+      "./assets/ch11/audio/c11_59.m4a",
+      "./assets/ch11/audio/c11_60.m4a",
+      "./assets/ch11/audio/c11_61.m4a",
+      "./assets/ch11/audio/c11_62.m4a",
+      "./assets/ch11/audio/c11_63.m4a",
+      "./assets/ch11/audio/c11_64.m4a",
+      "./assets/ch11/audio/c11_65.m4a",
+      "./assets/ch11/audio/c11_66.m4a",
+      "./assets/ch11/audio/c11_66b.m4a",
+      "./assets/ch11/audio/c11_67.m4a",
+      "./assets/ch11/audio/c11_68.m4a",
+      "./assets/ch11/audio/c11_69.m4a"
     ]
   }
 ];

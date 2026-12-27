@@ -21,8 +21,8 @@ window.DRAMA_CHAPTERS.push({
     { name: "当德雷男爵", meta: "波旁警务大臣", src: "./assets/ch10/dandre_neutral.webp", border: "#6b737d" },
     { name: "维尔福", meta: "27岁代理检察官", src: "./assets/ch06/villefort_neutral.webp", border: "#5c7ca8" }
   ],
-  nextChapterId: null,
-  nextChapterPreview: "第十一章《科西嘉食人魔》即将推出：警务大臣当德雷面无人色、浑身剧颤地僵立在杜伊勒里宫门廊——十分钟前还笑谈“篡位者改邪归正”的衙门里，究竟传来了什么足以震碎整座王宫的惊天急报？",
+  nextChapterId: "ch11",
+  nextChapterPreview: "第十一章《科西嘉食人魔》已解锁：当德雷面无人色、浑身剧颤地禀出拿破仑登陆胡安湾的惊天电报，圣雅克街暗杀线索直逼雄鸡街，而马德里旅馆门铃声后——一个扣紧蓝色大礼服的身影径直推门而入！",
   endingTitle: "第十章终 · 门廊剧颤",
   endingQuote: "“为了满足这份野心，维尔福会牺牲一切，哪怕是他的亲生父亲！”",
   deduceSummary: "看穿王宫笑谈下的盲区：十一天旧报、隐父谎言与门廊剧变",

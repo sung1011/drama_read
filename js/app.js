@@ -430,7 +430,10 @@
     bg_catalans_dawn_vigil: "catalan",
     bg_tuileries_closet: "attic",
     bg_royal_audience: "attic",
-    cg_dandre_collapse: "attic"
+    cg_dandre_collapse: "attic",
+    bg_tuileries_crisis: "attic",
+    cg_legion_cross: "attic",
+    bg_hotel_madrid_door: "attic"
   };
 
   const AMBIENT_PRESETS = {
@@ -2219,7 +2222,9 @@
     jailer: "#8f816d",
     louis18: "#3e64a8",
     blacas: "#8a4b68",
-    dandre: "#6b737d"
+    dandre: "#6b737d",
+    noirtier: "#4a5d78",
+    germain: "#8a8578"
   };
 
   function getSpeakerAccentColor(speakerKey) {
