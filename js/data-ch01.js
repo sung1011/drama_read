@@ -265,7 +265,7 @@ window.DRAMA_CHAPTERS.push({
     },
     bg_deck: {
       chars: {
-        danglars: { x: 24, y: 58, w: 24, h: 48, label: "唐格拉尔", aliases: ["唐格拉尔", "会计"] },
+        danglars: { x: 15, y: 49, w: 12, h: 24, label: "唐格拉尔", aliases: ["唐格拉尔", "会计"] },
         morrel:   { x: 48, y: 58, w: 30, h: 48, label: "莫雷尔", aliases: ["莫雷尔", "船东"] },
         edmond:   { x: 74, y: 62, w: 26, h: 56, label: "爱德蒙", aliases: ["爱德蒙", "唐泰斯", "大副"] }
       },

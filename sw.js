@@ -5,7 +5,7 @@
    - CHAPTER_CACHE : Per-chapter isolated buckets (dramaread-ch-<id>-v<rev>)
    ========================================================================== */
 
-const SHELL_VERSION = "2.2.1";
+const SHELL_VERSION = "2.2.2";
 const SHELL_CACHE = `dramaread-shell-v${SHELL_VERSION}`;
 const SHARED_CACHE = "dramaread-shared-v1";
 const CHAPTER_CACHE_PREFIX = "dramaread-ch-";

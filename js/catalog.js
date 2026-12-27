@@ -4,7 +4,7 @@
    voice casting, and priority multi-bucket Service Worker caching.
    ========================================================================== */
 
-window.DRAMA_CATALOG_VERSION = 3;
+window.DRAMA_CATALOG_VERSION = 4;
 
 window.DRAMA_UPCOMING_CHAPTERS = [
   { shortLabel: "第四章", title: "阴谋", badge: "规划中" }
@@ -35,14 +35,14 @@ window.DRAMA_CATALOG = [
   {
     id: "ch01",
     number: 1,
-    rev: 3,
+    rev: 4,
     scriptUrl: "./js/data-ch01.js",
     shortLabel: "第一章",
     title: "马赛——抵港",
     fullTitle: "第一卷 第一章：马赛——抵港",
     roadmapBadge: "3:4精绘",
     cover: "./assets/ch01/bg_harbor.webp",
-    sizeLabel: "647KB",
+    sizeLabel: "657KB",
     factCount: 20,
     scriptLength: 50,
     nextChapterId: "ch02",
