@@ -837,32 +837,32 @@ window.DRAMA_CHAPTERS.push({
     {
       act: 1, title: "第一段 · 法老号抵港（对应第一幕）",
       cn: "1815年2月24日，守护圣母院的瞭望台发出信号：三桅帆船“法老号”正从士麦那、的里雅斯特和那不勒斯返航而来。\n\n照例，一名沿海领航员立刻出港，擦着伊夫堡驶过，在莫尔日乌角与里乌岛之间登上了大船。同样照例，圣约翰堡的平台上很快挤满了看热闹的人；因为在马赛，一艘船的归来向来是件大事，何况“法老号”是在这座古老福西亚城的船厂建造、装配并装货，又属于本地船东。\n\n大船缓缓前行，平安穿过那道仿佛由火山震动劈开的卡拉萨雷涅岛与雅罗斯岛海峡，绕过波梅格岛，只张着三面中帆、大三角帆和后桅纵帆驶来——速度如此迟缓，神态如此哀戚，令岸上人群凭着预感灾祸的本能窃窃私语，猜测船上出了什么变故。不过熟悉航海的内行人一眼便看出，出事的绝不是船本身：它航行得滴水不漏，锚已备妥，船首斜桁的支索已然解开；而在准备引领“法老号”驶入马赛窄口的领航员身旁，站着一位动作敏捷、目光炯炯的年轻人，紧盯着船身的一举一动，利落地复述每一道口令。",
-      fr: "Le 24 février 1815, la vigie de Notre-Dame de la Garde signala le trois-mâts le Pharaon, venant de Smyrne, Trieste et Naples. Comme d'habitude, un pilote côtier partit aussitôt du port, rasa le château d'If, et alla aborder le navire entre le cap de Morgion et l'île de Rion..."
+      en: "On the 24th of February, 1815, the look-out at Notre-Dame de la Garde signalled the three-master, the _Pharaon_ from Smyrna, Trieste, and Naples. As usual, a pilot put off immediately, and rounding the Château d’If, got on board the vessel between Cape Morgiou and Rion island. Immediately, and according to custom, the ramparts of Fort Saint-Jean were covered with spectators; it is always an event at Marseilles..."
     },
     {
       act: 2, title: "第二段 · 老船长海葬与降帆致哀（对应第二幕）",
       cn: "弥漫在人群中的隐隐不安，尤其揪紧了圣约翰堡平台上一名观望者的心。他等不及帆船进港，纵身跳上一条小艇，命人奋力划向“法老号”，在拉雷泽尔沃湾迎上了大船。见此人到来，年轻水手离开领航员身旁，脱帽在手，倚在船舷边等候。这是个十八到二十岁的青年，身材高瘦，生着一双动人的黑眼睛和乌木般漆黑的头发；他举手投足间透着自幼与风浪搏斗之人才有的沉着与果决。\n\n“啊！是你啊，唐泰斯！”小艇上的人高声喊道，“到底出了什么事，全船怎么弥漫着这副哀戚气象？”\n“大不幸，莫雷尔先生！”年轻人答道，“对我更是大不幸：在奇维塔韦基亚外海，我们失去了敬爱的勒克莱尔船长。”\n“那货物呢？”船东急忙追问。\n“平安抵港了，莫雷尔先生，这方面您大可满意；只是可怜的勒克莱尔船长……”\n“他去世了——不是落海，是在剧烈痛苦中死于脑热。”说罢他转身喝令水手准备抛锚，八九名水手瞬间各就各位。\n\n爱德蒙补述道：老船长在那不勒斯与港务司令长谈后极度焦虑，二十四小时后发高烧，三日辞世；按海礼头脚各绑一枚三十六磅炮弹海葬于吉廖岛外海，佩剑与荣誉勋章带回给遗孀。唐泰斯担保此行利润逾两万五千法郎；驶过圆塔后利落下令收帆、降半旗致哀，引出刚出船舱的会计唐格拉尔陪船东。",
-      fr: "— À la hauteur de Civita-Vecchia, nous avons perdu ce brave capitaine Leclère. — Et le chargement ? demanda vivement l'armateur... Nous lui avons fait les funérailles ordinaires, avec un boulet de trente-six aux pieds et un à la tête, à la hauteur de l'île d'el Giglio. Voici un voyage que je vous donne le conseil de ne point escompter pour 25,000 fr. de bénéfice."
+      en: "The vague disquietude which prevailed among the spectators had so much affected one of the crowd that he did not await the arrival of the vessel in harbor, but jumping into a small skiff, desired to be pulled alongside the _Pharaon_, which he reached as she rounded into La Réserve basin. When the young man on board saw this person approach, he left his station by the pilot, and, hat in hand, leaned over the..."
     },
     {
       act: 3, title: "第三段 · 唐格拉尔的阴郁挑拨（对应第三幕）",
       cn: "新来的是个二十五六岁的男子，相貌颇为阴郁，对上司阿谀谄媚，对下属傲慢刻薄；全船水手讨厌他的程度，恰好同他们爱戴爱德蒙·唐泰斯的程度一样深。\n\n唐格拉尔借赞美老船长经验老到，先讥讽爱德蒙“年少轻狂，船长一咽气便擅自掌权”，随后斜睨着眼闪过一丝仇恨的寒光，指控他纯属贪玩、在厄尔巴岛白白耽误了一天半。莫雷尔反驳大副接管乃职责所在，又见爱德蒙指挥抛锚、降旗致哀干练沉稳，竟脱口而出何不正式任命他当船长——一片阴云瞬间掠过唐格拉尔的额头。",
-      fr: "Le nouveau venu était un homme de vingt-cinq à vingt-six ans, d'une figure assez sombre, obséquieux envers ses supérieurs, insolent envers ses subordonnés... Un nuage passa sur le front de Danglars."
+      en: "The owner did not wait for a second invitation. He seized a rope which Dantès flung to him, and with an activity that would have done credit to a sailor, climbed up the side of the ship, while the young man, going to his task, left the conversation to Danglars, who now came towards the owner. He was a man of twenty-five or twenty-six years of age, of unprepossessing countenance, obsequious to his superiors,..."
     },
     {
       act: 4, title: "第四段 · 厄尔巴岛见皇帝与半开舱门（对应第四幕）",
       cn: "莫雷尔当面询问停靠厄尔巴岛的缘由。唐泰斯坦然回答，是奉勒克莱尔船长临终遗命，将一个包裹亲手交给大元帅贝特朗；交包裹时拿破仑正好走了进来，不仅身体硬朗、盘问船期航线，还一口认出瓦朗斯同团旧部——莫雷尔的叔叔波利卡尔·莫雷尔！莫雷尔喜极之余严厉警告他千万别声张，否则惹来灭顶之灾。\n\n爱德蒙去办海关检疫后，唐格拉尔立刻凑近船东试探：“勒克莱尔船长没托他转交您一封信吗？”被莫雷尔追问怎么知道有包裹和信时，唐格拉尔脸红了一下，自曝路过半开的船长室门碰巧瞥见，急忙请船东千万别问唐泰斯。",
-      fr: "— C'était pour accomplir un dernier ordre du capitaine Leclère, qui m'avait remis un paquet pour le grand maréchal Bertrand... Je passais devant la porte du capitaine qui était entr'ouverte... Ne parlez point de cela à Dantès ; je me serai trompé."
+      en: "“Your pardon, M. Morrel,” said Dantès, approaching, “the vessel now rides at anchor, and I am at your service. You hailed me, I think?” Danglars retreated a step or two. “I wished to inquire why you stopped at the Island of Elba?” “I do not know, sir; it was to fulfil the last instructions of Captain Leclere, who, when dying, gave me a packet for Marshal Bertrand.”"
     },
     {
       act: 5, title: "第五段 · 婚约、巴黎之行与“基督山岛”（对应第五幕）",
       cn: "爱德蒙敏捷交妥货单归来，婉拒晚宴与借钱（攒着近三月全额薪水），急着先探望清贫却极要强的老父亲，再去加泰罗尼亚村见梅塞苔丝，并极其郑重地纠正船东的玩笑：“不是情妇，先生，她是我的未婚妻。”\n\n被顺口问及老船长有无遗信时，他答已无法写字，却随即请假两周——先完婚，再去趟巴黎！莫雷尔爽快批了三个月假并许诺助他当上法老号船长，令爱德蒙热泪盈眶。临别莫雷尔问他对唐格拉尔看法，爱德蒙公私分明：坦承曾冲动提出在“基督山岛”停十分钟决斗，但盛赞其账目无可挑剔。",
-      fr: "— Ce n'est point ma maîtresse, monsieur, c'est ma fiancée... J'aurai un congé de quinze jours : d'abord pour me marier, puis pour aller à Paris... Je crois qu'il ne m'aime pas depuis le jour où j'ai eu la bêtise de lui proposer de nous arrêter dix minutes à l'île de Monte-Cristo..."
+      en: "At this moment the young man returned; Danglars withdrew. “Well, my dear Dantès, are you now free?” inquired the owner. “Yes, sir.”"
     },
     {
       act: 6, title: "第六段 · 卡纳比埃尔大街与双重视线（对应第六幕）",
       cn: "爱德蒙跃入小艇直抵奥尔良码头，转瞬融入卡纳比埃尔大街的五彩人潮（马赛人自豪地打趣：“如果巴黎有一条卡纳比埃尔大街，巴黎就是个小马赛了。”）。\n\n船东含笑目送着他离去，一转身，却见唐格拉尔站在自己身后，同样凝神追随着那名年轻水手的背影——只是，这两道追随着同一个年轻人的目光里，流露着截然不同的神情。",
-      fr: "Si Paris avait la Canebière, Paris serait un petit Marseille. En se retournant, l'armateur vit derrière lui Danglars, qui suivait comme lui le jeune marin du regard. Seulement, il y avait une grande différence dans l'expression de ce double regard qui suivait le même homme."
+      en: "The young sailor jumped into the skiff, and sat down in the stern sheets, with the order that he be put ashore at La Canebière. The two oarsmen bent to their work, and the little boat glided away as rapidly as possible in the midst of the thousand vessels which choke up the narrow way which leads between the two rows of ships from the mouth of the harbor to the Quai d’Orléans. The shipowner, smiling, followed him..."
     }
   ],
 
@@ -880,7 +880,7 @@ window.DRAMA_CHAPTERS.push({
     {
       q: "第一章就提到‘基督山岛’，这在原著里是真的吗？",
       keywords: ["基督山", "决斗", "书名", "伏笔"],
-      a: "千真万确！大仲马在法文原著第一章结尾亲笔写下：爱德蒙与唐格拉尔拌嘴后曾冲动提出在荒岛‘基督山岛（l'île de Monte-Cristo）’停十分钟决斗。多数缩略本剪掉了这句，我们 100% 完整保留了全书书名的首次现身。"
+      a: "千真万确！大仲马在原著第一章结尾亲笔写下：爱德蒙与唐格拉尔拌嘴后曾冲动提出在荒岛‘基督山岛（the Isle of Monte Cristo）’停十分钟决斗。多数缩略本剪掉了这句，我们 100% 完整保留了全书书名的首次现身。"
     },
     {
       q: "为什么船东莫雷尔听到船长死了，第一句先问货物？",

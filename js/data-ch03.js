@@ -734,27 +734,27 @@ window.DRAMA_CHAPTERS.push({
     {
       act: 1, title: "第一段 · 加泰罗尼亚孤村与枯叶色小屋（对应第一幕上）",
       cn: "距两位朋友目眺远方、侧耳倾听、痛饮拉马尔格起泡酒的酒馆百步之外，一座被烈日与密史脱拉风啃噬的光秃土丘后面，矗立着加泰罗尼亚村。三四百年前，一支不知来历、说着异域语言的神秘移民乘十二至十五艘船从西班牙驶来，向马赛市政请求获准这片光秃荒瘠的海角。三个月后，一座半摩尔式、半西班牙式的奇特小村落拔地而起。世代以来，他们宛如一群落脚海角的海鸟，从不与马赛人混居通婚，完整保留着祖先的语言、习俗与服饰。\n\n穿过小村唯一街道，走进一间外墙经烈日晒成枯叶色、内壁刷着西班牙客栈式白灰的小屋：一位漆黑长发、羚羊般丝绒黑眸的绝色少女靠墙而立，古雕般修长的手指正烦躁地撕扯一枝欧石楠，残瓣散满地面；晒成古铜色、宛如阿尔勒维纳斯般的双臂裸至肘部，穿着灰蓝花纹红棉袜的弓形足轻跺地面。\n\n三步外，一个二十至二十二岁的高大青年费尔南坐在摇晃的木椅上、手肘支着虫蛀旧柜，焦灼哀求：“复活节快到了，正是办喜事的时候！我苦恋十年，连你亡母都赞成……”梅塞苔丝沉静直言自己从未卖弄风情、始终只视他如兄长，更点破族内通婚只是习惯非法律；她提醒他已征兵中签随时可能入伍，而母亲去世一年后自己赤贫如洗仅剩破屋旧网，连卖他分来的鱼买麻纺纱都明白那是变相接济。",
-      fr: "À cent pas de l'endroit où les deux amis sablaient le vin pétillant de La Malgue, s'élevait, derrière une butte nue et rongée par le soleil et le mistral, le village des Catalans... Une belle jeune fille aux cheveux noirs comme le jais, aux yeux veloutés comme ceux de la gazelle, froissait entre ses doigts effilés une bruyère innocente... Vous êtes tombé à la conscription, Fernand..."
+      en: "Beyond a bare, weather-worn wall, about a hundred paces from the spot where the two friends sat looking and listening as they drank their wine, was the village of the Catalans. Long ago this mysterious colony quitted Spain, and settled on the tongue of land on which it is to this day. Whence it came no one knew, and it spoke an unknown tongue. One of its chiefs, who understood Provençal, begged the commune of..."
     },
     {
       act: 1, title: "第二段 · 水手制服讥讽与生死誓言（对应第一幕下）",
       cn: "费尔南发誓愿为她扩大捕鱼、入商行当伙计甚至从商致富；被劝莫做空梦后，他酸讽要去当水手，换下祖辈服饰，戴漆皮帽、穿条纹衫与带锚扣的蓝夹克，更暗咒“你等的那人或许变心，就算他不变，大海也替他无常”。梅塞苔丝凛然怒斥他借天灾成全嫉妒，公开承认深爱那人，“若他不归，我也只信他死时仍爱我！”\n\n见费尔南露出暴怒神色，她一针见血点破他想拔加泰罗尼亚短刀找情敌拼命——“败则失我友谊，胜则化友为仇！”说着眼眶噙泪轻叹：“他已经出海四个月了，这四个月我数过多少场风暴啊！”费尔南愿为她每滴泪献出一杯热血，却因泪为别人而流竟冷立不动。他握紧双拳步步紧逼：“你爱他？若他死了呢？”梅塞苔丝冷然宣告：“我爱爱德蒙·唐泰斯，此生非他不嫁；若他死了，我便随他死！”",
-      fr: "— Eh bien, je serai marin ; j'aurai un chapeau verni, une chemise rayée et une veste bleue avec des ancres sur les boutons... — J'aime Edmond Dantès, dit froidement la jeune fille, et nul autre qu'Edmond ne sera mon époux. — Mais s'il est mort ? — S'il est mort, je mourrai."
+      en: "“I understand,” replied Fernand, “you can endure your own wretchedness patiently, but you are afraid to share mine. Well, Mercédès, beloved by you, I would tempt fortune; you would bring me good luck, and I should become rich. I could extend my occupation as a fisherman, might get a place as clerk in a warehouse, and become in time a dealer myself.” “You could do no such thing, Fernand; you are a soldier, and if..."
     },
     {
       act: 2, title: "第三段 · 烈日重逢、按刀阴影与莫尔日翁角铁誓（对应第二幕）",
       cn: "费尔南咬牙追问“若他忘了你呢？”——恰在此时门外骤然响起欢快的呼唤：“梅塞苔丝！”少女喜极飞扑开门，马赛炙烈阳光涌入将相拥的恋人笼罩在光海里。爱德蒙骤然瞥见阴影中如遇毒蛇般惨白跌坐椅上的费尔南——右手正下意识按在腰间短刀上。\n\n梅塞苔丝急忙打圆场称费尔南是除爱德蒙外最亲的兄长。爱德蒙左手紧握未婚妻、右手友善伸出，费尔南却如石像拒握。爱德蒙一眼看穿全部隐情，怒上眉梢：“我不知道赶来你家竟会撞见一个敌人！”梅塞苔丝震怒立誓：“若爱德蒙遭不测，我必登上莫尔日翁角，一头撞死在礁石上！”费尔南骇然惨白，在她威严目光摄服下勉强一触爱德蒙之手，旋即夺门疯跑而出，双手狠插乱发哀嚎：“谁来帮我除掉这个男人！我真命苦！”",
-      fr: "Le soleil ardent de Marseille les inondait d'un flot de lumière... le jeune Catalan tenait la main sur le couteau passé à sa ceinture... — S'il t'arrivait malheur, mon Edmond, je monterais sur le cap de Morgion, et je me jetterais sur les rochers la tête la première... — Oh ! qui me délivrera donc de cet homme ?"
+      en: "“If he has forgotten you——” “Mercédès!” called a joyous voice from without,—“Mercédès!” “Ah,” exclaimed the young girl, blushing with delight, and fairly leaping in excess of love, “you see he has not forgotten me, for here he is!” And rushing towards the door, she opened it, saying, “Here, Edmond, here I am!”"
     },
     {
       act: 3, title: "第四段 · 花棚毒酒、碎杯与斗牛投镖手（对应第三、四幕）",
       cn: "在拉雷泽尔沃花棚下痛饮的卡德鲁斯与唐格拉尔喊住狂奔的费尔南。卡德鲁斯大笑打趣怕他投海、直言他像失恋情郎，把梅塞苔丝恋上法老号大副的内情全抖给唐格拉尔；借着连灌八至十杯拉马尔格酒的醉意，卡德鲁斯拿加泰罗尼亚复仇传统激将费尔南，还脱口道出唐格拉尔也恨爱德蒙回来。唐格拉尔几乎滴酒未沾，却被一句“婚事和当船长一样板上钉钉”刺得心惊，随即举杯敬“法老号船长爱德蒙及加泰罗尼亚美人”。卡德鲁斯一饮而尽，费尔南却狠狠把酒杯摔碎在地！\n\n恰在此时，山丘高处出现爱德蒙与梅塞苔丝手牵手拥吻的身影。唐格拉尔如斗牛投镖手般冷讽火上浇油；费尔南已腾身蓄势欲扑上山坡，却见梅塞苔丝回首投来清亮笑眸，骤然记起跳崖殉情铁誓，颓然跌回座椅。",
-      fr: "Caderousse porta son verre à sa bouche et l'avala d'un trait. Fernand prit le sien et le brisa contre terre... aiguillonné par Danglars comme le taureau par les bandilleros... mais Mercédès leva sa belle tête ; alors Fernand se rappela la menace qu'elle avait faite, de mourir si Edmond mourait, et il retomba tout découragé sur son siège."
+      en: "“Hallo, Catalan! Hallo, Fernand! where are you running to?” exclaimed a voice. The young man stopped suddenly, looked around him, and perceived Caderousse sitting at table with Danglars, under an arbor. “Well”, said Caderousse, “why don’t you come? Are you really in such a hurry that you have no time to pass the time of day with your friends?”"
     },
     {
       act: 5, title: "第五段 · 订婚之约与巴黎失言点亮杀机（对应第五幕）",
       cn: "唐格拉尔冷眼鄙视眼前“一个买醉的蠢嫉妒鬼、一个虽具西班牙复仇烈眼与能碎牛头铁拳却被情爱拴住的怯汉”，唇角浮出惨白冷笑：“看来爱德蒙命势占了上风……除非我亲自插手！”半醉的卡德鲁斯大喊爱德蒙并戏称梅塞苔丝“唐泰斯夫人”，爱德蒙笑道幸福比骄傲更令人目盲，梅塞苔丝庄重提醒按故乡习俗婚前称夫姓会招致厄运。\n\n爱德蒙宣布今日便在老父家定妥婚约，明后两日在拉雷泽尔沃设订婚宴，热情邀请唐格拉尔、卡德鲁斯，更大度宣称“妻之兄即我之兄”邀请费尔南；费尔南喉头哽塞一字吐不出。唐格拉尔故意称他“船长”追问为何急于成婚（法老号三个月内不出海），爱德蒙效仿未婚妻婉拒提前称船长以免招厄运，随即坦诚自己生平头一回必须赶去巴黎，替亡故的勒克莱尔船长完成神圣遗命。唐格拉尔心底骤然电闪：“去巴黎，八成是送大元帅那封信！绝妙的主意！唐泰斯，你还没稳稳写进法老号花名册第一号呢！”随即高声假祝一路顺风，目送这对恋人如蒙恩升天般安详远去。",
-      fr: "— À moins que, un sourire livide se dessina sur les lèvres de Danglars, à moins que je ne m'en mêle... — Il faut que j'aille à Paris... une dernière commission de notre pauvre capitaine Leclère... — À Paris, pour remettre à son adresse sans doute la lettre que le grand maréchal lui a donnée. Pardieu ! cette lettre me fait pousser une idée, une excellente idée !"
+      en: "“I shall get nothing from these fools,” he muttered; “and I am very much afraid of being here between a drunkard and a coward. Here’s an envious fellow making himself boozy on wine when he ought to be nursing his wrath, and here is a fool who sees the woman he loves stolen from under his nose and takes on like a big baby. Yet this Catalan has eyes that glisten like those of the vengeful Spaniards, Sicilians, and..."
     }
   ],
 

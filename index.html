@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>剧读 DramaRead — 《基督山伯爵》互动剧场</title>
-  <meta name="description" content="剧读 (DramaRead)：不必啃字，剧读原著。将世界经典无损编译为横屏有声互动戏剧绘本，书中的内容和信息并不减少。" />
+  <meta name="description" content="剧读 (DramaRead)：不必啃字，剧读原著。3:4 精装有声互动剧场，含离线多角色情感配音、场景声景与 1846 英文公版中英无删节全文对照。" />
   <meta name="theme-color" content="#0d1218" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -15,7 +15,7 @@
   <link rel="icon" href="./favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="32x32" href="./assets/icons/favicon-32.png" />
   <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png" />
-  <link rel="stylesheet" href="./css/styles.css?v=2.4.0" />
+  <link rel="stylesheet" href="./css/styles.css?v=2.5.0" />
 </head>
 <body>
   <div id="app" class="theater-shell">
@@ -30,7 +30,7 @@
           <img src="./assets/icons/icon-192.png" alt="剧读 DramaRead 图标" class="curtain-app-icon" />
           <div class="curtain-brand-text">
             <div class="curtain-brand-name font-serif-cn">剧读 · DramaRead</div>
-            <div class="curtain-brand-sub">不必啃字，剧读原著 · 公版法文直译无损版</div>
+            <div class="curtain-brand-sub">不必啃字，剧读原著 · 1846 英文公版全译无损版</div>
           </div>
         </div>
 
@@ -46,6 +46,12 @@
         <div class="curtain-actions">
           <button id="btn-resume-saved" class="btn btn-primary hidden" type="button">
             ▶ 继续上次进度
+          </button>
+          <button id="btn-resume-silent" class="btn btn-secondary hidden" type="button">
+            静音继续进度
+          </button>
+          <button id="btn-restart-chapter" class="btn btn-ghost hidden" type="button">
+            ↺ 从头重温本章
           </button>
           <button id="btn-start-audio" class="btn btn-primary" type="button">
             ▶ 开启半自动追番（含配音与声景）
@@ -368,7 +374,7 @@
 
   </div>
 
-  <script src="./js/catalog.js?v=2.4.0"></script>
-  <script src="./js/app.js?v=2.4.0"></script>
+  <script src="./js/catalog.js?v=2.5.0"></script>
+  <script src="./js/app.js?v=2.5.0"></script>
 </body>
 </html>

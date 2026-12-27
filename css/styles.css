@@ -1458,19 +1458,61 @@ button, input, select, a, [role="button"] {
 }
 .emo-tile span { font-size: 11px; color: #c9beaa; }
 
-.source-cn {
-  font-size: 13.5px;
-  line-height: 1.88;
+.source-meta-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.source-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(127,212,173,0.14);
+  border: 1px solid rgba(127,212,173,0.35);
+  color: #7fd4ad;
+  font-size: 11px;
+  font-weight: 600;
+}
+.source-para-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.source-para-pair {
+  padding-bottom: 10px;
+  border-bottom: 1px dashed rgba(255,255,255,0.06);
+}
+.source-para-pair:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+.source-cn,
+.source-para-cn {
+  font-size: 14px;
+  line-height: 1.9;
   color: #efe6d4;
   white-space: pre-line;
 }
-.source-fr {
-  margin-top: 10px;
-  padding-top: 10px;
-  border-top: 1px solid rgba(255,255,255,0.10);
+.source-en,
+.source-para-en {
+  margin-top: 6px;
+  padding-left: 10px;
+  border-left: 2px solid rgba(200,162,86,0.34);
+  font-family: Georgia, "Times New Roman", serif;
+  color: #a7b4c2;
+  font-size: 12.6px;
+  line-height: 1.68;
+}
+.source-en em,
+.source-para-en em {
   font-style: italic;
-  color: #9faab5;
-  font-size: 12px;
+  color: #d6c8a8;
 }
 
 .progress-bar-wrap {

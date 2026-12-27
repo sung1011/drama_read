@@ -1,11 +1,11 @@
 /* ==========================================================================
-   DramaRead Priority Multi-Bucket Service Worker (v2.4.0 — Neural Voice + 3:4 Folio)
+   DramaRead Priority Multi-Bucket Service Worker (v2.5.0 — Neural Voice + Unabridged EN-CN + 3:4 Folio)
    - SHELL_CACHE   : App Shell only (~500KB); code updates never wipe chapters
    - SHARED_CACHE  : Recurring cross-chapter character portraits (synced dynamically)
    - CHAPTER_CACHE : Per-chapter isolated buckets (dramaread-ch-<id>-v<rev>)
    ========================================================================== */
 
-const SHELL_VERSION = "2.4.0";
+const SHELL_VERSION = "2.5.0";
 const SHELL_CACHE = `dramaread-shell-v${SHELL_VERSION}`;
 const SHARED_CACHE = "dramaread-shared-v1";
 const CHAPTER_CACHE_PREFIX = "dramaread-ch-";
@@ -67,6 +67,10 @@ function resolveBucketForUrl(urlObj) {
   const dataMatch = pathname.match(/\/js\/data-(ch\d+)\.js$/i);
   if (dataMatch) {
     return getChapterBucketName(dataMatch[1]);
+  }
+  const sourceMatch = pathname.match(/\/data\/source-(ch\d+)\.json$/i);
+  if (sourceMatch) {
+    return getChapterBucketName(sourceMatch[1]);
   }
   const assetMatch = pathname.match(/\/assets\/(ch\d+)\//i);
   if (assetMatch) {

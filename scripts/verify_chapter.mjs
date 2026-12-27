@@ -164,6 +164,28 @@ for (let i = 0; i < catalog.length; i++) {
     referencedAssets.add(path.normalize(resolveLocal(u)));
     if (!fileExists(u)) fail(`[Asset] Missing catalog asset in ${meta.id}: ${u}`);
   });
+
+  // Validate lazy unabridged EN-CN source JSON if configured
+  if (meta.sourceUrl) {
+    const srcPath = resolveLocal(meta.sourceUrl);
+    if (!fs.existsSync(srcPath)) {
+      fail(`[Source] Missing sourceUrl for ${meta.id}: ${meta.sourceUrl}`);
+    } else {
+      try {
+        const srcJson = JSON.parse(fs.readFileSync(srcPath, "utf8"));
+        const sections = Array.isArray(srcJson.sections) ? srcJson.sections : [];
+        const paraCount = sections.reduce((sum, s) => sum + (Array.isArray(s.paragraphs) ? s.paragraphs.length : 0), 0);
+        const badPara = sections.some((s) => (s.paragraphs || []).some((p) => !p.cn || !p.en));
+        if (!sections.length || paraCount < 10 || badPara) {
+          fail(`[Source] ${meta.id} sourceUrl ${meta.sourceUrl} has invalid or incomplete EN-CN paragraphs`);
+        } else {
+          pass(`[Source] ${meta.id}: ${paraCount} unabridged EN-CN paragraphs verified`);
+        }
+      } catch (err) {
+        fail(`[Source] ${meta.id} invalid JSON in ${meta.sourceUrl}: ${err.message}`);
+      }
+    }
+  }
 }
 
 for (const ch of chapters) {

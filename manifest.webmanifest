@@ -2,7 +2,7 @@
   "id": "./",
   "name": "剧读 DramaRead — 不必啃字，剧读原著",
   "short_name": "剧读",
-  "description": "将世界经典无损编译为横屏有声互动戏剧绘本。书中的内容和信息并不减少，换一种轻松的媒介把整本书读完。",
+  "description": "将世界经典无损编译为 3:4 精装有声互动戏剧绘本，内置离线多角色情感配音与中英双语无删节原文对照。",
   "lang": "zh-CN",
   "start_url": "./",
   "scope": "./",
@@ -35,23 +35,23 @@
   "screenshots": [
     {
       "src": "./assets/ch01/bg_quay.webp",
-      "sizes": "1024x576",
+      "sizes": "768x1024",
       "type": "image/webp",
-      "form_factor": "wide",
+      "form_factor": "narrow",
       "label": "剧读 DramaRead — 《基督山伯爵》第一章：马赛抵港"
     },
     {
       "src": "./assets/ch02/bg_reserve_tavern.webp",
-      "sizes": "1024x576",
+      "sizes": "768x1024",
       "type": "image/webp",
-      "form_factor": "wide",
+      "form_factor": "narrow",
       "label": "剧读 DramaRead — 《基督山伯爵》第二章：父与子 · 梧桐树下的密谋"
     },
     {
       "src": "./assets/ch03/bg_arbor_conspiracy.webp",
-      "sizes": "1280x720",
+      "sizes": "768x1024",
       "type": "image/webp",
-      "form_factor": "wide",
+      "form_factor": "narrow",
       "label": "剧读 DramaRead — 《基督山伯爵》第三章：加泰罗尼亚人 · 花棚碎杯"
     }
   ],

@@ -149,7 +149,7 @@ function buildMarkdown(ch, bible) {
 
   lines.push(`# Stage 5 独立语义保真审计包 · ${ch.fullTitle} (\`${ch.id}\`)`);
   lines.push("");
-  lines.push(`> 本审计包由 \`scripts/export_audit_pack.mjs\` 自动导出，已剔除坐标与资源路径噪声。请配合 \`docs/AUDIT_RUBRIC.md\` 与 1889 年法文公版维基文库原文逐项打分。`);
+  lines.push(`> 本审计包由 \`scripts/export_audit_pack.mjs\` 自动导出，已剔除坐标与资源路径噪声。请配合 \`docs/AUDIT_RUBRIC.md\` 与 1846 英文公版原著（Project Gutenberg #1184）及 \`data/source-${ch.id}.json\` 逐项打分。`);
   lines.push("");
 
   // Section 1: Anti-Spoiler Frontier & Watchlists
@@ -253,12 +253,23 @@ function buildMarkdown(ch, bible) {
   }
   lines.push("");
 
-  // Section 7: SOURCE_SECTIONS
-  lines.push(`## 7. 原著对照摘录 SOURCE_SECTIONS（共 ${(ch.SOURCE_SECTIONS || []).length} 段）`);
+  // Section 7: SOURCE_SECTIONS & Unabridged EN-CN JSON
+  const lazySourcePath = path.join(ROOT, "data", `source-${ch.id}.json`);
+  if (fs.existsSync(lazySourcePath)) {
+    try {
+      const lazyJson = JSON.parse(fs.readFileSync(lazySourcePath, "utf8"));
+      const paraCount = (lazyJson.sections || []).reduce((acc, s) => acc + (s.paragraphs?.length || 0), 0);
+      lines.push(`## 7. 原著无删节中英对照（\`data/source-${ch.id}.json\`：${(lazyJson.sections || []).length} 幕 / ${paraCount} 段，回退摘录 ${(ch.SOURCE_SECTIONS || []).length} 段）`);
+    } catch {
+      lines.push(`## 7. 原著中英对照摘录 SOURCE_SECTIONS（共 ${(ch.SOURCE_SECTIONS || []).length} 段）`);
+    }
+  } else {
+    lines.push(`## 7. 原著中英对照摘录 SOURCE_SECTIONS（共 ${(ch.SOURCE_SECTIONS || []).length} 段）`);
+  }
   for (const s of ch.SOURCE_SECTIONS || []) {
     lines.push(`- **第${s.act}幕 · ${s.title || ""}**`);
     if (s.zh) lines.push(`  - 中译：${s.zh}`);
-    if (s.fr) lines.push(`  - 法文：${s.fr}`);
+    if (s.en) lines.push(`  - 英文：${s.en}`);
   }
   lines.push("");
 

@@ -1,0 +1,548 @@
+{
+  "chapterId": "ch01",
+  "edition": "1846 公版英文全译本（Project Gutenberg #1184）与中文无删节全译对照",
+  "titleEn": "Chapter 1. Marseilles—The Arrival",
+  "titleCn": "第一章：马赛——抵港",
+  "sections": [
+    {
+      "act": 1,
+      "title": "第一段 · 法老号抵港（对应第一幕）",
+      "paragraphs": [
+        {
+          "cn": "1815年2月24日，守护圣母院的瞭望台发出信号：来自士麦那、的里雅斯特和那不勒斯的三桅帆船“法老号”正向港口驶来。",
+          "en": "On the 24th of February, 1815, the look-out at Notre-Dame de la Garde signalled the three-master, the _Pharaon_ from Smyrna, Trieste, and Naples."
+        },
+        {
+          "cn": "照例，一名领航员立刻出港，绕过伊夫堡，在莫尔日乌角与里乌岛之间登上了大船。",
+          "en": "As usual, a pilot put off immediately, and rounding the Château d’If, got on board the vessel between Cape Morgiou and Rion island."
+        },
+        {
+          "cn": "同样照例，圣约翰堡的城墙平台立刻挤满了观望的人群；在马赛，一艘船归港向来是件大事，尤其是像“法老号”这样的船，它是在古老的福西亚船坞建造、装配并装货的，又属于本城的一位船东。",
+          "en": "Immediately, and according to custom, the ramparts of Fort Saint-Jean were covered with spectators; it is always an event at Marseilles for a ship to come into port, especially when this ship, like the _Pharaon_, has been built, rigged, and laden at the old Phocée docks, and belongs to an owner of the city."
+        },
+        {
+          "cn": "大船渐渐驶近，已经平安穿过那道仿佛由某次火山震动劈开在卡拉萨雷涅岛与雅罗斯岛之间的海峡，绕过了波梅格岛，此刻只张着中帆、船首三角帆和后桅纵帆向港湾靠拢，然而航速如此迟缓、气象如此沉重，以致岸上那些闲人凭着预感灾祸的本能，彼此窃窃私语，猜测船上究竟遭遇了什么不幸。不过，熟谙航海的内行人一眼便看得分明：即便真出了什么变故，也绝不是船身本身出了差错，因为大船进港时处处显露出驾驭精熟的模样——船锚已经吊起备妥，船首斜桁的支索已然松开；而在正引领“法老号”驶向内港窄口的领航员身旁，站着一位年轻人，他身手敏捷、目光警觉，紧盯着船身的每一丝动静，并利落地复述着领航员下达的每一道口令。",
+          "en": "The ship drew on and had safely passed the strait, which some volcanic shock has made between the Calasareigne and Jaros islands; had doubled Pomègue, and approached the harbor under topsails, jib, and spanker, but so slowly and sedately that the idlers, with that instinct which is the forerunner of evil, asked one another what misfortune could have happened on board. However, those experienced in navigation saw plainly that if any accident had occurred, it was not to the vessel herself, for she bore down with all the evidence of being skilfully handled, the anchor a-cockbill, the jib-boom guys already eased off, and standing by the side of the pilot, who was steering the _Pharaon_ towards the narrow entrance of the inner port, was a young man, who, with activity and vigilant eye, watched every motion of the ship, and repeated each direction of the pilot."
+        }
+      ]
+    },
+    {
+      "act": 2,
+      "title": "第二段 · 老船长海葬与降帆致哀（对应第二幕）",
+      "paragraphs": [
+        {
+          "cn": "弥漫在人群中的隐隐不安深深揪紧了其中一人的心，他等不及大船进港，纵身跳上一条小艇，命船夫奋力划向“法老号”，并在大船转入拉雷泽尔沃湾时靠上了船舷。",
+          "en": "The vague disquietude which prevailed among the spectators had so much affected one of the crowd that he did not await the arrival of the vessel in harbor, but jumping into a small skiff, desired to be pulled alongside the _Pharaon_, which he reached as she rounded into La Réserve basin."
+        },
+        {
+          "cn": "船上的年轻人一见此人驶近，便离开领航员身旁的位置，脱下帽子拿在手里，倚在船舷边迎候。",
+          "en": "When the young man on board saw this person approach, he left his station by the pilot, and, hat in hand, leaned over the ship’s bulwarks."
+        },
+        {
+          "cn": "他是个十八九岁至二十岁上下的俊朗青年，身材高挑清瘦，生着一双黑眼睛和如乌鸦羽翼般漆黑的头发；他通身的气度流露出一种沉着与果决，那是自摇篮起便习惯于同险境搏斗的人所特有的神采。",
+          "en": "He was a fine, tall, slim young fellow of eighteen or twenty, with black eyes, and hair as dark as a raven’s wing; and his whole appearance bespoke that calmness and resolution peculiar to men accustomed from their cradle to contend with danger."
+        },
+        {
+          "cn": "“啊，是你啊，唐泰斯？”小艇上的人高声喊道，“出了什么事？你们船上怎么会笼罩着这么一股哀戚之气？”",
+          "en": "“Ah, is it you, Dantès?” cried the man in the skiff. “What’s the matter? and why have you such an air of sadness aboard?”"
+        },
+        {
+          "cn": "“一场大不幸，莫雷尔先生，”年轻人答道，“一场大不幸，对我来说尤其如此！在奇维塔韦基亚外海，我们失去了英勇的勒克莱尔船长。”",
+          "en": "“A great misfortune, M. Morrel,” replied the young man, “a great misfortune, for me especially! Off Civita Vecchia we lost our brave Captain Leclere.”"
+        },
+        {
+          "cn": "“那货物呢？”船东急切地追问。",
+          "en": "“And the cargo?” inquired the owner, eagerly."
+        },
+        {
+          "cn": "“全都平安无恙，莫雷尔先生；我想在这方面您一定会满意。可是可怜的勒克莱尔船长——”",
+          "en": "“Is all safe, M. Morrel; and I think you will be satisfied on that head. But poor Captain Leclere——”"
+        },
+        {
+          "cn": "“他怎么了？”船东神色显得释然了许多，开口问道，“这位可敬的船长究竟遭遇了什么？”",
+          "en": "“What happened to him?” asked the owner, with an air of considerable resignation. “What happened to the worthy captain?”"
+        },
+        {
+          "cn": "“他去世了。”",
+          "en": "“He died.”"
+        },
+        {
+          "cn": "“掉进海里了吗？”",
+          "en": "“Fell into the sea?”"
+        },
+        {
+          "cn": "“不，先生，他在剧烈的痛苦中死于脑热。”随后他转身朝船员们喊道，“大伙儿快动手，准备收帆！”",
+          "en": "“No, sir, he died of brain-fever in dreadful agony.” Then turning to the crew, he said, “Bear a hand there, to take in sail!”"
+        },
+        {
+          "cn": "全体水手应声而动，组成船员班底的八到十名水手立刻奔向各自岗位，分别守住后桅纵帆的收帆索与拉出索、中帆的帆脚索与升降索、三角帆的下扯索，以及中帆的帆角收索与帆腹收索。年轻水手扫视一眼，确认他的命令已被迅捷而准确地执行，随后又转回身面向船东。",
+          "en": "All hands obeyed, and at once the eight or ten seamen who composed the crew, sprang to their respective stations at the spanker brails and outhaul, topsail sheets and halyards, the jib downhaul, and the topsail clewlines and buntlines. The young sailor gave a look to see that his orders were promptly and accurately obeyed, and then turned again to the owner."
+        },
+        {
+          "cn": "“这场不幸究竟是怎么发生的？”船东接过方才被打断的话头问道。",
+          "en": "“And how did this misfortune occur?” inquired the latter, resuming the interrupted conversation."
+        },
+        {
+          "cn": "“唉，先生，发生得最出人意料。勒克莱尔船长与港务司令长谈之后，神情极度不安地离开了那不勒斯。过了二十四小时，他便突发高烧，三天后便辞世了。我们按海上惯例为他举行了葬礼，将他缝进吊床里，头脚各缚一枚三十六磅重的炮弹，如今他已安息在吉廖岛外海。我们把他的佩剑和荣誉十字勋章带回给他的遗孀。真够值得的啊，”年轻人带着一抹忧郁的微笑补充道，“同英国人打了十年仗，到头来却像寻常人一样死在床上。”",
+          "en": "“Alas, sir, in the most unexpected manner. After a long talk with the harbor-master, Captain Leclere left Naples greatly disturbed in mind. In twenty-four hours he was attacked by a fever, and died three days afterwards. We performed the usual burial service, and he is at his rest, sewn up in his hammock with a thirty-six-pound shot at his head and his heels, off El Giglio island. We bring to his widow his sword and cross of honor. It was worth while, truly,” added the young man with a melancholy smile, “to make war against the English for ten years, and to die in his bed at last, like everybody else.”"
+        },
+        {
+          "cn": "“哎呀，你看，爱德蒙，”神色越发宽慰的船东回答道，“人终归都是要死的，老人总得给年轻人让出位置。要不然，哪儿来的晋升机会呢？既然你向我保证货物——”",
+          "en": "“Why, you see, Edmond,” replied the owner, who appeared more comforted at every moment, “we are all mortal, and the old must make way for the young. If not, why, there would be no promotion; and since you assure me that the cargo——”"
+        },
+        {
+          "cn": "“全都完好无损，莫雷尔先生，请相信我的话；我劝您，这趟航行的利润要是有人出价两万五千法郎，您都千万别卖。”",
+          "en": "“Is all safe and sound, M. Morrel, take my word for it; and I advise you not to take 25,000 francs for the profits of the voyage.”"
+        },
+        {
+          "cn": "这时，大船正好驶过圆塔，年轻人高声喝令：“各就各位，准备降下中帆和三角帆，收拢后桅纵帆！”",
+          "en": "Then, as they were just passing the Round Tower, the young man shouted: “Stand by there to lower the topsails and jib; brail up the spanker!”"
+        },
+        {
+          "cn": "这道命令执行得迅捷利落，宛如置身一艘军舰之上。",
+          "en": "The order was executed as promptly as it would have been on board a man-of-war."
+        },
+        {
+          "cn": "“松索——收帆！”随着最后一声口令落下，所有风帆悉数降下，大船几乎难以察觉地缓缓向前滑行。",
+          "en": "“Let go—and clue up!” At this last command all the sails were lowered, and the vessel moved almost imperceptibly onwards."
+        },
+        {
+          "cn": "“现在，莫雷尔先生，您若是愿意登船，”唐泰斯看出了船东的迫不及待，说道，“您的随船会计唐格拉尔先生正从船舱里走出来，他会向您禀明一切详情。至于我，还得去照看抛锚，并让全船挂起丧旗致哀。”",
+          "en": "“Now, if you will come on board, M. Morrel,” said Dantès, observing the owner’s impatience, “here is your supercargo, M. Danglars, coming out of his cabin, who will furnish you with every particular. As for me, I must look after the anchoring, and dress the ship in mourning.”"
+        }
+      ]
+    },
+    {
+      "act": 3,
+      "title": "第三段 · 唐格拉尔的阴郁挑拨（对应第三幕）",
+      "paragraphs": [
+        {
+          "cn": "船东没有等待第二次邀请。他一把抓住唐泰斯抛过来的缆绳，以连水手见了也会赞叹的矫健身手攀上了船舷；年轻人则去忙自己的活计，把交谈留给了此刻正朝船东走来的唐格拉尔。这是个二十五六岁的男子，相貌颇不讨喜，对上司阿谀谄媚，对下属傲慢无礼；再加上他身为驻船账房代理人的职位素来令水手们反感，使他在全船船员中招人厌恶的程度，恰好同爱德蒙·唐泰斯受人爱戴的程度一样深。",
+          "en": "The owner did not wait for a second invitation. He seized a rope which Dantès flung to him, and with an activity that would have done credit to a sailor, climbed up the side of the ship, while the young man, going to his task, left the conversation to Danglars, who now came towards the owner. He was a man of twenty-five or twenty-six years of age, of unprepossessing countenance, obsequious to his superiors, insolent to his subordinates; and this, in addition to his position as responsible agent on board, which is always obnoxious to the sailors, made him as much disliked by the crew as Edmond Dantès was beloved by them."
+        },
+        {
+          "cn": "“唉，莫雷尔先生，”唐格拉尔说道，“您已经听说降临到我们头上的不幸了吧？”",
+          "en": "“Well, M. Morrel,” said Danglars, “you have heard of the misfortune that has befallen us?”"
+        },
+        {
+          "cn": "“听说了——听说了：可怜的勒克莱尔船长！他是个勇敢又诚实的人。”",
+          "en": "“Yes—yes: poor Captain Leclere! He was a brave and an honest man.”"
+        },
+        {
+          "cn": "“而且还是位一流的航海家，历经漫长而光荣的航海生涯，唯有这样的人，才配得上肩负莫雷尔父子公司这等重要商行的利益。”唐格拉尔应和道。",
+          "en": "“And a first-rate seaman, one who had seen long and honorable service, as became a man charged with the interests of a house so important as that of Morrel & Son,” replied Danglars."
+        },
+        {
+          "cn": "“不过，”船东一边把目光投向正在督看大船抛锚的唐泰斯，一边答道，“唐格拉尔，依我看，一名水手也未必非得像你说的那样上了年纪才懂得本行，你看咱们的老朋友爱德蒙就似乎精通透彻，压根不需要任何人指点。”",
+          "en": "“But,” replied the owner, glancing after Dantès, who was watching the anchoring of his vessel, “it seems to me that a sailor needs not be so old as you say, Danglars, to understand his business, for our friend Edmond seems to understand it thoroughly, and not to require instruction from anyone.”"
+        },
+        {
+          "cn": "“是的，”唐格拉尔朝爱德蒙投去一道闪烁着仇恨的目光，说道，“是的，他很年轻，而年轻人向来盲目自信。老船长刚一断气，他连跟谁都没商量，便径自接管了指挥权，还叫我们在厄尔巴岛白白耽误了一天半，而没有径直驶回马赛。”",
+          "en": "“Yes,” said Danglars, darting at Edmond a look gleaming with hate. “Yes, he is young, and youth is invariably self-confident. Scarcely was the captain’s breath out of his body when he assumed the command without consulting anyone, and he caused us to lose a day and a half at the Island of Elba, instead of making for Marseilles direct.”"
+        },
+        {
+          "cn": "“至于接管船只的指挥权，”莫雷尔答道，“那是他身为大副的职责所在；至于在厄尔巴岛耽误了一天半，除非船只急需修理，否则他确实做错了。”",
+          "en": "“As to taking command of the vessel,” replied Morrel, “that was his duty as captain’s mate; as to losing a day and a half off the Island of Elba, he was wrong, unless the vessel needed repairs.”"
+        },
+        {
+          "cn": "“船体完好得跟我一样，也跟莫雷尔先生您一样——我衷心祝愿您如此健康；耽误这一天半纯粹是一时兴起，只图上岸逛逛罢了，别无其他缘由。”",
+          "en": "“The vessel was in as good condition as I am, and as, I hope you are, M. Morrel, and this day and a half was lost from pure whim, for the pleasure of going ashore, and nothing else.”"
+        },
+        {
+          "cn": "“唐泰斯，”船东转向年轻人唤道，“到这边来！”",
+          "en": "“Dantès,” said the shipowner, turning towards the young man, “come this way!”"
+        },
+        {
+          "cn": "“请稍候片刻，先生，”唐泰斯应声答道，“我这就过去。”接着他朝船员们喊道，“抛锚！”",
+          "en": "“In a moment, sir,” answered Dantès, “and I’m with you.” Then calling to the crew, he said, “Let go!”"
+        },
+        {
+          "cn": "铁锚应声入水，锚链哗啦作响地穿过锚链孔飞速滑落。尽管领航员就在场，唐泰斯依然坚守在岗位上，直到这一整套操作顺利完成，随即又下令道：“降旗至半桅，摆正帆桁！”",
+          "en": "The anchor was instantly dropped, and the chain ran rattling through the port-hole. Dantès continued at his post in spite of the presence of the pilot, until this manœuvre was completed, and then he added, “Half-mast the colors, and square the yards!”"
+        },
+        {
+          "cn": "“您瞧见了吧，”唐格拉尔说，“我敢发誓，他已经真把自己当成船长了。”",
+          "en": "“You see,” said Danglars, “he fancies himself captain already, upon my word.”"
+        },
+        {
+          "cn": "“事实上，他本来就是了。”船东说。",
+          "en": "“And so, in fact, he is,” said the owner."
+        },
+        {
+          "cn": "“就差您和您合伙人的签字了，莫雷尔先生。”",
+          "en": "“Except your signature and your partner’s, M. Morrel.”"
+        },
+        {
+          "cn": "“他为什么不能得到这份签字呢？”船东反问道，“诚然他年纪还轻，但在我看来，他是个彻头彻尾、经验老到的水手。”",
+          "en": "“And why should he not have this?” asked the owner; “he is young, it is true, but he seems to me a thorough seaman, and of full experience.”"
+        },
+        {
+          "cn": "一片阴云掠过了唐格拉尔的额头。",
+          "en": "A cloud passed over Danglars’ brow."
+        }
+      ]
+    },
+    {
+      "act": 4,
+      "title": "第四段 · 厄尔巴岛见皇帝与半开舱门（对应第四幕）",
+      "paragraphs": [
+        {
+          "cn": "“请原谅，莫雷尔先生，”唐泰斯走上前说道，“大船现在已经稳稳抛锚了，我听候您的吩咐。刚才您是在叫我吧？”",
+          "en": "“Your pardon, M. Morrel,” said Dantès, approaching, “the vessel now rides at anchor, and I am at your service. You hailed me, I think?”"
+        },
+        {
+          "cn": "唐格拉尔向后退了一两步。“我想问问，你为什么要在厄尔巴岛停靠？”",
+          "en": "Danglars retreated a step or two. “I wished to inquire why you stopped at the Island of Elba?”"
+        },
+        {
+          "cn": "“我也不知道原因，先生；那是为了履行勒克莱尔船长的临终遗命，他弥留之际交给我一个包裹，嘱咐我转交贝特朗大元帅。”",
+          "en": "“I do not know, sir; it was to fulfil the last instructions of Captain Leclere, who, when dying, gave me a packet for Marshal Bertrand.”"
+        },
+        {
+          "cn": "“那么，你见到他了，爱德蒙？”",
+          "en": "“Then did you see him, Edmond?”"
+        },
+        {
+          "cn": "“谁？”",
+          "en": "“Who?”"
+        },
+        {
+          "cn": "“元帅。”",
+          "en": "“The marshal.”"
+        },
+        {
+          "cn": "“见到了。”",
+          "en": "“Yes.”"
+        },
+        {
+          "cn": "莫雷尔环顾四周，随即把唐泰斯拉到一旁，突然问道——",
+          "en": "Morrel looked around him, and then, drawing Dantès on one side, he said suddenly—"
+        },
+        {
+          "cn": "“皇帝近来身体可好？”",
+          "en": "“And how is the emperor?”"
+        },
+        {
+          "cn": "“很好，至少从我亲眼所见来看是这样。”",
+          "en": "“Very well, as far as I could judge from the sight of him.”"
+        },
+        {
+          "cn": "“这么说，你见到皇帝了？”",
+          "en": "“You saw the emperor, then?”"
+        },
+        {
+          "cn": "“我正待在元帅的房间里，他走了进来。”",
+          "en": "“He entered the marshal’s apartment while I was there.”"
+        },
+        {
+          "cn": "“你还跟他说话了？”",
+          "en": "“And you spoke to him?”"
+        },
+        {
+          "cn": "“哎，先生，是他主动跟我说话的，”唐泰斯微笑着回答。",
+          "en": "“Why, it was he who spoke to me, sir,” said Dantès, with a smile."
+        },
+        {
+          "cn": "“他都对你说了些什么？”",
+          "en": "“And what did he say to you?”"
+        },
+        {
+          "cn": "“他向我打听了这艘船的情况，何时离开马赛，走的哪条航线，船上装的什么货物。我相信，要是船没装货、而我又是船主，他准会把这艘船买下来。但我告诉他，我只是大副，这船归莫雷尔父子公司所有。‘啊，对，’他说，‘我知道这家商行。莫雷尔家父子相传都是船东；当年我在瓦朗斯驻防时，有一位姓莫雷尔的就和我在同一个团里服役。’”",
+          "en": "“Asked me questions about the vessel, the time she left Marseilles, the course she had taken, and what was her cargo. I believe, if she had not been laden, and I had been her master, he would have bought her. But I told him I was only mate, and that she belonged to the firm of Morrel & Son. ‘Ah, yes,’ he said, ‘I know them. The Morrels have been shipowners from father to son; and there was a Morrel who served in the same regiment with me when I was in garrison at Valence.’”"
+        },
+        {
+          "cn": "“天哪！这千真万确！”船东惊喜万分地叫道，“那正是我叔叔波利卡尔·莫雷尔，后来当上了上尉。唐泰斯，你一定要去告诉我叔叔，说皇帝还记得他，你瞧着吧，这准会令那位老兵热泪盈眶。好了，好了，”他慈爱地拍着爱德蒙的肩膀继续说道，“唐泰斯，你遵照勒克莱尔船长的遗命停靠厄尔巴岛，做得非常对；不过，要是让人知道你给元帅送过包裹，还同皇帝交谈过，那可能会给你招来麻烦。”",
+          "en": "“_Pardieu!_ and that is true!” cried the owner, greatly delighted. “And that was Policar Morrel, my uncle, who was afterwards a captain. Dantès, you must tell my uncle that the emperor remembered him, and you will see it will bring tears into the old soldier’s eyes. Come, come,” continued he, patting Edmond’s shoulder kindly, “you did very right, Dantès, to follow Captain Leclere’s instructions, and touch at Elba, although if it were known that you had conveyed a packet to the marshal, and had conversed with the emperor, it might bring you into trouble.”"
+        },
+        {
+          "cn": "“那怎么会给我招来麻烦呢，先生？”唐泰斯问道，“我甚至都不知道自己送的是什么东西；而皇帝也不过像遇见任何头一个路人那样，随口打听了几句罢了。不过请失陪一下，检疫官和海关稽查员正靠拢过来呢。”说罢，年轻人走向舷梯口。他刚一离开，唐格拉尔便凑上前来说道——",
+          "en": "“How could that bring me into trouble, sir?” asked Dantès; “for I did not even know of what I was the bearer; and the emperor merely made such inquiries as he would of the first comer. But, pardon me, here are the health officers and the customs inspectors coming alongside.” And the young man went to the gangway. As he departed, Danglars approached, and said,—"
+        },
+        {
+          "cn": "“怎么样，看来他已经就停靠费拉约港一事，向您给出了令人满意的理由吧？”",
+          "en": "“Well, it appears that he has given you satisfactory reasons for his landing at Porto-Ferrajo?”"
+        },
+        {
+          "cn": "“是的，非常令人满意，我亲爱的唐格拉尔。”",
+          "en": "“Yes, most satisfactory, my dear Danglars.”"
+        },
+        {
+          "cn": "“噢，那再好不过了，”随船会计说道，“因为一想到同事没有尽到本分，心里总归是不痛快的。”",
+          "en": "“Well, so much the better,” said the supercargo; “for it is not pleasant to think that a comrade has not done his duty.”"
+        },
+        {
+          "cn": "“唐泰斯尽到了他的本分，”船东答道，“而且这么说还远远不够呢。是勒克莱尔船长下令绕道耽搁的。”",
+          "en": "“Dantès has done his,” replied the owner, “and that is not saying much. It was Captain Leclere who gave orders for this delay.”"
+        },
+        {
+          "cn": "“说起勒克莱尔船长，唐泰斯没有把船长写给您的一封信交给您吗？”",
+          "en": "“Talking of Captain Leclere, has not Dantès given you a letter from him?”"
+        },
+        {
+          "cn": "“写给我的？——没有——难道有一封信？”",
+          "en": "“To me?—no—was there one?”"
+        },
+        {
+          "cn": "“我想，除了那个包裹之外，勒克莱尔船长还托他保管了一封信。”",
+          "en": "“I believe that, besides the packet, Captain Leclere confided a letter to his care.”"
+        },
+        {
+          "cn": "“唐格拉尔，你说的是哪个包裹？”",
+          "en": "“Of what packet are you speaking, Danglars?”"
+        },
+        {
+          "cn": "“还能是哪个，就是唐泰斯送到费拉约港的那个呀。”",
+          "en": "“Why, that which Dantès left at Porto-Ferrajo.”"
+        },
+        {
+          "cn": "“你怎么知道他有个包裹要送到费拉约港？”",
+          "en": "“How do you know he had a packet to leave at Porto-Ferrajo?”"
+        },
+        {
+          "cn": "唐格拉尔一下子涨红了脸。",
+          "en": "Danglars turned very red."
+        },
+        {
+          "cn": "“我当时恰好紧挨着船长室门口经过，舱门半开着，我看见他把那个包裹和一封信交给了唐泰斯。”",
+          "en": "“I was passing close to the door of the captain’s cabin, which was half open, and I saw him give the packet and letter to Dantès.”"
+        },
+        {
+          "cn": "“他没跟我提起过这件事，”船东答道，“不过要真有什么信，他会交给我的。”",
+          "en": "“He did not speak to me of it,” replied the shipowner; “but if there be any letter he will give it to me.”"
+        },
+        {
+          "cn": "唐格拉尔思忖了片刻。“那么，莫雷尔先生，我恳求您，”他说，“千万别向唐泰斯提起这件事的只言片语。说不定是我看错了。”",
+          "en": "Danglars reflected for a moment. “Then, M. Morrel, I beg of you,” said he, “not to say a word to Dantès on the subject. I may have been mistaken.”"
+        }
+      ]
+    },
+    {
+      "act": 5,
+      "title": "第五段 · 婚约、巴黎之行与“基督山岛”（对应第五幕）",
+      "paragraphs": [
+        {
+          "cn": "就在这时，年轻人走了回来；唐格拉尔随即退开。",
+          "en": "At this moment the young man returned; Danglars withdrew."
+        },
+        {
+          "cn": "“好了，我亲爱的唐泰斯，你现在得空了吗？”船东问道。",
+          "en": "“Well, my dear Dantès, are you now free?” inquired the owner."
+        },
+        {
+          "cn": "“是的，先生。”",
+          "en": "“Yes, sir.”"
+        },
+        {
+          "cn": "“你倒没被耽搁太久。”",
+          "en": "“You have not been long detained.”"
+        },
+        {
+          "cn": "“没有。我给了海关官员一份载货清单副本；至于其余文书，他们派了个人随领航员一同过来，我都交给他了。”",
+          "en": "“No. I gave the custom-house officers a copy of our bill of lading; and as to the other papers, they sent a man off with the pilot, to whom I gave them.”"
+        },
+        {
+          "cn": "“那么你在这儿没有别的事要办了吧？”",
+          "en": "“Then you have nothing more to do here?”"
+        },
+        {
+          "cn": "“没有了——一切都已经妥当。”",
+          "en": "“No—everything is all right now.”"
+        },
+        {
+          "cn": "“那你能来同我共进晚餐吗？”",
+          "en": "“Then you can come and dine with me?”"
+        },
+        {
+          "cn": "“实在恳请您见谅，莫雷尔先生。我头一个必须去探望我的父亲，不过对于您赐予的这份荣幸，我同样感激不尽。”",
+          "en": "“I really must ask you to excuse me, M. Morrel. My first visit is due to my father, though I am not the less grateful for the honor you have done me.”"
+        },
+        {
+          "cn": "“对，唐泰斯，非常对。我一向知道你是个孝顺儿子。”",
+          "en": "“Right, Dantès, quite right. I always knew you were a good son.”"
+        },
+        {
+          "cn": "“还有，”唐泰斯带着几分迟疑问道，“您知道我父亲近来可好吗？”",
+          "en": "“And,” inquired Dantès, with some hesitation, “do you know how my father is?”"
+        },
+        {
+          "cn": "“我想他挺好的，我亲爱的爱德蒙，虽然我近来没见过他。”",
+          "en": "“Well, I believe, my dear Edmond, though I have not seen him lately.”"
+        },
+        {
+          "cn": "“是的，他总爱把自己关在他那间小屋子里。”",
+          "en": "“Yes, he likes to keep himself shut up in his little room.”"
+        },
+        {
+          "cn": "“那至少证明，在你出海期间，他什么也不缺。”",
+          "en": "“That proves, at least, that he has wanted for nothing during your absence.”"
+        },
+        {
+          "cn": "唐泰斯微微一笑。“先生，我父亲生性高傲，就算家里揭不开锅，恐怕除了向上天祈求之外，他也绝不会向任何人开口要一点东西。”",
+          "en": "Dantès smiled. “My father is proud, sir, and if he had not a meal left, I doubt if he would have asked anything from anyone, except from Heaven.”"
+        },
+        {
+          "cn": "“好吧，那么等你头一趟探望完父亲，我们可就等着你来赴宴了。”",
+          "en": "“Well, then, after this first visit has been made we shall count on you.”"
+        },
+        {
+          "cn": "“莫雷尔先生，我恐怕还得再向您告罪，因为这头一趟看望结束之后，还有一处地方我心急如焚地想去拜访。”",
+          "en": "“I must again excuse myself, M. Morrel, for after this first visit has been paid I have another which I am most anxious to pay.”"
+        },
+        {
+          "cn": "“没错，唐泰斯，我倒忘了在加泰罗尼亚村还有个人，正像你父亲一样望眼欲穿地盼着你归来——美丽的梅塞苔丝。”",
+          "en": "“True, Dantès, I forgot that there was at the Catalans someone who expects you no less impatiently than your father—the lovely Mercédès.”"
+        },
+        {
+          "cn": "唐泰斯红了脸。",
+          "en": "Dantès blushed."
+        },
+        {
+          "cn": "“啊哈，”船东打趣道，“我一点儿也不意外，因为她已经找过我三次，打听有没有‘法老号’的消息。好家伙！爱德蒙，你可真有位标致的情妇！”",
+          "en": "“Ah, ha,” said the shipowner, “I am not in the least surprised, for she has been to me three times, inquiring if there were any news of the _Pharaon_. _Peste!_ Edmond, you have a very handsome mistress!”"
+        },
+        {
+          "cn": "“她不是我的情妇，”年轻水手神色庄重地答道，“她是我的未婚妻。”",
+          "en": "“She is not my mistress,” replied the young sailor, gravely; “she is my betrothed.”"
+        },
+        {
+          "cn": "“有时候这两者本就是一回事嘛。”莫雷尔笑着说。",
+          "en": "“Sometimes one and the same thing,” said Morrel, with a smile."
+        },
+        {
+          "cn": "“在我们这里不是一回事，先生。”唐泰斯答道。",
+          "en": "“Not with us, sir,” replied Dantès."
+        },
+        {
+          "cn": "“好好好，我亲爱的爱德蒙，”船东接着说，“我就不耽搁你了。你把我的事务打理得这样出色，我理当给你足够的时间去料理你自己的事。你需要用钱吗？”",
+          "en": "“Well, well, my dear Edmond,” continued the owner, “don’t let me detain you. You have managed my affairs so well that I ought to allow you all the time you require for your own. Do you want any money?”"
+        },
+        {
+          "cn": "“不用了，先生；我还有全部薪水没领呢——将近三个月的工钱。”",
+          "en": "“No, sir; I have all my pay to take—nearly three months’ wages.”"
+        },
+        {
+          "cn": "“你真是个节俭持家的好小伙，爱德蒙。”",
+          "en": "“You are a careful fellow, Edmond.”"
+        },
+        {
+          "cn": "“不如说我有一位清贫的父亲吧，先生。”",
+          "en": "“Say I have a poor father, sir.”"
+        },
+        {
+          "cn": "“是啊，是啊，我知道你有多孝顺，快赶去看你父亲吧。我自己也有个儿子，要是他远航三个月归来，谁敢拦着不让他立刻来见我，我准会大发雷霆。”",
+          "en": "“Yes, yes, I know how good a son you are, so now hasten away to see your father. I have a son too, and I should be very wroth with those who detained him from me after a three months’ voyage.”"
+        },
+        {
+          "cn": "“那么，您准我告辞了，先生？”",
+          "en": "“Then I have your leave, sir?”"
+        },
+        {
+          "cn": "“准了，只要你没有别的话要对我说。”",
+          "en": "“Yes, if you have nothing more to say to me.”"
+        },
+        {
+          "cn": "“没有了。”",
+          "en": "“Nothing.”"
+        },
+        {
+          "cn": "“勒克莱尔船长临终前，没有托你带一封信给我吗？”",
+          "en": "“Captain Leclere did not, before he died, give you a letter for me?”"
+        },
+        {
+          "cn": "“先生，他那时已经写不了字了。不过这倒提醒了我，我必须向您请几天假。”",
+          "en": "“He was unable to write, sir. But that reminds me that I must ask your leave of absence for some days.”"
+        },
+        {
+          "cn": "“为了结婚？”",
+          "en": "“To get married?”"
+        },
+        {
+          "cn": "“是的，先结婚，然后再去一趟巴黎。”",
+          "en": "“Yes, first, and then to go to Paris.”"
+        },
+        {
+          "cn": "“很好；你需要多少时间尽管放假，唐泰斯。卸下这批货物足足要花六个星期，之后还得三个月才能让你整备出海；你只要在三个月后赶回来就行，因为‘法老号’，”船东拍着年轻水手的背补充道，“可不能没有它的船长就起航啊。”",
+          "en": "“Very good; have what time you require, Dantès. It will take quite six weeks to unload the cargo, and we cannot get you ready for sea until three months after that; only be back again in three months, for the _Pharaon_,” added the owner, patting the young sailor on the back, “cannot sail without her captain.”"
+        },
+        {
+          "cn": "“没有它的船长！”唐泰斯失声叫道，双眼闪烁着激动的光芒，“请您留神您说的话，因为您正触动了我心底最隐秘的期盼。您当真打算任命我作‘法老号’的船长吗？”",
+          "en": "“Without her captain!” cried Dantès, his eyes sparkling with animation; “pray mind what you say, for you are touching on the most secret wishes of my heart. Is it really your intention to make me captain of the _Pharaon_?”"
+        },
+        {
+          "cn": "“如果我是唯一的船东，我亲爱的唐泰斯，咱们现在就可以握手言定，一锤定音了；但我还有个合伙人，你也知道那句意大利谚语——‘Chi ha compagno ha padrone’，意思是‘有了合伙人，便有了主人’。不过这事至少已经成了一半，因为两票里你已经拿到了一票。放心交给我去替你争取另一票吧；我一定竭尽全力。”",
+          "en": "“If I were sole owner we’d shake hands on it now, my dear Dantès, and call it settled; but I have a partner, and you know the Italian proverb—_Chi ha compagno ha padrone_—‘He who has a partner has a master.’ But the thing is at least half done, as you have one out of two votes. Rely on me to procure you the other; I will do my best.”"
+        },
+        {
+          "cn": "“啊，莫雷尔先生，”年轻水手热泪盈眶，紧紧握住船东的手喊道，“莫雷尔先生，我替我父亲和梅塞苔丝感谢您！”",
+          "en": "“Ah, M. Morrel,” exclaimed the young seaman, with tears in his eyes, and grasping the owner’s hand, “M. Morrel, I thank you in the name of my father and of Mercédès.”"
+        },
+        {
+          "cn": "“别客气，爱德蒙。上天自有公道，总会眷顾值得托付的好人。去见你父亲吧，去见梅塞苔丝吧，完事之后再来找我。”",
+          "en": "“That’s all right, Edmond. There’s a providence that watches over the deserving. Go to your father; go and see Mercédès, and afterwards come to me.”"
+        },
+        {
+          "cn": "“要我划艇送您上岸吗？”",
+          "en": "“Shall I row you ashore?”"
+        },
+        {
+          "cn": "“不用了，谢谢你；我得留在船上同唐格拉尔核对账目。这一趟航行下来，你对他满意吗？”",
+          "en": "“No, thank you; I shall remain and look over the accounts with Danglars. Have you been satisfied with him this voyage?”"
+        },
+        {
+          "cn": "“先生，这要看您这番问话指的是哪一层意思了。要是您问他是不是个好伙伴？那不是，因为我觉得自从那一天起，他就再也没喜欢过我——那天我们俩拌了几句嘴，我犯糊涂，竟向他提议在基督山岛停船十分钟，上岛了结这场争执；那提议是我莽撞错了，他拒绝得倒完全在理。要是您问的是他身为驻船账房代理人的表现，我想对他实在无可挑剔，他履行职责的方式一定会让您满意。”",
+          "en": "“That is according to the sense you attach to the question, sir. Do you mean is he a good comrade? No, for I think he never liked me since the day when I was silly enough, after a little quarrel we had, to propose to him to stop for ten minutes at the island of Monte Cristo to settle the dispute—a proposition which I was wrong to suggest, and he quite right to refuse. If you mean as responsible agent when you ask me the question, I believe there is nothing to say against him, and that you will be content with the way in which he has performed his duty.”"
+        },
+        {
+          "cn": "“可是告诉我，唐泰斯，要是你执掌了‘法老号’，你乐意看到唐格拉尔继续留任吗？”",
+          "en": "“But tell me, Dantès, if you had command of the _Pharaon_ should you be glad to see Danglars remain?”"
+        },
+        {
+          "cn": "“无论当船长还是做大副，莫雷尔先生，凡是深得船东信赖的人，我都将始终怀抱最大的敬意。”",
+          "en": "“Captain or mate, M. Morrel, I shall always have the greatest respect for those who possess the owners’ confidence.”"
+        },
+        {
+          "cn": "“说得好，说得好，唐泰斯！我看得出你真是个彻头彻尾的好小伙，我不再耽搁你了。快去吧，我看得出你有多急不可耐。”",
+          "en": "“That’s right, that’s right, Dantès! I see you are a thoroughly good fellow, and will detain you no longer. Go, for I see how impatient you are.”"
+        },
+        {
+          "cn": "“那我可以走了？”",
+          "en": "“Then I have leave?”"
+        },
+        {
+          "cn": "“快去吧，我不是说了吗。”",
+          "en": "“Go, I tell you.”"
+        },
+        {
+          "cn": "“我能借用您的小艇吗？”",
+          "en": "“May I have the use of your skiff?”"
+        },
+        {
+          "cn": "“当然可以。”",
+          "en": "“Certainly.”"
+        },
+        {
+          "cn": "“那么，莫雷尔先生，就此暂别，万分感谢！”",
+          "en": "“Then, for the present, M. Morrel, farewell, and a thousand thanks!”"
+        },
+        {
+          "cn": "“希望很快再见到你，我亲爱的爱德蒙。祝你好运。”",
+          "en": "“I hope soon to see you again, my dear Edmond. Good luck to you.”"
+        }
+      ]
+    },
+    {
+      "act": 6,
+      "title": "第六段 · 卡纳比埃尔大街与双重视线（对应第六幕）",
+      "paragraphs": [
+        {
+          "cn": "年轻水手纵身跃入小艇，在艇尾座上坐定，吩咐船夫将他送到卡纳比埃尔大街登岸。两名桨手俯身奋力划桨，小艇便在挤满狭窄水道的千百艘船只间疾速穿行而去——这道狭窄的水路夹在两排船列之间，从港湾入口一直通往奥尔良码头。",
+          "en": "The young sailor jumped into the skiff, and sat down in the stern sheets, with the order that he be put ashore at La Canebière. The two oarsmen bent to their work, and the little boat glided away as rapidly as possible in the midst of the thousand vessels which choke up the narrow way which leads between the two rows of ships from the mouth of the harbor to the Quai d’Orléans."
+        },
+        {
+          "cn": "船东面带微笑，目光一直追随着他，直到看见他跃上码头，消失在人潮之中——这股人潮从清晨五点直至夜晚九点，川流不息地涌动在闻名的卡纳比埃尔大街上。现代的福西亚人对这条大街引以为豪到如此地步，以致他们总是一本正经、带着那种赋予话语无限神韵的马赛口音说道：“如果巴黎有一条卡纳比埃尔大街，巴黎就会成为第二个马赛了。”船东一转过身，便看见唐格拉尔站在自己身后，表面上像是在等候吩咐，实际上同样在目送那名年轻水手——只是，这两名一同追随着爱德蒙·唐泰斯身影的男子，神情之中却藏着天壤之别。",
+          "en": "The shipowner, smiling, followed him with his eyes until he saw him spring out on the quay and disappear in the midst of the throng, which from five o’clock in the morning until nine o’clock at night, swarms in the famous street of La Canebière,—a street of which the modern Phocéens are so proud that they say with all the gravity in the world, and with that accent which gives so much character to what is said, “If Paris had La Canebière, Paris would be a second Marseilles.” On turning round the owner saw Danglars behind him, apparently awaiting orders, but in reality also watching the young sailor,—but there was a great difference in the expression of the two men who thus followed the movements of Edmond Dantès."
+        }
+      ]
+    }
+  ]
+}

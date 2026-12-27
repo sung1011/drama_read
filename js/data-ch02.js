@@ -703,27 +703,27 @@ window.DRAMA_CHAPTERS.push({
     {
       act: 1, title: "第一段 · 梅扬林荫道四楼重逢（对应第一幕）",
       cn: "且留下心怀恨意的唐格拉尔，由他在船东耳边试探着吹起恶意揣测的风，我们跟着爱德蒙走吧。他穿过整条卡纳比埃尔大街，拐入诺阿耶街，走进梅扬林荫道左侧一栋小楼，一口气奔上漆黑的四层楼梯，一手扶着栏杆，一手按住狂跳的心口，停在一扇半掩的门前——门后便是一间小小卧室，住着爱德蒙的老父亲。\n\n法老号归港的消息还没传到老人耳中。他正踩在一把椅子上，用颤抖的手把几株缠绕着铁线莲的旱金莲仔细绑在窗台花架上。忽然他感到被人拦腰抱住，熟悉的声音在背后喊道：“父亲，我的好父亲！”老人惊呼转身，苍白颤抖地倒进儿子怀里：“突如其来的欢喜……天哪，我觉得快要高兴死了！”\n\n爱德蒙连忙宽慰他，报出喜讯：勒克莱尔船长辞世了，承蒙莫雷尔先生赏识，他二十岁就能当船长，年薪一百路易外加利润分成！他许诺用第一笔钱给父亲买带花园的小屋种满铁线莲、旱金莲和忍冬——话音未落，老人体力不支猛然向后仰倒。",
-      fr: "Laissons Danglars, aux prises avec le génie de la haine... Dantès entre dans une petite maison située du côté gauche des allées de Meillan, monte vivement les quatre étages d'un escalier obscur... le vieillard s'occupait, monté sur une chaise, à palissader d'une main tremblante quelques capucines mêlées de clématites... capitaine à vingt ans ! avec cent louis d'appointements et une part dans les bénéfices !"
+      en: "We will leave Danglars struggling with the demon of hatred, and endeavoring to insinuate in the ear of the shipowner some evil suspicions against his comrade, and follow Dantès, who, after having traversed La Canebière, took the Rue de Noailles, and entering a small house, on the left of the Allées de Meilhan, rapidly ascended four flights of a dark staircase, holding the baluster with one hand, while with the..."
     },
     {
       act: 2, title: "第二段 · 空橱柜、140法郎与倒空金币（对应第二幕）",
       cn: "爱德蒙慌忙要倒杯酒给父亲提神，老人连连阻拦，他还是接连拉开了两三个橱柜——里面空空如也，一滴酒也没了！爱德蒙顿时面色发白，目光在老人干瘪苍白的脸颊和空橱柜之间来回移动，擦着额头冷汗结巴道：“可三个月前临走时，我明明留给您两百法郎啊！”\n\n老人支吾说出真相：爱德蒙临走忘还邻居卡德鲁斯140法郎欠债，卡德鲁斯上门讨债，扬言老人不替儿子还就去莫雷尔先生那里讨。老人怕毁了儿子前程，从200法郎里拿出140法郎替他还清——整整三个月，老人仅靠剩下的60法郎度日！爱德蒙心如刀割，扑通跪倒在父亲膝前痛哭求饶。\n\n随即爱德蒙掏空口袋把十二枚金币、五六枚五法郎银币和一把零钱全倒在桌上。老唐泰斯顿时眉开眼笑，却坚持细水长流地花，生怕街坊看出自己饿着等儿子回来才置办东西。爱德蒙劝他请个女仆别再独居，还说船舱小木箱藏着走私咖啡和上等烟丝明天就拿回来。这时楼梯响起脚步声，爱德蒙低语：“又是嘴里说一套、心里想一套的人。”",
-      fr: "— Inutile... dit le vieillard, il n'y a plus de vin... — De sorte que vous avez vécu trois mois avec soixante francs ! murmura le jeune homme. Et il vida sur la table ses poches, qui contenaient une douzaine de pièces d'or, cinq ou six écus de cinq francs et de la menue monnaie... J'ai du café de contrebande et d'excellent tabac dans un petit coffre de la cale..."
+      en: "“Come, come,” said the young man, “a glass of wine, father, will revive you. Where do you keep your wine?” “No, no; thanks. You need not look for it; I do not want it,” said the old man. “Yes, yes, father, tell me where it is,” and he opened two or three cupboards."
     },
     {
       act: 3, title: "第三段 · 裁缝卡德鲁斯与贪婪目光（对应第三幕）",
       cn: "门口框出黑发蓄须的卡德鲁斯，年约二十五六岁，手里抓着一块准备改成衣服翻领的呢料。他操着浓重马赛口音，裂开嘴露出一口象牙般雪白的牙齿寒暄。爱德蒙客气却微带冷淡，卡德鲁斯立刻拿“借钱两清”旁敲侧击，爱德蒙正色回敬：“欠人的钱能还清，恩情却还不清。”卡德鲁斯随即透露自己去港口配棕色呢料时，正好撞见刚从士麦那回来的唐格拉尔。\n\n卡德鲁斯斜眼瞥见桌上一堆金币银币，黑眼里猛地闪过一道贪婪寒光，酸溜溜说爱德蒙要发大财了。爱德蒙敏锐察觉，为了维护老父颜面，故意轻描淡写圆谎说那是父亲倒出私房钱宽慰自己，还顺势客气问卡德鲁斯手头紧不紧。卡德鲁斯嘴硬拒绝，暗自怀恨。",
-      fr: "On vit apparaître la tête noire et barbue de Caderousse. C'était un homme de vingt-cinq à vingt-six ans ; il tenait à sa main un morceau de drap... avec un large sourire qui découvrait ses dents blanches comme de l'ivoire... Le jeune homme remarqua l'éclair de convoitise qui illumina les yeux noirs de son voisin."
+      en: "As Edmond paused, the black and bearded head of Caderousse appeared at the door. He was a man of twenty-five or six, and held a piece of cloth, which, being a tailor, he was about to make into a coat-lining. “What, is it you, Edmond, back again?” said he, with a broad Marseillaise accent, and a grin that displayed his ivory-white teeth. “Yes, as you see, neighbor Caderousse; and ready to be agreeable to you in..."
     },
     {
       act: 4, title: "第四段 · 船东晚宴与一打追求者（对应第四幕）",
       cn: "卡德鲁斯转而拿莫雷尔请吃晚饭做文章，令老唐泰斯惊叹儿子如此受船东器重、又为儿子先赶回家而感动；卡德鲁斯阴阳怪气说想当船长总得拍拍东家马屁，爱德蒙朗声回应自己不靠拍马屁也能当船长。\n\n话题转向圣尼古拉堡后加泰罗尼亚村的梅塞苔丝。老唐泰斯慈爱祝福未来的儿媳，卡德鲁斯立刻浇冷水说梅塞苔丝还不是妻子，漂亮姑娘身后跟着一打条件极好的追求者，“要是你当不成船长嘛……嘿嘿”。爱德蒙掩不住眉宇间一丝波动，却仍坚定回答：“无论我当不当船长，她都会忠于我！”随即亲吻老父、告别奔向加泰罗尼亚村。",
-      fr: "— Ah ! c'est que, pour être capitaine, il faut un peu flatter ses patrons. — J'espère être capitaine sans cela... — Parce que la Mercédès est une belle fille, et que les belles filles ne manquent pas d'amoureux ; celle-là surtout, ils la suivent par douzaine... — Que je sois capitaine ou non, elle me restera fidèle."
+      en: "“No doubt, my boy; no doubt. Well, you stand well with M. Morrel I hear,—you insinuating dog, you!” “M. Morrel has always been exceedingly kind to me,” replied Dantès. “Then you were wrong to refuse to dine with him.”"
     },
     {
       act: 5, title: "第五段 · 塞纳克街角与初春梧桐树下的阴谋（对应第五幕）",
       cn: "爱德蒙走后不久，卡德鲁斯也告辞下楼，径直走向塞纳克街角——唐格拉尔早已在那里等他！卡德鲁斯把爱德蒙好心圆谎的借钱话添油加醋扭曲成“得意忘形、傲慢透顶、像银行家一样施舍我，忘了当初是谁递给他第一批银币”，咒骂他当不成船长才活该。唐格拉尔冷冷说道：“只要我们愿意，他就永远留在原地，甚至变得比现在更惨！”\n\n随后唐格拉尔追问加泰罗尼亚姑娘的情况，卡德鲁斯道出自己在老检疫所路多次撞见的内情：17岁的梅塞苔丝每次进城，身边总跟着一个21岁高大魁梧、黑眸红铜肤色、眼神炽热的加泰罗尼亚“表哥”。唐格拉尔立刻做东请客，邀卡德鲁斯去必经之路上的拉雷泽尔沃酒馆喝拉马尔格葡萄酒守株待兔。店主潘菲尔老爹说爱德蒙不到十分钟前刚路过。确信无误后，两人在初春抽芽的法国梧桐与无花果树荫下要了一瓶酒两只杯子落座——枝头一群快活的小鸟正为初春晴日欢唱。",
-      fr: "Caderousse alla rejoindre Danglars, qui l'attendait au coin de la rue Senac... — Que si nous le voulons bien, dit Danglars, il restera ce qu'il est, et peut-être même deviendra moins qu'il n'est... elle y vient accompagnée d'un grand gaillard de Catalan à l'œil noir, à la peau rouge, très-brun très-ardent, et qu'elle appelle mon cousin... ils s'assirent sous le feuillage naissant des platanes et des sycomores, dans les branches desquels une bande joyeuse d'oiseaux chantaient un des premiers beaux jours de printemps."
+      en: "Caderousse lingered for a moment, then taking leave of old Dantès, he went downstairs to rejoin Danglars, who awaited him at the corner of the Rue Senac. “Well,” said Danglars, “did you see him?” “I have just left him,” answered Caderousse."
     }
   ],
 

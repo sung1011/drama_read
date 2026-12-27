@@ -513,6 +513,66 @@ async function main() {
         );
       }
 
+      // Verify lazy unabridged EN-CN bilingual source drawer (zero French)
+      const sourceRes = await cdp.evaluate(`async () => {
+        const wait = (ms) => new Promise(r => setTimeout(r, ms));
+        document.getElementById("drawer-close")?.click();
+        await wait(160);
+        document.getElementById("btn-open-source")?.click();
+        for (let i = 0; i < 20; i++) {
+          if (document.querySelectorAll("#drawer-body .source-para-pair").length >= 20) break;
+          await wait(120);
+        }
+        const pairCount = document.querySelectorAll("#drawer-body .source-para-pair").length;
+        const toggleBtn = document.getElementById("toggle-en-btn");
+        const beforeEn = document.querySelectorAll("#drawer-body .source-para-en").length;
+        if (toggleBtn && beforeEn === 0) {
+          toggleBtn.click();
+          await wait(180);
+        }
+        const afterEn = document.querySelectorAll("#drawer-body .source-para-en").length;
+        const badgeText = document.getElementById("source-edition-badge")?.textContent || "";
+        const hasFrenchToggle = Boolean(document.getElementById("toggle-fr-btn"));
+        return { pairCount, afterEn, badgeText, hasFrenchToggle };
+      }`);
+
+      check(
+        sourceRes.pairCount >= 50 && sourceRes.afterEn === sourceRes.pairCount && !sourceRes.hasFrenchToggle,
+        `[Source:${chId}] Lazy unabridged EN-CN rendered (${sourceRes.pairCount} paired paragraphs, zero French)`,
+        `[Source:${chId}] Unabridged EN-CN drawer check failed: ${JSON.stringify(sourceRes)}`
+      );
+
+      // Verify Curtain Save-Protection once (on first verified chapter)
+      if (chId === targetChapters[0]) {
+        const curtainProt = await cdp.evaluate(`async () => {
+          const wait = (ms) => new Promise(r => setTimeout(r, ms));
+          document.getElementById("drawer-close")?.click();
+          await wait(160);
+          document.getElementById("btn-brand-home")?.click();
+          await wait(240);
+          const resumeVis = !document.getElementById("btn-resume-saved")?.classList.contains("hidden");
+          const resumeSilentVis = !document.getElementById("btn-resume-silent")?.classList.contains("hidden");
+          const restartVis = !document.getElementById("btn-restart-chapter")?.classList.contains("hidden");
+          const freshAudioHidden = document.getElementById("btn-start-audio")?.classList.contains("hidden");
+          const freshSilentHidden = document.getElementById("btn-start-silent")?.classList.contains("hidden");
+          // First click on restart arms two-step confirm without wiping progress
+          document.getElementById("btn-restart-chapter")?.click();
+          await wait(100);
+          const armed = document.getElementById("btn-restart-chapter")?.dataset?.armed === "1";
+          const savedStillIntact = Boolean(localStorage.getItem("dramaread_progress_v2_" + ${JSON.stringify(chId)}));
+          // Resume silently back into theater so mobile test continues cleanly
+          document.getElementById("btn-resume-silent")?.click();
+          await wait(600);
+          return { resumeVis, resumeSilentVis, restartVis, freshAudioHidden, freshSilentHidden, armed, savedStillIntact };
+        }`);
+        check(
+          curtainProt.resumeVis && curtainProt.resumeSilentVis && curtainProt.restartVis &&
+            curtainProt.freshAudioHidden && curtainProt.freshSilentHidden && curtainProt.armed && curtainProt.savedStillIntact,
+          `[Curtain:${chId}] Save-protection active (fresh-start hidden, resume primary, 2-step restart armed)`,
+          `[Curtain:${chId}] Save-protection failed: ${JSON.stringify(curtainProt)}`
+        );
+      }
+
       // Close drawer & switch to Mobile Portrait 390x844
       await cdp.evaluate(`async () => {
         document.getElementById("drawer-close")?.click();

@@ -3,9 +3,9 @@
   "updatedAt": "2026-12-27",
   "book": {
     "title": "基督山伯爵",
-    "originalTitle": "Le Comte de Monte-Cristo",
+    "originalTitle": "The Count of Monte Cristo",
     "author": "Alexandre Dumas",
-    "sourceEdition": "1889 French Public-Domain Wikisource (Calmann Lévy)",
+    "sourceEdition": "1846 English Public-Domain Translation (Project Gutenberg #1184, Unabridged EN-CN)",
     "completedChapters": ["ch01", "ch02", "ch03"],
     "nextChapter": "ch04",
     "currentTimeline": "1815年2月24日傍晚（法老号抵马赛港当日，百日王朝爆发前夕）"
@@ -23,7 +23,8 @@
   },
   "voicePolicy": {
     "primaryEngine": "Offline Neural Studio Voice (24kbps mono 24kHz AAC .m4a +faststart via edge-tts/ffmpeg; 100% iOS/WeChat/Desktop compatible)",
-    "fallbackEngine": "Web Speech API (automatic seamless fallback on codec/offline miss or user override; narrator prefers Google 普通话（中国大陆） pitch=1.0)",
+    "fallbackEngine": "Web Speech API (automatic seamless fallback on codec/offline miss or persisted user override; narrator prefers Google 普通话（中国大陆） pitch=1.0)",
+    "ambientSoundscapes": "4-scene procedural Web Audio crossfade mapped via AMBIENT_SCENE_MAP (harbor / attic with pendulum tick / tavern / catalan)",
     "excludeCantoneseFromMandarinPool": true
   },
   "characters": {
@@ -265,7 +266,7 @@
       "id": "FS_02",
       "plantedIn": "ch01",
       "status": "open",
-      "summary": "爱德蒙与唐格拉尔在航海途中口角，曾冲动提议在荒岛“基督山岛（l'île de Monte-Cristo）”停靠十分钟决斗——全书书名首次亮相。",
+      "summary": "爱德蒙与唐格拉尔在航海途中口角，曾冲动提议在荒岛“基督山岛（the Isle of Monte Cristo）”停靠十分钟决斗——全书书名首次亮相。",
       "doNotRevealYet": "基督山岛藏有斯帕达家族宝藏及爱德蒙日后的伯爵封号。"
     },
     {

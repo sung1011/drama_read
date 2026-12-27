@@ -23,6 +23,8 @@
   let lastRenderedChapterId = null;
 
   const chapterLoadPromises = new Map();
+  const sourceDataCache = new Map();
+  const sourceLoadPromises = new Map();
   const imageDecodeCache = new Map();
   const prefetchedNextChapters = new Set();
   const activeCacheRequests = new Set();
@@ -39,7 +41,27 @@
 
   function getChapterOwnUrls(meta) {
     if (!meta) return [];
-    return [...new Set([meta.scriptUrl, ...(meta.chapterAssets || []), ...(meta.audioAssets || [])].filter(Boolean))];
+    return [...new Set([meta.scriptUrl, meta.sourceUrl, ...(meta.chapterAssets || []), ...(meta.audioAssets || [])].filter(Boolean))];
+  }
+
+  async function ensureChapterSource(chapterId) {
+    if (sourceDataCache.has(chapterId)) return sourceDataCache.get(chapterId);
+    const meta = CATALOG_MAP[chapterId];
+    if (!meta || !meta.sourceUrl) return null;
+    if (sourceLoadPromises.has(chapterId)) return sourceLoadPromises.get(chapterId);
+    const p = fetch(meta.sourceUrl)
+      .then(res => (res.ok ? res.json() : null))
+      .then(data => {
+        if (data && Array.isArray(data.sections)) {
+          sourceDataCache.set(chapterId, data);
+          return data;
+        }
+        return null;
+      })
+      .catch(() => null)
+      .finally(() => { sourceLoadPromises.delete(chapterId); });
+    sourceLoadPromises.set(chapterId, p);
+    return p;
   }
 
   function getChapterBucketName(meta) {
@@ -375,11 +397,36 @@
     openDrawer("settings", "prefs");
   }
 
-  /* ---------- Voice Casting & Offline Soundscape Engine ---------- */
+  /* ---------- Voice Casting & 4-Scene Procedural Soundscape Engine ---------- */
+  const AMBIENT_SCENE_MAP = {
+    bg_harbor: "harbor",
+    bg_deck: "harbor",
+    cg_elba: "harbor",
+    bg_quay: "harbor",
+    bg_meilhan_room: "attic",
+    cg_coins_table: "attic",
+    bg_reserve_tavern: "tavern",
+    bg_arbor_conspiracy: "tavern",
+    bg_catalan_cottage: "catalan",
+    cg_sunlit_reunion: "catalan"
+  };
+
+  const AMBIENT_PRESETS = {
+    harbor:  { label: "海港波涛", freq: 320, q: 0.7,  lfoRate: 0.13, lfoDepth: 0.020, gain: 0.046, tick: false },
+    attic:   { label: "阁楼静室", freq: 175, q: 0.5,  lfoRate: 0.06, lfoDepth: 0.006, gain: 0.018, tick: true  },
+    tavern:  { label: "酒馆喧嚣", freq: 470, q: 1.05, lfoRate: 0.24, lfoDepth: 0.015, gain: 0.036, tick: false },
+    catalan: { label: "山坡海风", freq: 410, q: 1.3,  lfoRate: 0.18, lfoDepth: 0.022, gain: 0.038, tick: false }
+  };
+
   const SoundEngine = {
     ctx: null,
     ambientNode: null,
+    ambientFilter: null,
+    ambientLfo: null,
+    ambientLfoGain: null,
     ambientGain: null,
+    ambientTickTimer: null,
+    currentAmbientScene: "harbor",
     activeAudioEl: null,
     enabled: false,
     zhVoices: [],
@@ -389,6 +436,10 @@
     useOfflineAudio: (() => {
       try { return localStorage.getItem("dramaread_voice_source_v1") !== "system"; } catch (e) { return true; }
     })(),
+
+    getAmbientLabel() {
+      return (AMBIENT_PRESETS[this.currentAmbientScene] || AMBIENT_PRESETS.harbor).label;
+    },
 
     setUseOfflineAudio(flag) {
       this.useOfflineAudio = Boolean(flag);
@@ -511,6 +562,63 @@
       return this.zhVoices.find(v => v.voiceURI === uri) || this.zhVoices[0] || null;
     },
 
+    startAtticTick() {
+      this.stopAtticTick();
+      if (!this.enabled || !this.ctx) return;
+      let odd = false;
+      this.ambientTickTimer = setInterval(() => {
+        if (!this.enabled || !this.ctx || this.currentAmbientScene !== "attic") return;
+        try {
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(odd ? 780 : 920, now);
+          gain.gain.setValueAtTime(0.0085, now);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.045);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.05);
+          odd = !odd;
+        } catch (e) {}
+      }, 1150);
+    },
+
+    stopAtticTick() {
+      if (this.ambientTickTimer) {
+        clearInterval(this.ambientTickTimer);
+        this.ambientTickTimer = null;
+      }
+    },
+
+    applyAmbientPreset(sceneKey) {
+      const preset = AMBIENT_PRESETS[sceneKey] || AMBIENT_PRESETS.harbor;
+      if (!this.ctx || !this.ambientFilter || !this.ambientGain) return;
+      const now = this.ctx.currentTime;
+      this.ambientFilter.frequency.setTargetAtTime(preset.freq, now, 0.55);
+      this.ambientFilter.Q.setTargetAtTime(preset.q, now, 0.55);
+      if (this.ambientLfo) this.ambientLfo.frequency.setTargetAtTime(preset.lfoRate, now, 0.55);
+      if (this.ambientLfoGain) this.ambientLfoGain.gain.setTargetAtTime(preset.lfoDepth, now, 0.55);
+      if (this.enabled) {
+        this.ambientGain.gain.setTargetAtTime(preset.gain, now, 0.45);
+        if (preset.tick) this.startAtticTick();
+        else this.stopAtticTick();
+      }
+    },
+
+    setAmbientScene(stageKey) {
+      const target = AMBIENT_SCENE_MAP[stageKey] || "harbor";
+      const changed = target !== this.currentAmbientScene;
+      this.currentAmbientScene = target;
+      if (this.enabled && this.ambientNode) {
+        this.applyAmbientPreset(target);
+      }
+      if (changed && typeof updateAudioButton === "function") {
+        updateAudioButton();
+      }
+    },
+
     startAmbient() {
       try {
         if (!this.ctx) {
@@ -520,9 +628,10 @@
         }
         if (this.ctx.state === "suspended") this.ctx.resume();
         if (this.ambientNode) {
-          this.ambientGain.gain.setTargetAtTime(0.046, this.ctx.currentTime, 0.4);
+          this.applyAmbientPreset(this.currentAmbientScene);
           return;
         }
+        const preset = AMBIENT_PRESETS[this.currentAmbientScene] || AMBIENT_PRESETS.harbor;
         const bufferSize = this.ctx.sampleRate * 4;
         const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
         const data = buffer.getChannelData(0);
@@ -539,20 +648,21 @@
 
         const filter = this.ctx.createBiquadFilter();
         filter.type = "lowpass";
-        filter.frequency.value = 320;
+        filter.frequency.value = preset.freq;
+        filter.Q.value = preset.q;
 
         const waveGain = this.ctx.createGain();
         waveGain.gain.value = 0.04;
 
         const lfo = this.ctx.createOscillator();
-        lfo.frequency.value = 0.13;
+        lfo.frequency.value = preset.lfoRate;
         const lfoGain = this.ctx.createGain();
-        lfoGain.gain.value = 0.02;
+        lfoGain.gain.value = preset.lfoDepth;
         lfo.connect(lfoGain);
         lfoGain.connect(waveGain.gain);
 
         const master = this.ctx.createGain();
-        master.gain.value = 0.046;
+        master.gain.value = preset.gain;
 
         noise.connect(filter);
         filter.connect(waveGain);
@@ -561,12 +671,17 @@
         noise.start();
         lfo.start();
         this.ambientNode = noise;
+        this.ambientFilter = filter;
+        this.ambientLfo = lfo;
+        this.ambientLfoGain = lfoGain;
         this.ambientGain = master;
+        if (preset.tick) this.startAtticTick();
       } catch (e) {}
     },
 
     stopAmbient() {
       try {
+        this.stopAtticTick();
         if (this.ambientGain && this.ctx) {
           this.ambientGain.gain.setTargetAtTime(0.0001, this.ctx.currentTime, 0.25);
         }
@@ -877,6 +992,7 @@
     autoStartTs: 0,
     pausedByOverlay: false,
     deductionSolved: false,
+    showEnSource: false,
     stageObjPos: { x: 50, y: 42 },
     chatHistory: []
   };
@@ -1061,8 +1177,20 @@
     `).join("");
 
     const saved = loadProgress(cur.id);
+    const hasSaved = Boolean(saved && (saved.idx > 0 || (saved.coveredFacts && saved.coveredFacts.length > 0)));
     const resumeBtn = $("btn-resume-saved");
-    if (saved && saved.idx > 0) {
+    const resumeSilentBtn = $("btn-resume-silent");
+    const restartBtn = $("btn-restart-chapter");
+    const startAudioBtn = $("btn-start-audio");
+    const startSilentBtn = $("btn-start-silent");
+
+    if (restartBtn && restartBtn._armTimer) {
+      clearTimeout(restartBtn._armTimer);
+      restartBtn._armTimer = null;
+      restartBtn.dataset.armed = "0";
+    }
+
+    if (hasSaved) {
       const loaded = CHAPTER_MAP[cur.id];
       const actNum = loaded?.SCRIPT?.[saved.idx]?.act || saved.act || saved.maxUnlockedAct || 1;
       const totalLen = loaded?.SCRIPT?.length || cur.scriptLength;
@@ -1072,8 +1200,42 @@
         const ok = await loadChapter(cur.id, true);
         if (ok) startExperience(true, State.idx);
       };
+      if (resumeSilentBtn) {
+        resumeSilentBtn.classList.remove("hidden");
+        resumeSilentBtn.onclick = async () => {
+          const ok = await loadChapter(cur.id, true);
+          if (ok) startExperience(false, State.idx);
+        };
+      }
+      if (restartBtn) {
+        restartBtn.textContent = `↺ 从头重温${cur.shortLabel}`;
+        restartBtn.classList.remove("hidden");
+        restartBtn.dataset.armed = "0";
+        restartBtn.onclick = async () => {
+          if (restartBtn.dataset.armed !== "1") {
+            restartBtn.dataset.armed = "1";
+            restartBtn.textContent = `⚠ 再点一次确认清空${cur.shortLabel}进度并重温`;
+            restartBtn._armTimer = setTimeout(() => {
+              restartBtn.dataset.armed = "0";
+              restartBtn.textContent = `↺ 从头重温${cur.shortLabel}`;
+              restartBtn._armTimer = null;
+            }, 4000);
+            return;
+          }
+          if (restartBtn._armTimer) { clearTimeout(restartBtn._armTimer); restartBtn._armTimer = null; }
+          restartBtn.dataset.armed = "0";
+          const ok = await loadChapter(cur.id, false);
+          if (ok) startExperience(true, 0);
+        };
+      }
+      if (startAudioBtn) startAudioBtn.classList.add("hidden");
+      if (startSilentBtn) startSilentBtn.classList.add("hidden");
     } else {
       resumeBtn.classList.add("hidden");
+      if (resumeSilentBtn) resumeSilentBtn.classList.add("hidden");
+      if (restartBtn) restartBtn.classList.add("hidden");
+      if (startAudioBtn) startAudioBtn.classList.remove("hidden");
+      if (startSilentBtn) startSilentBtn.classList.remove("hidden");
     }
 
     const roadmapEl = $("curtain-roadmap");
@@ -1110,7 +1272,9 @@
     try {
       localStorage.setItem(PREFS_KEY, JSON.stringify({
         autoPlay: State.autoPlay,
-        speed: State.speed
+        speed: State.speed,
+        showEnSource: State.showEnSource,
+        userOverrides: SoundEngine.userOverrides
       }));
     } catch (e) {}
   }
@@ -1122,6 +1286,10 @@
       const p = JSON.parse(raw);
       if (typeof p.autoPlay === "boolean") State.autoPlay = p.autoPlay;
       if (typeof p.speed === "number" && State.speeds.includes(p.speed)) State.speed = p.speed;
+      if (typeof p.showEnSource === "boolean") State.showEnSource = p.showEnSource;
+      if (p.userOverrides && typeof p.userOverrides === "object") {
+        SoundEngine.userOverrides = { ...p.userOverrides };
+      }
     } catch (e) {}
   }
 
@@ -1353,7 +1521,7 @@
   }
 
   function updateAudioButton() {
-    $("btn-audio-toggle").textContent = SoundEngine.enabled ? "🔊 声景开" : "🔇 已静音";
+    $("btn-audio-toggle").textContent = SoundEngine.enabled ? `🔊 ${SoundEngine.getAmbientLabel()}` : "🔇 已静音";
     if ($("btn-audio-mobile")) {
       $("btn-audio-mobile").textContent = SoundEngine.enabled ? "🔊" : "🔇";
     }
@@ -1841,7 +2009,12 @@
     }
 
     const activeEntId = CH.SPEAKERS?.[activeSpeakerKey]?.entityId || activeSpeakerKey;
-    const castEntries = Object.entries(CH.ENTITIES || {}).filter(([, ent]) => ent.kind === "char" && ent.portrait && CH.ASSETS[ent.portrait]);
+    const castEntries = Object.entries(CH.ENTITIES || {}).filter(([entId, ent]) =>
+      ent.kind === "char" &&
+      ent.portrait &&
+      CH.ASSETS[ent.portrait] &&
+      (State.unlockedChars.has(entId) || entId === activeEntId)
+    );
     castEl.innerHTML = "";
     castEntries.forEach(([entId, ent]) => {
       const btn = document.createElement("button");
@@ -1871,6 +2044,8 @@
 
     State.idx = index;
     const node = CH.SCRIPT[index];
+
+    if (node.stage) SoundEngine.setAmbientScene(node.stage);
 
     if (node.act > State.maxUnlockedAct) State.maxUnlockedAct = node.act;
     renderActPips();
@@ -3076,6 +3251,7 @@
         const k = sel.getAttribute("data-cast-key");
         SoundEngine.userOverrides[k] = sel.value;
         SoundEngine.casting[k] = sel.value;
+        savePrefs();
       };
     });
     container.querySelectorAll("button[data-test-key]").forEach(btn => {
@@ -3090,15 +3266,25 @@
     });
   }
 
+  function formatEnSource(str) {
+    return escapeHtml(String(str || "")).replace(/_([^_]+)_/g, "<em>$1</em>");
+  }
+
   function renderSourceText(container) {
+    const activeChapterId = CH.id;
     const curSourceIdx = CH.SCRIPT[State.idx]?.sourceIdx ?? 0;
-    let showFr = false;
+    const curAct = CH.SCRIPT[State.idx]?.act ?? 1;
 
     const ctrl = document.createElement("div");
-    ctrl.style.cssText = "display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,0.1);";
+    ctrl.className = "source-meta-bar";
     ctrl.innerHTML = `
-      <span style="color:#b8ae9c;">1889 年法文公版原著直译 · 自动高亮当前幕</span>
-      <button id="toggle-fr-btn" type="button" class="btn btn-secondary" style="padding:4px 10px;font-size:11.5px;">显示法文原句对照</button>
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+        <span id="source-edition-badge" class="source-badge">1846 英文公版全译 · 加载中…</span>
+        <span style="color:#b8ae9c;font-size:12px;">自动定位当前幕</span>
+      </div>
+      <button id="toggle-en-btn" type="button" class="btn btn-secondary" style="padding:4px 10px;font-size:11.5px;">
+        ${State.showEnSource ? "隐藏英文原著" : "显示英文原著对照"}
+      </button>
     `;
     container.appendChild(ctrl);
 
@@ -3106,29 +3292,69 @@
     list.style.cssText = "display:flex;flex-direction:column;gap:14px;";
     container.appendChild(list);
 
+    let fullSource = sourceDataCache.get(activeChapterId) || null;
+
     const draw = () => {
       list.innerHTML = "";
-      CH.SOURCE_SECTIONS.forEach((sec, i) => {
-        const active = i === curSourceIdx;
-        const box = document.createElement("div");
-        box.className = `d-card ${active ? "highlight" : ""}`;
-        box.innerHTML = `
-          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
-            <span class="font-serif-cn" style="font-size:14px;font-weight:700;color:${active ? '#ebd08c' : '#d8ccb4'};">${sec.title}</span>
-            ${active ? '<span style="padding:2px 7px;border-radius:4px;background:rgba(200,162,86,0.2);color:#ebd08c;font-size:11px;">当前播放段落</span>' : ''}
-          </div>
-          <div class="font-serif-cn source-cn">${sec.cn}</div>
-          ${showFr ? `<div class="source-fr">${sec.fr}</div>` : ''}
-        `;
-        list.appendChild(box);
-        if (active) setTimeout(() => box.scrollIntoView({ behavior: "smooth", block: "nearest" }), 60);
-      });
+      const badgeEl = ctrl.querySelector("#source-edition-badge");
+      if (fullSource && Array.isArray(fullSource.sections) && fullSource.sections.length) {
+        const totalParas = fullSource.sections.reduce((acc, s) => acc + (s.paragraphs?.length || 0), 0);
+        if (badgeEl) badgeEl.textContent = `1846 英文公版无删节全文 · 共 ${totalParas} 段`;
+
+        fullSource.sections.forEach((sec, i) => {
+          const active = (sec.act ? sec.act === curAct : i === curSourceIdx);
+          const box = document.createElement("div");
+          box.className = `d-card ${active ? "highlight" : ""}`;
+          const pairsHtml = (sec.paragraphs || []).map(p => `
+            <div class="source-para-pair">
+              <div class="font-serif-cn source-para-cn">${escapeHtml(p.cn || "")}</div>
+              ${State.showEnSource && p.en ? `<div class="source-para-en">${formatEnSource(p.en)}</div>` : ""}
+            </div>
+          `).join("");
+          box.innerHTML = `
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+              <span class="font-serif-cn" style="font-size:14px;font-weight:700;color:${active ? "#ebd08c" : "#d8ccb4"};">${escapeHtml(sec.title || `第${sec.act || i + 1}幕`)}</span>
+              ${active ? '<span style="padding:2px 7px;border-radius:4px;background:rgba(200,162,86,0.2);color:#ebd08c;font-size:11px;flex-shrink:0;">当前播放幕</span>' : ""}
+            </div>
+            <div class="source-para-list">${pairsHtml}</div>
+          `;
+          list.appendChild(box);
+          if (active) setTimeout(() => box.scrollIntoView({ behavior: "smooth", block: "nearest" }), 60);
+        });
+      } else {
+        if (badgeEl) badgeEl.textContent = "1846 英文公版原著直译 · 离线摘录";
+        (CH.SOURCE_SECTIONS || []).forEach((sec, i) => {
+          const active = i === curSourceIdx;
+          const box = document.createElement("div");
+          box.className = `d-card ${active ? "highlight" : ""}`;
+          box.innerHTML = `
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+              <span class="font-serif-cn" style="font-size:14px;font-weight:700;color:${active ? "#ebd08c" : "#d8ccb4"};">${escapeHtml(sec.title)}</span>
+              ${active ? '<span style="padding:2px 7px;border-radius:4px;background:rgba(200,162,86,0.2);color:#ebd08c;font-size:11px;">当前播放段落</span>' : ""}
+            </div>
+            <div class="font-serif-cn source-cn">${escapeHtml(sec.cn || "")}</div>
+            ${State.showEnSource && sec.en ? `<div class="source-en">${formatEnSource(sec.en)}</div>` : ""}
+          `;
+          list.appendChild(box);
+          if (active) setTimeout(() => box.scrollIntoView({ behavior: "smooth", block: "nearest" }), 60);
+        });
+      }
     };
+
     draw();
 
-    ctrl.querySelector("#toggle-fr-btn").onclick = (e) => {
-      showFr = !showFr;
-      e.target.textContent = showFr ? "隐藏法文原句" : "显示法文原句对照";
+    if (!fullSource) {
+      ensureChapterSource(activeChapterId).then(loaded => {
+        if (!loaded || !CH || CH.id !== activeChapterId || !container.isConnected) return;
+        fullSource = loaded;
+        draw();
+      });
+    }
+
+    ctrl.querySelector("#toggle-en-btn").onclick = (e) => {
+      State.showEnSource = !State.showEnSource;
+      savePrefs();
+      e.target.textContent = State.showEnSource ? "隐藏英文原著" : "显示英文原著对照";
       draw();
     };
   }
@@ -3144,7 +3370,7 @@
           <span class="font-mono" style="font-weight:700;color:#7fd4ad;">${pct}% (${covered}/${total})</span>
         </div>
         <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:${pct}%;"></div></div>
-        <p style="margin:0;color:#b8ae9c;">${CH.shortLabel}法文原著共拆解为 ${total} 条不可删减的原子事实。点击任意尚未点亮的条目可直接补读并记入吸收度。</p>
+        <p style="margin:0;color:#b8ae9c;">${CH.shortLabel}原著共拆解为 ${total} 条不可删减的原子事实。点击任意尚未点亮的条目可直接补读并记入吸收度。</p>
       </div>
     `;
 
