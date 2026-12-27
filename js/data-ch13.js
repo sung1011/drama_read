@@ -21,8 +21,8 @@ window.DRAMA_CHAPTERS.push({
     { name: "梅塞苔丝", meta: "17岁加泰罗尼亚姑娘", src: "./assets/ch03/mercedes_neutral.webp", border: "#3ba89c" },
     { name: "费尔南", meta: "21岁加泰罗尼亚渔夫", src: "./assets/ch03/fernand_neutral.webp", border: "#a8425c" }
   ],
-  nextChapterId: null,
-  nextChapterPreview: "第十四章《两名囚徒》即将推出：百日王朝与滑铁卢的巨浪终归沉寂，伊夫堡冰冷石墙之后却迎来了皇家监狱督察的脚步——在潮湿的地牢深处，被天上人间彻底遗忘的爱德蒙又将听见怎样的声音？",
+  nextChapterId: "ch14",
+  nextChapterPreview: "第十四章《两名囚徒》已上线：百日王朝与滑铁卢的巨浪终归沉寂，伊夫堡冰冷石墙之后却迎来了皇家监狱督察的脚步——在潮湿的地牢深处，被天上人间彻底遗忘的爱德蒙又将听见怎样的声音？",
   endingTitle: "第十三章终 · 沧桑五个月",
   endingQuote: "“此举之中不仅有仁善，更有莫大的勇气；当时南方正燃起熊熊复辟烈焰。”",
   deduceSummary: "看穿百日王朝的残酷反转：毒计请愿书、滑铁卢升迁、法罗角诀别与仗义送终",

@@ -1,0 +1,553 @@
+{
+  "id": "ch14",
+  "number": 14,
+  "title": "两名囚徒",
+  "enTitle": "Chapter 14. The Two Prisoners",
+  "edition": "1846 English Public-Domain Translation (Project Gutenberg #1184, Unabridged EN-CN)",
+  "sections": [
+    {
+      "act": 1,
+      "title": "第一幕：督察巡狱 · 刺刀、安托万与地牢",
+      "paragraphs": [
+        {
+          "cn": "路易十八复辟一年后，皇家监狱总督察前来巡视。牢房中的唐泰斯听见了筹备的动静——在他所处的地底深处，这般声响唯有囚犯的耳朵才听得见，他甚至能听清每小时从地牢穹顶滴落的那一滴水溅响。他猜到人世间定有非同寻常之事正在发生；可他与外界隔绝实在太久，久得早已把自己当成了死人。",
+          "en": "A year after Louis XVIII.’s restoration, a visit was made by the inspector-general of prisons. Dantès in his cell heard the noise of preparation,—sounds that at the depth where he lay would have been inaudible to any but the ear of a prisoner, who could hear the splash of the drop of water that every hour fell from the roof of his dungeon. He guessed something uncommon was passing among the living; but he had so long ceased to have any intercourse with the world, that he looked upon himself as dead."
+        },
+        {
+          "cn": "总督察依次巡视了好几名囚犯的牢房与地牢，那些人或因举止乖顺、或因愚钝木讷，被认为值得政府开恩宽宥。他照例询问伙食如何，以及可有什么请求。得到的答复千篇一律：伙食难以下咽，他们只想重获自由。",
+          "en": "The inspector visited, one after another, the cells and dungeons of several of the prisoners, whose good behavior or stupidity recommended them to the clemency of the government. He inquired how they were fed, and if they had any request to make. The universal response was, that the fare was detestable, and that they wanted to be set free."
+        },
+        {
+          "cn": "总督察又问他们还有没有别的要求。众人纷纷摇头。除了自由，他们还能奢求什么呢？总督察微笑着转向典狱长。",
+          "en": "The inspector asked if they had anything else to ask for. They shook their heads. What could they desire beyond their liberty? The inspector turned smilingly to the governor."
+        },
+        {
+          "cn": "“我真不明白政府为什么要安排这些毫无用处的巡视；见过一个囚犯，便等于见过全部——永远都是那一套——吃不饱，而且自称无辜。还有别的囚犯吗？”",
+          "en": "“I do not know what reason government can assign for these useless visits; when you see one prisoner, you see all,—always the same thing,—ill fed and innocent. Are there any others?”"
+        },
+        {
+          "cn": "“有的；那些危险犯和疯囚犯都关在地牢里。”",
+          "en": "“Yes; the dangerous and mad prisoners are in the dungeons.”"
+        },
+        {
+          "cn": "“去看看他们吧，”总督察带着几分倦容说道，“这出闹剧总得演到散场。咱们去看看地牢。”",
+          "en": "“Let us visit them,” said the inspector with an air of fatigue. “We must play the farce to the end. Let us see the dungeons.”"
+        },
+        {
+          "cn": "“咱们先叫两名士兵过来，”典狱长道，“有些囚犯不过是厌倦了苟活，为了讨个死刑判决，常会做出毫无意义的暴力举动，您恐怕会遭殃。”",
+          "en": "“Let us first send for two soldiers,” said the governor. “The prisoners sometimes, through mere uneasiness of life, and in order to be sentenced to death, commit acts of useless violence, and you might fall a victim.”"
+        },
+        {
+          "cn": "“一切必要的防备措施尽管安排妥当。”总督察答道。",
+          "en": "“Take all needful precautions,” replied the inspector."
+        },
+        {
+          "cn": "于是召来两名士兵，总督察顺着一道石阶往下走去；阶道污秽不堪、阴湿漆黑，令视觉、嗅觉与呼吸皆感作呕。",
+          "en": "Two soldiers were accordingly sent for, and the inspector descended a stairway, so foul, so humid, so dark, as to be loathsome to sight, smell, and respiration."
+        },
+        {
+          "cn": "“天哪，”总督察叫道，“这种地方怎么能住人？”",
+          "en": "“Oh,” cried the inspector, “who can live here?”"
+        },
+        {
+          "cn": "“关着一个极其危险的阴谋分子，上头严令我们严加看管，因为他胆大包天、心狠手辣。”",
+          "en": "“A most dangerous conspirator, a man we are ordered to keep the most strict watch over, as he is daring and resolute.”"
+        },
+        {
+          "cn": "“他是一个人关着吗？”",
+          "en": "“He is alone?”"
+        },
+        {
+          "cn": "“当然。”",
+          "en": "“Certainly.”"
+        },
+        {
+          "cn": "“他在那儿关了多久了？”",
+          "en": "“How long has he been there?”"
+        },
+        {
+          "cn": "“将近一年了。”",
+          "en": "“Nearly a year.”"
+        },
+        {
+          "cn": "“他刚送来时就关在这儿吗？”",
+          "en": "“Was he placed here when he first arrived?”"
+        },
+        {
+          "cn": "“没有；直到他企图杀害给他送饭的狱卒，才押下来的。”",
+          "en": "“No; not until he attempted to kill the turnkey, who took his food to him.”"
+        },
+        {
+          "cn": "“企图杀害狱卒？”",
+          "en": "“To kill the turnkey?”"
+        },
+        {
+          "cn": "“正是，就是此刻给咱们照明的这位。是不是真的，安托万？”典狱长问道。",
+          "en": "“Yes, the very one who is lighting us. Is it not true, Antoine?” asked the governor."
+        },
+        {
+          "cn": "“千真万确；他想杀了我！”狱卒答道。",
+          "en": "“True enough; he wanted to kill me!” returned the turnkey."
+        },
+        {
+          "cn": "“那他一定是疯了。”总督察说。",
+          "en": "“He must be mad,” said the inspector."
+        },
+        {
+          "cn": "“比疯了还糟——他简直是个魔鬼！”狱卒回道。",
+          "en": "“He is worse than that,—he is a devil!” returned the turnkey."
+        },
+        {
+          "cn": "“我要不要向上头告发他？”总督察问。",
+          "en": "“Shall I complain of him?” demanded the inspector."
+        },
+        {
+          "cn": "“哦，不必；毫无用处。再说，他现在差不多已经疯了，再过一年就彻底疯透了。”",
+          "en": "“Oh, no; it is useless. Besides, he is almost mad now, and in another year he will be quite so.”"
+        },
+        {
+          "cn": "“那对他反倒更好——少受些罪，”总督察说道。由此可见，这位官员满怀仁爱之心，可谓十分称职。",
+          "en": "“So much the better for him,—he will suffer less,” said the inspector. He was, as this remark shows, a man full of philanthropy, and in every way fit for his office."
+        },
+        {
+          "cn": "“您说得极是，先生，”典狱长附和道，“您这番话足见您对此事思虑深远。此外，在大约二十英尺外另一道石阶下去的地牢里，还关着一位老神父，从前在意大利做过某派领袖，打1811年起就关在这儿，1813年发了疯，前后的变化可真是惊人。从前他整日啼哭，如今却整日发笑；从前日渐消瘦，如今倒胖起来了。您最好也去瞧瞧他，他发疯的模样怪有趣的。”",
+          "en": "“You are right, sir,” replied the governor; “and this remark proves that you have deeply considered the subject. Now we have in a dungeon about twenty feet distant, and to which you descend by another stair, an old abbé, formerly leader of a party in Italy, who has been here since 1811, and in 1813 he went mad, and the change is astonishing. He used to weep, he now laughs; he grew thin, he now grows fat. You had better see him, for his madness is amusing.”"
+        },
+        {
+          "cn": "“两个我都要看，”总督察答道，“我必须恪尽职守。”",
+          "en": "“I will see them both,” returned the inspector; “I must conscientiously perform my duty.”"
+        },
+        {
+          "cn": "这是总督察头一回出来巡视，他很想显露一下自己的威严。",
+          "en": "This was the inspector’s first visit; he wished to display his authority."
+        },
+        {
+          "cn": "“咱们先看这一个吧。”他又补充道。",
+          "en": "“Let us visit this one first,” added he."
+        },
+        {
+          "cn": "“请便，”典狱长答着，示意狱卒开门。听见钥匙在锁孔中转动、门轴吱呀作响，蜷缩在地牢一角、正凝望上方一道窄小铁栅栏透进的一线微光的唐泰斯抬起了头。见来了一位陌生人，由两名举火把的狱卒簇拥、两名士兵护卫，而典狱长在他面前竟脱帽恭敬说话，唐泰斯立刻猜出了实情——向上级长官申诉的时刻终于到了——便合起双手猛地扑上前去。",
+          "en": "“By all means,” replied the governor, and he signed to the turnkey to open the door. At the sound of the key turning in the lock, and the creaking of the hinges, Dantès, who was crouched in a corner of the dungeon, whence he could see the ray of light that came through a narrow iron grating above, raised his head. Seeing a stranger, escorted by two turnkeys holding torches and accompanied by two soldiers, and to whom the governor spoke bareheaded, Dantès, who guessed the truth, and that the moment to address himself to the superior authorities was come, sprang forward with clasped hands."
+        },
+        {
+          "cn": "两名士兵立即横起刺刀拦住，以为他要扑向总督察；总督察也惊得连退两三步。唐泰斯看出他们把自己当成了危险人物，于是将浑身仅存的卑微与谦恭尽数倾注在目光与嗓音之中，向总督察开口陈情，竭力博取他的怜悯。",
+          "en": "The soldiers interposed their bayonets, for they thought that he was about to attack the inspector, and the latter recoiled two or three steps. Dantès saw that he was looked upon as dangerous. Then, infusing all the humility he possessed into his eyes and voice, he addressed the inspector, and sought to inspire him with pity."
+        }
+      ]
+    },
+    {
+      "act": 2,
+      "title": "第二幕：十七个月 · 图卢兹旧音与希望",
+      "paragraphs": [
+        {
+          "cn": "总督察留神听了一会儿，转向典狱长道：“他会变得笃信宗教的——眼下已经温顺多了；他知道害怕，见了刺刀便退缩了——真正的疯子什么都不怕；我曾在夏朗通疯人院就这一点做过颇为有趣的观察。”说罢，他转向囚犯问道：“你想要求什么？”",
+          "en": "The inspector listened attentively; then, turning to the governor, observed, “He will become religious—he is already more gentle; he is afraid, and retreated before the bayonets—madmen are not afraid of anything; I made some curious observations on this at Charenton.” Then, turning to the prisoner, “What is it you want?” said he."
+        },
+        {
+          "cn": "“我想知道自己究竟犯了什么罪——我要求受审；倘若有罪，就将我枪毙；倘若无辜，就放我自由。”",
+          "en": "“I want to know what crime I have committed—to be tried; and if I am guilty, to be shot; if innocent, to be set at liberty.”"
+        },
+        {
+          "cn": "“伙食吃得还好吗？”总督察问。",
+          "en": "“Are you well fed?” said the inspector."
+        },
+        {
+          "cn": "“我想还好吧；我不知道；这无关紧要。真正紧要的——不仅对我如此，对司法官员和国王陛下亦然——是一个无辜之人竟因一桩卑鄙诬告而身陷囹圄、日渐凋零，最终只能诅咒着刽子手死在这里。”",
+          "en": "“I believe so; I don’t know; it’s of no consequence. What matters really, not only to me, but to officers of justice and the king, is that an innocent man should languish in prison, the victim of an infamous denunciation, to die here cursing his executioners.”"
+        },
+        {
+          "cn": "“你今天倒是温顺得很，”典狱长插嘴道，“你可不是一向如此；比如前些日子，你企图杀害狱卒那会儿。”",
+          "en": "“You are very humble today,” remarked the governor; “you are not so always; the other day, for instance, when you tried to kill the turnkey.”"
+        },
+        {
+          "cn": "“确有其事，先生，我向他赔罪，因为他待我一向很好，可我当时疯了。”",
+          "en": "“It is true, sir, and I beg his pardon, for he has always been very good to me, but I was mad.”"
+        },
+        {
+          "cn": "“那你现在不疯了吗？”",
+          "en": "“And you are not so any longer?”"
+        },
+        {
+          "cn": "“不疯了；漫长的囚禁已经磨平了我——我被关在这儿实在太久了。”",
+          "en": "“No; captivity has subdued me—I have been here so long.”"
+        },
+        {
+          "cn": "“太久了？——那么你是什么时候被捕的？”总督察问道。",
+          "en": "“So long?—when were you arrested, then?” asked the inspector."
+        },
+        {
+          "cn": "“1815年2月28日下午两点半。”",
+          "en": "“The 28th of February, 1815, at half-past two in the afternoon.”"
+        },
+        {
+          "cn": "“今天是1816年7月30日——哎呀，不过才十七个月嘛。”",
+          "en": "“Today is the 30th of July, 1816,—why, it is but seventeen months.”"
+        },
+        {
+          "cn": "“仅仅十七个月，”唐泰斯答道，“哦，您不知道在监狱里度过十七个月是什么滋味！简直是十七个世纪，尤其对于像我这样刚刚登上平生志向之巅的人——对于像我这样眼看就要迎娶深爱的女子、眼前展开体面前程，却在一瞬间失去一切的人——眼睁睁看着前途尽毁，既不知未婚妻生死如何，也不知年迈的老父是否仍在人世！十七个月的囚禁，对于习惯了茫茫大海的水手而言，比世间任何罪孽应得的惩罚都要残酷。行行好，怜悯我吧，替我求的不是消息，而是审判；不是特赦，而是裁决——先生，我只求一场审判；这总不该对一个被告人吝啬不给吧！”",
+          "en": "“Only seventeen months,” replied Dantès. “Oh, you do not know what is seventeen months in prison!—seventeen ages rather, especially to a man who, like me, had arrived at the summit of his ambition—to a man, who, like me, was on the point of marrying a woman he adored, who saw an honorable career opened before him, and who loses all in an instant—who sees his prospects destroyed, and is ignorant of the fate of his affianced wife, and whether his aged father be still living! Seventeen months’ captivity to a sailor accustomed to the boundless ocean, is a worse punishment than human crime ever merited. Have pity on me, then, and ask for me, not intelligence, but a trial; not pardon, but a verdict—a trial, sir, I ask only for a trial; that, surely, cannot be denied to one who is accused!”"
+        },
+        {
+          "cn": "“咱们回头看看吧，”总督察说道，随即转向典狱长，“说实在的，这可怜家伙打动了我。你得把指控他的证据拿给我看。”",
+          "en": "“We shall see,” said the inspector; then, turning to the governor, “On my word, the poor devil touches me. You must show me the proofs against him.”"
+        },
+        {
+          "cn": "“当然；不过您会看到极其骇人的罪状。”",
+          "en": "“Certainly; but you will find terrible charges.”"
+        },
+        {
+          "cn": "“先生，”唐泰斯继续哀求，“我知道您无权直接释放我；但您能替我陈情——能让法庭审判我——这就是我的全部请求。让我知道自己的罪名，让我明白为何遭此判处。悬而未决才最折磨人。”",
+          "en": "“Monsieur,” continued Dantès, “I know it is not in your power to release me; but you can plead for me—you can have me tried—and that is all I ask. Let me know my crime, and the reason why I was condemned. Uncertainty is worse than all.”"
+        },
+        {
+          "cn": "“举火把往前走吧。”总督察吩咐道。",
+          "en": "“Go on with the lights,” said the inspector."
+        },
+        {
+          "cn": "“先生，”唐泰斯呼喊道，“从您的声音里我听得出您动了恻隐之心；至少请告诉我，我可以怀抱希望。”",
+          "en": "“Monsieur,” cried Dantès, “I can tell by your voice you are touched with pity; tell me at least to hope.”"
+        },
+        {
+          "cn": "“这话我不能向你保证，”总督察答道，“我只能答应仔细核查你的案情。”",
+          "en": "“I cannot tell you that,” replied the inspector; “I can only promise to examine into your case.”"
+        },
+        {
+          "cn": "“哦，我自由了——我有救了！”",
+          "en": "“Oh, I am free—then I am saved!”"
+        },
+        {
+          "cn": "“是谁逮捕你的？”",
+          "en": "“Who arrested you?”"
+        },
+        {
+          "cn": "“德·维尔福先生。请去见见他，听听他怎么说。”",
+          "en": "“M. Villefort. See him, and hear what he says.”"
+        },
+        {
+          "cn": "“德·维尔福先生已经不在马赛了；他如今在图卢兹。”",
+          "en": "“M. Villefort is no longer at Marseilles; he is now at Toulouse.”"
+        },
+        {
+          "cn": "“既然我唯一的保护人调走了，我也就不再奇怪自己为何至今被押着了。”唐泰斯喃喃说道。",
+          "en": "“I am no longer surprised at my detention,” murmured Dantès, “since my only protector is removed.”"
+        },
+        {
+          "cn": "“德·维尔福先生对你可有什么私怨？”",
+          "en": "“Had M. de Villefort any cause of personal dislike to you?”"
+        },
+        {
+          "cn": "“毫无私怨；恰恰相反，他待我仁厚极了。”",
+          "en": "“None; on the contrary, he was very kind to me.”"
+        },
+        {
+          "cn": "“那么，我可以信赖他留下的关于你的批注吗？”",
+          "en": "“I can, then, rely on the notes he has left concerning you?”"
+        },
+        {
+          "cn": "“完全可以。”",
+          "en": "“Entirely.”"
+        },
+        {
+          "cn": "“很好；那就耐心等着吧。”",
+          "en": "“That is well; wait patiently, then.”"
+        },
+        {
+          "cn": "唐泰斯双膝跪地，虔诚祈祷起来。牢门轰然合拢；可这一回，牢房里却多了一位陪着唐泰斯的新房客——希望。",
+          "en": "Dantès fell on his knees, and prayed earnestly. The door closed; but this time a fresh inmate was left with Dantès—Hope."
+        }
+      ]
+    },
+    {
+      "act": 3,
+      "title": "第三幕：27号牢房 · 法利亚神父与几何圆圈",
+      "paragraphs": [
+        {
+          "cn": "“您是立刻去查阅名册呢，”典狱长问，“还是先去另一间牢房？”",
+          "en": "“Will you see the register at once,” asked the governor, “or proceed to the other cell?”"
+        },
+        {
+          "cn": "“全都看完吧，”总督察说，“我要是先爬上这道石阶，就再也没有勇气重走下来了。”",
+          "en": "“Let us visit them all,” said the inspector. “If I once went up those stairs. I should never have the courage to come down again.”"
+        },
+        {
+          "cn": "“啊，这一位可不像刚才那个，他的疯癫远不如刚才那人的清醒那么动人。”",
+          "en": "“Ah, this one is not like the other, and his madness is less affecting than this one’s display of reason.”"
+        },
+        {
+          "cn": "“他犯的是什么疯病？”",
+          "en": "“What is his folly?”"
+        },
+        {
+          "cn": "“他幻想自己拥有一笔巨额宝藏。头一年他向政府开价一百万法郎换自由；第二年两百万；第三年三百万，如此逐年递增。如今已是他坐牢第五年了；他准会要求同您私下谈话，并向您开价五百万。”",
+          "en": "“He fancies he possesses an immense treasure. The first year he offered government a million of francs for his release; the second, two; the third, three; and so on progressively. He is now in his fifth year of captivity; he will ask to speak to you in private, and offer you five millions.”"
+        },
+        {
+          "cn": "“真稀奇！——他叫什么名字？”",
+          "en": "“How curious!—what is his name?”"
+        },
+        {
+          "cn": "“法利亚神父。”",
+          "en": "“The Abbé Faria.”"
+        },
+        {
+          "cn": "“27号。”总督察念道。",
+          "en": "“No. 27,” said the inspector."
+        },
+        {
+          "cn": "“就在这里；把门打开，安托万。”",
+          "en": "“It is here; unlock the door, Antoine.”"
+        },
+        {
+          "cn": "狱卒依言开锁，总督察好奇地朝那位惯常被称作“疯神父”的囚犯牢室里张望。",
+          "en": "The turnkey obeyed, and the inspector gazed curiously into the chamber of the _mad abbé_, as the prisoner was usually called."
+        },
+        {
+          "cn": "在牢房正中央，一个用墙上剥落的灰泥碎块画出的圆圈里，坐着一个衣衫褴褛、几乎蔽体不全的男子。他正在圆圈中勾画几何线条，全神贯注于自己的演算，活像马塞卢斯的士兵挥剑杀害阿基米德时阿基米德那般浑然忘我。开门的声响丝毫未能惊动他，他依旧埋头推算，直到火把的烈焰发出异样的强光，照亮阴森的四壁；他这才抬起头，惊愕地望见屋里站着这么多人。他连忙抓起床上的旧毯子裹在身上。",
+          "en": "In the centre of the cell, in a circle traced with a fragment of plaster detached from the wall, sat a man whose tattered garments scarcely covered him. He was drawing in this circle geometrical lines, and seemed as much absorbed in his problem as Archimedes was when the soldier of Marcellus slew him. He did not move at the sound of the door, and continued his calculations until the flash of the torches lighted up with an unwonted glare the sombre walls of his cell; then, raising his head, he perceived with astonishment the number of persons present. He hastily seized the coverlet of his bed, and wrapped it round him."
+        },
+        {
+          "cn": "“你想要求什么？”总督察问。",
+          "en": "“What is it you want?” said the inspector."
+        },
+        {
+          "cn": "“我吗，先生，”神父露出一脸惊讶，“我什么也不求。”",
+          "en": "“I, monsieur,” replied the abbé with an air of surprise,—“I want nothing.”"
+        },
+        {
+          "cn": "“你没听明白，”总督察接着说，“我是奉政府委派前来巡视监狱，听取囚犯申诉的。”",
+          "en": "“You do not understand,” continued the inspector; “I am sent here by government to visit the prison, and hear the requests of the prisoners.”"
+        },
+        {
+          "cn": "“哦，那可就不同了，”神父大声道，“我盼望咱们彼此能够谈得拢。”",
+          "en": "“Oh, that is different,” cried the abbé; “and we shall understand each other, I hope.”"
+        },
+        {
+          "cn": "“瞧见了吧，”典狱长低声道，“跟我刚才说的一模一样。”",
+          "en": "“There, now,” whispered the governor, “it is just as I told you.”"
+        },
+        {
+          "cn": "“先生，”囚犯继续说道，“我是法利亚神父，生于罗马。我曾任斯帕达枢机主教的秘书整整二十年；1811年初，我不知因何缘故遭到逮捕；自那时起，我便一直向意大利政府和法国政府要求还我自由。”",
+          "en": "“Monsieur,” continued the prisoner, “I am the Abbé Faria, born at Rome. I was for twenty years Cardinal Spada’s secretary; I was arrested, why, I know not, toward the beginning of the year 1811; since then I have demanded my liberty from the Italian and French government.”"
+        },
+        {
+          "cn": "“为什么要向法国政府要求？”",
+          "en": "“Why from the French government?”"
+        },
+        {
+          "cn": "“因为我是在皮翁比诺被捕的，我料想皮翁比诺如今大概也像米兰和佛罗伦萨一样，成了法兰西某个省的省会。”",
+          "en": "“Because I was arrested at Piombino, and I presume that, like Milan and Florence, Piombino has become the capital of some French department.”"
+        },
+        {
+          "cn": "“啊，”总督察道，“看来你还没听说意大利的最新消息？”",
+          "en": "“Ah,” said the inspector, “you have not the latest news from Italy?”"
+        },
+        {
+          "cn": "“我的见闻止步于被捕那一天，”法利亚神父答道，“既然皇帝已经为他襁褓中的幼子册立了罗马王国，我推想他必已实现了马基雅维利与切萨雷·博尔吉亚的梦想——也就是把意大利统一成一个完整王国。”",
+          "en": "“My information dates from the day on which I was arrested,” returned the Abbé Faria; “and as the emperor had created the kingdom of Rome for his infant son, I presume that he has realized the dream of Machiavelli and Cæsar Borgia, which was to make Italy a united kingdom.”"
+        },
+        {
+          "cn": "“先生，”总督察回答，“天意已经改变了您如此热切拥护的那项宏伟计划。”",
+          "en": "“Monsieur,” returned the inspector, “Providence has changed this gigantic plan you advocate so warmly.”"
+        },
+        {
+          "cn": "“可那是让意大利强大、幸福而独立的唯一途径。”",
+          "en": "“It is the only means of rendering Italy strong, happy, and independent.”"
+        },
+        {
+          "cn": "“很有可能；不过我此来不是为了谈论政治，而是来询问你有没有什么请求或冤屈要申诉。”",
+          "en": "“Very possibly; only I am not come to discuss politics, but to inquire if you have anything to ask or to complain of.”"
+        },
+        {
+          "cn": "“伙食和别的监狱一个样——也就是说糟透了；住处极不利于健康，不过就地牢而言尚算勉强过得去；但我想谈的并非这些，而是我手头掌握着一个极其重大的秘密要透露。”",
+          "en": "“The food is the same as in other prisons,—that is, very bad; the lodging is very unhealthful, but, on the whole, passable for a dungeon; but it is not that which I wish to speak of, but a secret I have to reveal of the greatest importance.”"
+        },
+        {
+          "cn": "“马上就要说到正题了。”典狱长小声嘀咕。",
+          "en": "“We are coming to the point,” whispered the governor."
+        },
+        {
+          "cn": "“正因如此，见到您我高兴极了，”神父继续道，“尽管您打断了我一项极为重要的演算——倘若算成，说不定会改变牛顿的体系。您能允许我同您私下谈几句话吗？”",
+          "en": "“It is for that reason I am delighted to see you,” continued the abbé, “although you have disturbed me in a most important calculation, which, if it succeeded, would possibly change Newton’s system. Could you allow me a few words in private.”"
+        }
+      ]
+    },
+    {
+      "act": 4,
+      "title": "第四幕：六百万法郎 · 上帝赐自由与深沉蔑视",
+      "paragraphs": [
+        {
+          "cn": "“我说什么来着？”典狱长道。",
+          "en": "“What did I tell you?” said the governor."
+        },
+        {
+          "cn": "“您果然摸透了他。”总督察微笑着回道。",
+          "en": "“You knew him,” returned the inspector with a smile."
+        },
+        {
+          "cn": "“您的要求恕难从命，先生。”他接着对法利亚说。",
+          "en": "“What you ask is impossible, monsieur,” continued he, addressing Faria."
+        },
+        {
+          "cn": "“可是，”神父说道，“我想同您谈的是一笔巨款，足足有五百万法郎。”",
+          "en": "“But,” said the abbé, “I would speak to you of a large sum, amounting to five millions.”"
+        },
+        {
+          "cn": "“正是您刚才报出的数目。”总督察反过来压低声音对典狱长说。",
+          "en": "“The very sum you named,” whispered the inspector in his turn."
+        },
+        {
+          "cn": "“不过，”法利亚眼见总督察转身欲走，赶忙说道，“咱们也并非非得单独谈不可；典狱长在场也无妨。”",
+          "en": "“However,” continued Faria, seeing that the inspector was about to depart, “it is not absolutely necessary for us to be alone; the governor can be present.”"
+        },
+        {
+          "cn": "“遗憾得很，”典狱长插嘴道，“您要说什么我早就知道了；无非是关于您的宝藏，对不对？”法利亚定睛盯住他，那道目光足以让任何旁人坚信他神智清醒。",
+          "en": "“Unfortunately,” said the governor, “I know beforehand what you are about to say; it concerns your treasures, does it not?” Faria fixed his eyes on him with an expression that would have convinced anyone else of his sanity."
+        },
+        {
+          "cn": "“当然，”他说，“除此以外我还有什么可谈的？”",
+          "en": "“Of course,” said he; “of what else should I speak?”"
+        },
+        {
+          "cn": "“总督察先生，”典狱长接着说，“这故事我讲得跟他一样熟，因为过去四五年里它早把我耳朵都磨出茧子了。”",
+          "en": "“Mr. Inspector,” continued the governor, “I can tell you the story as well as he, for it has been dinned in my ears for the last four or five years.”"
+        },
+        {
+          "cn": "“这恰恰证明，”神父反驳道，“你们就像《圣经》里所说的人：有眼却看不见，有耳却听不见。”",
+          "en": "“That proves,” returned the abbé, “that you are like those of Holy Writ, who having eyes see not, and having ears hear not.”"
+        },
+        {
+          "cn": "“我亲爱的先生，政府富足得很，并不稀罕您的宝藏，”总督察答道，“您还是留着等将来获释再用吧。”神父双目陡然放光，一把抓住总督察的手。",
+          "en": "“My dear sir, the government is rich and does not want your treasures,” replied the inspector; “keep them until you are liberated.” The abbé’s eyes glistened; he seized the inspector’s hand."
+        },
+        {
+          "cn": "“可要是我永远得不到释放，”他高声呼道，“一直关在这里直到死去呢？这笔宝藏岂不就此湮没？政府何不趁早从中获益？只要肯还我自由，我愿献出六百万法郎，剩下的留给我自己也就心满意足了。”",
+          "en": "“But what if I am not liberated,” cried he, “and am detained here until my death? this treasure will be lost. Had not government better profit by it? I will offer six millions, and I will content myself with the rest, if they will only give me my liberty.”"
+        },
+        {
+          "cn": "“凭良心说，”总督察低声嘀咕，“倘若不是事先听您说这人疯了，我简直要信他的话了。”",
+          "en": "“On my word,” said the inspector in a low tone, “had I not been told beforehand that this man was mad, I should believe what he says.”"
+        },
+        {
+          "cn": "“我没疯！”法利亚凭着囚犯特有的敏锐听力立刻回应道，“我所说的宝藏确确实实存在，而且我愿与您立下契约，保证亲自带您去挖掘的地点；倘若我欺骗了您，尽管把我押回这儿来——我绝无二话。”",
+          "en": "“I am not mad,” replied Faria, with that acuteness of hearing peculiar to prisoners. “The treasure I speak of really exists, and I offer to sign an agreement with you, in which I promise to lead you to the spot where you shall dig; and if I deceive you, bring me here again,—I ask no more.”"
+        },
+        {
+          "cn": "典狱长失笑起来：“那地方离这儿远吗？”",
+          "en": "The governor laughed. “Is the spot far from here?”"
+        },
+        {
+          "cn": "“一百里格。”",
+          "en": "“A hundred leagues.”"
+        },
+        {
+          "cn": "“算盘打得倒不赖，”典狱长道，“要是所有囚犯都突发奇想要出门走上一百里格，而看守们又肯陪着同行，他们逃跑的机会可真是绝佳呀。”",
+          "en": "“It is not ill-planned,” said the governor. “If all the prisoners took it into their heads to travel a hundred leagues, and their guardians consented to accompany them, they would have a capital chance of escaping.”"
+        },
+        {
+          "cn": "“这种把戏司空见惯，”总督察说道，“这位神父的计策连半点新意都没有。”",
+          "en": "“The scheme is well known,” said the inspector; “and the abbé’s plan has not even the merit of originality.”"
+        },
+        {
+          "cn": "随即他转向法利亚问道：“我刚才问过你，伙食吃得还好吗？”",
+          "en": "Then turning to Faria, “I inquired if you are well fed?” said he."
+        },
+        {
+          "cn": "“请向我起誓，”法利亚答道，“倘若我所言句句属实便还我自由，那我就留在牢里不动，只管由你们去那地方挖掘。”",
+          "en": "“Swear to me,” replied Faria, “to free me if what I tell you prove true, and I will stay here while you go to the spot.”"
+        },
+        {
+          "cn": "“伙食吃得还好吗？”总督察冷冷重复道。",
+          "en": "“Are you well fed?” repeated the inspector."
+        },
+        {
+          "cn": "“先生，您毫无风险，因为正如我所说，我人留在牢里，根本没有逃跑的可能。”",
+          "en": "“Monsieur, you run no risk, for, as I told you, I will stay here; so there is no chance of my escaping.”"
+        },
+        {
+          "cn": "“你没有回答我的问题。”总督察不耐烦地打断。",
+          "en": "“You do not reply to my question,” replied the inspector impatiently."
+        },
+        {
+          "cn": "“您也没有回答我的问题！”神父厉声喊道，“您不肯收下我的黄金，那我就留给自己；您拒绝还我自由，上帝会赐给我自由！”说罢，神父一把甩开毛毯，重回圆圈坐定，继续他的演算。",
+          "en": "“Nor you to mine,” cried the abbé. “You will not accept my gold; I will keep it for myself. You refuse me my liberty; God will give it me.” And the abbé, casting away his coverlet, resumed his place, and continued his calculations."
+        },
+        {
+          "cn": "“他在那儿干什么呢？”总督察问。",
+          "en": "“What is he doing there?” said the inspector."
+        },
+        {
+          "cn": "“数他的宝藏呢。”典狱长答道。",
+          "en": "“Counting his treasures,” replied the governor."
+        },
+        {
+          "cn": "对于这句讥讽，法利亚只回敬了一道深沉蔑视的目光。众人退了出去。狱卒在他们身后合上了牢门。",
+          "en": "Faria replied to this sarcasm with a glance of profound contempt. They went out. The turnkey closed the door behind them."
+        },
+        {
+          "cn": "“莫非他从前真阔过？”总督察问。",
+          "en": "“He was wealthy once, perhaps?” said the inspector."
+        },
+        {
+          "cn": "“要不就是梦里发过财，醒来便疯了。”",
+          "en": "“Or dreamed he was, and awoke mad.”"
+        },
+        {
+          "cn": "“说到底，”总督察道，“他要是真那么有钱，也就不至于关在这儿了。”",
+          "en": "“After all,” said the inspector, “if he had been rich, he would not have been here.”"
+        },
+        {
+          "cn": "法利亚神父的事就此了结。他依然留在牢房里，而这一次巡视不过令众人愈发笃信他疯得无可救药。",
+          "en": "So the matter ended for the Abbé Faria. He remained in his cell, and this visit only increased the belief in his insanity."
+        },
+        {
+          "cn": "卡利古拉或尼禄那样渴求秘宝、痴迷不可能之事的暴君，兴许会为了换取他的财富而赐予这可怜人梦寐以求的自由。然而现代君王受限于区区情理常度，既无胆魄，亦无妄念。他们忌惮听见谕旨的耳朵，也畏惧审视行止的眼睛。从前的帝王自以为源自朱庇特血脉、生而不可冒犯；如今的君王却再无这般护身神光。",
+          "en": "Caligula or Nero, those treasure-seekers, those desirers of the impossible, would have accorded to the poor wretch, in exchange for his wealth, the liberty he so earnestly prayed for. But the kings of modern times, restrained by the limits of mere probability, have neither courage nor desire. They fear the ear that hears their orders, and the eye that scrutinizes their actions. Formerly they believed themselves sprung from Jupiter, and shielded by their birth; but nowadays they are not inviolable."
+        },
+        {
+          "cn": "专制政权向来忌讳让惨遭迫害的受害者重现世间。正如宗教裁判所极少允许肢体扭曲、皮肉绽裂的受刑者暴露人前一样，在狱中发疯的囚犯也总是被严密藏匿在牢室深处；即便有朝一日离开地牢，也只会被送进阴森的疯人院——在那里，医生面对狱卒移交过来的残损躯壳，根本无暇顾及什么人性与心智。法利亚神父在狱中“发疯”这件事本身，就已判处了他终身监禁。",
+          "en": "It has always been against the policy of despotic governments to suffer the victims of their persecutions to reappear. As the Inquisition rarely allowed its victims to be seen with their limbs distorted and their flesh lacerated by torture, so madness is always concealed in its cell, from whence, should it depart, it is conveyed to some gloomy hospital, where the doctor has no thought for man or mind in the mutilated being the jailer delivers to him. The very madness of the Abbé Faria, gone mad in prison, condemned him to perpetual captivity."
+        }
+      ]
+    },
+    {
+      "act": 5,
+      "title": "第五幕：囚犯名册 · 异手批注与“无从置议”",
+      "paragraphs": [
+        {
+          "cn": "总督察对唐泰斯信守了诺言；他查阅了监狱名册，在上面发现了关于他的一条批注：",
+          "en": "The inspector kept his word with Dantès; he examined the register, and found the following note concerning him:"
+        },
+        {
+          "cn": "爱德蒙·唐泰斯：",
+          "en": "_Edmond Dantès:_"
+        },
+        {
+          "cn": "狂热的波拿巴党人；曾积极参与自厄尔巴岛卷土重来之举。",
+          "en": "Violent Bonapartist; took an active part in the return from Elba."
+        },
+        {
+          "cn": "务须施以最严密之监视与防范。",
+          "en": "The greatest watchfulness and care to be exercised."
+        },
+        {
+          "cn": "这条批注的笔迹与名册其余部分截然不同，显见是他入狱之后另行补添的。总督察面对如此指控无力辩驳，只淡淡批下一行字：无从置议。",
+          "en": "This note was in a different hand from the rest, which showed that it had been added since his confinement. The inspector could not contend against this accusation; he simply wrote, _Nothing to be done._"
+        }
+      ]
+    },
+    {
+      "act": 6,
+      "title": "第六幕：十个半月 · 调任阿姆堡与34号",
+      "paragraphs": [
+        {
+          "cn": "这次巡视给唐泰斯注入了新的生机；此前他早已忘却了年月，此刻却拣起一块灰泥，在墙上刻下“1816年7月30日”，并每天划下一道记号，免得再失去时日之数。日复一日，周复一周，继而月复一月——唐泰斯苦苦等待着；起初他盼望两周内便能获释。两周过去，他断定总督察必得回到巴黎才会动手，而巡视未毕不会回京，于是将期限延至三个月；三个月过去了，又过了六个月。终于，整整十个半月流逝过去，处境却毫无转机，唐泰斯开始怀疑总督察那次来访不过是一场大梦、一缕脑海中的幻影。",
+          "en": "This visit had infused new vigor into Dantès; he had, till then, forgotten the date; but now, with a fragment of plaster, he wrote the date, 30th July, 1816, and made a mark every day, in order not to lose his reckoning again. Days and weeks passed away, then months—Dantès still waited; he at first expected to be freed in a fortnight. This fortnight expired, he decided that the inspector would do nothing until his return to Paris, and that he would not reach there until his circuit was finished, he therefore fixed three months; three months passed away, then six more. Finally ten months and a half had gone by and no favorable change had taken place, and Dantès began to fancy the inspector’s visit but a dream, an illusion of the brain."
+        },
+        {
+          "cn": "满一年之际，典狱长调任他处——他谋得了阿姆堡要塞典狱长之职。他带走了好几名手下，其中便包括看管唐泰斯的狱卒。新任典狱长走马上任；挨个记住囚犯的名字未免太过繁琐，他改记他们的牢房编号。这座阴森骇人的堡垒共有五十间牢房；里面关押的囚徒一律以各自牢房的号码相称，而这位不幸的年轻人从此不再叫作爱德蒙·唐泰斯——他如今只是34号。",
+          "en": "At the expiration of a year the governor was transferred; he had obtained charge of the fortress at Ham. He took with him several of his subordinates, and amongst them Dantès’ jailer. A new governor arrived; it would have been too tedious to acquire the names of the prisoners; he learned their numbers instead. This horrible place contained fifty cells; their inhabitants were designated by the numbers of their cell, and the unhappy young man was no longer called Edmond Dantès—he was now number 34."
+        }
+      ]
+    }
+  ]
+}

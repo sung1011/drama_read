@@ -439,7 +439,10 @@
     bg_rue_tournon_escape: "attic",
     bg_villefort_petition: "attic",
     bg_cape_pharo_farewell: "catalan",
-    cg_old_dantes_passing: "attic"
+    cg_old_dantes_passing: "attic",
+    bg_dungeon_inspection: "attic",
+    bg_faria_cell_geometry: "attic",
+    cg_register_nothing_done: "attic"
   };
 
   const AMBIENT_PRESETS = {
@@ -2230,7 +2233,10 @@
     blacas: "#8a4b68",
     dandre: "#6b737d",
     noirtier: "#4a5d78",
-    germain: "#8a8578"
+    germain: "#8a8578",
+    inspector: "#5c6d82",
+    governor: "#7d684c",
+    faria: "#b89658"
   };
 
   function getSpeakerAccentColor(speakerKey) {
