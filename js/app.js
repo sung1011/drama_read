@@ -3,20 +3,273 @@
    ========================================================================== */
 
 (() => {
-  const CHAPTERS = (window.DRAMA_CHAPTERS || []).slice().sort((a, b) => a.number - b.number);
-  const CHAPTER_MAP = Object.fromEntries(CHAPTERS.map(c => [c.id, c]));
+  const CATALOG = (window.DRAMA_CATALOG || []).slice().sort((a, b) => a.number - b.number);
+  const CATALOG_MAP = Object.fromEntries(CATALOG.map(c => [c.id, c]));
+  const CHAPTER_MAP = {};
+  (window.DRAMA_CHAPTERS || []).forEach(c => { if (c && c.id) CHAPTER_MAP[c.id] = c; });
+
   const SAVE_PREFIX = "dramaread_progress_v2_";
+  const LAST_CHAPTER_KEY = "dramaread_last_chapter_v1";
+  const SHELL_CACHE_PREFIX = "dramaread-shell-";
+  const SHARED_CACHE_NAME = "dramaread-shared-v1";
+  const CHAPTER_CACHE_PREFIX = "dramaread-ch-";
   const $ = (id) => document.getElementById(id);
 
-  // Active chapter reference
-  let CH = CHAPTERS[0];
-  let selectedCurtainId = CH.id;
+  // Active chapter reference (loaded lazily on demand)
+  let CH = CHAPTER_MAP[CATALOG[0]?.id] || null;
+  let selectedCurtainId = CATALOG[0]?.id || "ch01";
+  let activeChapterLoadToken = 0;
+  let stageSwapToken = 0;
+
+  const chapterLoadPromises = new Map();
+  const imageDecodeCache = new Map();
+  const prefetchedNextChapters = new Set();
+  const activeCacheRequests = new Set();
+  let swCacheStatusRefreshHook = null;
+
+  function getChapterSharedUrls(meta) {
+    const sharedLib = window.DRAMA_SHARED_ASSETS || {};
+    const out = [];
+    (meta?.sharedGroups || []).forEach(group => {
+      (sharedLib[group] || []).forEach(u => out.push(u));
+    });
+    return [...new Set(out)];
+  }
+
+  function getChapterOwnUrls(meta) {
+    if (!meta) return [];
+    return [...new Set([meta.scriptUrl, ...(meta.chapterAssets || [])].filter(Boolean))];
+  }
+
+  function getChapterBucketName(meta) {
+    return `${CHAPTER_CACHE_PREFIX}${meta.id}-v${meta.rev || 1}`;
+  }
+
+  function scheduleIdle(fn, timeout = 1500) {
+    if (typeof window.requestIdleCallback === "function") {
+      window.requestIdleCallback(() => fn(), { timeout });
+    } else {
+      setTimeout(fn, Math.min(timeout, 650));
+    }
+  }
+
+  function canBackgroundPrefetch() {
+    const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    if (!conn) return true;
+    if (conn.saveData) return false;
+    if (conn.effectiveType === "slow-2g" || conn.effectiveType === "2g") return false;
+    return true;
+  }
+
+  async function postSWMessage(msg) {
+    if (!("serviceWorker" in navigator)) return false;
+    try {
+      const reg = await navigator.serviceWorker.ready;
+      const target = navigator.serviceWorker.controller || reg.active || reg.waiting;
+      if (target) {
+        target.postMessage(msg);
+        return true;
+      }
+    } catch (e) {}
+    return false;
+  }
+
+  function syncChapterRevsWithSW() {
+    const revs = {};
+    CATALOG.forEach(c => { revs[c.id] = c.rev || 1; });
+    postSWMessage({ type: "SYNC_REVS", revs });
+  }
+
+  async function requestChapterCache(chapterId, priority = "active", force = false) {
+    const meta = CATALOG_MAP[chapterId];
+    if (!meta) return false;
+    if (!force && activeCacheRequests.has(`${chapterId}:${priority}`)) return true;
+    activeCacheRequests.add(`${chapterId}:${priority}`);
+    return postSWMessage({
+      type: "CACHE_CHAPTER",
+      chapterId: meta.id,
+      rev: meta.rev || 1,
+      chapterUrls: getChapterOwnUrls(meta),
+      sharedUrls: getChapterSharedUrls(meta),
+      priority
+    });
+  }
+
+  async function deleteChapterCache(chapterId) {
+    const meta = CATALOG_MAP[chapterId];
+    if (!meta) return;
+    activeCacheRequests.delete(`${chapterId}:active`);
+    activeCacheRequests.delete(`${chapterId}:prefetch`);
+    prefetchedNextChapters.delete(chapterId);
+    await postSWMessage({ type: "DELETE_CHAPTER_CACHE", chapterId: meta.id });
+    if ("caches" in window) {
+      const prefix = `${CHAPTER_CACHE_PREFIX}${meta.id}-v`;
+      const keys = await caches.keys();
+      await Promise.all(keys.filter(k => k.startsWith(prefix)).map(k => caches.delete(k)));
+    }
+  }
+
+  function preloadImage(url, priority = "auto") {
+    if (!url) return Promise.resolve();
+    if (imageDecodeCache.has(url)) return imageDecodeCache.get(url);
+
+    const p = new Promise((resolve) => {
+      const img = new Image();
+      img.decoding = "async";
+      if ("fetchPriority" in img && priority !== "auto") {
+        try { img.fetchPriority = priority; } catch (e) {}
+      }
+      const finish = () => resolve();
+      const fail = () => {
+        imageDecodeCache.delete(url);
+        resolve();
+      };
+      img.onload = () => {
+        if (typeof img.decode === "function") {
+          img.decode().then(finish, finish);
+        } else {
+          finish();
+        }
+      };
+      img.onerror = fail;
+      img.src = url;
+    });
+
+    imageDecodeCache.set(url, p);
+    return p;
+  }
+
+  function preloadUpcomingBeats(chapter, startIdx, lookahead = 5) {
+    if (!chapter || !Array.isArray(chapter.SCRIPT)) return;
+    const end = Math.min(chapter.SCRIPT.length, Math.max(0, startIdx) + lookahead);
+    for (let i = Math.max(0, startIdx); i < end; i++) {
+      const n = chapter.SCRIPT[i];
+      if (!n) continue;
+      const prio = i === startIdx ? "high" : "low";
+      if (n.stage && chapter.ASSETS[n.stage]) {
+        preloadImage(chapter.ASSETS[n.stage], prio);
+      }
+      if (n.speaker && n.speaker !== "narrator") {
+        const key = `${n.speaker}_${n.emotion || "neutral"}`;
+        if (chapter.ASSETS[key]) preloadImage(chapter.ASSETS[key], prio);
+      }
+      if (n.type === "ECHO_CHOICE" && Array.isArray(n.options)) {
+        n.options.forEach(opt => {
+          (opt.echoBeats || []).forEach(eb => {
+            if (eb.speaker && eb.speaker !== "narrator") {
+              const ek = `${eb.speaker}_${eb.emotion || "neutral"}`;
+              if (chapter.ASSETS[ek]) preloadImage(chapter.ASSETS[ek], "low");
+            }
+          });
+        });
+      }
+    }
+  }
+
+  function maybePrefetchNextChapter(chapter, index) {
+    if (!chapter || !chapter.nextChapterId) return;
+    const nextId = chapter.nextChapterId;
+    if (!CATALOG_MAP[nextId] || prefetchedNextChapters.has(nextId)) return;
+    if (!canBackgroundPrefetch()) return;
+
+    const total = chapter.SCRIPT.length || 1;
+    const progressRatio = (index + 1) / total;
+    const curAct = chapter.SCRIPT[index]?.act || 1;
+    const nearEndAct = chapter.ACTS.length >= 2 && curAct >= chapter.ACTS[chapter.ACTS.length - 2].id;
+
+    if (progressRatio >= 0.6 || nearEndAct) {
+      prefetchedNextChapters.add(nextId);
+      scheduleIdle(() => {
+        requestChapterCache(nextId, "prefetch");
+      }, 2200);
+    }
+  }
+
+  function ensureChapterData(chapterId) {
+    if (CHAPTER_MAP[chapterId]) return Promise.resolve(CHAPTER_MAP[chapterId]);
+
+    const existing = (window.DRAMA_CHAPTERS || []).find(c => c && c.id === chapterId);
+    if (existing) {
+      CHAPTER_MAP[chapterId] = existing;
+      return Promise.resolve(existing);
+    }
+
+    if (chapterLoadPromises.has(chapterId)) {
+      return chapterLoadPromises.get(chapterId);
+    }
+
+    const meta = CATALOG_MAP[chapterId];
+    if (!meta || !meta.scriptUrl) {
+      return Promise.reject(new Error(`Unknown chapter: ${chapterId}`));
+    }
+
+    const promise = new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = meta.scriptUrl;
+      script.async = true;
+      script.dataset.chapterId = chapterId;
+      script.onload = () => {
+        const loaded = (window.DRAMA_CHAPTERS || []).find(c => c && c.id === chapterId);
+        if (loaded) {
+          CHAPTER_MAP[chapterId] = loaded;
+          SoundEngine.ensureCastForAllChapters();
+          resolve(loaded);
+        } else {
+          script.remove();
+          chapterLoadPromises.delete(chapterId);
+          reject(new Error(`Chapter payload missing after script load: ${chapterId}`));
+        }
+      };
+      script.onerror = () => {
+        script.remove();
+        chapterLoadPromises.delete(chapterId);
+        reject(new Error(`Failed to fetch chapter script: ${meta.scriptUrl}`));
+      };
+      document.body.appendChild(script);
+    });
+
+    chapterLoadPromises.set(chapterId, promise);
+    return promise;
+  }
+
+  function saveLastChapterId(chapterId) {
+    if (!chapterId || !CATALOG_MAP[chapterId]) return;
+    try { localStorage.setItem(LAST_CHAPTER_KEY, chapterId); } catch (e) {}
+  }
+
+  function resolveInitialChapterId() {
+    const urlCh = new URLSearchParams(window.location.search).get("chapter");
+    if (urlCh && CATALOG_MAP[urlCh]) return urlCh;
+
+    try {
+      const last = localStorage.getItem(LAST_CHAPTER_KEY);
+      if (last && CATALOG_MAP[last]) return last;
+    } catch (e) {}
+
+    // Fallback for returning readers with existing per-chapter saves
+    let bestId = null;
+    let bestScore = -1;
+    CATALOG.forEach(c => {
+      const saved = loadProgress(c.id);
+      if (!saved) return;
+      const hasActivity = (saved.idx || 0) > 0 || (saved.coveredFacts || []).length > 0;
+      if (!hasActivity) return;
+      const score = typeof saved.updatedAt === "number" ? saved.updatedAt : c.number;
+      if (score > bestScore) {
+        bestScore = score;
+        bestId = c.id;
+      }
+    });
+
+    return bestId || CATALOG[0]?.id || "ch01";
+  }
 
   // Dynamic inline Entity Linker (rebuilt per chapter)
   let entityRegex = null;
   let aliasLookup = {};
 
   function rebuildEntityLinker() {
+    if (!CH) return;
     const arr = [];
     Object.entries(CH.ENTITIES).forEach(([id, ent]) => {
       ent.aliases.forEach(alias => arr.push({ alias, id, kind: ent.kind }));
@@ -50,7 +303,29 @@
   function initPWA() {
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch(() => {});
+        navigator.serviceWorker.register("./sw.js").then(() => {
+          syncChapterRevsWithSW();
+          if (CH) {
+            scheduleIdle(() => requestChapterCache(CH.id, "active"), 900);
+          }
+        }).catch(() => {});
+      });
+
+      navigator.serviceWorker.addEventListener("controllerchange", () => {
+        syncChapterRevsWithSW();
+        if (CH) {
+          scheduleIdle(() => requestChapterCache(CH.id, "active"), 600);
+        }
+      });
+
+      navigator.serviceWorker.addEventListener("message", (event) => {
+        const msg = event.data;
+        if (!msg || typeof msg !== "object") return;
+        if (msg.type === "CHAPTER_CACHE_PROGRESS" || msg.type === "CHAPTER_CACHE_DELETED") {
+          if (typeof swCacheStatusRefreshHook === "function") {
+            swCacheStatusRefreshHook(msg);
+          }
+        }
       });
     }
 
@@ -162,8 +437,16 @@
         }
       }
 
-      CHAPTERS.forEach(ch => {
-        Object.entries(ch.SPEAKERS).forEach(([key, sp]) => {
+      CATALOG.forEach(meta => {
+        (meta.speakers || []).forEach(sp => {
+          if (!nextCast[sp.key]) {
+            nextCast[sp.key] = pickUnique(sp.gender === "female" ? femalePool : malePool);
+          }
+        });
+      });
+
+      Object.values(CHAPTER_MAP).forEach(ch => {
+        Object.entries(ch.SPEAKERS || {}).forEach(([key, sp]) => {
           if (!nextCast[key]) {
             nextCast[key] = pickUnique(sp.gender === "female" ? femalePool : malePool);
           }
@@ -542,9 +825,11 @@
   let lastSpotlightIds = [];
 
   function saveProgress() {
+    if (!CH) return;
     try {
       localStorage.setItem(SAVE_PREFIX + CH.id, JSON.stringify({
         idx: State.idx,
+        act: CH.SCRIPT[State.idx]?.act || 1,
         maxUnlockedAct: State.maxUnlockedAct,
         coveredFacts: [...State.coveredFacts],
         visitedHotspots: [...State.visitedHotspots],
@@ -552,8 +837,10 @@
         unlockedClues: [...State.unlockedClues],
         unlockedNotes: [...State.unlockedNotes],
         unlockedRels: [...State.unlockedRels],
-        deductionSolved: State.deductionSolved
+        deductionSolved: State.deductionSolved,
+        updatedAt: Date.now()
       }));
+      saveLastChapterId(CH.id);
     } catch (e) {}
   }
 
@@ -562,21 +849,48 @@
       const raw = localStorage.getItem(SAVE_PREFIX + chapterId);
       if (!raw) return null;
       const d = JSON.parse(raw);
-      const target = CHAPTER_MAP[chapterId];
-      if (!target || typeof d.idx !== "number" || d.idx < 0 || d.idx >= target.SCRIPT.length) return null;
+      const maxLen = CHAPTER_MAP[chapterId]?.SCRIPT?.length || CATALOG_MAP[chapterId]?.scriptLength || 0;
+      if (!maxLen || typeof d.idx !== "number" || d.idx < 0 || d.idx >= maxLen) return null;
       return d;
     } catch (e) {
       return null;
     }
   }
 
-  function loadChapter(chapterId, useSaved = true) {
-    const target = CHAPTER_MAP[chapterId];
-    if (!target) return;
+  function setChapterLoadingBusy(isBusy) {
+    ["btn-resume-saved", "btn-start-audio", "btn-start-silent", "hdr-chapter-select", "end-btn-next-ch"].forEach(id => {
+      const el = $(id);
+      if (el) el.disabled = !!isBusy;
+    });
+  }
+
+  async function loadChapter(chapterId, useSaved = true) {
+    const meta = CATALOG_MAP[chapterId];
+    if (!meta) return false;
+    const token = ++activeChapterLoadToken;
+
+    let target = CHAPTER_MAP[chapterId];
+    if (!target) {
+      setChapterLoadingBusy(true);
+      try {
+        target = await ensureChapterData(chapterId);
+      } catch (e) {
+        if (token === activeChapterLoadToken) {
+          setChapterLoadingBusy(false);
+          showFactToast("章节加载失败", `${meta.shortLabel}尚未离线缓存，请检查网络后重试。`);
+        }
+        return false;
+      }
+      if (token === activeChapterLoadToken) setChapterLoadingBusy(false);
+    }
+
+    if (token !== activeChapterLoadToken || !target) return false;
+
     clearAutoTimer();
     clearOverlayTimer();
     CH = target;
     selectedCurtainId = CH.id;
+    saveLastChapterId(CH.id);
     rebuildEntityLinker();
     SoundEngine.ensureCastForAllChapters();
 
@@ -616,24 +930,32 @@
     document.title = `剧读 DramaRead — 《基督山伯爵》${CH.shortLabel}：${CH.title}`;
     renderActPips();
     updateCoverageUI();
+
+    // P0: Immediately warm the opening/resume stage & upcoming beats of current chapter
+    preloadUpcomingBeats(CH, State.idx, 4);
+
+    // P2: Quietly cache remaining assets of the active chapter in SW when idle
+    scheduleIdle(() => requestChapterCache(CH.id, "active"), 1000);
+
+    return true;
   }
 
   /* ---------- Curtain Multi-Chapter Picker ---------- */
   function renderCurtainPicker() {
     const picker = $("curtain-chapter-picker");
     picker.innerHTML = "";
-    CHAPTERS.forEach(c => {
+    CATALOG.forEach(c => {
       const saved = loadProgress(c.id);
-      const pct = saved ? Math.round(((saved.coveredFacts || []).length / c.FACT_MANIFEST.length) * 100) : 0;
+      const pct = saved ? Math.round(((saved.coveredFacts || []).length / c.factCount) * 100) : 0;
       const isSelected = c.id === selectedCurtainId;
       const card = document.createElement("button");
       card.type = "button";
       card.className = `chapter-card ${isSelected ? "selected" : ""}`;
       card.innerHTML = `
-        <img src="${c.cover}" alt="${c.title}" class="chapter-card-thumb" />
+        <img src="${c.cover}" alt="${c.title}" class="chapter-card-thumb" loading="${isSelected ? "eager" : "lazy"}" decoding="async" />
         <div class="chapter-card-info">
           <div class="chapter-card-title font-serif-cn">${c.shortLabel}：${c.title}</div>
-          <div class="chapter-card-meta">${c.FACT_MANIFEST.length}条无损事实 · ${pct > 0 ? `已吸收 ${pct}%` : c.sizeLabel}</div>
+          <div class="chapter-card-meta">${c.factCount}条无损事实 · ${pct > 0 ? `已吸收 ${pct}%` : c.sizeLabel}</div>
         </div>
       `;
       card.onclick = () => {
@@ -643,14 +965,21 @@
       picker.appendChild(card);
     });
 
-    const cur = CHAPTER_MAP[selectedCurtainId] || CHAPTERS[0];
-    $("curtain-bg").src = cur.cover;
+    const cur = CATALOG_MAP[selectedCurtainId] || CATALOG[0];
+    if (!cur) return;
+
+    const bgEl = $("curtain-bg");
+    if (bgEl.dataset.currentSrc !== cur.cover) {
+      bgEl.dataset.currentSrc = cur.cover;
+      bgEl.alt = cur.fullTitle;
+      bgEl.src = cur.cover;
+    }
     $("curtain-chapter-title").textContent = cur.fullTitle;
 
     const strip = $("curtain-cast-strip");
     strip.innerHTML = cur.castPreview.map(p => `
       <div class="cast-preview-item">
-        <img src="${p.src}" alt="${p.name}" style="border:2px solid ${p.border};" />
+        <img src="${p.src}" alt="${p.name}" decoding="async" style="border:2px solid ${p.border};" />
         <span class="cast-preview-name">${p.name}</span>
         <span class="cast-preview-meta">${p.meta}</span>
       </div>
@@ -659,12 +988,14 @@
     const saved = loadProgress(cur.id);
     const resumeBtn = $("btn-resume-saved");
     if (saved && saved.idx > 0) {
-      const actNum = cur.SCRIPT[saved.idx]?.act || 1;
-      resumeBtn.textContent = `▶ 继续${cur.shortLabel}进度（第${actNum}幕 · ${saved.idx + 1}/${cur.SCRIPT.length}）`;
+      const loaded = CHAPTER_MAP[cur.id];
+      const actNum = loaded?.SCRIPT?.[saved.idx]?.act || saved.act || saved.maxUnlockedAct || 1;
+      const totalLen = loaded?.SCRIPT?.length || cur.scriptLength;
+      resumeBtn.textContent = `▶ 继续${cur.shortLabel}进度（第${actNum}幕 · ${saved.idx + 1}/${totalLen}）`;
       resumeBtn.classList.remove("hidden");
-      resumeBtn.onclick = () => {
-        loadChapter(cur.id, true);
-        startExperience(true, State.idx);
+      resumeBtn.onclick = async () => {
+        const ok = await loadChapter(cur.id, true);
+        if (ok) startExperience(true, State.idx);
       };
     } else {
       resumeBtn.classList.add("hidden");
@@ -673,11 +1004,16 @@
 
   function populateHeaderChapterSelect() {
     const sel = $("hdr-chapter-select");
-    sel.innerHTML = CHAPTERS.map(c => `<option value="${c.id}">${c.shortLabel} · ${c.title}</option>`).join("");
-    sel.onchange = () => {
+    sel.innerHTML = CATALOG.map(c => `<option value="${c.id}">${c.shortLabel} · ${c.title}</option>`).join("");
+    sel.onchange = async () => {
       saveProgress();
-      loadChapter(sel.value, true);
-      goToNode(State.idx);
+      const targetId = sel.value;
+      const ok = await loadChapter(targetId, true);
+      if (ok) {
+        goToNode(State.idx);
+      } else if (CH) {
+        sel.value = CH.id;
+      }
     };
   }
 
@@ -720,30 +1056,31 @@
   }
 
   /* ---------- Init & Event Wiring ---------- */
-  function init() {
+  async function init() {
     loadPrefs();
     initPWA();
     SoundEngine.initVoices();
     populateHeaderChapterSelect();
 
-    const urlCh = new URLSearchParams(window.location.search).get("chapter");
-    if (urlCh && CHAPTER_MAP[urlCh]) {
-      selectedCurtainId = urlCh;
-    }
-
-    loadChapter(selectedCurtainId, true);
+    selectedCurtainId = resolveInitialChapterId();
     renderCurtainPicker();
     bindEvents();
 
-    if (urlCh && CHAPTER_MAP[urlCh]) {
-      // Allow direct launch from PWA shortcut cleanly with curtain ready on that chapter
+    const ok = await loadChapter(selectedCurtainId, true);
+    if (ok) {
       renderCurtainPicker();
     }
   }
 
   function bindEvents() {
-    $("btn-start-audio").onclick  = () => { loadChapter(selectedCurtainId, false); startExperience(true, 0); };
-    $("btn-start-silent").onclick = () => { loadChapter(selectedCurtainId, false); startExperience(false, 0); };
+    $("btn-start-audio").onclick = async () => {
+      const ok = await loadChapter(selectedCurtainId, false);
+      if (ok) startExperience(true, 0);
+    };
+    $("btn-start-silent").onclick = async () => {
+      const ok = await loadChapter(selectedCurtainId, false);
+      if (ok) startExperience(false, 0);
+    };
     if ($("btn-curtain-install")) $("btn-curtain-install").onclick = triggerPWAInstall;
 
     $("btn-brand-home").onclick = () => {
@@ -752,7 +1089,7 @@
       clearOverlayTimer();
       SoundEngine.stopSpeech();
       saveProgress();
-      selectedCurtainId = CH.id;
+      if (CH) selectedCurtainId = CH.id;
       renderCurtainPicker();
       const curtain = $("curtain-screen");
       curtain.classList.remove("hidden");
@@ -867,13 +1204,15 @@
       State.deductionSolved = false;
       goToNode(0);
     };
-    $("end-btn-next-ch").onclick = () => {
-      if (CH.nextChapterId && CHAPTER_MAP[CH.nextChapterId]) {
+    $("end-btn-next-ch").onclick = async () => {
+      if (CH && CH.nextChapterId && CATALOG_MAP[CH.nextChapterId]) {
         saveProgress();
-        $("ending-overlay").classList.add("hidden");
-        State.pausedByOverlay = false;
-        loadChapter(CH.nextChapterId, false);
-        goToNode(0);
+        const ok = await loadChapter(CH.nextChapterId, false);
+        if (ok) {
+          $("ending-overlay").classList.add("hidden");
+          State.pausedByOverlay = false;
+          goToNode(0);
+        }
       }
     };
 
@@ -1406,15 +1745,21 @@
     if ($("spotlight-rig")) $("spotlight-rig").className = `spotlight-rig ${camClass}`;
 
     if (stageChanged) {
+      const swapToken = ++stageSwapToken;
+      const targetSrc = CH.ASSETS[node.stage];
       img.style.opacity = "0.25";
       clearSpotlights();
-      setTimeout(() => {
-        img.src = CH.ASSETS[node.stage];
+      Promise.all([
+        preloadImage(targetSrc, "high"),
+        new Promise(resolve => setTimeout(resolve, 110))
+      ]).then(() => {
+        if (swapToken !== stageSwapToken) return;
+        img.src = targetSrc;
         img.style.opacity = "1";
-        if (CH.SCRIPT[State.idx] === node) {
+        if (CH && CH.SCRIPT[State.idx] === node) {
           renderStageSpotlights(node.stage, camClass, node.speaker, node.text, node, true);
         }
-      }, 130);
+      });
       lastStageKey = node.stage;
     } else {
       renderStageSpotlights(node.stage, camClass, node.speaker, node.text, node, false);
@@ -1433,6 +1778,11 @@
     if (dossierNotified) setDossierDot(true);
     updateCoverageUI();
     saveProgress();
+
+    // P1: Pre-decode next 5 beats' stages & portraits to keep scene transitions flicker-free
+    preloadUpcomingBeats(CH, index + 1, 5);
+    // P3: Quietly prefetch next chapter when reading progress crosses 60% or penultimate act
+    maybePrefetchNextChapter(CH, index);
 
     renderDialogue(node.speaker, node.emotion || "neutral", node.tone, node.text, `${index + 1} / ${CH.SCRIPT.length}`);
 
@@ -1744,8 +2094,8 @@
     ].join("");
 
     const nextBtn = $("end-btn-next-ch");
-    if (CH.nextChapterId && CHAPTER_MAP[CH.nextChapterId]) {
-      const nxt = CHAPTER_MAP[CH.nextChapterId];
+    if (CH.nextChapterId && CATALOG_MAP[CH.nextChapterId]) {
+      const nxt = CATALOG_MAP[CH.nextChapterId];
       nextBtn.textContent = `▶ 进入下一章：${nxt.shortLabel} · ${nxt.title}`;
       nextBtn.classList.remove("hidden");
     } else {
@@ -2023,15 +2373,16 @@
 
   function renderSettingsStorage(container) {
     // 1. Progress Reset Card
-    const progressStatsHtml = CHAPTERS.map(c => {
-      const isCur = c.id === CH.id;
+    const progressStatsHtml = CATALOG.map(c => {
+      const isCur = CH && c.id === CH.id;
       const saved = isCur ? null : loadProgress(c.id);
       const count = isCur ? State.coveredFacts.size : (saved?.coveredFacts?.length || 0);
-      const total = c.FACT_MANIFEST.length;
+      const total = c.factCount;
       const pct = Math.round((count / total) * 100);
       return `<span class="storage-stat-pill">${c.shortLabel}：${count > 0 ? `${pct}% (${count}/${total})` : "未开始"}</span>`;
     }).join("");
 
+    const curLabel = CH ? CH.shortLabel : (CATALOG[0]?.shortLabel || "当前章");
     const progCard = document.createElement("div");
     progCard.className = "d-card danger-card";
     progCard.innerHTML = `
@@ -2041,7 +2392,7 @@
       </p>
       <div class="storage-stat-list">${progressStatsHtml}</div>
       <div class="settings-action-row">
-        <button id="btn-reset-current" type="button" class="btn btn-danger-outline">↺ 重置${CH.shortLabel}进度</button>
+        <button id="btn-reset-current" type="button" class="btn btn-danger-outline">↺ 重置${curLabel}进度</button>
         <button id="btn-reset-all" type="button" class="btn btn-danger-outline">⚠ 初始化全部进度</button>
       </div>
     `;
@@ -2049,15 +2400,18 @@
 
     bindTwoStepButton(
       progCard.querySelector("#btn-reset-current"),
-      `↺ 重置${CH.shortLabel}进度`,
-      `确认重置${CH.shortLabel}？（再点一次）`,
-      () => {
+      `↺ 重置${curLabel}进度`,
+      `确认重置${curLabel}？（再点一次）`,
+      async () => {
+        if (!CH) return;
         try { localStorage.removeItem(SAVE_PREFIX + CH.id); } catch (e) {}
         closeDrawer();
         State.pausedByOverlay = false;
-        loadChapter(CH.id, false);
-        goToNode(0);
-        showFactToast("进度已重置", `${CH.shortLabel}《${CH.title}》已回到第 1 拍初始状态。`);
+        const ok = await loadChapter(CH.id, false);
+        if (ok) {
+          goToNode(0);
+          showFactToast("进度已重置", `${CH.shortLabel}《${CH.title}》已回到第 1 拍初始状态。`);
+        }
       }
     );
 
@@ -2065,7 +2419,7 @@
       progCard.querySelector("#btn-reset-all"),
       "⚠ 初始化全部进度",
       "确认清空全部章节进度？（再点一次）",
-      () => {
+      async () => {
         try {
           Object.keys(localStorage).forEach(k => {
             if (k.startsWith("dramaread_")) localStorage.removeItem(k);
@@ -2082,7 +2436,9 @@
         State.started = false;
         setDossierDot(false);
         closeDrawer();
-        loadChapter(CHAPTERS[0].id, false);
+        selectedCurtainId = CATALOG[0]?.id || "ch01";
+        renderCurtainPicker();
+        await loadChapter(selectedCurtainId, false);
         renderCurtainPicker();
         const curtain = $("curtain-screen");
         curtain.classList.remove("hidden");
@@ -2091,49 +2447,148 @@
       }
     );
 
-    // 2. Offline Cache Clear Card
+    // 2. Priority Multi-Bucket Offline Cache Card
     const cacheCard = document.createElement("div");
     cacheCard.className = "d-card";
     cacheCard.innerHTML = `
-      <div class="font-serif-cn" style="font-size:14.5px;font-weight:700;color:#ebd08c;margin-bottom:4px;">🧹 清空离线缓存（PWA）</div>
+      <div class="font-serif-cn" style="font-size:14.5px;font-weight:700;color:#ebd08c;margin-bottom:4px;">📦 按章智能离线缓存（PWA）</div>
       <p style="margin:0;color:#c9beaa;font-size:12px;">
-        清理 Service Worker 离线预缓存的图片与脚本文件，便于强制获取最新版本。<strong style="color:#9be8c3;">清空缓存不会删除您的阅读进度。</strong>
+        当前采用<strong>按章隔离缓存</strong>：优先加载并缓存正在阅读的章节，读至 60% 自动静默预取下一章；更新程序不会清空已下载章节。<strong style="color:#9be8c3;">清理缓存不会删除阅读进度。</strong>
       </p>
       <div id="cache-status-line" class="storage-stat-list">
-        <span class="storage-stat-pill">正在检测本地离线缓存…</span>
+        <span class="storage-stat-pill">正在检测多桶离线缓存…</span>
       </div>
+      <div id="chapter-cache-list" class="chapter-cache-list"></div>
       <div class="settings-action-row">
-        <button id="btn-clear-cache" type="button" class="btn btn-danger-outline">🧹 清空离线缓存</button>
+        <button id="btn-clear-cache" type="button" class="btn btn-danger-outline">🧹 清空全部离线缓存</button>
         <button id="btn-reload-after-cache" type="button" class="btn btn-primary hidden" style="padding:7px 14px;font-size:12px;">↻ 立即刷新重新加载</button>
       </div>
     `;
     container.appendChild(cacheCard);
 
     const statusEl = cacheCard.querySelector("#cache-status-line");
+    const chapterListEl = cacheCard.querySelector("#chapter-cache-list");
+
+    const inspectBucketUrls = async (cacheName) => {
+      try {
+        const has = await caches.has(cacheName);
+        if (!has) return new Set();
+        const c = await caches.open(cacheName);
+        const reqs = await c.keys();
+        return new Set(reqs.map(r => r.url));
+      } catch (e) {
+        return new Set();
+      }
+    };
+
     const refreshCacheStatus = async () => {
+      if (!cacheCard.isConnected) {
+        swCacheStatusRefreshHook = null;
+        return;
+      }
       try {
         if (!("caches" in window)) {
           statusEl.innerHTML = `<span class="storage-stat-pill">当前浏览器环境未启用 Cache Storage</span>`;
+          chapterListEl.innerHTML = "";
           return;
         }
         const keys = await caches.keys();
+        const shellKey = keys.find(k => k.startsWith(SHELL_CACHE_PREFIX)) || null;
+        const shellUrls = shellKey ? await inspectBucketUrls(shellKey) : new Set();
+        const sharedUrls = await inspectBucketUrls(SHARED_CACHE_NAME);
+
         if (!keys.length) {
           statusEl.innerHTML = `<span class="storage-stat-pill" style="color:#9be8c3;">当前无离线缓存（0 项）</span>`;
-          return;
+        } else {
+          statusEl.innerHTML = `
+            <span class="storage-stat-pill">引擎外壳：${shellKey ? `${escapeHtml(shellKey.replace(SHELL_CACHE_PREFIX, ""))} (${shellUrls.size} 项)` : "未缓存"}</span>
+            <span class="storage-stat-pill">跨章共享角色：${sharedUrls.size} 项</span>
+          `;
         }
-        let itemCount = 0;
-        for (const k of keys) {
-          const c = await caches.open(k);
-          itemCount += (await c.keys()).length;
+
+        const rows = [];
+        for (const meta of CATALOG) {
+          const bucketName = getChapterBucketName(meta);
+          const ownCached = await inspectBucketUrls(bucketName);
+          const ownExpected = getChapterOwnUrls(meta).map(u => new URL(u, window.location.href).href);
+          const sharedExpected = getChapterSharedUrls(meta).map(u => new URL(u, window.location.href).href);
+
+          let ownHit = 0;
+          let sharedHit = 0;
+          ownExpected.forEach(u => { if (ownCached.has(u)) ownHit++; });
+          sharedExpected.forEach(u => { if (sharedUrls.has(u)) sharedHit++; });
+          const totalExpected = ownExpected.length + sharedExpected.length;
+          const totalHit = ownHit + sharedHit;
+          const isComplete = ownExpected.length > 0 && ownHit >= ownExpected.length && sharedHit >= sharedExpected.length;
+          const isPartial = ownHit > 0 && !isComplete;
+          const isCurrent = CH && CH.id === meta.id;
+
+          const badgeClass = isComplete ? "ready" : isPartial ? "partial" : "empty";
+          const badgeText = isComplete
+            ? `✓ 已离线 (${totalHit}/${totalExpected})`
+            : isPartial
+              ? `部分缓存 (${ownHit}/${ownExpected.length} 本章)`
+              : "未缓存";
+
+          rows.push(`
+            <div class="chapter-cache-row">
+              <div class="chapter-cache-meta">
+                <div class="chapter-cache-title font-serif-cn">
+                  ${escapeHtml(meta.shortLabel)}：${escapeHtml(meta.title)}
+                  ${isCurrent ? `<span class="chapter-cache-cur">当前阅读</span>` : ""}
+                </div>
+                <div class="chapter-cache-sub">
+                  <span class="chapter-cache-badge ${badgeClass}">${badgeText}</span>
+                  <span>约 ${escapeHtml(meta.sizeLabel)}</span>
+                </div>
+              </div>
+              <div class="chapter-cache-actions">
+                ${!isComplete
+                  ? `<button type="button" class="btn btn-ghost chapter-cache-btn" data-cache-action="download" data-ch="${meta.id}">⬇ 缓存</button>`
+                  : ""}
+                ${ownCached.size > 0
+                  ? `<button type="button" class="btn btn-ghost chapter-cache-btn danger" data-cache-action="delete" data-ch="${meta.id}">✕ 清理</button>`
+                  : ""}
+              </div>
+            </div>
+          `);
         }
-        statusEl.innerHTML = `
-          <span class="storage-stat-pill">缓存版本：${escapeHtml(keys.join(", "))}</span>
-          <span class="storage-stat-pill">已离线缓存 ${itemCount} 个资源</span>
-        `;
+
+        chapterListEl.innerHTML = rows.join("");
+        chapterListEl.querySelectorAll("[data-cache-action]").forEach(btn => {
+          btn.onclick = async () => {
+            const action = btn.getAttribute("data-cache-action");
+            const chId = btn.getAttribute("data-ch");
+            const meta = CATALOG_MAP[chId];
+            if (!meta) return;
+            btn.disabled = true;
+            if (action === "download") {
+              btn.textContent = "缓存中…";
+              const sent = await requestChapterCache(chId, "active", true);
+              if (!sent) {
+                // Direct fallback when SW isn't controlling yet
+                try {
+                  const chCache = await caches.open(getChapterBucketName(meta));
+                  await Promise.all(getChapterOwnUrls(meta).map(u => chCache.add(u).catch(() => {})));
+                  const shCache = await caches.open(SHARED_CACHE_NAME);
+                  await Promise.all(getChapterSharedUrls(meta).map(u => shCache.add(u).catch(() => {})));
+                } catch (e) {}
+                refreshCacheStatus();
+              }
+            } else if (action === "delete") {
+              btn.textContent = "清理中…";
+              await deleteChapterCache(chId);
+              showFactToast("已清理单章缓存", `${meta.shortLabel}独立离线资源已释放，阅读进度不受影响。`);
+              refreshCacheStatus();
+            }
+          };
+        });
       } catch (e) {
         statusEl.innerHTML = `<span class="storage-stat-pill">无法读取缓存状态</span>`;
       }
     };
+
+    swCacheStatusRefreshHook = () => refreshCacheStatus();
     refreshCacheStatus();
 
     const clearBtn = cacheCard.querySelector("#btn-clear-cache");
@@ -2142,7 +2597,7 @@
 
     bindTwoStepButton(
       clearBtn,
-      "🧹 清空离线缓存",
+      "🧹 清空全部离线缓存",
       "确认清空全部离线缓存？（再点一次）",
       async () => {
         clearBtn.disabled = true;
@@ -2163,12 +2618,15 @@
             const regs = await navigator.serviceWorker.getRegistrations();
             for (const r of regs) await r.unregister();
           }
+          activeCacheRequests.clear();
+          prefetchedNextChapters.clear();
         } catch (e) {}
         clearBtn.disabled = false;
         clearBtn.classList.remove("btn-danger-solid");
         clearBtn.classList.add("btn-danger-outline");
         clearBtn.textContent = "✓ 缓存已清空";
-        statusEl.innerHTML = `<span class="storage-stat-pill" style="color:#9be8c3;">✓ 已清理 ${deletedCaches} 个缓存库（共 ${deletedEntries} 项资源），阅读进度已保留</span>`;
+        statusEl.innerHTML = `<span class="storage-stat-pill" style="color:#9be8c3;">✓ 已清理 ${deletedCaches} 个缓存桶（共 ${deletedEntries} 项资源），阅读进度已保留</span>`;
+        chapterListEl.innerHTML = "";
         reloadBtn.classList.remove("hidden");
         showFactToast("离线缓存已清空", `已清理 ${deletedEntries} 项离线资源，可点击刷新重新加载。`);
       }
@@ -2181,7 +2639,7 @@
         <img src="./assets/icons/icon-192.png" alt="剧读图标" style="width:56px;height:56px;border-radius:12px;border:1px solid rgba(200,162,86,0.5);" />
         <div>
           <div class="font-serif-cn" style="font-size:15px;font-weight:700;color:#f5ede0;">剧读 · DramaRead 桌面应用</div>
-          <div style="color:#c9beaa;">独立无边框窗口 · 已离线缓存第一至三章全部 1.4MB 压缩原画 · 分章自动断点续读</div>
+          <div style="color:#c9beaa;">独立无边框窗口 · 按章智能离线缓存（当前章优先 + 读至 60% 静默预取下章）· 分章自动断点续读</div>
         </div>
       </div>
       <div class="d-card">

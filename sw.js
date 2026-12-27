@@ -1,72 +1,209 @@
-/* DramaRead Offline-First Service Worker (Ch.01-03 + Portrait + Settings + SyncFix + Spotlight) */
-const CACHE_NAME = "dramaread-v1.4.0";
+/* ==========================================================================
+   DramaRead Priority Multi-Bucket Service Worker (v2.0.0)
+   - SHELL_CACHE   : App Shell only (~500KB); code updates never wipe chapters
+   - SHARED_CACHE  : Recurring cross-chapter character portraits
+   - CHAPTER_CACHE : Per-chapter isolated buckets (dramaread-ch-<id>-v<rev>)
+   ========================================================================== */
 
-const PRECACHE_URLS = [
+const SHELL_CACHE = "dramaread-shell-v2.0.0";
+const SHARED_CACHE = "dramaread-shared-v1";
+const CHAPTER_CACHE_PREFIX = "dramaread-ch-";
+
+const SHELL_URLS = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
   "./favicon.ico",
   "./css/styles.css",
-  "./js/data-ch01.js",
-  "./js/data-ch02.js",
-  "./js/data-ch03.js",
+  "./js/catalog.js",
   "./js/app.js",
   "./assets/icons/icon-192.png",
   "./assets/icons/icon-512.png",
   "./assets/icons/icon-maskable-512.png",
   "./assets/icons/apple-touch-icon.png",
-  "./assets/icons/favicon-32.png",
-  "./assets/ch01/bg_harbor.webp",
-  "./assets/ch01/bg_deck.webp",
-  "./assets/ch01/cg_elba.webp",
-  "./assets/ch01/bg_quay.webp",
-  "./assets/ch01/edmond_neutral.webp",
-  "./assets/ch01/edmond_grief.webp",
-  "./assets/ch01/edmond_serious.webp",
-  "./assets/ch01/edmond_tears.webp",
-  "./assets/ch01/morrel_neutral.webp",
-  "./assets/ch01/morrel_anxious.webp",
-  "./assets/ch01/morrel_joy.webp",
-  "./assets/ch01/morrel_suspicious.webp",
-  "./assets/ch01/danglars_neutral.webp",
-  "./assets/ch01/danglars_fawn.webp",
-  "./assets/ch01/danglars_venom.webp",
-  "./assets/ch01/danglars_blush.webp",
-  "./assets/ch02/bg_meilhan_room.webp",
-  "./assets/ch02/cg_coins_table.webp",
-  "./assets/ch02/bg_reserve_tavern.webp",
-  "./assets/ch02/father_neutral.webp",
-  "./assets/ch02/father_weak.webp",
-  "./assets/ch02/father_joy.webp",
-  "./assets/ch02/caderousse_neutral.webp",
-  "./assets/ch02/caderousse_greedy.webp",
-  "./assets/ch02/caderousse_sneer.webp",
-  "./assets/ch02/caderousse_angry.webp",
-  "./assets/ch03/bg_catalan_cottage.webp",
-  "./assets/ch03/cg_sunlit_reunion.webp",
-  "./assets/ch03/bg_arbor_conspiracy.webp",
-  "./assets/ch03/mercedes_neutral.webp",
-  "./assets/ch03/mercedes_tender.webp",
-  "./assets/ch03/mercedes_firm.webp",
-  "./assets/ch03/mercedes_joy.webp",
-  "./assets/ch03/fernand_neutral.webp",
-  "./assets/ch03/fernand_pleading.webp",
-  "./assets/ch03/fernand_jealous.webp",
-  "./assets/ch03/fernand_dark.webp"
+  "./assets/icons/favicon-32.png"
 ];
+
+const SHARED_ASSET_PATTERNS = [
+  /\/assets\/ch01\/(?:edmond|danglars)_[^/]+\.webp$/i,
+  /\/assets\/ch02\/caderousse_[^/]+\.webp$/i
+];
+
+const chapterRevMap = Object.create(null);
+const inflightChapterJobs = new Map();
+
+function getChapterBucketName(chapterId, rev) {
+  const safeId = String(chapterId || "").toLowerCase();
+  const r = rev || chapterRevMap[safeId] || 1;
+  return `${CHAPTER_CACHE_PREFIX}${safeId}-v${r}`;
+}
+
+function resolveBucketForUrl(urlObj) {
+  const pathname = urlObj.pathname;
+  if (SHARED_ASSET_PATTERNS.some((re) => re.test(pathname))) {
+    return SHARED_CACHE;
+  }
+  const dataMatch = pathname.match(/\/js\/data-(ch\d+)\.js$/i);
+  if (dataMatch) {
+    return getChapterBucketName(dataMatch[1]);
+  }
+  const assetMatch = pathname.match(/\/assets\/(ch\d+)\//i);
+  if (assetMatch) {
+    return getChapterBucketName(assetMatch[1]);
+  }
+  return SHELL_CACHE;
+}
+
+async function broadcastToClients(payload) {
+  try {
+    const clients = await self.clients.matchAll({ includeUncontrolled: true, type: "window" });
+    clients.forEach((client) => client.postMessage(payload));
+  } catch (e) {}
+}
+
+async function cacheUrlsWithConcurrency(tasks, concurrency, onEachDone) {
+  let cursor = 0;
+  const workerCount = Math.max(1, Math.min(concurrency, tasks.length));
+  const cacheHandles = new Map();
+
+  async function getCache(name) {
+    if (!cacheHandles.has(name)) {
+      cacheHandles.set(name, await caches.open(name));
+    }
+    return cacheHandles.get(name);
+  }
+
+  async function worker() {
+    while (cursor < tasks.length) {
+      const idx = cursor++;
+      const { bucket, url } = tasks[idx];
+      let ok = false;
+      try {
+        const absUrl = new URL(url, self.location.href).href;
+        const cache = await getCache(bucket);
+        const existing = await cache.match(absUrl);
+        if (existing) {
+          ok = true;
+        } else {
+          const res = await fetch(absUrl);
+          if (res && res.status === 200) {
+            await cache.put(absUrl, res.clone());
+            ok = true;
+          }
+        }
+      } catch (e) {
+        ok = false;
+      }
+      if (onEachDone) onEachDone(ok);
+    }
+  }
+
+  await Promise.all(Array.from({ length: workerCount }, () => worker()));
+}
+
+async function handleCacheChapter(msg) {
+  const chapterId = String(msg.chapterId || "").toLowerCase();
+  if (!chapterId) return;
+
+  const rev = Number(msg.rev) || 1;
+  chapterRevMap[chapterId] = rev;
+
+  if (inflightChapterJobs.has(chapterId)) {
+    return inflightChapterJobs.get(chapterId);
+  }
+
+  const job = (async () => {
+    const targetBucket = getChapterBucketName(chapterId, rev);
+    const oldPrefix = `${CHAPTER_CACHE_PREFIX}${chapterId}-v`;
+
+    // Remove older revisions of this exact chapter bucket only
+    try {
+      const keys = await caches.keys();
+      await Promise.all(
+        keys
+          .filter((k) => k.startsWith(oldPrefix) && k !== targetBucket)
+          .map((k) => caches.delete(k))
+      );
+    } catch (e) {}
+
+    const chapterUrls = [...new Set(Array.isArray(msg.chapterUrls) ? msg.chapterUrls : [])];
+    const sharedUrls = [...new Set(Array.isArray(msg.sharedUrls) ? msg.sharedUrls : [])];
+
+    const tasks = [
+      ...chapterUrls.map((url) => ({ bucket: targetBucket, url })),
+      ...sharedUrls.map((url) => ({ bucket: SHARED_CACHE, url }))
+    ];
+
+    const totalCount = tasks.length;
+    if (!totalCount) return;
+
+    let doneCount = 0;
+    let okCount = 0;
+    const concurrency = msg.priority === "active" ? 3 : 2;
+
+    await cacheUrlsWithConcurrency(tasks, concurrency, (ok) => {
+      doneCount++;
+      if (ok) okCount++;
+      if (doneCount === totalCount || doneCount % 4 === 0) {
+        broadcastToClients({
+          type: "CHAPTER_CACHE_PROGRESS",
+          chapterId,
+          cachedCount: okCount,
+          totalCount,
+          complete: doneCount === totalCount,
+          priority: msg.priority || "active"
+        });
+      }
+    });
+  })().finally(() => {
+    inflightChapterJobs.delete(chapterId);
+  });
+
+  inflightChapterJobs.set(chapterId, job);
+  return job;
+}
+
+async function handleDeleteChapterCache(chapterId) {
+  const safeId = String(chapterId || "").toLowerCase();
+  if (!safeId) return;
+  const prefix = `${CHAPTER_CACHE_PREFIX}${safeId}-v`;
+  const keys = await caches.keys();
+  await Promise.all(keys.filter((k) => k.startsWith(prefix)).map((k) => caches.delete(k)));
+  await broadcastToClients({ type: "CHAPTER_CACHE_DELETED", chapterId: safeId });
+}
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(PRECACHE_URLS)).then(() => self.skipWaiting())
+    caches.open(SHELL_CACHE).then((cache) => cache.addAll(SHELL_URLS)).then(() => self.skipWaiting())
   );
 });
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
-    ).then(() => self.clients.claim())
+    caches.keys()
+      .then((keys) =>
+        Promise.all(
+          keys
+            .filter((k) => k !== SHELL_CACHE && k !== SHARED_CACHE && !k.startsWith(CHAPTER_CACHE_PREFIX))
+            .map((k) => caches.delete(k))
+        )
+      )
+      .then(() => self.clients.claim())
   );
+});
+
+self.addEventListener("message", (event) => {
+  const data = event.data;
+  if (!data || typeof data !== "object") return;
+  if (data.type === "SYNC_REVS" && data.revs && typeof data.revs === "object") {
+    Object.entries(data.revs).forEach(([id, rev]) => {
+      chapterRevMap[String(id).toLowerCase()] = Number(rev) || 1;
+    });
+  } else if (data.type === "CACHE_CHAPTER") {
+    event.waitUntil(handleCacheChapter(data));
+  } else if (data.type === "DELETE_CHAPTER_CACHE") {
+    event.waitUntil(handleDeleteChapterCache(data.chapterId));
+  }
 });
 
 self.addEventListener("fetch", (event) => {
@@ -79,8 +216,10 @@ self.addEventListener("fetch", (event) => {
     event.respondWith(
       fetch(req)
         .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put("./index.html", copy));
+          if (res && res.status === 200) {
+            const copy = res.clone();
+            caches.open(SHELL_CACHE).then((cache) => cache.put("./index.html", copy));
+          }
           return res;
         })
         .catch(() => caches.match("./index.html"))
@@ -94,7 +233,8 @@ self.addEventListener("fetch", (event) => {
       return fetch(req).then((res) => {
         if (res && res.status === 200) {
           const copy = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+          const bucket = resolveBucketForUrl(url);
+          caches.open(bucket).then((cache) => cache.put(req, copy));
         }
         return res;
       });
