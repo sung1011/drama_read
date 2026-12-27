@@ -95,6 +95,16 @@
     enabled: false,
     zhVoices: [],
     casting: {},
+    userOverrides: {},
+
+    isGoogleMandarin(v) {
+      if (!v) return false;
+      const name = v.name || "";
+      const lang = v.lang || "";
+      const isGoogle = /google/i.test(name);
+      const isCantoneseOrTw = /(粤语|粵語|cantonese|國語|国语|台灣|台湾|zh[-_]?HK|zh[-_]?TW)/i.test(name + " " + lang);
+      return isGoogle && !isCantoneseOrTw && (/(普通话|mandarin)/i.test(name) || /^zh[-_]?CN$/i.test(lang));
+    },
 
     initVoices() {
       if (!("speechSynthesis" in window)) return;
@@ -103,6 +113,7 @@
         const zh = all.filter(v => /^zh|cmn|chinese|mandarin/i.test(v.lang || v.name));
         const score = (v) => {
           let s = 0;
+          if (this.isGoogleMandarin(v)) s += 80;
           if (/zh[-_]?CN/i.test(v.lang)) s += 30;
           if (/natural|neural|online|premium|enhanced|wavenet/i.test(v.name)) s += 50;
           if (/yunxi|yunjian|yunyang|xiaoxiao|yushu|tingting|sinji|meijia|google/i.test(v.name)) s += 20;
@@ -111,6 +122,7 @@
         zh.sort((a, b) => score(b) - score(a));
         this.zhVoices = zh;
         this.ensureCastForAllChapters();
+        if (State.activeDrawer === "voice") renderDrawer();
       };
       assign();
       window.speechSynthesis.onvoiceschanged = assign;
@@ -118,12 +130,18 @@
 
     ensureCastForAllChapters() {
       const zh = this.zhVoices;
+      if (!zh.length) return;
       const isMale = (v) => /yunxi|yunjian|yunyang|yunze|yushu|kangkang|danny|male|男|eddy|reed|rocko|grandpa|sandy/i.test(v.name);
       const isFemale = (v) => /xiaoxiao|xiaoyi|xiaochen|xiaohan|tingting|sinji|meijia|yaoyao|huihui|female|女|shelley|flo|grandma/i.test(v.name);
-      const malePool = [...zh.filter(isMale), ...zh.filter(v => !isMale(v) && !isFemale(v)), ...zh];
-      const femalePool = [...zh.filter(isFemale), ...zh];
+      const isCantonese = (v) => /(粤语|粵語|cantonese|zh[-_]?HK)/i.test((v.name || "") + " " + (v.lang || ""));
+      const googleMandarin = zh.find(v => this.isGoogleMandarin(v)) || null;
+      const nonNarratorMandarin = zh.filter(v => (!googleMandarin || v.voiceURI !== googleMandarin.voiceURI) && !isCantonese(v));
+      const malePool = [...nonNarratorMandarin.filter(isMale), ...nonNarratorMandarin.filter(v => !isMale(v) && !isFemale(v)), ...nonNarratorMandarin, ...zh];
+      const femalePool = [...nonNarratorMandarin.filter(isFemale), ...nonNarratorMandarin, ...zh];
 
-      const used = new Set(Object.values(this.casting).filter(Boolean));
+      // Start from manual overrides so async Google voices can cleanly upgrade auto-cast narrator
+      const nextCast = { ...this.userOverrides };
+      const used = new Set(Object.values(nextCast).filter(Boolean));
       const pickUnique = (list) => {
         for (const v of list) {
           if (!used.has(v.voiceURI)) { used.add(v.voiceURI); return v.voiceURI; }
@@ -131,13 +149,25 @@
         return list[0]?.voiceURI || zh[0]?.voiceURI || null;
       };
 
+      // Reserve Google 普通话 exclusively for narrator first
+      if (!nextCast.narrator) {
+        if (googleMandarin) {
+          nextCast.narrator = googleMandarin.voiceURI;
+          used.add(googleMandarin.voiceURI);
+        } else {
+          nextCast.narrator = pickUnique([...zh.filter(v => /^zh[-_]?CN/i.test(v.lang)), ...zh]);
+        }
+      }
+
       CHAPTERS.forEach(ch => {
         Object.entries(ch.SPEAKERS).forEach(([key, sp]) => {
-          if (!this.casting[key]) {
-            this.casting[key] = pickUnique(sp.gender === "female" ? femalePool : malePool);
+          if (!nextCast[key]) {
+            nextCast[key] = pickUnique(sp.gender === "female" ? femalePool : malePool);
           }
         });
       });
+
+      this.casting = nextCast;
     },
 
     getVoiceObj(speakerKey) {
@@ -276,7 +306,10 @@
         const voiceObj = this.getVoiceObj(speakerKey);
         if (voiceObj) utter.voice = voiceObj;
         const distinctCount = new Set(Object.values(this.casting).filter(Boolean)).size;
-        utter.pitch = distinctCount >= 4 ? Math.min(1.08, Math.max(0.88, prof.defaultPitch)) : prof.defaultPitch;
+        const isGoogleNarrator = speakerKey === "narrator" && voiceObj && this.isGoogleMandarin(voiceObj);
+        utter.pitch = isGoogleNarrator
+          ? 1.0
+          : (distinctCount >= 4 ? Math.min(1.08, Math.max(0.88, prof.defaultPitch)) : prof.defaultPitch);
         utter.rate  = Math.min(1.55, Math.max(0.72, prof.defaultRate * speedMultiplier));
         let done = false;
         const finish = () => { if (!done) { done = true; if (onComplete) onComplete(); } };
@@ -1437,7 +1470,7 @@
     intro.innerHTML = `
       <div style="font-weight:700;color:#ebd08c;margin-bottom:4px;">🎙 分角色声优架构（当前设备检测到 ${voiceCount} 个中文语音）</div>
       <p style="margin:0;color:#d8ccb4;">
-        已实现<strong>独立旁白 + 跨章 1-to-1 固定声优绑定（含梅塞苔丝专属女声、费尔南专属男声及爱德蒙/唐格拉尔跨章沿用）</strong>，底层预留 <code class="font-mono" style="color:#ebd08c;">24kbps Opus</code> 离线情感配音音轨接口。
+        已实现<strong>独立旁白（默认优先使用 Google 普通话）+ 跨章 1-to-1 固定声优绑定（含梅塞苔丝专属女声、费尔南专属男声及爱德蒙/唐格拉尔跨章沿用）</strong>，底层预留 <code class="font-mono" style="color:#ebd08c;">24kbps Opus</code> 离线情感配音音轨接口。
       </p>
     `;
     container.appendChild(intro);
@@ -1485,7 +1518,11 @@
     });
 
     container.querySelectorAll("select[data-cast-key]").forEach(sel => {
-      sel.onchange = () => { SoundEngine.casting[sel.getAttribute("data-cast-key")] = sel.value; };
+      sel.onchange = () => {
+        const k = sel.getAttribute("data-cast-key");
+        SoundEngine.userOverrides[k] = sel.value;
+        SoundEngine.casting[k] = sel.value;
+      };
     });
     container.querySelectorAll("button[data-test-key]").forEach(btn => {
       btn.onclick = () => {
