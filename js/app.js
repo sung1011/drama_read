@@ -442,7 +442,10 @@
     cg_old_dantes_passing: "attic",
     bg_dungeon_inspection: "attic",
     bg_faria_cell_geometry: "attic",
-    cg_register_nothing_done: "attic"
+    cg_register_nothing_done: "attic",
+    bg_starvation_cell: "attic",
+    bg_tunnel_digging: "attic",
+    cg_faria_breakthrough: "attic"
   };
 
   const AMBIENT_PRESETS = {
@@ -2483,6 +2486,7 @@
       showFactToast("收录关键线索", node.unlockClue);
     }
     if (node.unlockNote && !State.unlockedNotes.has(node.unlockNote)) { State.unlockedNotes.add(node.unlockNote); dossierNotified = true; }
+    if (Array.isArray(node.unlockNotes)) node.unlockNotes.forEach(n => { if (n && !State.unlockedNotes.has(n)) { State.unlockedNotes.add(n); dossierNotified = true; } });
     if (node.unlockRel && !State.unlockedRels.has(node.unlockRel)) { State.unlockedRels.add(node.unlockRel); dossierNotified = true; }
     if (dossierNotified) setDossierDot(true);
     updateCoverageUI();

@@ -436,6 +436,27 @@ for (const ch of chapters) {
       }
     }
   }
+
+  // 7d. HISTORICAL_NOTES reachability check (prevents permanently locked notes from unlockNotes typos)
+  const reachableNotes = new Set(ch.defaultUnlockedNotes || []);
+  for (const n of ch.SCRIPT || []) {
+    if (n.unlockNote) reachableNotes.add(n.unlockNote);
+    if (Array.isArray(n.unlockNotes)) {
+      fail(`[Notes] ${id} beat "${n.id}" uses plural unlockNotes; use singular unlockNote string`);
+      n.unlockNotes.forEach((nid) => reachableNotes.add(nid));
+    }
+    for (const h of n.hotspots || []) {
+      if (h.unlockNote) reachableNotes.add(h.unlockNote);
+    }
+    for (const m of n.document?.marks || []) {
+      if (m.unlockNote) reachableNotes.add(m.unlockNote);
+    }
+  }
+  for (const note of ch.HISTORICAL_NOTES || []) {
+    if (!reachableNotes.has(note.id)) {
+      fail(`[Notes] ${id}.HISTORICAL_NOTES "${note.id}" is never unlocked by defaultUnlockedNotes or any beat unlockNote`);
+    }
+  }
 }
 
 // Validate PWA manifest screenshots (must include both wide and narrow existing files)

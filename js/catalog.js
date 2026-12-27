@@ -4,10 +4,10 @@
    voice casting, and priority multi-bucket Service Worker caching.
    ========================================================================== */
 
-window.DRAMA_CATALOG_VERSION = 19;
+window.DRAMA_CATALOG_VERSION = 20;
 
 window.DRAMA_UPCOMING_CHAPTERS = [
-  { shortLabel: "第十五章", title: "34号与27号", badge: "即将推出" }
+  { shortLabel: "第十六章", title: "意大利学者", badge: "即将推出" }
 ];
 
 window.DRAMA_SHARED_ASSETS = {
@@ -104,6 +104,11 @@ window.DRAMA_SHARED_ASSETS = {
     "./assets/ch11/noirtier_neutral.webp",
     "./assets/ch11/noirtier_amused.webp",
     "./assets/ch11/noirtier_stern.webp"
+  ],
+  faria: [
+    "./assets/ch14/faria_neutral.webp",
+    "./assets/ch14/faria_intense.webp",
+    "./assets/ch14/faria_contempt.webp"
   ]
 };
 
@@ -204,7 +209,7 @@ window.DRAMA_CATALOG = [
   {
     id: "ch02",
     number: 2,
-    rev: 8,
+    rev: 9,
     scriptUrl: "./js/data-ch02.js",
     sourceUrl: "./data/source-ch02.json",
     shortLabel: "第二章",
@@ -1574,7 +1579,7 @@ window.DRAMA_CATALOG = [
   {
     id: "ch14",
     number: 14,
-    rev: 1,
+    rev: 2,
     scriptUrl: "./js/data-ch14.js",
     sourceUrl: "./data/source-ch14.json",
     shortLabel: "第十四章",
@@ -1585,7 +1590,7 @@ window.DRAMA_CATALOG = [
     sizeLabel: "2.1MB",
     factCount: 20,
     scriptLength: 61,
-    nextChapterId: null,
+    nextChapterId: "ch15",
     arcEvolution: {
       arcTag: "巡狱 · 抹名",
       conspiracyMilestone: "总督察翻见异手补添的波拿巴党密探死罪批注，只淡淡落笔“无从置议”断绝爱德蒙生机",
@@ -1605,7 +1610,7 @@ window.DRAMA_CATALOG = [
       { name: "典狱长", meta: "伊夫堡典狱长", src: "./assets/ch14/governor_neutral.webp", border: "#7d684c" },
       { name: "法利亚神父", meta: "27号学者囚犯", src: "./assets/ch14/faria_neutral.webp", border: "#b89658" }
     ],
-    sharedGroups: ["edmond", "jailer", "villefort"],
+    sharedGroups: ["edmond", "jailer", "villefort", "faria"],
     chapterAssets: [
       "./assets/ch14/bg_dungeon_inspection.webp",
       "./assets/ch14/bg_faria_cell_geometry.webp",
@@ -1613,10 +1618,7 @@ window.DRAMA_CATALOG = [
       "./assets/ch14/inspector_neutral.webp",
       "./assets/ch14/inspector_stern.webp",
       "./assets/ch14/governor_neutral.webp",
-      "./assets/ch14/governor_amused.webp",
-      "./assets/ch14/faria_neutral.webp",
-      "./assets/ch14/faria_intense.webp",
-      "./assets/ch14/faria_contempt.webp"
+      "./assets/ch14/governor_amused.webp"
     ],
     audioAssets: [
       "./assets/ch14/audio/c14_01.m4a",
@@ -1685,6 +1687,115 @@ window.DRAMA_CATALOG = [
       "./assets/ch14/audio/c14_58.m4a",
       "./assets/ch14/audio/c14_59.m4a",
       "./assets/ch14/audio/c14_60.m4a"
+    ]
+  },
+  {
+    id: "ch15",
+    number: 15,
+    rev: 1,
+    scriptUrl: "./js/data-ch15.js",
+    sourceUrl: "./data/source-ch15.json",
+    shortLabel: "第十五章",
+    title: "34号与27号",
+    fullTitle: "第一卷 第十五章：34号与27号",
+    roadmapBadge: "有声精配 · 破壁重逢",
+    cover: "./assets/ch15/bg_starvation_cell.webp",
+    sizeLabel: "2.1MB",
+    factCount: 20,
+    scriptLength: 63,
+    nextChapterId: null,
+    arcEvolution: {
+      arcTag: "绝境 · 破壁",
+      conspiracyMilestone: "34号立誓绝食步入死亡暮色之际忽闻九时刮声，巧借门边碎盘永留铁柄平底锅撬石迎向地底人声",
+      castEvolution: "27号法利亚神父虽算差十五英尺误抵内壁，终凭爱德蒙尚不满二十六岁的赤诚定约“明天”，次晨破土跃入34号牢房"
+    },
+    speakers: [
+      { key: "narrator", gender: "male" },
+      { key: "edmond", gender: "male" },
+      { key: "jailer", gender: "male" },
+      { key: "earth_voice", gender: "male" },
+      { key: "faria", gender: "male" }
+    ],
+    castPreview: [
+      { name: "爱德蒙", meta: "34号地牢囚犯", src: "./assets/ch01/edmond_neutral.webp", border: "#d95b5b" },
+      { name: "新任狱卒", meta: "沉默的牢房看守", src: "./assets/ch08/jailer_neutral.webp", border: "#8f816d" },
+      { name: "法利亚神父", meta: "27号学者囚犯", src: "./assets/ch14/faria_neutral.webp", border: "#b89658" }
+    ],
+    sharedGroups: ["edmond", "jailer", "faria", "villefort", "father", "mercedes"],
+    chapterAssets: [
+      "./assets/ch15/bg_starvation_cell.webp",
+      "./assets/ch15/bg_tunnel_digging.webp",
+      "./assets/ch15/cg_faria_breakthrough.webp"
+    ],
+    audioAssets: [
+      "./assets/ch15/audio/c15_01.m4a",
+      "./assets/ch15/audio/c15_02.m4a",
+      "./assets/ch15/audio/c15_03.m4a",
+      "./assets/ch15/audio/c15_04.m4a",
+      "./assets/ch15/audio/c15_05.m4a",
+      "./assets/ch15/audio/c15_06.m4a",
+      "./assets/ch15/audio/c15_07.m4a",
+      "./assets/ch15/audio/c15_08.m4a",
+      "./assets/ch15/audio/c15_09.m4a",
+      "./assets/ch15/audio/c15_10.m4a",
+      "./assets/ch15/audio/c15_11.m4a",
+      "./assets/ch15/audio/c15_12.m4a",
+      "./assets/ch15/audio/c15_13.m4a",
+      "./assets/ch15/audio/c15_14.m4a",
+      "./assets/ch15/audio/c15_15.m4a",
+      "./assets/ch15/audio/c15_16.m4a",
+      "./assets/ch15/audio/c15_17.m4a",
+      "./assets/ch15/audio/c15_18.m4a",
+      "./assets/ch15/audio/c15_19.m4a",
+      "./assets/ch15/audio/c15_20.m4a",
+      "./assets/ch15/audio/c15_21.m4a",
+      "./assets/ch15/audio/c15_21__e1_0.m4a",
+      "./assets/ch15/audio/c15_21__e1_1.m4a",
+      "./assets/ch15/audio/c15_21__e1_2.m4a",
+      "./assets/ch15/audio/c15_22.m4a",
+      "./assets/ch15/audio/c15_23.m4a",
+      "./assets/ch15/audio/c15_24.m4a",
+      "./assets/ch15/audio/c15_25.m4a",
+      "./assets/ch15/audio/c15_26.m4a",
+      "./assets/ch15/audio/c15_27.m4a",
+      "./assets/ch15/audio/c15_28.m4a",
+      "./assets/ch15/audio/c15_29.m4a",
+      "./assets/ch15/audio/c15_30.m4a",
+      "./assets/ch15/audio/c15_31.m4a",
+      "./assets/ch15/audio/c15_32.m4a",
+      "./assets/ch15/audio/c15_33.m4a",
+      "./assets/ch15/audio/c15_34.m4a",
+      "./assets/ch15/audio/c15_35.m4a",
+      "./assets/ch15/audio/c15_36.m4a",
+      "./assets/ch15/audio/c15_37.m4a",
+      "./assets/ch15/audio/c15_38.m4a",
+      "./assets/ch15/audio/c15_40.m4a",
+      "./assets/ch15/audio/c15_41.m4a",
+      "./assets/ch15/audio/c15_42.m4a",
+      "./assets/ch15/audio/c15_43.m4a",
+      "./assets/ch15/audio/c15_44.m4a",
+      "./assets/ch15/audio/c15_44b.m4a",
+      "./assets/ch15/audio/c15_44c.m4a",
+      "./assets/ch15/audio/c15_45.m4a",
+      "./assets/ch15/audio/c15_46.m4a",
+      "./assets/ch15/audio/c15_47.m4a",
+      "./assets/ch15/audio/c15_48.m4a",
+      "./assets/ch15/audio/c15_48__e1_0.m4a",
+      "./assets/ch15/audio/c15_48__e1_1.m4a",
+      "./assets/ch15/audio/c15_48__e1_2.m4a",
+      "./assets/ch15/audio/c15_49.m4a",
+      "./assets/ch15/audio/c15_50.m4a",
+      "./assets/ch15/audio/c15_51.m4a",
+      "./assets/ch15/audio/c15_52.m4a",
+      "./assets/ch15/audio/c15_53.m4a",
+      "./assets/ch15/audio/c15_54.m4a",
+      "./assets/ch15/audio/c15_55.m4a",
+      "./assets/ch15/audio/c15_56.m4a",
+      "./assets/ch15/audio/c15_57.m4a",
+      "./assets/ch15/audio/c15_57b.m4a",
+      "./assets/ch15/audio/c15_58.m4a",
+      "./assets/ch15/audio/c15_59.m4a",
+      "./assets/ch15/audio/c15_60.m4a"
     ]
   }
 ];

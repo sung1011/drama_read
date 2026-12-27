@@ -21,8 +21,8 @@ window.DRAMA_CHAPTERS.push({
     { name: "典狱长", meta: "伊夫堡典狱长", src: "./assets/ch14/governor_neutral.webp", border: "#7d684c" },
     { name: "法利亚神父", meta: "27号学者囚犯", src: "./assets/ch14/faria_neutral.webp", border: "#b89658" }
   ],
-  nextChapterId: null,
-  nextChapterPreview: "第十五章《34号与27号》即将推出：失去姓名的34号与二十英尺外的27号各自困守暗牢，当体制内的最后一丝希望彻底熄灭、漫长岁月滑向绝望深渊，这座孤岩深处将迎来怎样的命运转机？",
+  nextChapterId: "ch15",
+  nextChapterPreview: "第十五章《34号与27号》已上线：失去姓名的34号与二十英尺外的27号各自困守暗牢，当体制内的最后一丝希望彻底熄灭、漫长岁月滑向绝望深渊，这座孤岩深处将迎来怎样的命运转机？",
   endingTitle: "第十四章终 · 无从置议与34号",
   endingQuote: "“您不肯收下我的黄金，那我就留给自己；您拒绝还我自由，上帝会赐给我自由！”",
   deduceSummary: "勘破伊夫堡双囚困局：夏朗通偏见、异手补添死注、27号六百万秘宝与34号抹名",
@@ -406,7 +406,7 @@ window.DRAMA_CHAPTERS.push({
       speaker: "inspector", emotion: "neutral", tone: "颇为自得地向典狱长炫耀精神病学观察",
       text: "见刺刀便退缩，他会笃信宗教——真疯子什么都不怕，我在夏朗通观察过。说吧，你要什么？",
       covers: ["F14_06"], sourceIdx: 1,
-      unlockNotes: ["note_charenton_asylum"]
+      unlockNote: "note_charenton_asylum"
     },
     {
       id: "c14_12", act: 2, type: "BEAT", stage: "bg_dungeon_inspection", cam: "cam-wide",
@@ -618,7 +618,7 @@ window.DRAMA_CHAPTERS.push({
       speaker: "faria", emotion: "intense", tone: "谈及意大利统一大业，破毯之下犹存炽热风骨",
       text: "皇帝既立罗马王国，想必已圆马基雅维利与切萨雷·博尔吉亚之梦——把意大利统一成强盛王国！",
       covers: ["F14_12"], sourceIdx: 2,
-      unlockNotes: ["note_italy_piombino_1811"]
+      unlockNote: "note_italy_piombino_1811"
     },
     {
       id: "c14_36", act: 3, type: "BEAT", stage: "bg_faria_cell_geometry", cam: "cam-wide",
@@ -801,7 +801,7 @@ window.DRAMA_CHAPTERS.push({
       speaker: "narrator", emotion: "neutral", tone: "一句“狱中发疯”，比任何死刑判决都更为决绝",
       text: "专制政权如宗教裁判所绝不让受害者重见天日，纵出地牢也入疯人院——疯名本身已判终身监禁！",
       covers: ["F14_17"], sourceIdx: 3,
-      unlockNotes: ["note_ancient_tyrants_inquisition"]
+      unlockNote: "note_ancient_tyrants_inquisition"
     },
 
     /* ==================== ACT 5: 囚犯名册 · 异手批注与“无从置议” ==================== */
@@ -928,7 +928,7 @@ window.DRAMA_CHAPTERS.push({
       speaker: "narrator", emotion: "neutral", tone: "大仲马落下全章最冰冷、也最具命运分量的一锤",
       text: "新典狱长嫌记名繁琐，将五十间牢房一律编号相称——爱德蒙·唐泰斯从此消失，他如今只是34号！",
       covers: ["F14_20"], sourceIdx: 5,
-      unlockNotes: ["note_ham_fortress"],
+      unlockNote: "note_ham_fortress",
       unlockRel: "rel_number_34"
     },
     {

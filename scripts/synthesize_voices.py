@@ -137,9 +137,9 @@ def load_chapter_lines(chapter_ids: list[str] | None) -> list[dict]:
 
 
 def resolve_voice_params(speaker_key: str, emotion: str, bible_chars: dict, ch_speakers: dict) -> tuple[str, str, str]:
-    cdef = bible_chars.get(speaker_key) or {}
-    v = cdef.get("voice") or {}
     sp = ch_speakers.get(speaker_key) or {}
+    cdef = bible_chars.get(sp.get("voiceFrom") or speaker_key) or {}
+    v = cdef.get("voice") or {}
     gender = v.get("gender") or sp.get("gender") or "male"
 
     neural_voice = v.get("neuralVoice")

@@ -643,7 +643,7 @@ window.DRAMA_CHAPTERS.push({
       location: "1815.2.24 · 拉雷泽尔沃酒馆", pov: "暗流视角：密谋",
       speaker: "danglars", emotion: "fawn", tone: "精光一闪，大方掏钱做东",
       text: "走！去拉雷泽尔沃酒馆喝杯拉马尔格酒，我请客！守在路上看他脸色，就全清楚了！",
-      covers: ["F02_17"], sourceIdx: 4
+      covers: ["F02_17"], sourceIdx: 4, unlockNote: "note_lamalgue"
     },
     {
       id: "c2_38", act: 5, type: "BEAT", stage: "bg_reserve_tavern", cam: "cam-wide",
