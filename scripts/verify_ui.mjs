@@ -40,6 +40,7 @@ const MIME_TYPES = {
   ".jpeg": "image/jpeg",
   ".ico": "image/x-icon",
   ".svg": "image/svg+xml",
+  ".m4a": "audio/mp4",
   ".opus": "audio/ogg",
   ".ogg": "audio/ogg"
 };
@@ -474,6 +475,42 @@ async function main() {
         const p = path.join(outDir, `desktop_${chId}_graph.png`);
         await cdp.screenshot(p);
         shots.push([`Desktop 1366x800 · ${chId} Relationship Graph`, p]);
+      }
+
+      // Verify offline neural audio clip decoding (if chapter includes audioAssets) & Voice Studio switcher
+      const audioRes = await cdp.evaluate(`async () => {
+        const wait = (ms) => new Promise(r => setTimeout(r, ms));
+        const meta = (window.DRAMA_CATALOG || []).find(c => c.id === ${JSON.stringify(chId)});
+        const firstAudio = meta?.audioAssets?.[0] || null;
+        let duration = 0;
+        let decoded = false;
+        if (firstAudio) {
+          decoded = await new Promise((resolve) => {
+            const a = new Audio(firstAudio);
+            const timer = setTimeout(() => resolve(false), 5000);
+            a.onloadedmetadata = () => { clearTimeout(timer); duration = a.duration || 0; resolve(Number.isFinite(duration) && duration > 0.5); };
+            a.onerror = () => { clearTimeout(timer); resolve(false); };
+            a.load();
+          });
+        }
+        document.getElementById("drawer-close")?.click();
+        await wait(160);
+        document.getElementById("btn-open-settings")?.click();
+        await wait(200);
+        const voiceTab = [...document.querySelectorAll("#drawer-tabs button")].find(b => b.textContent.includes("声优") || b.textContent.includes("配音"));
+        voiceTab?.click();
+        await wait(180);
+        const hasOfflineBtn = Boolean(document.getElementById("btn-voice-src-offline"));
+        const hasSystemBtn = Boolean(document.getElementById("btn-voice-src-system"));
+        return { firstAudio, decoded, duration: Number(duration.toFixed(2)), hasOfflineBtn, hasSystemBtn };
+      }`);
+
+      if (audioRes.firstAudio) {
+        check(
+          audioRes.decoded && audioRes.hasOfflineBtn && audioRes.hasSystemBtn,
+          `[Audio:${chId}] Neural voice clip decoded (${audioRes.duration}s) & Voice Studio toggle live`,
+          `[Audio:${chId}] Offline audio verify failed: ${JSON.stringify(audioRes)}`
+        );
       }
 
       // Close drawer & switch to Mobile Portrait 390x844

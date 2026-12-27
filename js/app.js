@@ -39,7 +39,7 @@
 
   function getChapterOwnUrls(meta) {
     if (!meta) return [];
-    return [...new Set([meta.scriptUrl, ...(meta.chapterAssets || [])].filter(Boolean))];
+    return [...new Set([meta.scriptUrl, ...(meta.chapterAssets || []), ...(meta.audioAssets || [])].filter(Boolean))];
   }
 
   function getChapterBucketName(meta) {
@@ -385,6 +385,42 @@
     zhVoices: [],
     casting: {},
     userOverrides: {},
+    audioPreloadCache: new Map(),
+    useOfflineAudio: (() => {
+      try { return localStorage.getItem("dramaread_voice_source_v1") !== "system"; } catch (e) { return true; }
+    })(),
+
+    setUseOfflineAudio(flag) {
+      this.useOfflineAudio = Boolean(flag);
+      try { localStorage.setItem("dramaread_voice_source_v1", this.useOfflineAudio ? "offline" : "system"); } catch (e) {}
+    },
+
+    canPlayClip(url) {
+      if (!url || typeof Audio === "undefined") return false;
+      try {
+        const probe = document.createElement("audio");
+        if (/\.m4a(?:\?|$)/i.test(url)) return Boolean(probe.canPlayType('audio/mp4; codecs="mp4a.40.2"') || probe.canPlayType("audio/mp4"));
+        if (/\.opus(?:\?|$)|\.ogg(?:\?|$)/i.test(url)) return Boolean(probe.canPlayType('audio/ogg; codecs="opus"'));
+        return true;
+      } catch (e) {
+        return true;
+      }
+    },
+
+    preloadClip(url) {
+      if (!this.useOfflineAudio || !url || !this.canPlayClip(url)) return;
+      if (this.audioPreloadCache.has(url)) return;
+      try {
+        const el = new Audio();
+        el.preload = "auto";
+        el.src = url;
+        if (this.audioPreloadCache.size > 8) {
+          const oldest = this.audioPreloadCache.keys().next().value;
+          this.audioPreloadCache.delete(oldest);
+        }
+        this.audioPreloadCache.set(url, el);
+      } catch (e) {}
+    },
 
     isGoogleMandarin(v) {
       if (!v) return false;
@@ -669,70 +705,52 @@
 
       const mySeq = this.speakSeq;
 
-      if (audioClipUrl) {
+      const speakWithWebSpeech = () => {
+        if (mySeq !== this.speakSeq) return false;
+        if (!("speechSynthesis" in window)) return false;
         try {
-          const audio = new Audio(audioClipUrl);
-          audio.playbackRate = speedMultiplier;
-          this.activeAudioEl = audio;
-          let done = false;
-          const finish = (reason) => {
-            if (done || mySeq !== this.speakSeq) return;
-            done = true;
-            this.activeAudioEl = null;
+          const prof = CH.SPEAKERS[speakerKey] || CH.SPEAKERS.narrator;
+          const voiceObj = this.getVoiceObj(speakerKey);
+          const distinctCount = new Set(Object.values(this.casting).filter(Boolean)).size;
+          const isGoogleNarrator = speakerKey === "narrator" && voiceObj && this.isGoogleMandarin(voiceObj);
+          const pitch = isGoogleNarrator
+            ? 1.0
+            : (distinctCount >= 4 ? Math.min(1.08, Math.max(0.88, prof.defaultPitch)) : prof.defaultPitch);
+          const rate = Math.min(1.55, Math.max(0.72, prof.defaultRate * speedMultiplier));
+
+          // Remote cloud voices (e.g. Google 普通话) hit Chrome's ~15s single-utterance stall bug;
+          // chunk long lines cleanly at punctuation so every syllable completes reliably.
+          const isRemoteVoice = !voiceObj || voiceObj.localService === false || /google|online|neural/i.test(voiceObj.name || "");
+          const chunks = this.splitForRemoteTTS(text, isRemoteVoice ? 38 : 75);
+          if (!chunks.length) return false;
+
+          let startedNotified = false;
+          let finished = false;
+          const notifyDone = (reason) => {
+            if (finished || mySeq !== this.speakSeq) return;
+            finished = true;
+            this.activeUtter = null;
+            if (this.keepAliveTimer) {
+              clearInterval(this.keepAliveTimer);
+              this.keepAliveTimer = null;
+            }
             if (onComplete) onComplete(reason);
           };
-          audio.onplay = () => { if (mySeq === this.speakSeq && onStart) onStart(); };
-          audio.onended = () => finish("ended");
-          audio.onerror = () => finish("error");
-          audio.play().catch(() => finish("error"));
-          return true;
-        } catch (e) {}
-      }
 
-      if (!("speechSynthesis" in window)) return false;
-      try {
-        const prof = CH.SPEAKERS[speakerKey] || CH.SPEAKERS.narrator;
-        const voiceObj = this.getVoiceObj(speakerKey);
-        const distinctCount = new Set(Object.values(this.casting).filter(Boolean)).size;
-        const isGoogleNarrator = speakerKey === "narrator" && voiceObj && this.isGoogleMandarin(voiceObj);
-        const pitch = isGoogleNarrator
-          ? 1.0
-          : (distinctCount >= 4 ? Math.min(1.08, Math.max(0.88, prof.defaultPitch)) : prof.defaultPitch);
-        const rate = Math.min(1.55, Math.max(0.72, prof.defaultRate * speedMultiplier));
+          const speakChunk = (chunkIdx) => {
+            if (mySeq !== this.speakSeq) return;
+            if (chunkIdx >= chunks.length) {
+              notifyDone("ended");
+              return;
+            }
+            const utter = new SpeechSynthesisUtterance(chunks[chunkIdx]);
+            utter.lang = "zh-CN";
+            if (voiceObj) utter.voice = voiceObj;
+            utter.pitch = pitch;
+            utter.rate = rate;
+            this.activeUtter = utter; // Hold strong ref to prevent Chrome GC bug
 
-        // Remote cloud voices (e.g. Google 普通话) hit Chrome's ~15s single-utterance stall bug;
-        // chunk long lines cleanly at punctuation so every syllable completes reliably.
-        const isRemoteVoice = !voiceObj || voiceObj.localService === false || /google|online|neural/i.test(voiceObj.name || "");
-        const chunks = this.splitForRemoteTTS(text, isRemoteVoice ? 38 : 75);
-        if (!chunks.length) return false;
-
-        let startedNotified = false;
-        let finished = false;
-        const notifyDone = (reason) => {
-          if (finished || mySeq !== this.speakSeq) return;
-          finished = true;
-          this.activeUtter = null;
-          if (this.keepAliveTimer) {
-            clearInterval(this.keepAliveTimer);
-            this.keepAliveTimer = null;
-          }
-          if (onComplete) onComplete(reason);
-        };
-
-        const speakChunk = (chunkIdx) => {
-          if (mySeq !== this.speakSeq) return;
-          if (chunkIdx >= chunks.length) {
-            notifyDone("ended");
-            return;
-          }
-          const utter = new SpeechSynthesisUtterance(chunks[chunkIdx]);
-          utter.lang = "zh-CN";
-          if (voiceObj) utter.voice = voiceObj;
-          utter.pitch = pitch;
-          utter.rate = rate;
-          this.activeUtter = utter; // Hold strong ref to prevent Chrome GC bug
-
-          utter.onstart = () => {
+            utter.onstart = () => {
             if (mySeq !== this.speakSeq) return;
             if (!startedNotified) {
               startedNotified = true;
@@ -787,9 +805,47 @@
           speakChunk(0);
         }
         return true;
-      } catch (e) {
-        return false;
+        } catch (e) {
+          return false;
+        }
+      };
+
+      if (this.useOfflineAudio && audioClipUrl && this.canPlayClip(audioClipUrl)) {
+        try {
+          const cached = this.audioPreloadCache.get(audioClipUrl);
+          if (cached) this.audioPreloadCache.delete(audioClipUrl);
+          const audio = cached || new Audio(audioClipUrl);
+          try { audio.currentTime = 0; } catch (e) {}
+          audio.playbackRate = Math.min(1.6, Math.max(0.75, speedMultiplier));
+          if ("preservesPitch" in audio) audio.preservesPitch = true;
+          this.activeAudioEl = audio;
+          let done = false;
+          const finish = (reason) => {
+            if (done || mySeq !== this.speakSeq) return;
+            done = true;
+            this.activeAudioEl = null;
+            if (onComplete) onComplete(reason);
+          };
+          const fallbackToSystem = (err) => {
+            if (done || mySeq !== this.speakSeq) return;
+            if (err && err.name === "AbortError") return;
+            done = true;
+            this.activeAudioEl = null;
+            const ok = speakWithWebSpeech();
+            if (!ok && onComplete) onComplete("error");
+          };
+          audio.onplaying = () => { if (mySeq === this.speakSeq && onStart) onStart(); };
+          audio.onended = () => finish("ended");
+          audio.onerror = () => fallbackToSystem(null);
+          const playPromise = audio.play();
+          if (playPromise && typeof playPromise.catch === "function") {
+            playPromise.catch((err) => fallbackToSystem(err));
+          }
+          return true;
+        } catch (e) {}
       }
+
+      return speakWithWebSpeech();
     }
   };
 
@@ -1337,9 +1393,36 @@
     if (State.inEcho) return State.echoQueue[State.echoStep]?.speaker || "narrator";
     return CH.SCRIPT[State.idx]?.speaker || "narrator";
   }
+  function resolveNodeAudioClip(node) {
+    if (!node) return null;
+    if (node.audioClip) return node.audioClip;
+    if (CH && CH.AUDIO_CLIPS && node.id && CH.AUDIO_CLIPS[node.id]) return CH.AUDIO_CLIPS[node.id];
+    return null;
+  }
+
+  function resolveEchoAudioClip(baseNode, optIdx, echoStep) {
+    const beat = State.echoQueue[echoStep];
+    if (beat?.audioClip) return beat.audioClip;
+    if (CH && CH.AUDIO_CLIPS && baseNode?.id) {
+      const key = `${baseNode.id}__e${optIdx}_${echoStep}`;
+      if (CH.AUDIO_CLIPS[key]) return CH.AUDIO_CLIPS[key];
+    }
+    return null;
+  }
+
   function getCurrentAudioClip() {
-    if (State.inEcho) return State.echoQueue[State.echoStep]?.audioClip || null;
-    return CH.SCRIPT[State.idx]?.audioClip || null;
+    if (State.inEcho) return resolveEchoAudioClip(CH.SCRIPT[State.idx], State.echoOptIdx || 0, State.echoStep);
+    return resolveNodeAudioClip(CH.SCRIPT[State.idx]);
+  }
+
+  function preloadUpcomingAudio(index) {
+    if (!CH || !SoundEngine.enabled || !SoundEngine.useOfflineAudio) return;
+    for (let offset = 1; offset <= 2; offset++) {
+      const nextNode = CH.SCRIPT[index + offset];
+      if (!nextNode) break;
+      const clip = resolveNodeAudioClip(nextNode);
+      if (clip) SoundEngine.preloadClip(clip);
+    }
   }
 
   function scheduleAutoAdvance(text, speakerKey, audioClipUrl = null) {
@@ -1891,23 +1974,26 @@
     renderDialogue(node.speaker, node.emotion || "neutral", node.tone, node.text, `${index + 1} / ${CH.SCRIPT.length}`);
     renderFolioContext(node, node.speaker);
 
+    const clipUrl = resolveNodeAudioClip(node);
+    preloadUpcomingAudio(index);
+
     if (node.type === "BEAT") {
       State.pausedByOverlay = false;
       updateAutoplayButton();
       if (State.autoPlay) {
-        scheduleAutoAdvance(node.text, node.speaker, node.audioClip || null);
+        scheduleAutoAdvance(node.text, node.speaker, clipUrl);
       } else if (SoundEngine.enabled) {
-        SoundEngine.speak(node.text, node.speaker, State.speed, null, false, node.audioClip || null);
+        SoundEngine.speak(node.text, node.speaker, State.speed, null, false, clipUrl);
       }
     } else if (node.type === "INSPECT") {
       State.pausedByOverlay = true;
       updateAutoplayButton();
       renderInspectHotspots(node);
-      if (SoundEngine.enabled) SoundEngine.speak(node.text, node.speaker, State.speed);
+      if (SoundEngine.enabled) SoundEngine.speak(node.text, node.speaker, State.speed, null, false, clipUrl);
     } else if (node.type === "ECHO_CHOICE") {
       State.pausedByOverlay = true;
       updateAutoplayButton();
-      if (SoundEngine.enabled) SoundEngine.speak(node.text, node.speaker, State.speed);
+      if (SoundEngine.enabled) SoundEngine.speak(node.text, node.speaker, State.speed, null, false, clipUrl);
       State.overlayTimer = setTimeout(() => {
         State.overlayTimer = null;
         if (CH.SCRIPT[State.idx] === node) renderEchoChoice(node);
@@ -1915,7 +2001,7 @@
     } else if (node.type === "DEDUCE") {
       State.pausedByOverlay = true;
       updateAutoplayButton();
-      if (SoundEngine.enabled) SoundEngine.speak(node.text, node.speaker, State.speed);
+      if (SoundEngine.enabled) SoundEngine.speak(node.text, node.speaker, State.speed, null, false, clipUrl);
       State.overlayTimer = setTimeout(() => {
         State.overlayTimer = null;
         if (CH.SCRIPT[State.idx] === node) renderDeduceModal(node);
@@ -2072,7 +2158,7 @@
 
     const wrap = $("io-options");
     wrap.innerHTML = "";
-    c.options.forEach(opt => {
+    c.options.forEach((opt, optIdx) => {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "choice-btn";
@@ -2091,6 +2177,7 @@
           goToNode(State.idx + 1);
         } else {
           State.inEcho = true;
+          State.echoOptIdx = optIdx;
           State.echoQueue = opt.echoBeats;
           State.echoStep = 0;
           State.pausedByOverlay = false;
@@ -2113,9 +2200,15 @@
       renderStageSpotlights(baseNode.stage, baseNode.cam || "cam-wide", beat.speaker, beat.text, null, false);
       renderFolioContext(baseNode, beat.speaker);
     }
+    const echoClip = resolveEchoAudioClip(baseNode, State.echoOptIdx || 0, State.echoStep);
+    const nextEchoClip = State.echoStep + 1 < State.echoQueue.length
+      ? resolveEchoAudioClip(baseNode, State.echoOptIdx || 0, State.echoStep + 1)
+      : null;
+    if (nextEchoClip) SoundEngine.preloadClip(nextEchoClip);
+
     renderDialogue(beat.speaker, beat.emotion || "neutral", beat.tone, beat.text, `回响 ${State.echoStep + 1}/${State.echoQueue.length}`);
-    if (State.autoPlay) scheduleAutoAdvance(beat.text, beat.speaker);
-    else if (SoundEngine.enabled) SoundEngine.speak(beat.text, beat.speaker, State.speed);
+    if (State.autoPlay) scheduleAutoAdvance(beat.text, beat.speaker, echoClip);
+    else if (SoundEngine.enabled) SoundEngine.speak(beat.text, beat.speaker, State.speed, null, false, echoClip);
   }
 
   function exitEcho() {
@@ -2911,15 +3004,29 @@
 
   function renderVoiceDrawer(container) {
     const voiceCount = SoundEngine.zhVoices.length;
+    const clipCount = Object.keys(CH.AUDIO_CLIPS || {}).length;
     const intro = document.createElement("div");
     intro.className = "d-card highlight";
     intro.innerHTML = `
-      <div style="font-weight:700;color:#ebd08c;margin-bottom:4px;">🎙 分角色声优架构（当前设备检测到 ${voiceCount} 个中文语音）</div>
-      <p style="margin:0;color:#d8ccb4;">
-        已实现<strong>独立旁白（默认优先使用 Google 普通话）+ 跨章 1-to-1 固定声优绑定（含梅塞苔丝专属女声、费尔南专属男声及爱德蒙/唐格拉尔跨章沿用）</strong>，底层预留 <code class="font-mono" style="color:#ebd08c;">24kbps Opus</code> 离线情感配音音轨接口。
+      <div style="font-weight:700;color:#ebd08c;margin-bottom:6px;">🎙 离线神经拟真精配引擎（本章已内置 ${clipCount} 条全角色音轨）</div>
+      <p style="margin:0 0 10px;color:#d8ccb4;">
+        已为旁白与全部主要角色预渲染 <strong>24kbps AAC 神经拟真情感配音（全端一致听感，iOS/微信/桌面通用）</strong>，并在离线或弱网未缓存时自动无缝降级回设备系统语音（检测到 ${voiceCount} 个中文语音）。
       </p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button id="btn-voice-src-offline" type="button" class="btn ${SoundEngine.useOfflineAudio ? "btn-primary" : "btn-ghost"}" style="font-size:12px;padding:6px 12px;">
+          ✦ 离线神经精配（推荐）
+        </button>
+        <button id="btn-voice-src-system" type="button" class="btn ${!SoundEngine.useOfflineAudio ? "btn-primary" : "btn-ghost"}" style="font-size:12px;padding:6px 12px;">
+          设备系统语音（降级）
+        </button>
+      </div>
     `;
     container.appendChild(intro);
+
+    const offBtn = intro.querySelector("#btn-voice-src-offline");
+    const sysBtn = intro.querySelector("#btn-voice-src-system");
+    if (offBtn) offBtn.onclick = () => { SoundEngine.setUseOfflineAudio(true); renderDrawer(); };
+    if (sysBtn) sysBtn.onclick = () => { SoundEngine.setUseOfflineAudio(false); renderDrawer(); };
 
     const sampleLines = {
       narrator:  "1815年2月24日，马赛初春晴空下，暗流正在悄然涌动。",
@@ -2943,7 +3050,7 @@
 
       const optionsHtml = voiceCount > 0
         ? SoundEngine.zhVoices.map(v => `<option value="${escapeHtml(v.voiceURI)}" ${SoundEngine.casting[key] === v.voiceURI ? "selected" : ""}>${escapeHtml(v.name)} (${v.lang})</option>`).join("")
-        : `<option value="">浏览器默认中文合成（支持后续离线 Opus 情感配音替换）</option>`;
+        : `<option value="">已启用 24kbps 神经拟真精配音轨</option>`;
 
       card.innerHTML = `
         <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px;">
@@ -2975,9 +3082,10 @@
       btn.onclick = () => {
         const k = btn.getAttribute("data-test-key");
         const sp = CH.SPEAKERS[k];
-        const firstLine = (CH.SCRIPT || []).find(n => n.speaker === k && n.text)?.text;
-        const line = sp?.sampleLine || sampleLines[k] || firstLine || "试听语音";
-        SoundEngine.speak(line, k, State.speed, null, true);
+        const firstBeat = (CH.SCRIPT || []).find(n => n.speaker === k && n.text && n.type !== "INSPECT");
+        const clipUrl = SoundEngine.useOfflineAudio ? resolveNodeAudioClip(firstBeat) : null;
+        const line = sp?.sampleLine || firstBeat?.text || sampleLines[k] || "试听语音";
+        SoundEngine.speak(line, k, State.speed, null, true, clipUrl);
       };
     });
   }

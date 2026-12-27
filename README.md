@@ -21,37 +21,43 @@
    - 前三章共拆解 **58 条原子事实**（第一章 20 条、第二章 18 条、第三章 20 条），顶部随时查看吸收度、完整保真审计表与中法双语原文。
 5. **字幕内联防剧透词条 + 5 维防撞脸多情绪锁脸人设**
    - 字幕中所有人名与关键地标均可点击暂停并弹出**锚定当前幕次、绝不剧透**的羊皮纸档案卡；核心主角跨章共享锁脸多情绪头像，场景立绘与对话头像严密一致。
-6. **独立 Google 普通话旁白 · 按章懒加载与离线桌面 PWA**
-   - 旁白默认优先绑定 `Google 普通话（中国大陆）`，主角 1 对 1 固定音色；内置按章懒加载（`js/catalog.js`）、多桶优先级离线缓存（`sw.js` v2）、60% 进度自动预取下一章，以及统一 `⚙ 设置` 中心（含语速/静音偏好、声优选角、进度初始化与缓存清理）。
+6. **离线神经拟真全角色配音 · 按章懒加载与离线桌面 PWA**
+   - 内置 **141 条 24kbps AAC 神经拟真情感配音**（旁白及全部主角 1 对 1 专属音色 + 情绪韵律微调，iOS / 微信 / Android / 桌面全端一致听感），下 2 拍零延迟预加载，弱网/离线未缓存时自动无缝降级回设备系统语音（旁白锁定 Google 普通话）；内置按章懒加载（`js/catalog.js`）、多桶优先级离线缓存（`sw.js` v2.4）、60% 进度预取下一章与统一 `⚙ 设置` 中心。
 
 ---
 
 ## 已上线章节（第一卷：马赛与伊夫堡篇）
 
-- **第一章：马赛——抵港**（20/20 条原著原子事实无损覆盖 · 4 幅 `3:4` 场景 + 12 张多情绪头像 · `646.7 KB`）
-- **第二章：父与子**（18/18 条原著原子事实无损覆盖 · 3 幅 `3:4` 锁脸场景 + 老唐泰斯 3 表情 & 卡德鲁斯 4 表情 · `472.5 KB`）
-- **第三章：加泰罗尼亚人**（20/20 条原著原子事实无损覆盖 · 3 幅 `3:4` 锁脸场景 + 梅塞苔丝 4 表情 & 费尔南 4 表情 · `510.2 KB`）
-- *第四章：阴谋（按 [`docs/CHAPTER_PIPELINE.md`](./docs/CHAPTER_PIPELINE.md) 多 Agent 流水线制作）*
+- **第一章：马赛——抵港**（20/20 条原著原子事实无损覆盖 · 4 幅 `3:4` 场景 + 12 张头像 + 52 条精配音轨 · `1.8MB`）
+- **第二章：父与子**（18/18 条原著原子事实无损覆盖 · 3 幅 `3:4` 场景 + 7 张新角色头像 + 42 条精配音轨 · `1.4MB`）
+- **第三章：加泰罗尼亚人**（20/20 条原著原子事实无损覆盖 · 3 幅 `3:4` 场景 + 8 张新角色头像 + 47 条精配音轨 · `2.0MB`）
+- *第四章：阴谋（按 [`docs/CHAPTER_PIPELINE.md`](./docs/CHAPTER_PIPELINE.md) `v2.4` 多 Agent 流水线制作）*
 
 ---
 
-## 资源体积与压缩规范
+## 资源体积与自动化门禁
 
-为确保 GitHub Pages 秒开与 PWA 离线包轻量化，仓库内置 `scripts/optimize_assets.py` 并在 GitHub Actions 部署前强制审计：
+为确保 GitHub Pages 秒开与 PWA 离线包轻量化，仓库内置全套校验与合成工具并在 GitHub Actions 部署前强制审计：
 
 | 资产类别 | 格式与规格 | 单文件预算 | 三章合计当前实测 |
 | :--- | :--- | :---: | :---: |
 | `3:4` 场景母画 / CG | WebP (`768×1024`) | ≤ 150 KB | 10 张合计 **1349.4 KB** |
 | `1:1` 人物情绪头像 | WebP (`256×256`) | ≤ 20 KB | 27 张合计 **280.0 KB** |
 | PWA 应用图标套组 | 优化 PNG + ICO | ≤ 180 KB | 全套合计 **315.6 KB** |
-| 离线情感语音（预留） | Opus (`24–32kbps`, 单声道 24kHz) | 单句 ≤ 60 KB / 单章 ≤ 1.5 MB | 已内置 `ffmpeg` 批转码命令 |
+| 离线神经拟真语音 | AAC `.m4a` (`24kbps`, 单声道 24kHz `+faststart`) | 单句 ≤ 95 KB / 单章 ≤ 2.15 MB | 141 条合计 **3696.2 KB**（按章懒加载：`ch01 1198KB` / `ch02 950KB` / `ch03 1549KB`） |
 
 ```bash
-# 运行资源体积预算审计
+# 1) 全量章节完整性、声线防漂移、事实覆盖与 Story Bible 同步门禁（CI 强制运行）
+node scripts/verify_chapter.mjs
+
+# 2) 全库 WebP / 图标 / 分章音轨体积预算审计（CI 强制运行）
 python3 scripts/optimize_assets.py --check
 
-# 批量压缩后续离线 TTS 语音至 24kbps Opus
-python3 scripts/optimize_assets.py --compress-audio raw_tts/ assets/ch04/audio/
+# 3) 双端无头 Chrome 布局、追光、关系墙与真实 .m4a 解码回归测试
+node scripts/verify_ui.mjs --all --out /tmp/dramaread_ui_proof
+
+# 4) 为新章节批量合成离线神经拟真配音并自动同步清单
+python3 scripts/synthesize_voices.py --chapter ch04 --format m4a --bitrate 24k --sync
 ```
 
 ---
@@ -64,5 +70,5 @@ python3 -m http.server 8080
 # 浏览器打开 http://localhost:8080
 ```
 
-推送到 `main` 分支后，`.github/workflows/deploy.yml` 会自动执行资源预算校验并发布至 GitHub Pages。
+推送到 `main` 分支后，`.github/workflows/deploy.yml` 会自动执行媒体体积审计与 `verify_chapter.mjs` 全量门禁并发布至 GitHub Pages。
 

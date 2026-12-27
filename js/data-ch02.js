@@ -750,6 +750,53 @@ window.DRAMA_CHAPTERS.push({
     }
   ],
 
+  // AUTO-GENERATED AUDIO_CLIPS START
+  AUDIO_CLIPS: {
+    "c2_01": "./assets/ch02/audio/c2_01.m4a",
+    "c2_02": "./assets/ch02/audio/c2_02.m4a",
+    "c2_03": "./assets/ch02/audio/c2_03.m4a",
+    "c2_04": "./assets/ch02/audio/c2_04.m4a",
+    "c2_05": "./assets/ch02/audio/c2_05.m4a",
+    "c2_06": "./assets/ch02/audio/c2_06.m4a",
+    "c2_07": "./assets/ch02/audio/c2_07.m4a",
+    "c2_09": "./assets/ch02/audio/c2_09.m4a",
+    "c2_10": "./assets/ch02/audio/c2_10.m4a",
+    "c2_11": "./assets/ch02/audio/c2_11.m4a",
+    "c2_12": "./assets/ch02/audio/c2_12.m4a",
+    "c2_13": "./assets/ch02/audio/c2_13.m4a",
+    "c2_14": "./assets/ch02/audio/c2_14.m4a",
+    "c2_15": "./assets/ch02/audio/c2_15.m4a",
+    "c2_16": "./assets/ch02/audio/c2_16.m4a",
+    "c2_17": "./assets/ch02/audio/c2_17.m4a",
+    "c2_18": "./assets/ch02/audio/c2_18.m4a",
+    "c2_19": "./assets/ch02/audio/c2_19.m4a",
+    "c2_20": "./assets/ch02/audio/c2_20.m4a",
+    "c2_20__e1_0": "./assets/ch02/audio/c2_20__e1_0.m4a",
+    "c2_20__e1_1": "./assets/ch02/audio/c2_20__e1_1.m4a",
+    "c2_21": "./assets/ch02/audio/c2_21.m4a",
+    "c2_22": "./assets/ch02/audio/c2_22.m4a",
+    "c2_23": "./assets/ch02/audio/c2_23.m4a",
+    "c2_24": "./assets/ch02/audio/c2_24.m4a",
+    "c2_25": "./assets/ch02/audio/c2_25.m4a",
+    "c2_26": "./assets/ch02/audio/c2_26.m4a",
+    "c2_27": "./assets/ch02/audio/c2_27.m4a",
+    "c2_28": "./assets/ch02/audio/c2_28.m4a",
+    "c2_28__e1_0": "./assets/ch02/audio/c2_28__e1_0.m4a",
+    "c2_28__e1_1": "./assets/ch02/audio/c2_28__e1_1.m4a",
+    "c2_29": "./assets/ch02/audio/c2_29.m4a",
+    "c2_30": "./assets/ch02/audio/c2_30.m4a",
+    "c2_31": "./assets/ch02/audio/c2_31.m4a",
+    "c2_32": "./assets/ch02/audio/c2_32.m4a",
+    "c2_33": "./assets/ch02/audio/c2_33.m4a",
+    "c2_34": "./assets/ch02/audio/c2_34.m4a",
+    "c2_35": "./assets/ch02/audio/c2_35.m4a",
+    "c2_36": "./assets/ch02/audio/c2_36.m4a",
+    "c2_37": "./assets/ch02/audio/c2_37.m4a",
+    "c2_38": "./assets/ch02/audio/c2_38.m4a",
+    "c2_39": "./assets/ch02/audio/c2_39.m4a"
+  },
+  // AUTO-GENERATED AUDIO_CLIPS END
+
   deduceUnlockRel: "rel_conspiracy_born",
 
   RELATION_GRAPH: {

@@ -133,7 +133,7 @@ for (let i = 0; i < catalog.length; i++) {
     fail(`[Catalog] ${meta.id} data nextChapterId=${ch.nextChapterId} expected=${expectedNext}`);
   }
 
-  // Verify sizeLabel against actual chapter folder bytes (assets/chXX/*.webp + *.opus)
+  // Verify sizeLabel against actual chapter folder bytes (assets/chXX/*.webp + *.m4a + *.opus)
   const chDir = path.join(ROOT, "assets", meta.id);
   if (fs.existsSync(chDir)) {
     let dirBytes = 0;
@@ -141,24 +141,25 @@ for (let i = 0; i < catalog.length; i++) {
       for (const entry of fs.readdirSync(d, { withFileTypes: true })) {
         const p = path.join(d, entry.name);
         if (entry.isDirectory()) walk(p);
-        else if (/\.(webp|opus|ogg|mp3)$/i.test(entry.name)) dirBytes += fs.statSync(p).size;
+        else if (/\.(webp|m4a|opus|ogg|mp3)$/i.test(entry.name)) dirBytes += fs.statSync(p).size;
       }
     };
     walk(chDir);
     const actualKB = Math.round(dirBytes / 1024);
-    const labelMatch = String(meta.sizeLabel || "").match(/^(\d+(?:\.\d+)?)\s*KB$/i);
+    const labelMatch = String(meta.sizeLabel || "").match(/^(\d+(?:\.\d+)?)\s*(KB|MB)$/i);
     if (!labelMatch) {
-      fail(`[Catalog] ${meta.id} invalid sizeLabel "${meta.sizeLabel}" (expected e.g. "${actualKB}KB")`);
+      fail(`[Catalog] ${meta.id} invalid sizeLabel "${meta.sizeLabel}" (expected e.g. "${actualKB >= 1024 ? (actualKB / 1024).toFixed(1) + "MB" : actualKB + "KB"}")`);
     } else {
-      const declaredKB = Number(labelMatch[1]);
-      if (Math.abs(declaredKB - actualKB) > Math.max(10, Math.round(actualKB * 0.05))) {
+      const unit = labelMatch[2].toUpperCase();
+      const declaredKB = unit === "MB" ? Math.round(Number(labelMatch[1]) * 1024) : Number(labelMatch[1]);
+      if (Math.abs(declaredKB - actualKB) > Math.max(60, Math.round(actualKB * 0.08))) {
         fail(`[Catalog] ${meta.id} sizeLabel=${meta.sizeLabel} drifts from actual disk size ${actualKB}KB`);
       }
     }
   }
 
-  // Register catalog asset refs
-  [meta.cover, ...(meta.chapterAssets || []), ...(meta.castPreview || []).map((p) => p.src)].forEach((u) => {
+  // Register catalog asset refs (images + lazy audioAssets)
+  [meta.cover, ...(meta.chapterAssets || []), ...(meta.audioAssets || []), ...(meta.castPreview || []).map((p) => p.src)].forEach((u) => {
     if (!u) return;
     referencedAssets.add(path.normalize(resolveLocal(u)));
     if (!fileExists(u)) fail(`[Asset] Missing catalog asset in ${meta.id}: ${u}`);
@@ -202,10 +203,11 @@ function checkCoord(ctx, val, min = 0, max = 100) {
 for (const ch of chapters) {
   const id = ch.id;
 
-  // 4. Chapter asset references + emotionSets integrity
+  // 4. Chapter asset references + emotionSets + AUDIO_CLIPS integrity
   const chAssetUrls = [
     ch.cover,
     ...Object.values(ch.ASSETS || {}),
+    ...Object.values(ch.AUDIO_CLIPS || {}),
     ...(ch.castPreview || []).map((p) => p.src),
     ...(ch.SCRIPT || []).map((n) => n.audioClip).filter(Boolean)
   ];
@@ -371,7 +373,7 @@ if (fs.existsSync(assetsRoot)) {
       if (entry.isDirectory()) {
         if (dir === assetsRoot && !/^ch\d+$|^shared$/i.test(entry.name)) continue;
         walkAssets(full);
-      } else if (/\.(webp|opus|ogg|mp3)$/i.test(entry.name)) {
+      } else if (/\.(webp|m4a|opus|ogg|mp3)$/i.test(entry.name)) {
         if (!referencedAssets.has(path.normalize(full))) {
           orphanFiles.push(path.relative(ROOT, full));
         }

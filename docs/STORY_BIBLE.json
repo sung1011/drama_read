@@ -22,10 +22,9 @@
     ]
   },
   "voicePolicy": {
-    "narratorPreferred": "Google 普通话（中国大陆）",
-    "narratorLockedPitch": 1.0,
-    "excludeCantoneseFromMandarinPool": true,
-    "audioFallback": "Web Speech API with speech-completion single source of truth; 24kbps Opus offline clip interface reserved"
+    "primaryEngine": "Offline Neural Studio Voice (24kbps mono 24kHz AAC .m4a +faststart via edge-tts/ffmpeg; 100% iOS/WeChat/Desktop compatible)",
+    "fallbackEngine": "Web Speech API (automatic seamless fallback on codec/offline miss or user override; narrator prefers Google 普通话（中国大陆） pitch=1.0)",
+    "excludeCantoneseFromMandarinPool": true
   },
   "characters": {
     "narrator": {
@@ -36,7 +35,10 @@
         "gender": "male",
         "defaultPitch": 0.94,
         "defaultRate": 0.96,
-        "ring": "ring-narrator"
+        "ring": "ring-narrator",
+        "neuralVoice": "zh-CN-YunyangNeural",
+        "neuralRate": "-2%",
+        "neuralPitch": "+0Hz"
       }
     },
     "edmond": {
@@ -58,7 +60,10 @@
         "defaultPitch": 1.12,
         "defaultRate": 1.06,
         "ring": "ring-edmond",
-        "ringColor": "#d95b5b"
+        "ringColor": "#d95b5b",
+        "neuralVoice": "zh-CN-YunxiNeural",
+        "neuralRate": "+4%",
+        "neuralPitch": "+2Hz"
       },
       "revealedFacts": [
         "19岁大副，法老号船长勒克莱尔病逝后冷静接掌全船平安归港",
@@ -86,7 +91,10 @@
         "defaultPitch": 0.84,
         "defaultRate": 0.95,
         "ring": "ring-morrel",
-        "ringColor": "#d9a452"
+        "ringColor": "#d9a452",
+        "neuralVoice": "zh-CN-YunjianNeural",
+        "neuralRate": "-5%",
+        "neuralPitch": "-8Hz"
       },
       "revealedFacts": [
         "法老号船东，听闻勒克莱尔病逝先关心货物安全（此航净赚约25,000法郎）",
@@ -113,7 +121,10 @@
         "defaultPitch": 0.96,
         "defaultRate": 0.9,
         "ring": "ring-danglars",
-        "ringColor": "#6b9e8d"
+        "ringColor": "#6b9e8d",
+        "neuralVoice": "zh-CN-YunjianNeural",
+        "neuralRate": "-8%",
+        "neuralPitch": "-3Hz"
       },
       "revealedFacts": [
         "在船上与爱德蒙不和，曾因船务争执险些在荒岛“基督山岛”决斗",
@@ -140,7 +151,10 @@
         "defaultPitch": 0.8,
         "defaultRate": 0.86,
         "ring": "ring-morrel",
-        "ringColor": "#c7b292"
+        "ringColor": "#c7b292",
+        "neuralVoice": "zh-CN-YunyangNeural",
+        "neuralRate": "-14%",
+        "neuralPitch": "-14Hz"
       },
       "revealedFacts": [
         "独居梅扬林荫道简陋斗室，为保儿子名声把爱德蒙留下的200法郎中的140法郎拿去还卡德鲁斯旧债",
@@ -166,7 +180,10 @@
         "defaultPitch": 1.0,
         "defaultRate": 1.08,
         "ring": "ring-danglars",
-        "ringColor": "#d48a42"
+        "ringColor": "#d48a42",
+        "neuralVoice": "zh-CN-YunxiNeural",
+        "neuralRate": "+10%",
+        "neuralPitch": "-9Hz"
       },
       "revealedFacts": [
         "趁老唐泰斯清苦要回140法郎旧债，却当面装作大方老实邻居",
@@ -193,7 +210,10 @@
         "defaultPitch": 1.14,
         "defaultRate": 0.98,
         "ring": "ring-mercedes",
-        "ringColor": "#3ba89c"
+        "ringColor": "#3ba89c",
+        "neuralVoice": "zh-CN-XiaoxiaoNeural",
+        "neuralRate": "-2%",
+        "neuralPitch": "+1Hz"
       },
       "revealedFacts": [
         "母亲去世一年，独居加泰罗尼亚渔村小屋靠纺麻卖鱼清贫度日",
@@ -221,7 +241,10 @@
         "defaultPitch": 0.9,
         "defaultRate": 1.02,
         "ring": "ring-fernand",
-        "ringColor": "#a8425c"
+        "ringColor": "#a8425c",
+        "neuralVoice": "zh-CN-YunjianNeural",
+        "neuralRate": "+3%",
+        "neuralPitch": "+3Hz"
       },
       "revealedFacts": [
         "暗恋表妹梅塞苔丝十年，陷入西班牙式炽烈偏执，视法国人爱德蒙为眼中钉",

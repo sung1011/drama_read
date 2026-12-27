@@ -12,6 +12,7 @@ Usage:
 
 import argparse
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -21,11 +22,18 @@ ROOT = Path(__file__).resolve().parent.parent
 ASSETS_DIR = ROOT / "assets"
 
 # Strict size budgets (KB)
-MAX_STAGE_KB = 150       # 16:9 WebP stage/CG (target 1024x576 <= 120KB)
-MAX_PORTRAIT_KB = 20     # 1:1 WebP character emotion portrait (target 256x256 <= 12KB)
-MAX_ICON_KB = 180        # PNG PWA icon
-MAX_AUDIO_CLIP_KB = 60   # Single dialogue line Opus clip (~3-10s @ 24kbps)
-MAX_CHAPTER_AUDIO_KB = 1600  # Full chapter voice bundle budget (~1.5MB)
+MAX_STAGE_KB = 150          # 3:4 WebP stage/CG (768x1024 target <= 140KB)
+MAX_PORTRAIT_KB = 20        # 1:1 WebP character emotion portrait (256x256 <= 12KB)
+MAX_ICON_KB = 180           # PNG PWA icon
+MAX_AUDIO_CLIP_KB = 95      # Single dialogue/narration clip (24kbps AAC .m4a or Opus)
+MAX_CHAPTER_AUDIO_KB = 2200 # Full chapter lazy-loaded voice bundle (~2.1MB hard cap)
+
+
+def resolve_chapter_key(path: Path) -> str:
+    for part in path.parts:
+        if re.match(r"^ch\d+$", part, re.IGNORECASE):
+            return part.lower()
+    return path.parent.name
 
 
 def check_budgets() -> int:
@@ -53,16 +61,16 @@ def check_budgets() -> int:
             limit = MAX_STAGE_KB if is_stage else MAX_PORTRAIT_KB
             if kb > limit:
                 errors.append(f"Image exceeds {limit}KB budget: {rel} ({kb:.1f}KB)")
-        elif ext in {".opus", ".ogg", ".webm", ".mp3", ".wav"}:
+        elif ext in {".m4a", ".opus", ".ogg", ".webm", ".mp3", ".wav"}:
             totals["audio_kb"] += kb
             if ext in {".wav", ".mp3"}:
-                errors.append(f"Uncompressed/heavy audio format: {rel} ({kb:.1f}KB) — transcode to 24-32kbps Opus!")
+                errors.append(f"Uncompressed/heavy audio format: {rel} ({kb:.1f}KB) — transcode to 24kbps AAC (.m4a) or Opus!")
             if kb > MAX_AUDIO_CLIP_KB:
                 errors.append(f"Audio clip exceeds {MAX_AUDIO_CLIP_KB}KB: {rel} ({kb:.1f}KB)")
-            ch = path.parent.name
+            ch = resolve_chapter_key(path)
             chapter_audio[ch] = chapter_audio.get(ch, 0.0) + kb
 
-    for ch, total_kb in chapter_audio.items():
+    for ch, total_kb in sorted(chapter_audio.items()):
         if total_kb > MAX_CHAPTER_AUDIO_KB:
             errors.append(f"Chapter '{ch}' audio bundle exceeds {MAX_CHAPTER_AUDIO_KB}KB ({total_kb:.1f}KB)")
 
@@ -70,6 +78,9 @@ def check_budgets() -> int:
     print(f"  Chapter WebP artwork : {totals['images_kb']:.1f} KB")
     print(f"  PWA icon suite       : {totals['icons_kb']:.1f} KB")
     print(f"  Pre-rendered audio   : {totals['audio_kb']:.1f} KB")
+    if chapter_audio:
+        breakdown = ", ".join(f"{ch}={kb:.0f}KB" for ch, kb in sorted(chapter_audio.items()))
+        print(f"    per-chapter audio  : {breakdown}")
     print(f"  Total assets payload : {sum(totals.values()):.1f} KB")
 
     if errors:
@@ -82,38 +93,49 @@ def check_budgets() -> int:
     return 0
 
 
-def compress_audio_dir(src_dir: Path, out_dir: Path, bitrate: str = "24k") -> int:
+def compress_audio_dir(src_dir: Path, out_dir: Path, bitrate: str = "24k", fmt: str = "m4a") -> int:
     if not shutil.which("ffmpeg"):
-        print("Error: ffmpeg is required for Opus audio transcoding.", file=sys.stderr)
+        print("Error: ffmpeg is required for audio transcoding.", file=sys.stderr)
         return 1
     out_dir.mkdir(parents=True, exist_ok=True)
     count = 0
     for src in sorted(src_dir.glob("*")):
         if src.suffix.lower() not in {".wav", ".mp3", ".flac", ".m4a", ".ogg"}:
             continue
-        dst = out_dir / (src.stem + ".opus")
-        cmd = [
-            "ffmpeg", "-y", "-i", str(src),
-            "-ac", "1", "-ar", "24000",
-            "-c:a", "libopus", "-b:a", bitrate, "-vbr", "on", "-application", "voip",
-            str(dst),
-        ]
+        ext = ".opus" if fmt == "opus" else ".m4a"
+        dst = out_dir / (src.stem + ext)
+        af = "silenceremove=start_periods=1:start_silence=0.05:start_threshold=-45dB,loudnorm=I=-16:TP=-1.5:LRA=11"
+        if fmt == "opus":
+            cmd = [
+                "ffmpeg", "-y", "-i", str(src), "-af", af,
+                "-ac", "1", "-ar", "24000",
+                "-c:a", "libopus", "-b:a", bitrate, "-vbr", "on", "-application", "voip",
+                str(dst),
+            ]
+        else:
+            cmd = [
+                "ffmpeg", "-y", "-i", str(src), "-af", af,
+                "-ac", "1", "-ar", "24000",
+                "-c:a", "aac", "-b:a", bitrate, "-movflags", "+faststart",
+                str(dst),
+            ]
         subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         print(f"  {src.name} -> {dst.name} ({dst.stat().st_size / 1024:.1f} KB)")
         count += 1
-    print(f"Transcoded {count} voice clips to {bitrate} Opus.")
+    print(f"Transcoded {count} voice clips to {bitrate} {fmt.upper()}.")
     return 0
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="DramaRead asset compression & budget auditor")
     parser.add_argument("--check", action="store_true", help="Verify all assets respect size budgets")
-    parser.add_argument("--compress-audio", nargs=2, metavar=("IN_DIR", "OUT_DIR"), help="Batch transcode TTS clips to 24kbps Opus")
-    parser.add_argument("--bitrate", default="24k", help="Target Opus bitrate (default: 24k)")
+    parser.add_argument("--compress-audio", nargs=2, metavar=("IN_DIR", "OUT_DIR"), help="Batch transcode TTS clips to 24kbps AAC (.m4a) or Opus")
+    parser.add_argument("--bitrate", default="24k", help="Target audio bitrate (default: 24k)")
+    parser.add_argument("--format", choices=["m4a", "opus"], default="m4a", help="Output audio format (default: m4a for 100%% iOS/WeChat/Desktop compatibility)")
     args = parser.parse_args()
 
     if args.compress_audio:
-        return compress_audio_dir(Path(args.compress_audio[0]), Path(args.compress_audio[1]), args.bitrate)
+        return compress_audio_dir(Path(args.compress_audio[0]), Path(args.compress_audio[1]), args.bitrate, args.format)
     return check_budgets()
 
 
