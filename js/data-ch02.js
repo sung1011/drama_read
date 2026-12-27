@@ -748,5 +748,60 @@ window.DRAMA_CHAPTERS.push({
       keywords: ["表哥", "21", "梅塞苔丝", "加泰罗尼亚", "费尔南"],
       a: "严格不剧透下一章具体情节！但你已经看到了最关键的伏笔：唐格拉尔手里握着第一章的‘厄尔巴岛与密信’政治子弹，却缺一个肯冲动扣动扳机的帮凶——而一个深爱17岁梅塞苔丝、血气方刚的情敌表哥，正是唐格拉尔梦寐以求的突破口！"
     }
-  ]
+  ],
+
+  deduceUnlockRel: "rel_conspiracy_born",
+
+  RELATION_GRAPH: {
+    viewBox: "0 0 440 340",
+    nodes: [
+      { id: "edmond", x: 150, y: 165, r: 35, fill: "#1e2a38", stroke: "#d95b5b", strokeWidth: 2.2, name: "爱德蒙", nameSize: 13, nameColor: "#f7f0e2", sub: "19岁大副", subSize: 10.5, subColor: "#e6c67e", subOffset: 13 },
+      { id: "father", x: 72, y: 62, r: 31, fill: "#19242f", stroke: "#7fd4ad", strokeWidth: 1.8, name: "老唐泰斯", nameSize: 12, nameColor: "#f4ecdc", sub: "清贫老父", subSize: 10.5, subColor: "#9e9482", subOffset: 12 },
+      { id: "caderousse", x: 318, y: 66, r: 31, fill: "#251c14", stroke: "#d48a42", strokeWidth: 1.8, name: "卡德鲁斯", nameSize: 12, nameColor: "#f4ecdc", sub: "裁缝邻居", subSize: 10.5, subColor: "#efb474", subOffset: 12 },
+      {
+        id: "danglars", x: 364, y: 188, r: 32, fill: "#26181c", stroke: "#6b9e8d", strokeWidth: 2, name: "唐格拉尔", nameSize: 12, nameColor: "#f4ecdc", sub: "幕后算计", subSize: 10.5, subColor: "#f29ea2", subOffset: 12,
+        states: [
+          { whenRel: "rel_conspiracy_born", stroke: "#e05a60" }
+        ]
+      },
+      { id: "mercedes", x: 78, y: 278, r: 32, fill: "#1a212a", stroke: "#c8a256", strokeWidth: 1.5, name: "梅塞苔丝", nameSize: 12, nameColor: "#f4ecdc", sub: "17岁未婚妻", subSize: 9.5, subColor: "#9e9482", subOffset: 12 },
+      {
+        id: "cousin", x: 296, y: 286, r: 31, fill: "#26181c", stroke: "#666", strokeWidth: 1.6, dash: "4 3", name: "未登场", nameSize: 11.5, nameColor: "#f4ecdc", sub: "伏笔", subSize: 10, subColor: "#f29ea2", subOffset: 12,
+        states: [
+          { whenChar: "cousin", stroke: "#e05a60", name: "神秘表哥", sub: "第三章揭晓" }
+        ]
+      }
+    ],
+    edges: [
+      {
+        from: "edmond", to: "father", stroke: "#7fd4ad", strokeWidth: 2,
+        pill: { x: 64, y: 102, w: 92, fill: "#0f151d", stroke: "#7fd4ad", strokeOpacity: 0.5, textColor: "#7fd4ad", fontSize: 10.5, label: "60法郎护子深情" }
+      },
+      {
+        from: "edmond", to: "mercedes", stroke: "#c8a256", strokeWidth: 2,
+        pill: { x: 78, y: 211, w: 72, fill: "#0f151d", stroke: "#c8a256", strokeOpacity: 0.5, textColor: "#e6c67e", fontSize: 10.5, label: "深爱未婚妻" }
+      },
+      {
+        from: "edmond", to: "caderousse", stroke: "#5c6670", strokeWidth: 2, dash: "5 4",
+        pill: { x: 190, y: 96, w: 98, fill: "#1a1410", stroke: "#d48a42", strokeOpacity: 0.6, textColor: "#efb474", fontSize: 10.5, label: "楼下邻居" },
+        states: [
+          { whenRel: "rel_caderousse_envy", stroke: "#d48a42", pill: { label: "140法郎·贪财嫉妒" } }
+        ]
+      },
+      {
+        from: "caderousse", to: "danglars", stroke: "#505b66", strokeWidth: 1.8, dash: "2 4",
+        pill: { x: 284, y: 122, w: 112, fill: "#1f1114", stroke: "#555", strokeOpacity: 0.7, textColor: "#808892", fontSize: 10.5, label: "塞纳克街角接头" },
+        states: [
+          { whenRel: "rel_conspiracy_born", stroke: "#e05a60", strokeWidth: 2.6, dash: "6 3", pill: { stroke: "#e05a60", textColor: "#f49ea2", label: "酒馆请酒·暗谋合流" } }
+        ]
+      },
+      {
+        from: "mercedes", to: "cousin", stroke: "#505b66", strokeWidth: 1.8, dash: "4 4",
+        pill: { x: 128, y: 274, w: 112, fill: "#1a1114", stroke: "#555", strokeOpacity: 0.6, textColor: "#808892", fontSize: 10.5, label: "加泰罗尼亚暗线" },
+        states: [
+          { whenChar: "cousin", stroke: "#e05a60", pill: { stroke: "#e05a60", textColor: "#f4a6aa", label: "21岁炽热表哥追求" } }
+        ]
+      }
+    ]
+  }
 });

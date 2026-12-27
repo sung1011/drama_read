@@ -1,11 +1,11 @@
 /* ==========================================================================
-   DramaRead Priority Multi-Bucket Service Worker (v2.1.1 — 3:4 Folio Master)
+   DramaRead Priority Multi-Bucket Service Worker (v2.2.0 — Zero-Touch Engine)
    - SHELL_CACHE   : App Shell only (~500KB); code updates never wipe chapters
-   - SHARED_CACHE  : Recurring cross-chapter character portraits
+   - SHARED_CACHE  : Recurring cross-chapter character portraits (synced dynamically)
    - CHAPTER_CACHE : Per-chapter isolated buckets (dramaread-ch-<id>-v<rev>)
    ========================================================================== */
 
-const SHELL_VERSION = "2.1.3";
+const SHELL_VERSION = "2.2.0";
 const SHELL_CACHE = `dramaread-shell-v${SHELL_VERSION}`;
 const SHARED_CACHE = "dramaread-shared-v1";
 const CHAPTER_CACHE_PREFIX = "dramaread-ch-";
@@ -26,14 +26,32 @@ const SHELL_URLS = [
 ];
 
 const SHELL_CODE_PATTERN = /\/(?:css\/styles\.css|js\/(?:catalog|app)\.js)$/i;
+const SHARED_DIR_PATTERN = /\/assets\/shared\//i;
 
-const SHARED_ASSET_PATTERNS = [
-  /\/assets\/ch01\/(?:edmond|danglars)_[^/]+\.webp$/i,
-  /\/assets\/ch02\/caderousse_[^/]+\.webp$/i
-];
-
+const sharedPathSet = new Set();
 const chapterRevMap = Object.create(null);
 const inflightChapterJobs = new Map();
+
+function registerSharedUrls(urls) {
+  if (!Array.isArray(urls)) return;
+  urls.forEach((u) => {
+    try {
+      sharedPathSet.add(new URL(u, self.location.href).pathname);
+    } catch (e) {}
+  });
+}
+
+async function hydrateSharedPathSet() {
+  try {
+    const cache = await caches.open(SHARED_CACHE);
+    const reqs = await cache.keys();
+    reqs.forEach((req) => {
+      try {
+        sharedPathSet.add(new URL(req.url).pathname);
+      } catch (e) {}
+    });
+  } catch (e) {}
+}
 
 function getChapterBucketName(chapterId, rev) {
   const safeId = String(chapterId || "").toLowerCase();
@@ -43,7 +61,7 @@ function getChapterBucketName(chapterId, rev) {
 
 function resolveBucketForUrl(urlObj) {
   const pathname = urlObj.pathname;
-  if (SHARED_ASSET_PATTERNS.some((re) => re.test(pathname))) {
+  if (sharedPathSet.has(pathname) || SHARED_DIR_PATTERN.test(pathname)) {
     return SHARED_CACHE;
   }
   const dataMatch = pathname.match(/\/js\/data-(ch\d+)\.js$/i);
@@ -131,6 +149,7 @@ async function handleCacheChapter(msg) {
 
     const chapterUrls = [...new Set(Array.isArray(msg.chapterUrls) ? msg.chapterUrls : [])];
     const sharedUrls = [...new Set(Array.isArray(msg.sharedUrls) ? msg.sharedUrls : [])];
+    registerSharedUrls(sharedUrls);
 
     const tasks = [
       ...chapterUrls.map((url) => ({ bucket: targetBucket, url })),
@@ -191,6 +210,7 @@ self.addEventListener("activate", (event) => {
             .map((k) => caches.delete(k))
         )
       )
+      .then(() => hydrateSharedPathSet())
       .then(() => self.clients.claim())
   );
 });
@@ -199,6 +219,9 @@ self.addEventListener("message", (event) => {
   const data = event.data;
   if (!data || typeof data !== "object") return;
   if (data.type === "SYNC_REVS" && data.revs && typeof data.revs === "object") {
+    if (Array.isArray(data.sharedUrls)) {
+      registerSharedUrls(data.sharedUrls);
+    }
     const entries = Object.entries(data.revs);
     entries.forEach(([id, rev]) => {
       chapterRevMap[String(id).toLowerCase()] = Number(rev) || 1;

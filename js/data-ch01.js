@@ -887,5 +887,49 @@ window.DRAMA_CHAPTERS.push({
       keywords: ["莫雷尔", "货物", "船长", "冷血", "坏人"],
       a: "这是大仲马极高明的写实笔法！莫雷尔是本地商行老板，一艘满载货物的三桅船关乎全商行存亡。确认 25,000 法郎利润安全后，他立刻展现宽厚重情的一面，力排众议提拔无权无势的十九岁爱德蒙。"
     }
-  ]
+  ],
+
+  deduceUnlockRel: "rel_danglars_plot",
+
+  RELATION_GRAPH: {
+    viewBox: "0 0 440 320",
+    nodes: [
+      { id: "edmond", x: 220, y: 160, r: 36, fill: "#1e2a38", stroke: "#d95b5b", strokeWidth: 2.2, name: "爱德蒙", nameSize: 13, nameColor: "#f7f0e2", sub: "19岁大副", subSize: 11, subColor: "#e6c67e", subOffset: 13 },
+      { id: "morrel", x: 82, y: 56, r: 32, fill: "#19242f", stroke: "#d9a452", strokeWidth: 1.8, name: "莫雷尔", nameSize: 12, nameColor: "#f4ecdc", sub: "船东", subSize: 11, subColor: "#9e9482", subOffset: 13 },
+      {
+        id: "danglars", x: 358, y: 56, r: 32, fill: "#26181c", stroke: "#6b9e8d", strokeWidth: 1.8, name: "唐格拉尔", nameSize: 12, nameColor: "#f4ecdc", sub: "随船会计", subSize: 11, subColor: "#f29ea2", subOffset: 13,
+        states: [
+          { whenRel: "rel_danglars_plot", stroke: "#e05a60" },
+          { whenRel: "rel_danglars_envy", stroke: "#e05a60" }
+        ]
+      },
+      { id: "mercedes", x: 82, y: 264, r: 32, fill: "#1a212a", stroke: "#c8a256", strokeWidth: 1.4, name: "梅塞苔丝", nameSize: 12, nameColor: "#f4ecdc", sub: "加泰罗尼亚", subSize: 10, subColor: "#9e9482", subOffset: 13 },
+      { id: "father", x: 358, y: 264, r: 32, fill: "#1a212a", stroke: "#c8a256", strokeWidth: 1.4, name: "老唐泰斯", nameSize: 12, nameColor: "#f4ecdc", sub: "父亲", subSize: 11, subColor: "#9e9482", subOffset: 13 }
+    ],
+    edges: [
+      {
+        from: "edmond", to: "morrel", stroke: "#6c7a89", strokeWidth: 2,
+        pill: { x: 96, y: 96, w: 92, fill: "#0f151d", stroke: "#5c6670", strokeOpacity: 0.5, textColor: "#9e9482", fontSize: 11, label: "赏识信赖" },
+        states: [
+          { whenRel: "rel_morrel_trust", stroke: "#7fd4ad", pill: { stroke: "#7fd4ad", textColor: "#7fd4ad", label: "力挺提拔船长" } }
+        ]
+      },
+      {
+        from: "edmond", to: "danglars", stroke: "#505b66", strokeWidth: 2, dash: "2 4",
+        pill: { x: 244, y: 96, w: 118, fill: "#1a1114", stroke: "#505b66", strokeOpacity: 0.65, textColor: "#7b848e", fontSize: 11, label: "暗藏敌意" },
+        states: [
+          { whenRel: "rel_danglars_plot", stroke: "#e05a60", strokeWidth: 2.6, dash: "6 4", pill: { stroke: "#e05a60", textColor: "#f29ea2", label: "攥密信·暗谋陷害" } },
+          { whenRel: "rel_danglars_envy", stroke: "#b34247", strokeWidth: 2, dash: "6 4", pill: { stroke: "#e05a60", textColor: "#f29ea2", label: "嫉恨觊觎船长" } }
+        ]
+      },
+      {
+        from: "edmond", to: "mercedes", stroke: "#c8a256", strokeWidth: 1.8, strokeOpacity: 0.75,
+        pill: { x: 108, y: 206, w: 76, fill: "#0f151d", stroke: "#c8a256", strokeOpacity: 0.45, textColor: "#e6c67e", fontSize: 11, label: "挚爱未婚妻" }
+      },
+      {
+        from: "edmond", to: "father", stroke: "#c8a256", strokeWidth: 1.8, strokeOpacity: 0.75,
+        pill: { x: 256, y: 206, w: 88, fill: "#0f151d", stroke: "#c8a256", strokeOpacity: 0.45, textColor: "#e6c67e", fontSize: 11, label: "清贫老父·奉养" }
+      }
+    ]
+  }
 });

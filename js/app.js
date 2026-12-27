@@ -78,7 +78,8 @@
   function syncChapterRevsWithSW() {
     const revs = {};
     CATALOG.forEach(c => { revs[c.id] = c.rev || 1; });
-    postSWMessage({ type: "SYNC_REVS", revs });
+    const sharedUrls = [...new Set(Object.values(window.DRAMA_SHARED_ASSETS || {}).flat())];
+    postSWMessage({ type: "SYNC_REVS", revs, sharedUrls });
   }
 
   async function requestChapterCache(chapterId, priority = "active", force = false) {
@@ -1018,6 +1019,19 @@
     } else {
       resumeBtn.classList.add("hidden");
     }
+
+    const roadmapEl = $("curtain-roadmap");
+    if (roadmapEl) {
+      const livePills = CATALOG.map(c => {
+        const badge = c.roadmapBadge ? `（${escapeHtml(c.roadmapBadge)}）` : "";
+        return `<span class="roadmap-pill live">✓ ${escapeHtml(c.shortLabel)}：${escapeHtml(c.title)}${badge}</span>`;
+      });
+      const upcomingPills = (window.DRAMA_UPCOMING_CHAPTERS || []).map(u => {
+        const badge = u.badge ? `（${escapeHtml(u.badge)}）` : "";
+        return `<span class="roadmap-pill">${escapeHtml(u.shortLabel)}：${escapeHtml(u.title)}${badge}</span>`;
+      });
+      roadmapEl.innerHTML = [...livePills, ...upcomingPills].join("");
+    }
   }
 
   function populateHeaderChapterSelect() {
@@ -1918,7 +1932,15 @@
     $("dlg-voice-tag").textContent = `🎙 ${prof.tier}`;
     $("dlg-beat-idx").textContent = counterLabel;
 
-    $("dlg-portrait-btn").className = `portrait-btn ${prof.ring}`;
+    const portraitBtn = $("dlg-portrait-btn");
+    portraitBtn.className = `portrait-btn ${prof.ring || "ring-narrator"}`;
+    if (prof.ringColor) {
+      portraitBtn.style.borderColor = prof.ringColor;
+      portraitBtn.style.boxShadow = `0 0 0 1px ${prof.ringColor}59, 0 4px 14px rgba(0,0,0,0.45)`;
+    } else {
+      portraitBtn.style.borderColor = "";
+      portraitBtn.style.boxShadow = "";
+    }
 
     const pImg = $("dlg-portrait");
     const crest = $("dlg-narrator-crest");
@@ -2134,9 +2156,9 @@
         if (opt.correct) {
           SoundEngine.playChime("brass");
           State.deductionSolved = true;
-          State.unlockedRels.add(
-            CH.id === "ch01" ? "rel_danglars_plot" : CH.id === "ch02" ? "rel_conspiracy_born" : "rel_paris_trap"
-          );
+          if (CH.deduceUnlockRel) {
+            State.unlockedRels.add(CH.deduceUnlockRel);
+          }
           setDossierDot(true);
           saveProgress();
           fb.className = "feedback-box ok";
@@ -2792,111 +2814,74 @@
     });
   }
 
+  function matchesGraphState(st) {
+    if (!st) return false;
+    if (st.whenRel && !State.unlockedRels.has(st.whenRel)) return false;
+    if (st.whenChar && !State.unlockedChars.has(st.whenChar)) return false;
+    return Boolean(st.whenRel || st.whenChar);
+  }
+
+  function resolveGraphItem(item) {
+    const matched = (item.states || []).find(matchesGraphState);
+    if (!matched) return item;
+    const merged = { ...item, ...matched };
+    if (item.pill || matched.pill) {
+      merged.pill = { ...(item.pill || {}), ...(matched.pill || {}) };
+    }
+    return merged;
+  }
+
   function renderDossierGraph(container) {
+    const graph = CH.RELATION_GRAPH;
     let svgHtml = "";
-    if (CH.id === "ch01") {
-      const hasEnvy = State.unlockedRels.has("rel_danglars_envy");
-      const hasPlot = State.unlockedRels.has("rel_danglars_plot");
-      const hasTrust = State.unlockedRels.has("rel_morrel_trust");
+    if (graph && Array.isArray(graph.nodes) && Array.isArray(graph.edges)) {
+      const nodeMap = Object.fromEntries(graph.nodes.map(n => [n.id, n]));
+      const linesHtml = graph.edges.map(rawEdge => {
+        const a = nodeMap[rawEdge.from];
+        const b = nodeMap[rawEdge.to];
+        if (!a || !b) return "";
+        const e = resolveGraphItem(rawEdge);
+        const opacityAttr = e.strokeOpacity != null ? ` stroke-opacity="${e.strokeOpacity}"` : "";
+        const dashAttr = e.dash ? ` stroke-dasharray="${e.dash}"` : "";
+        return `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${e.stroke || '#6c7a89'}" stroke-width="${e.strokeWidth || 2}"${opacityAttr}${dashAttr} />`;
+      }).join("\n          ");
+
+      const pillsHtml = graph.edges.map(rawEdge => {
+        const a = nodeMap[rawEdge.from];
+        const b = nodeMap[rawEdge.to];
+        const e = resolveGraphItem(rawEdge);
+        const p = e.pill;
+        if (!a || !b || !p || !p.label) return "";
+        const w = p.w || 96;
+        const h = p.h || 20;
+        const x = p.x != null ? p.x : Math.round((a.x + b.x) / 2 - w / 2);
+        const y = p.y != null ? p.y : Math.round((a.y + b.y) / 2 - h / 2);
+        const cx = x + w / 2;
+        const ty = y + Math.round(h * 0.7);
+        const strokeOpacity = p.strokeOpacity != null ? ` stroke-opacity="${p.strokeOpacity}"` : "";
+        return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${Math.round(h / 2)}" fill="${p.fill || '#0f151d'}" stroke="${p.stroke || '#5c6670'}"${strokeOpacity}/>`
+          + `<text x="${cx}" y="${ty}" text-anchor="middle" fill="${p.textColor || '#9e9482'}" font-size="${p.fontSize || 10.5}">${escapeHtml(p.label)}</text>`;
+      }).join("\n          ");
+
+      const nodesHtml = graph.nodes.map(rawNode => {
+        const n = resolveGraphItem(rawNode);
+        const dashAttr = n.dash ? ` stroke-dasharray="${n.dash}"` : "";
+        const subOffset = n.subOffset != null ? n.subOffset : (n.r >= 34 ? 13 : 12);
+        return `<g>`
+          + `<circle cx="${n.x}" cy="${n.y}" r="${n.r || 32}" fill="${n.fill || '#1a212a'}" stroke="${n.stroke || '#c8a256'}" stroke-width="${n.strokeWidth || 1.8}"${dashAttr}/>`
+          + `<text x="${n.x}" y="${n.y - 3}" text-anchor="middle" fill="${n.nameColor || '#f4ecdc'}" font-size="${n.nameSize || 12}" font-weight="bold">${escapeHtml(n.name)}</text>`
+          + (n.sub ? `<text x="${n.x}" y="${n.y + subOffset}" text-anchor="middle" fill="${n.subColor || '#9e9482'}" font-size="${n.subSize || 10.5}">${escapeHtml(n.sub)}</text>` : "")
+          + `</g>`;
+      }).join("\n          ");
+
       svgHtml = `
-        <svg viewBox="0 0 440 320" style="width:100%;height:auto;display:block;" font-family="system-ui, sans-serif">
-          <line x1="220" y1="160" x2="82" y2="56" stroke="${hasTrust ? '#7fd4ad' : '#6c7a89'}" stroke-width="2" />
-          <line x1="220" y1="160" x2="358" y2="56" stroke="${hasPlot ? '#e05a60' : hasEnvy ? '#b34247' : '#505b66'}" stroke-width="${hasPlot ? 2.6 : 2}" stroke-dasharray="${hasEnvy ? '6 4' : '2 4'}" />
-          <line x1="220" y1="160" x2="82" y2="264" stroke="#c8a256" stroke-width="1.8" stroke-opacity="0.75" />
-          <line x1="220" y1="160" x2="358" y2="264" stroke="#c8a256" stroke-width="1.8" stroke-opacity="0.75" />
-
-          <rect x="96" y="96" width="92" height="20" rx="10" fill="#0f151d" stroke="${hasTrust ? '#7fd4ad' : '#5c6670'}" stroke-opacity="0.5"/>
-          <text x="142" y="110" text-anchor="middle" fill="${hasTrust ? '#7fd4ad' : '#9e9482'}" font-size="11">${hasTrust ? '力挺提拔船长' : '赏识信赖'}</text>
-
-          <rect x="244" y="96" width="118" height="20" rx="10" fill="#1a1114" stroke="${hasEnvy ? '#e05a60' : '#505b66'}" stroke-opacity="0.65"/>
-          <text x="303" y="110" text-anchor="middle" fill="${hasEnvy ? '#f29ea2' : '#7b848e'}" font-size="11">${hasPlot ? '攥密信·暗谋陷害' : hasEnvy ? '嫉恨觊觎船长' : '暗藏敌意'}</text>
-
-          <rect x="108" y="206" width="76" height="20" rx="10" fill="#0f151d" stroke="#c8a256" stroke-opacity="0.45"/>
-          <text x="146" y="220" text-anchor="middle" fill="#e6c67e" font-size="11">挚爱未婚妻</text>
-
-          <rect x="256" y="206" width="88" height="20" rx="10" fill="#0f151d" stroke="#c8a256" stroke-opacity="0.45"/>
-          <text x="300" y="220" text-anchor="middle" fill="#e6c67e" font-size="11">清贫老父·奉养</text>
-
-          <g><circle cx="220" cy="160" r="36" fill="#1e2a38" stroke="#d95b5b" stroke-width="2.2"/><text x="220" y="157" text-anchor="middle" fill="#f7f0e2" font-size="13" font-weight="bold">爱德蒙</text><text x="220" y="173" text-anchor="middle" fill="#e6c67e" font-size="11">19岁大副</text></g>
-          <g><circle cx="82" cy="56" r="32" fill="#19242f" stroke="#d9a452" stroke-width="1.8"/><text x="82" y="53" text-anchor="middle" fill="#f4ecdc" font-size="12" font-weight="bold">莫雷尔</text><text x="82" y="69" text-anchor="middle" fill="#9e9482" font-size="11">船东</text></g>
-          <g><circle cx="358" cy="56" r="32" fill="#26181c" stroke="${hasEnvy ? '#e05a60' : '#6b9e8d'}" stroke-width="1.8"/><text x="358" y="53" text-anchor="middle" fill="#f4ecdc" font-size="12" font-weight="bold">唐格拉尔</text><text x="358" y="69" text-anchor="middle" fill="#f29ea2" font-size="11">随船会计</text></g>
-          <g><circle cx="82" cy="264" r="32" fill="#1a212a" stroke="#c8a256" stroke-width="1.4"/><text x="82" y="261" text-anchor="middle" fill="#f4ecdc" font-size="12" font-weight="bold">梅塞苔丝</text><text x="82" y="277" text-anchor="middle" fill="#9e9482" font-size="10">加泰罗尼亚</text></g>
-          <g><circle cx="358" cy="264" r="32" fill="#1a212a" stroke="#c8a256" stroke-width="1.4"/><text x="358" y="261" text-anchor="middle" fill="#f4ecdc" font-size="12" font-weight="bold">老唐泰斯</text><text x="358" y="277" text-anchor="middle" fill="#9e9482" font-size="11">父亲</text></g>
-        </svg>`;
-    } else if (CH.id === "ch02") {
-      // Chapter 2: Meilhan & La Réserve Conspiracy Web
-      const hasCad = State.unlockedRels.has("rel_caderousse_envy");
-      const hasConsp = State.unlockedRels.has("rel_conspiracy_born");
-      const hasCousin = State.unlockedChars.has("cousin");
-      svgHtml = `
-        <svg viewBox="0 0 440 340" style="width:100%;height:auto;display:block;" font-family="system-ui, sans-serif">
-          <line x1="150" y1="165" x2="72" y2="62" stroke="#7fd4ad" stroke-width="2" />
-          <line x1="150" y1="165" x2="78" y2="278" stroke="#c8a256" stroke-width="2" />
-          <line x1="150" y1="165" x2="318" y2="66" stroke="${hasCad ? '#d48a42' : '#5c6670'}" stroke-width="2" stroke-dasharray="5 4" />
-          <line x1="318" y1="66" x2="364" y2="188" stroke="${hasConsp ? '#e05a60' : '#505b66'}" stroke-width="${hasConsp ? 2.6 : 1.8}" stroke-dasharray="${hasConsp ? '6 3' : '2 4'}" />
-          <line x1="78" y1="278" x2="296" y2="286" stroke="${hasCousin ? '#e05a60' : '#505b66'}" stroke-width="1.8" stroke-dasharray="4 4" />
-
-          <rect x="64" y="102" width="92" height="20" rx="10" fill="#0f151d" stroke="#7fd4ad" stroke-opacity="0.5"/>
-          <text x="110" y="116" text-anchor="middle" fill="#7fd4ad" font-size="10.5">60法郎护子深情</text>
-
-          <rect x="190" y="96" width="98" height="20" rx="10" fill="#1a1410" stroke="#d48a42" stroke-opacity="0.6"/>
-          <text x="239" y="110" text-anchor="middle" fill="#efb474" font-size="10.5">${hasCad ? '140法郎·贪财嫉妒' : '楼下邻居'}</text>
-
-          <rect x="284" y="122" width="112" height="20" rx="10" fill="#1f1114" stroke="${hasConsp ? '#e05a60' : '#555'}" stroke-opacity="0.7"/>
-          <text x="340" y="136" text-anchor="middle" fill="${hasConsp ? '#f49ea2' : '#808892'}" font-size="10.5">${hasConsp ? '酒馆请酒·暗谋合流' : '塞纳克街角接头'}</text>
-
-          <rect x="78" y="211" width="72" height="20" rx="10" fill="#0f151d" stroke="#c8a256" stroke-opacity="0.5"/>
-          <text x="114" y="225" text-anchor="middle" fill="#e6c67e" font-size="10.5">深爱未婚妻</text>
-
-          <rect x="128" y="274" width="112" height="20" rx="10" fill="#1a1114" stroke="${hasCousin ? '#e05a60' : '#555'}" stroke-opacity="0.6"/>
-          <text x="184" y="288" text-anchor="middle" fill="${hasCousin ? '#f4a6aa' : '#808892'}" font-size="10.5">${hasCousin ? '21岁炽热表哥追求' : '加泰罗尼亚暗线'}</text>
-
-          <g><circle cx="150" cy="165" r="35" fill="#1e2a38" stroke="#d95b5b" stroke-width="2.2"/><text x="150" y="162" text-anchor="middle" fill="#f7f0e2" font-size="13" font-weight="bold">爱德蒙</text><text x="150" y="178" text-anchor="middle" fill="#e6c67e" font-size="10.5">19岁大副</text></g>
-          <g><circle cx="72" cy="62" r="31" fill="#19242f" stroke="#7fd4ad" stroke-width="1.8"/><text x="72" y="59" text-anchor="middle" fill="#f4ecdc" font-size="12" font-weight="bold">老唐泰斯</text><text x="72" y="74" text-anchor="middle" fill="#9e9482" font-size="10.5">清贫老父</text></g>
-          <g><circle cx="318" cy="66" r="31" fill="#251c14" stroke="#d48a42" stroke-width="1.8"/><text x="318" y="63" text-anchor="middle" fill="#f4ecdc" font-size="12" font-weight="bold">卡德鲁斯</text><text x="318" y="78" text-anchor="middle" fill="#efb474" font-size="10.5">裁缝邻居</text></g>
-          <g><circle cx="364" cy="188" r="32" fill="#26181c" stroke="${hasConsp ? '#e05a60' : '#6b9e8d'}" stroke-width="2"/><text x="364" y="185" text-anchor="middle" fill="#f4ecdc" font-size="12" font-weight="bold">唐格拉尔</text><text x="364" y="200" text-anchor="middle" fill="#f29ea2" font-size="10.5">幕后算计</text></g>
-          <g><circle cx="78" cy="278" r="32" fill="#1a212a" stroke="#c8a256" stroke-width="1.5"/><text x="78" y="275" text-anchor="middle" fill="#f4ecdc" font-size="12" font-weight="bold">梅塞苔丝</text><text x="78" y="290" text-anchor="middle" fill="#9e9482" font-size="9.5">17岁未婚妻</text></g>
-          <g><circle cx="296" cy="286" r="31" fill="#26181c" stroke="${hasCousin ? '#e05a60' : '#666'}" stroke-width="1.6" stroke-dasharray="4 3"/><text x="296" y="283" text-anchor="middle" fill="#f4ecdc" font-size="11.5" font-weight="bold">${hasCousin ? '神秘表哥' : '未登场'}</text><text x="296" y="298" text-anchor="middle" fill="#f29ea2" font-size="10">${hasCousin ? '第三章揭晓' : '伏笔'}</text></g>
+        <svg viewBox="${graph.viewBox || '0 0 440 340'}" style="width:100%;height:auto;display:block;" font-family="system-ui, sans-serif">
+          ${linesHtml}
+          ${pillsHtml}
+          ${nodesHtml}
         </svg>`;
     } else {
-      // Chapter 3: Les Catalans Love Triangle & Paris Conspiracy Trigger
-      const hasMorgion = State.unlockedRels.has("rel_morgion_vow");
-      const hasTrap    = State.unlockedRels.has("rel_arbor_trap");
-      const hasMaster  = State.unlockedRels.has("rel_danglars_mastermind");
-      const hasParis   = State.unlockedRels.has("rel_paris_trap");
-      svgHtml = `
-        <svg viewBox="0 0 440 340" style="width:100%;height:auto;display:block;" font-family="system-ui, sans-serif">
-          <line x1="90" y1="74" x2="220" y2="165" stroke="#7fd4ad" stroke-width="2.2" />
-          <line x1="90" y1="74" x2="352" y2="74" stroke="${hasMorgion ? '#c8a256' : '#6c7a89'}" stroke-width="2" stroke-dasharray="5 3" />
-          <line x1="220" y1="165" x2="352" y2="74" stroke="${hasTrap ? '#e05a60' : '#805a5c'}" stroke-width="${hasTrap ? 2.4 : 1.8}" stroke-dasharray="5 4" />
-          <line x1="352" y1="74" x2="350" y2="272" stroke="${hasMaster ? '#e05a60' : '#555d66'}" stroke-width="${hasMaster ? 2.4 : 1.8}" stroke-dasharray="6 3" />
-          <line x1="92" y1="272" x2="350" y2="272" stroke="#d48a42" stroke-width="1.8" stroke-dasharray="4 4" />
-          <line x1="220" y1="165" x2="350" y2="272" stroke="${hasParis ? '#ff5f67' : '#505b66'}" stroke-width="${hasParis ? 2.8 : 1.6}" stroke-dasharray="${hasParis ? '6 3' : '2 4'}" />
-
-          <rect x="162" y="64" width="118" height="20" rx="10" fill="#171612" stroke="${hasMorgion ? '#c8a256' : '#6c7a89'}" stroke-opacity="0.65"/>
-          <text x="221" y="78" text-anchor="middle" fill="${hasMorgion ? '#f0d48f' : '#9e9482'}" font-size="10">${hasMorgion ? '莫尔日翁角铁誓镇服' : '苦恋十年·拒爱'}</text>
-
-          <rect x="115" y="110" width="80" height="20" rx="10" fill="#0f1816" stroke="#7fd4ad" stroke-opacity="0.55"/>
-          <text x="155" y="124" text-anchor="middle" fill="#7fd4ad" font-size="10.5">生死相许</text>
-
-          <rect x="242" y="110" width="88" height="20" rx="10" fill="#1f1114" stroke="${hasTrap ? '#e05a60' : '#735558'}" stroke-opacity="0.65"/>
-          <text x="286" y="124" text-anchor="middle" fill="${hasTrap ? '#f4a2a6' : '#9e8b8c'}" font-size="10">${hasTrap ? '按刀碎杯·情敌' : '情敌暗怨'}</text>
-
-          <rect x="293" y="163" width="116" height="20" rx="10" fill="#1f1114" stroke="${hasMaster ? '#e05a60' : '#555'}" stroke-opacity="0.7"/>
-          <text x="351" y="177" text-anchor="middle" fill="${hasMaster ? '#f49ea2' : '#808892'}" font-size="10">${hasMaster ? '斗牛投镖·借刀布局' : '花棚冷眼窥伺'}</text>
-
-          <rect x="232" y="211" width="106" height="20" rx="10" fill="#241013" stroke="${hasParis ? '#ff5f67' : '#555'}" stroke-opacity="0.8"/>
-          <text x="285" y="225" text-anchor="middle" fill="${hasParis ? '#ff9ea3' : '#808892'}" font-size="10">${hasParis ? '巴黎密信·绝妙毒计' : '嫉恨船长之位'}</text>
-
-          <rect x="165" y="262" width="112" height="20" rx="10" fill="#1a1410" stroke="#d48a42" stroke-opacity="0.6"/>
-          <text x="221" y="276" text-anchor="middle" fill="#efb474" font-size="10">拉马尔格酒局推波</text>
-
-          <g><circle cx="90" cy="74" r="32" fill="#122626" stroke="#3ba89c" stroke-width="2"/><text x="90" y="71" text-anchor="middle" fill="#f7f0e2" font-size="12" font-weight="bold">梅塞苔丝</text><text x="90" y="86" text-anchor="middle" fill="#8ce0d5" font-size="9.5">17岁孤女</text></g>
-          <g><circle cx="352" cy="74" r="32" fill="#27141b" stroke="#a8425c" stroke-width="2"/><text x="352" y="71" text-anchor="middle" fill="#f7f0e2" font-size="12" font-weight="bold">费尔南</text><text x="352" y="86" text-anchor="middle" fill="#eba0b2" font-size="9.5">21岁渔夫</text></g>
-          <g><circle cx="220" cy="165" r="34" fill="#1e2a38" stroke="#d95b5b" stroke-width="2.2"/><text x="220" y="162" text-anchor="middle" fill="#f7f0e2" font-size="13" font-weight="bold">爱德蒙</text><text x="220" y="178" text-anchor="middle" fill="#e6c67e" font-size="10">19岁大副</text></g>
-          <g><circle cx="92" cy="272" r="31" fill="#251c14" stroke="#d48a42" stroke-width="1.8"/><text x="92" y="269" text-anchor="middle" fill="#f4ecdc" font-size="12" font-weight="bold">卡德鲁斯</text><text x="92" y="284" text-anchor="middle" fill="#efb474" font-size="10">醉酒裁缝</text></g>
-          <g><circle cx="350" cy="272" r="32" fill="#26181c" stroke="${hasParis ? '#ff5f67' : '#6b9e8d'}" stroke-width="2.2"/><text x="350" y="269" text-anchor="middle" fill="#f4ecdc" font-size="12" font-weight="bold">唐格拉尔</text><text x="350" y="284" text-anchor="middle" fill="#f29ea2" font-size="10">阴谋主使</text></g>
-        </svg>`;
+      svgHtml = `<div style="color:#9e9482;text-align:center;padding:20px;">本章暂无关系图谱数据。</div>`;
     }
 
     container.innerHTML = `
@@ -2951,8 +2936,9 @@
       const card = document.createElement("div");
       card.className = "d-card";
       const avatarAsset = CH.ASSETS[key + "_neutral"];
+      const ringColorStyle = sp.ringColor ? `border-color:${escapeHtml(sp.ringColor)};` : "";
       const imgHtml = key !== "narrator" && avatarAsset
-        ? `<img src="${avatarAsset}" alt="${sp.name}" class="${sp.ring}" style="width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid;flex-shrink:0;" />`
+        ? `<img src="${avatarAsset}" alt="${sp.name}" class="${sp.ring || ""}" style="width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid;${ringColorStyle}flex-shrink:0;" />`
         : `<div style="width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(200,162,86,0.45);background:#121821;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;">🧭</div>`;
 
       const optionsHtml = voiceCount > 0
@@ -2988,7 +2974,10 @@
     container.querySelectorAll("button[data-test-key]").forEach(btn => {
       btn.onclick = () => {
         const k = btn.getAttribute("data-test-key");
-        SoundEngine.speak(sampleLines[k] || "试听语音", k, State.speed, null, true);
+        const sp = CH.SPEAKERS[k];
+        const firstLine = (CH.SCRIPT || []).find(n => n.speaker === k && n.text)?.text;
+        const line = sp?.sampleLine || sampleLines[k] || firstLine || "试听语音";
+        SoundEngine.speak(line, k, State.speed, null, true);
       };
     });
   }

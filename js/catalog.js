@@ -4,7 +4,11 @@
    voice casting, and priority multi-bucket Service Worker caching.
    ========================================================================== */
 
-window.DRAMA_CATALOG_VERSION = 2;
+window.DRAMA_CATALOG_VERSION = 3;
+
+window.DRAMA_UPCOMING_CHAPTERS = [
+  { shortLabel: "第四章", title: "阴谋", badge: "规划中" }
+];
 
 window.DRAMA_SHARED_ASSETS = {
   edmond: [
@@ -31,11 +35,12 @@ window.DRAMA_CATALOG = [
   {
     id: "ch01",
     number: 1,
-    rev: 2,
+    rev: 3,
     scriptUrl: "./js/data-ch01.js",
     shortLabel: "第一章",
     title: "马赛——抵港",
     fullTitle: "第一卷 第一章：马赛——抵港",
+    roadmapBadge: "3:4精绘",
     cover: "./assets/ch01/bg_harbor.webp",
     sizeLabel: "647KB",
     factCount: 20,
@@ -67,11 +72,12 @@ window.DRAMA_CATALOG = [
   {
     id: "ch02",
     number: 2,
-    rev: 2,
+    rev: 3,
     scriptUrl: "./js/data-ch02.js",
     shortLabel: "第二章",
     title: "父与子",
     fullTitle: "第一卷 第二章：父与子",
+    roadmapBadge: "3:4精绘",
     cover: "./assets/ch02/bg_reserve_tavern.webp",
     sizeLabel: "472KB",
     factCount: 18,
@@ -103,11 +109,12 @@ window.DRAMA_CATALOG = [
   {
     id: "ch03",
     number: 3,
-    rev: 2,
+    rev: 3,
     scriptUrl: "./js/data-ch03.js",
     shortLabel: "第三章",
     title: "加泰罗尼亚人",
     fullTitle: "第一卷 第三章：加泰罗尼亚人",
+    roadmapBadge: "3:4精绘",
     cover: "./assets/ch03/bg_catalan_cottage.webp",
     sizeLabel: "510KB",
     factCount: 20,

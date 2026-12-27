@@ -27,6 +27,9 @@ jobs:
       - name: Audit media asset size budgets (WebP / Opus)
         run: python3 scripts/optimize_assets.py --check
 
+      - name: Run chapter integrity, voice anti-drift, and pipeline gates
+        run: node scripts/verify_chapter.mjs
+
       - name: Setup GitHub Pages
         uses: actions/configure-pages@v5
 

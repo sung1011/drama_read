@@ -1,0 +1,263 @@
+{
+  "schemaVersion": "1.0",
+  "updatedAt": "2026-12-27",
+  "book": {
+    "title": "基督山伯爵",
+    "originalTitle": "Le Comte de Monte-Cristo",
+    "author": "Alexandre Dumas",
+    "sourceEdition": "1889 French Public-Domain Wikisource (Calmann Lévy)",
+    "completedChapters": ["ch01", "ch02", "ch03"],
+    "nextChapter": "ch04",
+    "currentTimeline": "1815年2月24日傍晚（法老号抵马赛港当日，百日王朝爆发前夕）"
+  },
+  "antiSpoilerBoundary": {
+    "frontier": "截至第三章末尾：爱德蒙与梅塞苔丝在加泰罗尼亚村久别重逢，费尔南妒火中烧离席；在拉雷塞尔夫酒馆花棚下，爱德蒙毫无防备地向众人透露次日将替勒克莱尔船长赴巴黎送信，触发唐格拉尔的“绝妙主意”，三人阴谋即将于第四章成形。",
+    "strictlyForbiddenBeforeRevealed": [
+      { "secret": "匿名告密信具体写法、栽赃陷害细节与费尔南亲手投寄", "unlockChapter": "ch04" },
+      { "secret": "订婚宴上被捕与宪兵带走爱德蒙", "unlockChapter": "ch05" },
+      { "secret": "代理检察官维尔福的政治野心及亲父乃拿破仑派核心诺瓦蒂埃（Noirtier）", "unlockChapter": "ch07" },
+      { "secret": "爱德蒙被关押进伊夫堡地牢及长达14年的冤狱", "unlockChapter": "ch08" },
+      { "secret": "法利亚神父、地道越狱、基督山岛巨额宝藏与化身基督山伯爵复仇", "unlockChapter": "ch15+" },
+      { "secret": "梅塞苔丝日后改嫁费尔南、费尔南升任莫尔塞夫伯爵、唐格拉尔发迹为银行家", "unlockChapter": "ch26+" }
+    ]
+  },
+  "voicePolicy": {
+    "narratorPreferred": "Google 普通话（中国大陆）",
+    "narratorLockedPitch": 1.0,
+    "excludeCantoneseFromMandarinPool": true,
+    "audioFallback": "Web Speech API with speech-completion single source of truth; 24kbps Opus offline clip interface reserved"
+  },
+  "characters": {
+    "narrator": {
+      "name": "全知旁白",
+      "firstAppearance": "ch01",
+      "shared": true,
+      "voice": {
+        "gender": "male",
+        "defaultPitch": 0.94,
+        "defaultRate": 0.96,
+        "ring": "ring-narrator"
+      }
+    },
+    "edmond": {
+      "name": "爱德蒙·唐泰斯",
+      "ageAtFrontier": 19,
+      "roleAtFrontier": "法老号三桅商船大副（莫雷尔口头拟任船长）",
+      "firstAppearance": "ch01",
+      "shared": true,
+      "basePortrait": "./assets/ch01/edmond_neutral.webp",
+      "emotions": {
+        "neutral": "./assets/ch01/edmond_neutral.webp",
+        "grief": "./assets/ch01/edmond_grief.webp",
+        "serious": "./assets/ch01/edmond_serious.webp",
+        "tears": "./assets/ch01/edmond_tears.webp"
+      },
+      "visualAnchor": "19岁挺拔修长水手青年；蓬松浓密黑卷发、清澈明亮黑眸、小麦色健康阳光皮肤；白色敞领帆布水手衬衫、鲜红丝质领巾、深海军蓝敞襟短外套，身形开阔自信。",
+      "voice": {
+        "gender": "male",
+        "defaultPitch": 1.12,
+        "defaultRate": 1.06,
+        "ring": "ring-edmond",
+        "ringColor": "#d95b5b"
+      },
+      "revealedFacts": [
+        "19岁大副，法老号船长勒克莱尔病逝后冷静接掌全船平安归港",
+        "遵照船长遗命停靠厄尔巴岛一日半，受贝特朗大元帅之托携带一封寄往巴黎的密信",
+        "与莫雷尔情谊深厚，获准暂不卸货先回家探望老父与未婚妻梅塞苔丝",
+        "把归途所得薪俸大方留给清贫老父，对卡德鲁斯毫无防备，并公开提及次日要赶去巴黎办事"
+      ]
+    },
+    "morrel": {
+      "name": "皮埃尔·莫雷尔",
+      "ageAtFrontier": 48,
+      "roleAtFrontier": "马赛莫雷尔父子公司船东",
+      "firstAppearance": "ch01",
+      "shared": false,
+      "basePortrait": "./assets/ch01/morrel_neutral.webp",
+      "emotions": {
+        "neutral": "./assets/ch01/morrel_neutral.webp",
+        "anxious": "./assets/ch01/morrel_anxious.webp",
+        "joy": "./assets/ch01/morrel_joy.webp",
+        "suspicious": "./assets/ch01/morrel_suspicious.webp"
+      },
+      "visualAnchor": "48岁微胖红润中年船东；圆润和善脸庞、花白络腮鬓角、浓密温和眉眼；棕色礼帽或呢绒大衣、金黄丝绸马甲配怀表金链，富商气质亲厚。",
+      "voice": {
+        "gender": "male",
+        "defaultPitch": 0.84,
+        "defaultRate": 0.95,
+        "ring": "ring-morrel",
+        "ringColor": "#d9a452"
+      },
+      "revealedFacts": [
+        "法老号船东，听闻勒克莱尔病逝先关心货物安全（此航净赚约25,000法郎）",
+        "力排唐格拉尔暗讽，明确决定提拔爱德蒙出任法老号船长",
+        "极度警觉政治风险，当众压低嗓音严厉叮嘱爱德蒙切莫对任何人提厄尔巴岛与拿破仑"
+      ]
+    },
+    "danglars": {
+      "name": "唐格拉尔",
+      "ageAtFrontier": 26,
+      "roleAtFrontier": "法老号随船会计（管账员）",
+      "firstAppearance": "ch01",
+      "shared": true,
+      "basePortrait": "./assets/ch01/danglars_neutral.webp",
+      "emotions": {
+        "neutral": "./assets/ch01/danglars_neutral.webp",
+        "fawn": "./assets/ch01/danglars_fawn.webp",
+        "venom": "./assets/ch01/danglars_venom.webp",
+        "blush": "./assets/ch01/danglars_blush.webp"
+      },
+      "visualAnchor": "26岁削瘦棱角脸青年会计；油亮后梳暗棕发、细长鹰钩鼻、阴沉窄眼与冷薄嘴角；灰绿色高领呢绒外套、深色领结、腋下常夹账簿或鹅毛笔，气质冷涩精明。",
+      "voice": {
+        "gender": "male",
+        "defaultPitch": 0.96,
+        "defaultRate": 0.9,
+        "ring": "ring-danglars",
+        "ringColor": "#6b9e8d"
+      },
+      "revealedFacts": [
+        "在船上与爱德蒙不和，曾因船务争执险些在荒岛“基督山岛”决斗",
+        "暗中窥见爱德蒙停靠厄尔巴岛并收到密信，向莫雷尔打小报告未果后反被问得脸红",
+        "在塞纳克街角刻意截住卡德鲁斯，借请酒套话摸清爱德蒙家底与情敌线索",
+        "在拉雷塞尔夫花棚下冷眼旁观费尔南发怒，并以“斗牛投镖手”般精准挑拨；得知爱德蒙明日赴巴黎送信后宣称想出“绝妙主意”"
+      ]
+    },
+    "father": {
+      "name": "路易·唐泰斯",
+      "ageAtFrontier": 64,
+      "roleAtFrontier": "爱德蒙之父（梅扬林荫道清贫老者）",
+      "firstAppearance": "ch02",
+      "shared": false,
+      "basePortrait": "./assets/ch02/father_neutral.webp",
+      "emotions": {
+        "neutral": "./assets/ch02/father_neutral.webp",
+        "weak": "./assets/ch02/father_weak.webp",
+        "joy": "./assets/ch02/father_joy.webp"
+      },
+      "visualAnchor": "64岁清癯慈祥老者；稀疏银白长发、深陷温和双眼、布满皱纹却洁净体面；洗得发白的浅褐旧麻布衬衣与深灰旧背心，微驼背却保持老派克制自尊。",
+      "voice": {
+        "gender": "male",
+        "defaultPitch": 0.8,
+        "defaultRate": 0.86,
+        "ring": "ring-morrel",
+        "ringColor": "#c7b292"
+      },
+      "revealedFacts": [
+        "独居梅扬林荫道简陋斗室，为保儿子名声把爱德蒙留下的200法郎中的140法郎拿去还卡德鲁斯旧债",
+        "仅靠剩下60法郎苦撑三个月，几乎靠清水面包度日却怕儿子担心瞒着不说"
+      ]
+    },
+    "caderousse": {
+      "name": "加斯帕尔·卡德鲁斯",
+      "ageAtFrontier": 26,
+      "roleAtFrontier": "梅扬林荫道楼下裁缝邻居",
+      "firstAppearance": "ch02",
+      "shared": true,
+      "basePortrait": "./assets/ch02/caderousse_neutral.webp",
+      "emotions": {
+        "neutral": "./assets/ch02/caderousse_neutral.webp",
+        "greedy": "./assets/ch02/caderousse_greedy.webp",
+        "sneer": "./assets/ch02/caderousse_sneer.webp",
+        "angry": "./assets/ch02/caderousse_angry.webp"
+      },
+      "visualAnchor": "26岁粗壮微醺市井裁缝；乱蓬蓬浅棕卷发、粗大红润酒糟鼻、圆脸粗眉、颈挂裁缝皮尺；赭褐粗布背心配挽袖白衬衣，好酒大嗓门、表情浮夸贪婪。",
+      "voice": {
+        "gender": "male",
+        "defaultPitch": 1.0,
+        "defaultRate": 1.08,
+        "ring": "ring-danglars",
+        "ringColor": "#d48a42"
+      },
+      "revealedFacts": [
+        "趁老唐泰斯清苦要回140法郎旧债，却当面装作大方老实邻居",
+        "见爱德蒙慷慨拿出金币银币并即将升船长，反生妒忌与自卑，抱怨爱德蒙“傲慢”",
+        "在塞纳克街角被唐格拉尔请去拉雷塞尔夫喝拉马尔格烈酒，嘴松泄露出爱德蒙与加泰罗尼亚未婚妻的婚讯"
+      ]
+    },
+    "mercedes": {
+      "name": "梅塞苔丝",
+      "ageAtFrontier": 17,
+      "roleAtFrontier": "加泰罗尼亚村17岁孤女、爱德蒙未婚妻",
+      "firstAppearance": "ch03",
+      "shared": false,
+      "basePortrait": "./assets/ch03/mercedes_neutral.webp",
+      "emotions": {
+        "neutral": "./assets/ch03/mercedes_neutral.webp",
+        "tender": "./assets/ch03/mercedes_tender.webp",
+        "firm": "./assets/ch03/mercedes_firm.webp",
+        "joy": "./assets/ch03/mercedes_joy.webp"
+      },
+      "visualAnchor": "17岁地中海古典美少女（阿尔勒维纳斯气质）；乌黑亮泽长发盘辫、深邃乌眸、健康象牙橄榄肤色；白色泡泡袖亚麻衫配青绿色加泰罗尼亚传统披肩与暗纹长裙，沉静而刚毅。",
+      "voice": {
+        "gender": "female",
+        "defaultPitch": 1.14,
+        "defaultRate": 0.98,
+        "ring": "ring-mercedes",
+        "ringColor": "#3ba89c"
+      },
+      "revealedFacts": [
+        "母亲去世一年，独居加泰罗尼亚渔村小屋靠纺麻卖鱼清贫度日",
+        "十年来把表哥费尔南视为亲兄弟，却反复明确拒绝其求婚",
+        "以莫尔日翁角铁誓震慑费尔南：若爱德蒙死去，自己便殉情，绝不另嫁",
+        "与爱德蒙热泪重逢，二人携手前往老唐泰斯处筹备婚事"
+      ]
+    },
+    "fernand": {
+      "name": "费尔南·蒙代戈",
+      "ageAtFrontier": 21,
+      "roleAtFrontier": "加泰罗尼亚村21岁青年渔夫（梅塞苔丝表哥）",
+      "firstAppearance": "ch03",
+      "shared": false,
+      "basePortrait": "./assets/ch03/fernand_neutral.webp",
+      "emotions": {
+        "neutral": "./assets/ch03/fernand_neutral.webp",
+        "pleading": "./assets/ch03/fernand_pleading.webp",
+        "jealous": "./assets/ch03/fernand_jealous.webp",
+        "dark": "./assets/ch03/fernand_dark.webp"
+      },
+      "visualAnchor": "21岁高瘦精悍西班牙裔渔夫；深古铜晒黑皮肤、浓密黑眉与炽热偏执黑眼、微乱黑短发；深红/枣红宽腰带、敞领深褐渔夫粗布衫、常佩戴加泰罗尼亚短刀或坐于渔网旁，阴郁压抑。",
+      "voice": {
+        "gender": "male",
+        "defaultPitch": 0.9,
+        "defaultRate": 1.02,
+        "ring": "ring-fernand",
+        "ringColor": "#a8425c"
+      },
+      "revealedFacts": [
+        "暗恋表妹梅塞苔丝十年，陷入西班牙式炽烈偏执，视法国人爱德蒙为眼中钉",
+        "虽被梅塞苔丝严辞镇服不敢当场行凶，但在拉雷塞尔夫酒馆撞见爱德蒙后嫉火焚心，失态捏碎酒杯",
+        "在花棚下成为唐格拉尔与卡德鲁斯极易操控的复仇帮凶"
+      ]
+    }
+  },
+  "foreshadowingLedger": [
+    {
+      "id": "FS_01",
+      "plantedIn": "ch01",
+      "status": "open",
+      "summary": "法老号遵勒克莱尔船长遗命停靠厄尔巴岛，爱德蒙从贝特朗大元帅手中接过一封寄往巴黎的密信，且被唐格拉尔暗中目击。",
+      "doNotRevealYet": "收信人诺瓦蒂埃与维尔福的父子关系、以及密信如何成为构陷铁证。"
+    },
+    {
+      "id": "FS_02",
+      "plantedIn": "ch01",
+      "status": "open",
+      "summary": "爱德蒙与唐格拉尔在航海途中口角，曾冲动提议在荒岛“基督山岛（l'île de Monte-Cristo）”停靠十分钟决斗——全书书名首次亮相。",
+      "doNotRevealYet": "基督山岛藏有斯帕达家族宝藏及爱德蒙日后的伯爵封号。"
+    },
+    {
+      "id": "FS_03",
+      "plantedIn": "ch02",
+      "status": "open",
+      "summary": "老唐泰斯还清卡德鲁斯140法郎旧债后靠60法郎苦撑三个月；卡德鲁斯因爱德蒙的慷慨反生嫉恨，在塞纳克街角被唐格拉尔拉入酒局。",
+      "doNotRevealYet": "老唐泰斯后来的悲剧结局及卡德鲁斯余生忏悔。"
+    },
+    {
+      "id": "FS_04",
+      "plantedIn": "ch03",
+      "status": "open",
+      "summary": "爱德蒙在拉雷塞尔夫酒馆花棚下无意透露明天必须启程去巴黎完成勒克莱尔遗命，唐格拉尔当场宣称想到“绝妙主意”。",
+      "doNotRevealYet": "第四章《阴谋》中唐格拉尔左手代笔、费尔南亲手寄出的匿名告密信全文。"
+    }
+  ]
+}

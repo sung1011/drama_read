@@ -779,5 +779,61 @@ window.DRAMA_CHAPTERS.push({
       keywords: ["维纳斯", "阿尔勒", "斗牛", "投镖手", "bandilleros"],
       a: "“阿尔勒维纳斯”是1651年在法国南部普罗旺斯阿尔勒出土的著名古希腊大理石女神像（现藏卢浮宫），大仲马用它盛赞梅塞苔丝兼具古典雕塑美与地中海健康力量；“斗牛投镖手（bandilleros）”指西班牙斗牛中向公牛肩背投掷带刺彩镖、激怒公牛的助手，极其贴切地比喻唐格拉尔冷血挑拨西班牙裔费尔南的手法！"
     }
-  ]
+  ],
+
+  deduceUnlockRel: "rel_paris_trap",
+
+  RELATION_GRAPH: {
+    viewBox: "0 0 440 340",
+    nodes: [
+      { id: "mercedes", x: 90, y: 74, r: 32, fill: "#122626", stroke: "#3ba89c", strokeWidth: 2, name: "梅塞苔丝", nameSize: 12, nameColor: "#f7f0e2", sub: "17岁孤女", subSize: 9.5, subColor: "#8ce0d5", subOffset: 12 },
+      { id: "fernand", x: 352, y: 74, r: 32, fill: "#27141b", stroke: "#a8425c", strokeWidth: 2, name: "费尔南", nameSize: 12, nameColor: "#f7f0e2", sub: "21岁渔夫", subSize: 9.5, subColor: "#eba0b2", subOffset: 12 },
+      { id: "edmond", x: 220, y: 165, r: 34, fill: "#1e2a38", stroke: "#d95b5b", strokeWidth: 2.2, name: "爱德蒙", nameSize: 13, nameColor: "#f7f0e2", sub: "19岁大副", subSize: 10, subColor: "#e6c67e", subOffset: 13 },
+      { id: "caderousse", x: 92, y: 272, r: 31, fill: "#251c14", stroke: "#d48a42", strokeWidth: 1.8, name: "卡德鲁斯", nameSize: 12, nameColor: "#f4ecdc", sub: "醉酒裁缝", subSize: 10, subColor: "#efb474", subOffset: 12 },
+      {
+        id: "danglars", x: 350, y: 272, r: 32, fill: "#26181c", stroke: "#6b9e8d", strokeWidth: 2.2, name: "唐格拉尔", nameSize: 12, nameColor: "#f4ecdc", sub: "阴谋主使", subSize: 10, subColor: "#f29ea2", subOffset: 12,
+        states: [
+          { whenRel: "rel_paris_trap", stroke: "#ff5f67" }
+        ]
+      }
+    ],
+    edges: [
+      {
+        from: "mercedes", to: "edmond", stroke: "#7fd4ad", strokeWidth: 2.2,
+        pill: { x: 115, y: 110, w: 80, fill: "#0f1816", stroke: "#7fd4ad", strokeOpacity: 0.55, textColor: "#7fd4ad", fontSize: 10.5, label: "生死相许" }
+      },
+      {
+        from: "mercedes", to: "fernand", stroke: "#6c7a89", strokeWidth: 2, dash: "5 3",
+        pill: { x: 162, y: 64, w: 118, fill: "#171612", stroke: "#6c7a89", strokeOpacity: 0.65, textColor: "#9e9482", fontSize: 10, label: "苦恋十年·拒爱" },
+        states: [
+          { whenRel: "rel_morgion_vow", stroke: "#c8a256", pill: { stroke: "#c8a256", textColor: "#f0d48f", label: "莫尔日翁角铁誓镇服" } }
+        ]
+      },
+      {
+        from: "edmond", to: "fernand", stroke: "#805a5c", strokeWidth: 1.8, dash: "5 4",
+        pill: { x: 242, y: 110, w: 88, fill: "#1f1114", stroke: "#735558", strokeOpacity: 0.65, textColor: "#9e8b8c", fontSize: 10, label: "情敌暗怨" },
+        states: [
+          { whenRel: "rel_arbor_trap", stroke: "#e05a60", strokeWidth: 2.4, pill: { stroke: "#e05a60", textColor: "#f4a2a6", label: "按刀碎杯·情敌" } }
+        ]
+      },
+      {
+        from: "fernand", to: "danglars", stroke: "#555d66", strokeWidth: 1.8, dash: "6 3",
+        pill: { x: 293, y: 163, w: 116, fill: "#1f1114", stroke: "#555", strokeOpacity: 0.7, textColor: "#808892", fontSize: 10, label: "花棚冷眼窥伺" },
+        states: [
+          { whenRel: "rel_danglars_mastermind", stroke: "#e05a60", strokeWidth: 2.4, pill: { stroke: "#e05a60", textColor: "#f49ea2", label: "斗牛投镖·借刀布局" } }
+        ]
+      },
+      {
+        from: "caderousse", to: "danglars", stroke: "#d48a42", strokeWidth: 1.8, dash: "4 4",
+        pill: { x: 165, y: 262, w: 112, fill: "#1a1410", stroke: "#d48a42", strokeOpacity: 0.6, textColor: "#efb474", fontSize: 10, label: "拉马尔格酒局推波" }
+      },
+      {
+        from: "edmond", to: "danglars", stroke: "#505b66", strokeWidth: 1.6, dash: "2 4",
+        pill: { x: 232, y: 211, w: 106, fill: "#241013", stroke: "#555", strokeOpacity: 0.8, textColor: "#808892", fontSize: 10, label: "嫉恨船长之位" },
+        states: [
+          { whenRel: "rel_paris_trap", stroke: "#ff5f67", strokeWidth: 2.8, dash: "6 3", pill: { stroke: "#ff5f67", textColor: "#ff9ea3", label: "巴黎密信·绝妙毒计" } }
+        ]
+      }
+    ]
+  }
 });
