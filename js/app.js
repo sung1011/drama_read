@@ -1155,6 +1155,8 @@
     $("btn-open-audit").onclick   = () => openDrawer("source", "audit");
     $("btn-open-ask").onclick     = () => openDrawer("ask", "qa");
     if ($("btn-open-settings")) $("btn-open-settings").onclick = () => openDrawer("settings", "prefs");
+    if ($("btn-folio-open-source")) $("btn-folio-open-source").onclick = () => openDrawer("source", "text");
+    if ($("folio-ctx-excerpt")) $("folio-ctx-excerpt").onclick = () => openDrawer("source", "text");
     if ($("mob-tab-dossier"))   $("mob-tab-dossier").onclick   = () => openDrawer("dossier", "chars");
     if ($("mob-tab-ask"))       $("mob-tab-ask").onclick       = () => openDrawer("ask", "qa");
     if ($("mob-tab-source"))    $("mob-tab-source").onclick    = () => openDrawer("source", "text");
@@ -1490,26 +1492,25 @@
     }
   }
 
-  /* ---------- Unified Brass Spotlight Pulse Engine ---------- */
-  function getCameraDefaultObjPos(camClass) {
-    if (camClass === "cam-if" || camClass === "cam-cabin" || camClass === "cam-quay-sun") {
-      return { x: 22, y: 38 };
-    }
-    if (camClass === "cam-fort" || camClass === "cam-sailors" || camClass === "cam-bertrand" || camClass === "cam-quay-shadow") {
-      return { x: 78, y: 38 };
-    }
-    return { x: 50, y: 42 };
+  /* ---------- Unified Brass Spotlight Pulse Engine (3:4 Master Plate) ---------- */
+  function getCameraDefaultObjPos() {
+    return { x: 50, y: 50 };
   }
 
   function syncSpotlightLayerRect() {
     const canvas = $("stage-pan-canvas");
     const layer = $("spotlight-layer");
+    const hotspotLayer = $("hotspot-layer");
     const img = $("stage-img");
     if (!canvas || !layer || !img) return;
 
-    const isMobilePortrait = !!(window.matchMedia && window.matchMedia("(max-width: 768px)").matches);
-    const objX = isMobilePortrait ? State.stageObjPos.x : 50;
-    const objY = isMobilePortrait ? State.stageObjPos.y : 50;
+    const isInspecting = !!($("stage-frame") && $("stage-frame").classList.contains("is-inspecting"));
+    const isMobilePortrait = !!(
+      window.matchMedia &&
+      window.matchMedia("(max-width: 820px), (orientation: portrait) and (max-width: 1024px)").matches
+    );
+    const objX = (!isInspecting && isMobilePortrait) ? State.stageObjPos.x : 50;
+    const objY = (!isInspecting && isMobilePortrait) ? State.stageObjPos.y : 50;
 
     if (img.style && typeof img.style.setProperty === "function") {
       img.style.setProperty("--stage-obj-x", `${objX}%`);
@@ -1521,7 +1522,7 @@
 
     const W = rect.width;
     const H = rect.height;
-    const natR = 16 / 9;
+    const natR = 3 / 4;
     const boxR = W / H;
 
     let rendW = W;
@@ -1539,10 +1540,15 @@
       top = (H - rendH) * (objY / 100);
     }
 
-    layer.style.left = `${left.toFixed(1)}px`;
-    layer.style.top = `${top.toFixed(1)}px`;
-    layer.style.width = `${rendW.toFixed(1)}px`;
-    layer.style.height = `${rendH.toFixed(1)}px`;
+    const applyBox = (el) => {
+      if (!el) return;
+      el.style.left = `${left.toFixed(1)}px`;
+      el.style.top = `${top.toFixed(1)}px`;
+      el.style.width = `${rendW.toFixed(1)}px`;
+      el.style.height = `${rendH.toFixed(1)}px`;
+    };
+    applyBox(layer);
+    applyBox(hotspotLayer);
   }
 
   function clearSpotlights() {
@@ -1634,19 +1640,16 @@
 
     const targets = resolveStageSpotlights(stageKey, speakerKey, text, node);
 
-    // Smart portrait focal panning: glide active speaker or mentioned landmark smoothly into frame
+    // Gentle 3:4 focal bias (keeps full vertical composition visible, nudges softly if viewport crops top/bottom)
     if (targets.length > 0) {
-      let focusX = targets[0].x;
-      if (targets.length === 2 && Math.abs(targets[0].x - targets[1].x) <= 36) {
-        focusX = Math.round((targets[0].x + targets[1].x) / 2);
-      }
-      const focusY = Math.min(58, Math.max(28, Math.round(targets[0].y * 0.78)));
+      const avgX = targets.length === 2 ? Math.round((targets[0].x + targets[1].x) / 2) : targets[0].x;
+      const avgY = targets.length === 2 ? Math.round((targets[0].y + targets[1].y) / 2) : targets[0].y;
       State.stageObjPos = {
-        x: Math.min(92, Math.max(8, Math.round(focusX))),
-        y: focusY
+        x: Math.min(82, Math.max(18, Math.round(avgX))),
+        y: Math.min(84, Math.max(16, Math.round(avgY)))
       };
     } else {
-      State.stageObjPos = getCameraDefaultObjPos(cam);
+      State.stageObjPos = getCameraDefaultObjPos();
     }
 
     syncSpotlightLayerRect();
@@ -1668,10 +1671,10 @@
     if (targets.length === 1) {
       const t = targets[0];
       const rx = Math.max(Math.round(t.w * 0.95), 16);
-      const ry = Math.max(Math.round(t.h * 0.95), 22);
-      veil.style.background = `radial-gradient(ellipse ${rx}% ${ry}% at ${t.x}% ${t.y}%, transparent 0%, transparent 56%, rgba(8, 12, 18, 0.34) 100%)`;
+      const ry = Math.max(Math.round(t.h * 0.95), 20);
+      veil.style.background = `radial-gradient(ellipse ${rx}% ${ry}% at ${t.x}% ${t.y}%, transparent 0%, transparent 56%, rgba(8, 12, 18, 0.32) 100%)`;
     } else {
-      veil.style.background = "radial-gradient(ellipse at center, rgba(8, 12, 18, 0.04) 28%, rgba(8, 12, 18, 0.24) 100%)";
+      veil.style.background = "radial-gradient(ellipse at center, rgba(8, 12, 18, 0.04) 28%, rgba(8, 12, 18, 0.22) 100%)";
     }
     layer.appendChild(veil);
 
@@ -1680,9 +1683,9 @@
       const isContinue = !stageChanged && prevIds.includes(t.id);
       const cls = ["spot-target", t.kind === "prop" ? "spot-prop" : "spot-char"];
       if (isContinue) cls.push("spot-continue");
-      if (t.y - t.h / 2 < 15) cls.push("spot-tag-below");
-      if (t.x < 15) cls.push("spot-tag-left");
-      else if (t.x > 85) cls.push("spot-tag-right");
+      if (t.y - t.h / 2 < 14) cls.push("spot-tag-below");
+      if (t.x < 16) cls.push("spot-tag-left");
+      else if (t.x > 84) cls.push("spot-tag-right");
 
       el.className = cls.join(" ");
       el.setAttribute("data-spot-id", t.id);
@@ -1700,6 +1703,35 @@
       `;
       layer.appendChild(el);
     }
+  }
+
+  /* ---------- Desktop Hardcover Folio Context Card ---------- */
+  function renderFolioContext(node, activeSpeakerKey) {
+    const excerptEl = $("folio-ctx-excerpt");
+    const castEl = $("folio-ctx-cast");
+    if (!excerptEl || !castEl || !node) return;
+
+    const sections = CH.SOURCE_SECTIONS || [];
+    const sec = sections[node.sourceIdx] || sections.find(s => s.act === node.act) || sections[0];
+    if (sec) {
+      const cleanCn = (sec.cn || "").replace(/\s+/g, " ").trim();
+      excerptEl.textContent = `【${sec.title}】${cleanCn}`;
+    } else {
+      excerptEl.textContent = "";
+    }
+
+    const activeEntId = CH.SPEAKERS?.[activeSpeakerKey]?.entityId || activeSpeakerKey;
+    const castEntries = Object.entries(CH.ENTITIES || {}).filter(([, ent]) => ent.kind === "char" && ent.portrait && CH.ASSETS[ent.portrait]);
+    castEl.innerHTML = "";
+    castEntries.forEach(([entId, ent]) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `folio-cast-chip${entId === activeEntId ? " active" : ""}`;
+      btn.title = `点击查看「${ent.name}」零剧透简介`;
+      btn.innerHTML = `<img src="${CH.ASSETS[ent.portrait]}" alt="${escapeHtml(ent.name)}" /><span>${escapeHtml(ent.name)}</span>`;
+      btn.onclick = () => openEntityPopover(entId);
+      castEl.appendChild(btn);
+    });
   }
 
   /* ---------- Stage & Dialogue Rendering ---------- */
@@ -1785,6 +1817,7 @@
     maybePrefetchNextChapter(CH, index);
 
     renderDialogue(node.speaker, node.emotion || "neutral", node.tone, node.text, `${index + 1} / ${CH.SCRIPT.length}`);
+    renderFolioContext(node, node.speaker);
 
     if (node.type === "BEAT") {
       State.pausedByOverlay = false;
@@ -1885,9 +1918,10 @@
     layer.innerHTML = "";
     layer.classList.remove("hidden");
     $("stage-frame").classList.add("is-inspecting");
+    syncSpotlightLayerRect();
     $("inspect-bar").classList.remove("hidden");
     $("hotspot-card").classList.add("hidden");
-    if ($("inspect-pan-hint")) $("inspect-pan-hint").classList.remove("hidden");
+    if ($("inspect-pan-hint")) $("inspect-pan-hint").classList.add("hidden");
     requestAnimationFrame(() => {
       const vp = $("stage-pan-viewport");
       if (vp && vp.scrollWidth > vp.clientWidth) {
@@ -1997,6 +2031,7 @@
     const baseNode = CH.SCRIPT[State.idx];
     if (baseNode) {
       renderStageSpotlights(baseNode.stage, baseNode.cam || "cam-wide", beat.speaker, beat.text, null, false);
+      renderFolioContext(baseNode, beat.speaker);
     }
     renderDialogue(beat.speaker, beat.emotion || "neutral", beat.tone, beat.text, `回响 ${State.echoStep + 1}/${State.echoQueue.length}`);
     if (State.autoPlay) scheduleAutoAdvance(beat.text, beat.speaker);

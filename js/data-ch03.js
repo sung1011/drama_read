@@ -270,39 +270,39 @@ window.DRAMA_CHAPTERS.push({
   STAGE_ANCHORS: {
     bg_catalan_cottage: {
       chars: {
-        mercedes: { x: 28, y: 52, w: 20, h: 76, label: "梅塞苔丝", aliases: ["梅塞苔丝"] },
-        fernand:  { x: 51, y: 57, w: 22, h: 62, label: "费尔南", aliases: ["费尔南"] }
+        mercedes: { x: 26, y: 60, w: 30, h: 64, label: "梅塞苔丝", aliases: ["梅塞苔丝"] },
+        fernand:  { x: 60, y: 68, w: 38, h: 52, label: "费尔南", aliases: ["费尔南"] }
       },
       props: [
-        { id: "dagger",   x: 55, y: 56, w: 11, h: 15, label: "腰间短刀", keywords: ["短刀", "拼命"] },
-        { id: "nets",     x: 92, y: 44, w: 15, h: 48, label: "旧渔网与绳索", keywords: ["旧网", "破屋", "分来的鱼"] },
-        { id: "door_sea", x: 79, y: 46, w: 14, h: 44, label: "加泰罗尼亚海角", keywords: ["海角", "小村", "大海", "出海", "西班牙"] }
+        { id: "dagger",   x: 69, y: 69, w: 22, h: 14, label: "腰间短刀", keywords: ["短刀", "拼命"] },
+        { id: "nets",     x: 93, y: 48, w: 14, h: 42, label: "旧渔网与绳索", keywords: ["旧网", "破屋", "分来的鱼"] },
+        { id: "door_sea", x: 72, y: 44, w: 24, h: 32, label: "加泰罗尼亚海角", keywords: ["海角", "小村", "大海", "出海", "西班牙"] }
       ]
     },
     cg_sunlit_reunion: {
       chars: {
-        edmond:   { x: 30, y: 54, w: 16, h: 64, label: "爱德蒙", aliases: ["爱德蒙", "唐泰斯"] },
-        mercedes: { x: 38, y: 57, w: 16, h: 60, label: "梅塞苔丝", aliases: ["梅塞苔丝"] },
-        fernand:  { x: 80, y: 56, w: 28, h: 72, label: "费尔南", aliases: ["费尔南"] }
+        edmond:   { x: 31, y: 52, w: 22, h: 52, label: "爱德蒙", aliases: ["爱德蒙", "唐泰斯"] },
+        mercedes: { x: 43, y: 54, w: 22, h: 50, label: "梅塞苔丝", aliases: ["梅塞苔丝"] },
+        fernand:  { x: 75, y: 67, w: 40, h: 52, label: "费尔南", aliases: ["费尔南"] }
       },
       props: [
-        { id: "fernand_dagger", x: 78, y: 66, w: 17, h: 18, label: "紧按短刀刀柄", keywords: ["短刀", "刀柄", "毒蛇"] },
-        { id: "sunlight",       x: 34, y: 54, w: 26, h: 68, label: "烈日光海重逢", keywords: ["炙烈阳光", "光海", "紧紧相拥"] }
+        { id: "fernand_dagger", x: 83, y: 69, w: 20, h: 16, label: "紧按短刀刀柄", keywords: ["短刀", "刀柄", "毒蛇"] },
+        { id: "sunlight",       x: 37, y: 52, w: 36, h: 56, label: "烈日光海重逢", keywords: ["炙烈阳光", "光海", "紧紧相拥"] }
       ]
     },
     bg_arbor_conspiracy: {
       chars: {
-        fernand:    { x: 33, y: 64, w: 26, h: 60, label: "费尔南", aliases: ["费尔南"] },
-        caderousse: { x: 59, y: 52, w: 26, h: 58, label: "卡德鲁斯", aliases: ["卡德鲁斯"] },
-        danglars:   { x: 79, y: 58, w: 24, h: 66, label: "唐格拉尔", aliases: ["唐格拉尔"] },
-        edmond:     { x: 26, y: 31, w: 11, h: 16, label: "山道上的爱德蒙", aliases: ["爱德蒙", "唐泰斯"] },
-        mercedes:   { x: 28, y: 31, w: 11, h: 16, label: "山道上的梅塞苔丝", aliases: ["梅塞苔丝"] }
+        fernand:    { x: 26, y: 63, w: 34, h: 46, label: "费尔南", aliases: ["费尔南"] },
+        caderousse: { x: 58, y: 54, w: 34, h: 32, label: "卡德鲁斯", aliases: ["卡德鲁斯"] },
+        danglars:   { x: 78, y: 64, w: 34, h: 52, label: "唐格拉尔", aliases: ["唐格拉尔"] },
+        edmond:     { x: 32, y: 33, w: 15, h: 14, label: "山道上的爱德蒙", aliases: ["爱德蒙", "唐泰斯"] },
+        mercedes:   { x: 35, y: 33, w: 15, h: 14, label: "山道上的梅塞苔丝", aliases: ["梅塞苔丝"] }
       },
       props: [
-        { id: "hill_lovers",     x: 27, y: 31, w: 13, h: 17, label: "山丘上的恋人", keywords: ["山丘上", "一对恋人", "手拉手", "山坡上", "阳光海", "走远"] },
-        { id: "shattered_glass", x: 11, y: 89, w: 13, h: 15, label: "摔碎的红酒杯", keywords: ["摔碎", "红酒如血", "碎玻璃"] },
-        { id: "village_hill",    x: 38, y: 27, w: 20, h: 17, label: "远方加泰罗尼亚村", keywords: ["加泰罗尼亚故乡", "加泰罗尼亚人"] },
-        { id: "table_wine",      x: 55, y: 66, w: 24, h: 24, label: "拉马尔格红酒", keywords: ["满满一瓶", "斟满酒", "拉马尔格酒"] }
+        { id: "hill_lovers",     x: 33, y: 33, w: 18, h: 15, label: "山丘上的恋人", keywords: ["山丘上", "一对恋人", "手拉手", "山坡上", "阳光海", "走远"] },
+        { id: "shattered_glass", x: 21, y: 92, w: 24, h: 12, label: "摔碎的红酒杯", keywords: ["摔碎", "红酒如血", "碎玻璃"] },
+        { id: "village_hill",    x: 50, y: 27, w: 28, h: 14, label: "远方加泰罗尼亚村", keywords: ["加泰罗尼亚故乡", "加泰罗尼亚人"] },
+        { id: "table_wine",      x: 52, y: 60, w: 28, h: 18, label: "拉马尔格红酒", keywords: ["满满一瓶", "斟满酒", "拉马尔格酒"] }
       ]
     }
   },
@@ -374,21 +374,21 @@ window.DRAMA_CHAPTERS.push({
       sourceIdx: 0,
       hotspots: [
         {
-          id: "hs_c3_heather", x: 27, y: 50,
+          id: "hs_c3_heather", x: 28, y: 54,
           tag: "原著风华特写", title: "撕碎的欧石楠与红棉袜",
           body: "梅塞苔丝晒成古铜色、如“阿尔勒维纳斯”般的双臂裸至肘部，古雕般修长手指把无辜的欧石楠扯得花瓣满地，穿灰蓝花纹红棉袜的弓形足焦躁轻跺地面——既流露等待爱人的心焦，也透出面对纠缠的不耐。",
           quote: "“她修长如古雕的手指正烦躁地撕扯着一枝欧石楠，残瓣已散满一地。”",
           covers: ["F03_02"]
         },
         {
-          id: "hs_c3_knife", x: 54, y: 54,
+          id: "hs_c3_knife", x: 66, y: 69,
           tag: "危险伏笔", title: "虫蛀旧柜与腰间加泰罗尼亚短刀",
           body: "二十一岁的费尔南已抽中拿破仑帝国末期延续的征兵签，全靠暂时休战才留在村里捕鱼。他焦躁摇晃木椅、手肘支在虫蛀旧家具上，腰间束带里那柄加泰罗尼亚短刀，正是梅塞苔丝最担心的凶兆。",
           quote: "“费尔南，我明白你——你会因为我不爱你，拿加泰罗尼亚短刀去和他拼命！”",
           covers: ["F03_03", "F03_05"], unlockClue: "费尔南征兵中签与腰间短刀"
         },
         {
-          id: "hs_c3_nets", x: 89, y: 46,
+          id: "hs_c3_nets", x: 84, y: 45,
           tag: "孤女家当", title: "破旧渔网与半摩尔式海角村",
           body: "墙上挂着的几张磨损渔网与这间几乎坍塌的白灰石屋，便是父母留给梅塞苔丝的全部遗产。门外便是世代与马赛隔绝的加泰罗尼亚海角与湛蓝地中海。",
           quote: "“拥有的一切不过一间破屋、几张旧渔网，这是父亲留给母亲、母亲又留给我的全部遗产。”",

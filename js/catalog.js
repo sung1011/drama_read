@@ -4,7 +4,7 @@
    voice casting, and priority multi-bucket Service Worker caching.
    ========================================================================== */
 
-window.DRAMA_CATALOG_VERSION = 1;
+window.DRAMA_CATALOG_VERSION = 2;
 
 window.DRAMA_SHARED_ASSETS = {
   edmond: [
@@ -31,13 +31,13 @@ window.DRAMA_CATALOG = [
   {
     id: "ch01",
     number: 1,
-    rev: 1,
+    rev: 2,
     scriptUrl: "./js/data-ch01.js",
     shortLabel: "第一章",
     title: "马赛——抵港",
     fullTitle: "第一卷 第一章：马赛——抵港",
     cover: "./assets/ch01/bg_harbor.webp",
-    sizeLabel: "571KB",
+    sizeLabel: "647KB",
     factCount: 20,
     scriptLength: 50,
     nextChapterId: "ch02",
@@ -67,13 +67,13 @@ window.DRAMA_CATALOG = [
   {
     id: "ch02",
     number: 2,
-    rev: 1,
+    rev: 2,
     scriptUrl: "./js/data-ch02.js",
     shortLabel: "第二章",
     title: "父与子",
     fullTitle: "第一卷 第二章：父与子",
     cover: "./assets/ch02/bg_reserve_tavern.webp",
-    sizeLabel: "381KB",
+    sizeLabel: "472KB",
     factCount: 18,
     scriptLength: 39,
     nextChapterId: "ch03",
@@ -103,13 +103,13 @@ window.DRAMA_CATALOG = [
   {
     id: "ch03",
     number: 3,
-    rev: 1,
+    rev: 2,
     scriptUrl: "./js/data-ch03.js",
     shortLabel: "第三章",
     title: "加泰罗尼亚人",
     fullTitle: "第一卷 第三章：加泰罗尼亚人",
     cover: "./assets/ch03/bg_catalan_cottage.webp",
-    sizeLabel: "467KB",
+    sizeLabel: "510KB",
     factCount: 20,
     scriptLength: 42,
     nextChapterId: null,

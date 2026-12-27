@@ -63,9 +63,9 @@
         </p>
 
         <div class="season-roadmap">
-          <span class="roadmap-pill live">✓ 第一章：马赛——抵港（571KB）</span>
-          <span class="roadmap-pill live">✓ 第二章：父与子（381KB）</span>
-          <span class="roadmap-pill live">✓ 第三章：加泰罗尼亚人（467KB）</span>
+          <span class="roadmap-pill live">✓ 第一章：马赛——抵港（3:4精绘）</span>
+          <span class="roadmap-pill live">✓ 第二章：父与子（3:4精绘）</span>
+          <span class="roadmap-pill live">✓ 第三章：加泰罗尼亚人（3:4精绘）</span>
           <span class="roadmap-pill">第四章：阴谋（规划中）</span>
         </div>
       </div>
@@ -264,37 +264,44 @@
         </div>
       </div>
 
-      <!-- ==================== BOTTOM DIALOGUE CINEMA DECK ==================== -->
+      <!-- ==================== RIGHT FOLIO READING DESK / PORTRAIT DIALOGUE DECK ==================== -->
       <section class="dialogue-deck" aria-label="对话与播控台">
         <div class="autoplay-track">
           <div id="autoplay-bar"></div>
         </div>
 
         <div class="deck-inner">
-          <button id="dlg-portrait-btn" class="portrait-btn ring-narrator" type="button" title="点击查看当前说话人物简介">
-            <img id="dlg-portrait" alt="角色情绪头像" class="hidden" />
-            <div id="dlg-narrator-crest" class="narrator-crest">
-              <svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
-                <circle cx="24" cy="24" r="17" stroke-opacity="0.45"/>
-                <circle cx="24" cy="24" r="12" stroke-dasharray="2 3" stroke-opacity="0.5"/>
-                <polygon points="24,6 27.5,21 24,24 20.5,21" fill="currentColor" fill-opacity="0.85"/>
-                <polygon points="24,42 27.5,27 24,24 20.5,27" stroke="currentColor" fill="none"/>
-                <polygon points="6,24 21,20.5 24,24 21,27.5" stroke="currentColor" fill="none"/>
-                <polygon points="42,24 27,20.5 24,24 27,27.5" stroke="currentColor" fill="none"/>
-                <circle cx="24" cy="24" r="2.2" fill="#f4ecdc"/>
-              </svg>
+          <div class="deck-speaker-head">
+            <button id="dlg-portrait-btn" class="portrait-btn ring-narrator" type="button" title="点击查看当前说话人物简介">
+              <img id="dlg-portrait" alt="角色情绪头像" class="hidden" />
+              <div id="dlg-narrator-crest" class="narrator-crest">
+                <svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                  <circle cx="24" cy="24" r="17" stroke-opacity="0.45"/>
+                  <circle cx="24" cy="24" r="12" stroke-dasharray="2 3" stroke-opacity="0.5"/>
+                  <polygon points="24,6 27.5,21 24,24 20.5,21" fill="currentColor" fill-opacity="0.85"/>
+                  <polygon points="24,42 27.5,27 24,24 20.5,27" stroke="currentColor" fill="none"/>
+                  <polygon points="6,24 21,20.5 24,24 21,27.5" stroke="currentColor" fill="none"/>
+                  <polygon points="42,24 27,20.5 24,24 27,27.5" stroke="currentColor" fill="none"/>
+                  <circle cx="24" cy="24" r="2.2" fill="#f4ecdc"/>
+                </svg>
+              </div>
+              <span id="dlg-emotion-badge" class="emotion-badge hidden"></span>
+            </button>
+
+            <div class="dlg-meta-wrap">
+              <div class="dlg-meta-row">
+                <span id="dlg-speaker" class="dlg-speaker font-serif-cn">全知旁白</span>
+                <span id="dlg-role" class="dlg-role"></span>
+                <span id="dlg-beat-idx" class="dlg-counter font-mono">1 / 50</span>
+              </div>
+              <div class="dlg-meta-badges">
+                <span id="dlg-tone" class="dlg-tone hidden"></span>
+                <span id="dlg-voice-tag" class="dlg-voice"></span>
+              </div>
             </div>
-            <span id="dlg-emotion-badge" class="emotion-badge hidden"></span>
-          </button>
+          </div>
 
           <div id="dlg-click-area" class="dlg-column" title="点击空白推进下一拍 · 点击带下划线人名查看简介">
-            <div class="dlg-meta-row">
-              <span id="dlg-speaker" class="dlg-speaker font-serif-cn">全知旁白</span>
-              <span id="dlg-role" class="dlg-role"></span>
-              <span id="dlg-tone" class="dlg-tone hidden"></span>
-              <span id="dlg-voice-tag" class="dlg-voice"></span>
-              <span id="dlg-beat-idx" class="dlg-counter font-mono">1 / 50</span>
-            </div>
             <div id="dlg-text" class="dlg-text">准备就绪，即将启幕……</div>
           </div>
 
@@ -305,15 +312,25 @@
                 <span id="autoplay-icon">⏸</span>
                 <span id="autoplay-label">追番中</span>
               </button>
-              <button id="btn-next" class="btn btn-primary" type="button" style="padding:6px 12px;font-size:12px;" title="下一拍 (→)">
+              <button id="btn-next" class="btn btn-primary" type="button" style="padding:6px 14px;font-size:12.5px;" title="下一拍 (→)">
                 下一拍 ▶
               </button>
             </div>
             <div class="deck-ctrl-row deck-ctrl-secondary">
-              <button id="btn-audio-toggle" class="btn btn-ghost" type="button" style="padding:4px 10px;" title="开关语音与海港声景">
+              <button id="btn-audio-toggle" class="btn btn-ghost" type="button" style="padding:5px 11px;" title="开关语音与海港声景">
                 🔊 声景开
               </button>
             </div>
+          </div>
+
+          <!-- Desktop-Only Live Hardcover Folio Context Card -->
+          <div id="folio-context-card" class="folio-context-card" aria-label="本幕原著对照与人物速览">
+            <div class="folio-ctx-head">
+              <span class="folio-ctx-title">📖 本幕原著对照与人物速览</span>
+              <button id="btn-folio-open-source" type="button" class="folio-ctx-more">展开全文 →</button>
+            </div>
+            <p id="folio-ctx-excerpt" class="folio-ctx-excerpt font-serif-cn" title="点击查看完整原著对照"></p>
+            <div id="folio-ctx-cast" class="folio-ctx-cast"></div>
           </div>
         </div>
       </section>

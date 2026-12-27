@@ -253,50 +253,50 @@ window.DRAMA_CHAPTERS.push({
   STAGE_ANCHORS: {
     bg_harbor: {
       chars: {
-        edmond: { x: 44, y: 63, w: 22, h: 24, label: "爱德蒙 · 法老号甲板", aliases: ["爱德蒙", "唐泰斯", "大副"] },
-        morrel: { x: 82, y: 69, w: 20, h: 26, label: "莫雷尔 · 港岸", aliases: ["莫雷尔"] }
+        edmond: { x: 49, y: 61, w: 34, h: 15, label: "爱德蒙 · 法老号甲板", aliases: ["爱德蒙", "唐泰斯", "大副"] },
+        morrel: { x: 64, y: 78, w: 30, h: 19, label: "莫雷尔 · 港岸", aliases: ["莫雷尔"] }
       },
       props: [
-        { id: "notre_dame", x: 82, y: 36, w: 13, h: 19, label: "守护圣母院瞭望台", keywords: ["守护圣母院", "瞭望台", "旗号"] },
-        { id: "fort_st_jean", x: 83, y: 68, w: 26, h: 34, label: "圣约翰堡", keywords: ["圣约翰堡", "市民", "岸上"] },
-        { id: "chateau_if", x: 16, y: 47, w: 22, h: 28, label: "远海伊夫堡", keywords: ["伊夫堡", "孤岛"] },
-        { id: "pharaon", x: 44, y: 52, w: 30, h: 52, label: "三桅船法老号", keywords: ["法老号", "三面中帆", "船毫发无损", "丧气"] }
+        { id: "notre_dame", x: 82, y: 26, w: 22, h: 15, label: "守护圣母院瞭望台", keywords: ["守护圣母院", "瞭望台", "旗号"] },
+        { id: "fort_st_jean", x: 68, y: 78, w: 56, h: 28, label: "圣约翰堡", keywords: ["圣约翰堡", "市民", "岸上"] },
+        { id: "chateau_if", x: 19, y: 34, w: 30, h: 17, label: "远海伊夫堡", keywords: ["伊夫堡", "孤岛"] },
+        { id: "pharaon", x: 50, y: 50, w: 58, h: 38, label: "三桅船法老号", keywords: ["法老号", "三面中帆", "船毫发无损", "丧气"] }
       ]
     },
     bg_deck: {
       chars: {
-        danglars: { x: 22, y: 54, w: 18, h: 68, label: "唐格拉尔", aliases: ["唐格拉尔", "会计"] },
-        morrel:   { x: 50, y: 54, w: 24, h: 68, label: "莫雷尔", aliases: ["莫雷尔", "船东"] },
-        edmond:   { x: 75, y: 54, w: 20, h: 70, label: "爱德蒙", aliases: ["爱德蒙", "唐泰斯", "大副"] }
+        danglars: { x: 24, y: 58, w: 24, h: 48, label: "唐格拉尔", aliases: ["唐格拉尔", "会计"] },
+        morrel:   { x: 48, y: 58, w: 30, h: 48, label: "莫雷尔", aliases: ["莫雷尔", "船东"] },
+        edmond:   { x: 74, y: 62, w: 26, h: 56, label: "爱德蒙", aliases: ["爱德蒙", "唐泰斯", "大副"] }
       },
       props: [
-        { id: "cabin",   x: 10, y: 54, w: 15, h: 58, label: "半开船长室", keywords: ["船舱", "船长室", "半开"] },
-        { id: "chest",   x: 35, y: 86, w: 26, h: 24, label: "船长佩剑与勋章", keywords: ["勋章", "佩剑", "遗物", "海葬"] },
-        { id: "flag",    x: 67, y: 17, w: 14, h: 18, label: "降半旗致哀", keywords: ["降半旗", "降帆", "致哀"] },
-        { id: "sailors", x: 61, y: 45, w: 17, h: 22, label: "甲板水手", keywords: ["水手", "缆索", "帆桁", "抛锚"] },
-        { id: "tower",   x: 33, y: 34, w: 10, h: 18, label: "旧港堡垒", keywords: ["圣约翰堡", "堡垒", "圆塔"] },
-        { id: "notre_dame", x: 92, y: 24, w: 11, h: 18, label: "守护圣母院", keywords: ["守护圣母院", "马赛"] }
+        { id: "cabin",      x: 11, y: 58, w: 18, h: 52, label: "半开船长室", keywords: ["船舱", "船长室", "半开"] },
+        { id: "chest",      x: 39, y: 89, w: 46, h: 18, label: "船长佩剑与勋章", keywords: ["勋章", "佩剑", "遗物", "海葬"] },
+        { id: "flag",       x: 76, y: 32, w: 16, h: 13, label: "降半旗致哀", keywords: ["降半旗", "降帆", "致哀"] },
+        { id: "sailors",    x: 61, y: 50, w: 16, h: 14, label: "甲板水手", keywords: ["水手", "缆索", "帆桁", "抛锚"] },
+        { id: "notre_dame", x: 37, y: 34, w: 16, h: 11, label: "守护圣母院", keywords: ["守护圣母院", "马赛"] },
+        { id: "tower",      x: 87, y: 40, w: 14, h: 12, label: "旧港堡垒", keywords: ["圣约翰堡", "堡垒", "圆塔"] }
       ]
     },
     cg_elba: {
       chars: {
-        edmond: { x: 34, y: 56, w: 18, h: 70, label: "爱德蒙", aliases: ["爱德蒙", "唐泰斯"] }
+        edmond: { x: 31, y: 66, w: 24, h: 50, label: "爱德蒙", aliases: ["爱德蒙", "唐泰斯"] }
       },
       props: [
-        { id: "napoleon", x: 66, y: 55, w: 18, h: 72, label: "拿破仑", keywords: ["拿破仑", "皇帝", "陛下", "瓦朗斯"] },
-        { id: "bertrand", x: 79, y: 54, w: 16, h: 68, label: "贝特朗大元帅", keywords: ["贝特朗", "大元帅", "元帅", "包裹"] },
-        { id: "pharaon",  x: 22, y: 45, w: 12, h: 17, label: "停泊的法老号", keywords: ["法老号", "航期", "买船"] }
+        { id: "napoleon", x: 61, y: 65, w: 26, h: 52, label: "拿破仑", keywords: ["拿破仑", "皇帝", "陛下", "瓦朗斯"] },
+        { id: "bertrand", x: 81, y: 63, w: 22, h: 48, label: "贝特朗大元帅", keywords: ["贝特朗", "大元帅", "元帅", "包裹"] },
+        { id: "pharaon",  x: 19, y: 36, w: 22, h: 14, label: "停泊的法老号", keywords: ["法老号", "航期", "买船"] }
       ]
     },
     bg_quay: {
       chars: {
-        morrel:   { x: 66, y: 58, w: 28, h: 68, label: "莫雷尔", aliases: ["莫雷尔"] },
-        danglars: { x: 82, y: 50, w: 19, h: 66, label: "唐格拉尔", aliases: ["唐格拉尔"] },
-        edmond:   { x: 27, y: 60, w: 15, h: 32, label: "爱德蒙", aliases: ["爱德蒙", "跃入小艇", "背影"] }
+        morrel:   { x: 56, y: 76, w: 42, h: 44, label: "莫雷尔", aliases: ["莫雷尔"] },
+        danglars: { x: 79, y: 61, w: 26, h: 56, label: "唐格拉尔", aliases: ["唐格拉尔"] },
+        edmond:   { x: 30, y: 43, w: 24, h: 25, label: "爱德蒙", aliases: ["爱德蒙", "跃入小艇", "背影"] }
       },
       props: [
-        { id: "canebiere", x: 16, y: 54, w: 26, h: 42, label: "卡纳比埃尔人潮", keywords: ["卡纳比埃尔", "人潮", "小马赛"] },
-        { id: "quay_tower", x: 53, y: 31, w: 9, h: 16, label: "远方港塔", keywords: ["港口", "灯塔", "远方"] }
+        { id: "canebiere",  x: 16, y: 31, w: 28, h: 26, label: "卡纳比埃尔人潮", keywords: ["卡纳比埃尔", "人潮", "小马赛"] },
+        { id: "quay_tower", x: 61, y: 18, w: 18, h: 16, label: "远方港塔", keywords: ["港口", "灯塔", "远方"] }
       ]
     }
   },
@@ -348,28 +348,28 @@ window.DRAMA_CHAPTERS.push({
       sourceIdx: 0,
       hotspots: [
         {
-          id: "hs_if", x: 16, y: 47, tag: "全书第一处命运伏笔",
+          id: "hs_if", x: 20, y: 34, tag: "全书第一处命运伏笔",
           title: "远海孤岛 · 伊夫堡（Château d'If）",
           body: "原著第二句话便不动声色写下：领航员出港迎接法老号时，小艇正是擦着伊夫堡驶过，并在莫尔日乌角与里乌岛之间登船。此刻港口没人多看这座灰白石堡一眼，它却即将吞噬爱德蒙十四年青春。",
           quote: "“照例，一名沿海领航员立刻出港，擦着伊夫堡驶过……”",
           covers: ["F01_02"], unlockClue: "伊夫堡外海航线"
         },
         {
-          id: "hs_pharaon", x: 44, y: 58, tag: "航海细节与人物侧写",
+          id: "hs_pharaon", x: 49, y: 55, tag: "航海细节与人物侧写",
           title: "“法老号”与十九岁大副",
           body: "船刚平安穿过卡拉萨雷涅与雅罗斯岛间的火山海峡、绕过波梅格岛。锚已备妥、船首斜桁支索已解；十九岁的爱德蒙·唐泰斯乌发黑眸、干练果决——那是自幼与风浪搏斗炼出的镇定。",
           quote: "“船驶得如此缓慢哀伤，但显然正由一双滴水不漏的手掌舵。”",
           covers: ["F01_04", "F01_05"]
         },
         {
-          id: "hs_notredame", x: 81, y: 37, tag: "航线与历史坐标",
+          id: "hs_notredame", x: 80, y: 26, tag: "航线与历史坐标",
           title: "守护圣母院瞭望台",
           body: "矗立于马赛制高点的瞭望塔。法老号本次远航经由土耳其士麦那、奥地利的里雅斯特与意大利那不勒斯归来——这一天是1815年2月24日，距离拿破仑逃离厄尔巴岛仅剩两天。",
           quote: "“1815年2月24日，守护圣母院瞭望台发出了法老号返航的信号。”",
           covers: ["F01_01"], unlockNote: "note_1815"
         },
         {
-          id: "hs_fort", x: 80, y: 67, tag: "本地船东的焦灼",
+          id: "hs_fort", x: 66, y: 78, tag: "本地船东的焦灼",
           title: "圣约翰堡的围观人群",
           body: "马赛旧称古老的“福西亚”。人群中一位体面中年人越看越心慌，竟等不及帆船靠岸，直接跳上小艇催人划桨迎了上去——他正是法老号船东皮埃尔·莫雷尔。",
           quote: "“不安的情绪笼罩人群，其中一人更是坐立难安，跃入小艇直奔法老号。”",
@@ -457,21 +457,21 @@ window.DRAMA_CHAPTERS.push({
       sourceIdx: 1,
       hotspots: [
         {
-          id: "hs_sword", x: 35, y: 85, tag: "海葬与荣誉细节",
+          id: "hs_sword", x: 39, y: 89, tag: "海葬与荣誉细节",
           title: "勒克莱尔船长的佩剑与荣誉勋章",
           body: "水手们按古老海礼，将老船长裹进吊床，头脚各绑一枚36磅重炮弹，沉入吉廖岛（Île d'el Giglio）外海。爱德蒙珍重收好他的荣誉军团勋章与佩剑，准备亲手交还船长遗孀。",
           quote: "“头脚各缚一枚三十六磅炮弹，安息于吉廖岛外海。”",
           covers: ["F01_08"]
         },
         {
-          id: "hs_cabin", x: 10, y: 54, tag: "关键窥视点",
+          id: "hs_cabin", x: 12, y: 58, tag: "关键窥视点",
           title: "半掩着的船长室橡木门",
           body: "就是这道留着缝隙的船长室门——老船长临终托孤那一刻，随船会计唐格拉尔正巧经过门外，将里面发生的一切尽收眼底。",
           quote: "“我经过船长室半开的门前，亲眼看见他交出了包裹和一封信。”",
           covers: ["F01_15"], unlockClue: "半开舱门窥见的密信"
         },
         {
-          id: "hs_flag", x: 67, y: 18, tag: "军舰级纪律",
+          id: "hs_flag", x: 76, y: 32, tag: "军舰级纪律",
           title: "降半旗致哀与拥戴爱德蒙的水手",
           body: "驶过圆塔后，爱德蒙一声“降帆收索”，水手们像海军战舰般迅捷响应。随后降长旒至半桅、交叉帆桁致哀——这份发自内心的威望，正刺痛着不远处的唐格拉尔。",
           quote: "“命令执行得几乎像一艘军舰般迅捷利落。”",

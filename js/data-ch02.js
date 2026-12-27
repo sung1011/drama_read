@@ -249,34 +249,34 @@ window.DRAMA_CHAPTERS.push({
   STAGE_ANCHORS: {
     bg_meilhan_room: {
       chars: {
-        father: { x: 31, y: 51, w: 18, h: 62, label: "老唐泰斯", aliases: ["老唐泰斯", "父亲"] }
+        father: { x: 31, y: 50, w: 24, h: 46, label: "老唐泰斯", aliases: ["老唐泰斯", "父亲"] }
       },
       props: [
-        { id: "flowers",  x: 13, y: 58, w: 22, h: 54, label: "旱金莲与铁线莲", keywords: ["旱金莲", "铁线莲", "花架", "忍冬", "花园"] },
-        { id: "cupboard", x: 87, y: 54, w: 22, h: 66, label: "空荡碗柜", keywords: ["柜子", "一滴酒", "喝酒", "没了"] },
-        { id: "pitcher",  x: 62, y: 62, w: 14, h: 20, label: "清贫空桌", keywords: ["两百法郎", "六十法郎", "硬撑", "吃不了"] },
-        { id: "bed",      x: 47, y: 61, w: 22, h: 22, label: "阁楼窄床", keywords: ["歇会儿"] }
+        { id: "flowers",  x: 12, y: 54, w: 22, h: 52, label: "旱金莲与铁线莲", keywords: ["旱金莲", "铁线莲", "花架", "忍冬", "花园"] },
+        { id: "cupboard", x: 82, y: 50, w: 32, h: 42, label: "空荡碗柜", keywords: ["柜子", "一滴酒", "喝酒", "没了"] },
+        { id: "pitcher",  x: 73, y: 74, w: 24, h: 16, label: "清贫空桌", keywords: ["两百法郎", "六十法郎", "硬撑", "吃不了"] },
+        { id: "bed",      x: 53, y: 60, w: 32, h: 18, label: "阁楼窄床", keywords: ["歇会儿"] }
       ]
     },
     cg_coins_table: {
       chars: {
-        edmond:     { x: 22, y: 52, w: 24, h: 74, label: "爱德蒙", aliases: ["爱德蒙", "小子"] },
-        father:     { x: 40, y: 56, w: 22, h: 54, label: "老唐泰斯", aliases: ["老唐泰斯", "父亲"] },
-        caderousse: { x: 78, y: 52, w: 19, h: 68, label: "卡德鲁斯", aliases: ["卡德鲁斯", "裁缝", "老邻居"] }
+        edmond:     { x: 28, y: 53, w: 36, h: 46, label: "爱德蒙", aliases: ["爱德蒙", "小子"] },
+        father:     { x: 56, y: 64, w: 44, h: 48, label: "老唐泰斯", aliases: ["老唐泰斯", "父亲"] },
+        caderousse: { x: 78, y: 44, w: 24, h: 36, label: "卡德鲁斯", aliases: ["卡德鲁斯", "裁缝", "老邻居"] }
       },
       props: [
-        { id: "coins", x: 52, y: 76, w: 22, h: 19, label: "金币与银币", keywords: ["金币", "银币", "发大财", "钱袋", "缺钱", "还清"] }
+        { id: "coins", x: 35, y: 84, w: 36, h: 14, label: "金币与银币", keywords: ["金币", "银币", "发大财", "钱袋", "缺钱", "还清"] }
       ]
     },
     bg_reserve_tavern: {
       chars: {
-        caderousse: { x: 31, y: 55, w: 34, h: 72, label: "卡德鲁斯", aliases: ["卡德鲁斯"] },
-        danglars:   { x: 73, y: 56, w: 32, h: 74, label: "唐格拉尔", aliases: ["唐格拉尔"] }
+        caderousse: { x: 31, y: 65, w: 46, h: 44, label: "卡德鲁斯", aliases: ["卡德鲁斯"] },
+        danglars:   { x: 74, y: 64, w: 42, h: 48, label: "唐格拉尔", aliases: ["唐格拉尔"] }
       },
       props: [
-        { id: "wine",   x: 49, y: 71, w: 20, h: 30, label: "拉马尔格红酒", keywords: ["拉马尔格", "酒杯", "碰响", "请客", "酒馆"] },
-        { id: "birds",  x: 36, y: 14, w: 34, h: 24, label: "梧桐枝头欢鸟", keywords: ["梧桐", "欢鸟", "啼鸣"] },
-        { id: "harbor", x: 54, y: 45, w: 20, h: 18, label: "远方马赛海港", keywords: ["港口", "法老号", "老检疫所"] }
+        { id: "wine",   x: 54, y: 81, w: 32, h: 24, label: "拉马尔格红酒", keywords: ["拉马尔格", "酒杯", "碰响", "请客", "酒馆"] },
+        { id: "birds",  x: 37, y: 17, w: 28, h: 14, label: "梧桐枝头欢鸟", keywords: ["梧桐", "欢鸟", "啼鸣"] },
+        { id: "harbor", x: 52, y: 42, w: 44, h: 16, label: "远方马赛海港", keywords: ["港口", "法老号", "老检疫所"] }
       ]
     }
   },
@@ -348,21 +348,21 @@ window.DRAMA_CHAPTERS.push({
       sourceIdx: 0,
       hotspots: [
         {
-          id: "hs2_flowers", x: 15, y: 54, tag: "穷困中的生活诗意",
+          id: "hs2_flowers", x: 14, y: 56, tag: "穷困中的生活诗意",
           title: "窗台攀爬的旱金莲与铁线莲",
           body: "老人生活极其拮据，却把窗台打理得生机盎然。爱德蒙最懂父亲的心意，一报完升船长的喜讯，立刻许诺买一栋种满旱金莲、铁线莲和忍冬的小花园房。",
           quote: "“老人踩在椅子上，用颤抖的手把旱金莲与铁线莲绑上窗台花架。”",
           covers: ["F02_02", "F02_03"]
         },
         {
-          id: "hs2_cupboard", x: 86, y: 55, tag: "心碎的证据",
+          id: "hs2_cupboard", x: 80, y: 50, tag: "心碎的证据",
           title: "空空如也的旧木橱柜",
           body: "爱德蒙一连拉开两三个木橱柜——里面干干净净，连一滴葡萄酒、一块多余的面包都没有！老人的虚弱根本不是“高兴过度”，而是长期挨饿。",
           quote: "“不用找了……家里已经没有酒了。”",
           covers: ["F02_04"], unlockClue: "空荡橱柜与滴酒无存"
         },
         {
-          id: "hs2_father", x: 31, y: 42, tag: "清贫老父的骨气",
+          id: "hs2_father", x: 33, y: 40, tag: "清贫老父的骨气",
           title: "干瘪苍白的脸颊与补丁旧衣",
           body: "短短三个月不见，老人脸颊深深凹陷下去，身上旧灰褐外衣满是细密补丁。面对惊恐追问的儿子，老人仍微笑着说：“只要你回来了，我就什么都没缺过。”",
           quote: "“爱德蒙交替看着老人干瘪苍白的脸颊与空荡橱柜，额头渗出冷汗。”",
