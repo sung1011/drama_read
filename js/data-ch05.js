@@ -22,7 +22,7 @@ window.DRAMA_CHAPTERS.push({
     { name: "莫雷尔", meta: "法老号船东", src: "./assets/ch01/morrel_neutral.webp", border: "#d9a452" },
     { name: "唐格拉尔", meta: "随船会计", src: "./assets/ch01/danglars_neutral.webp", border: "#6b9e8d" }
   ],
-  nextChapterId: null,
+  nextChapterId: "ch06",
   nextChapterPreview: "第六章：代理国王检察官（莫雷尔径赴马赛司法宫，爱德蒙的初审落入代理国王检察官维尔福之手）",
   endingTitle: "订婚宴 · 骤雨倾盆",
   endingQuote: "“我已是法老号代理船长——他如今落入司法女神掌心，司法自会料理妥当。”",

@@ -415,7 +415,10 @@
     bg_feast_hall: "tavern",
     cg_feast_arrest: "tavern",
     bg_balcony_grief: "catalan",
-    bg_port_bargain: "harbor"
+    bg_port_bargain: "harbor",
+    bg_puget_banquet: "tavern",
+    bg_salon_politics: "attic",
+    cg_villefort_letter: "attic"
   };
 
   const AMBIENT_PRESETS = {
@@ -2194,7 +2197,12 @@
     caderousse: "#d48a42",
     mercedes: "#3ba89c",
     fernand: "#a8425c",
-    commissary: "#7e8ea8"
+    commissary: "#7e8ea8",
+    villefort: "#5c7ca8",
+    renee: "#d69eb8",
+    marquise: "#9c5578",
+    marquis: "#c9a86a",
+    salvieux: "#a0895c"
   };
 
   function getSpeakerAccentColor(speakerKey) {

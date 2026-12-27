@@ -4,10 +4,10 @@
    voice casting, and priority multi-bucket Service Worker caching.
    ========================================================================== */
 
-window.DRAMA_CATALOG_VERSION = 10;
+window.DRAMA_CATALOG_VERSION = 11;
 
 window.DRAMA_UPCOMING_CHAPTERS = [
-  { shortLabel: "第六章", title: "代理国王检察官", badge: "即将推出" }
+  { shortLabel: "第七章", title: "审讯", badge: "即将推出" }
 ];
 
 window.DRAMA_SHARED_ASSETS = {
@@ -481,7 +481,7 @@ window.DRAMA_CATALOG = [
   {
     id: "ch05",
     number: 5,
-    rev: 1,
+    rev: 2,
     scriptUrl: "./js/data-ch05.js",
     sourceUrl: "./data/source-ch05.json",
     shortLabel: "第五章",
@@ -492,7 +492,7 @@ window.DRAMA_CATALOG = [
     sizeLabel: "2.6MB",
     factCount: 22,
     scriptLength: 90,
-    nextChapterId: null,
+    nextChapterId: "ch06",
     arcEvolution: {
       arcTag: "盛筵 · 骤捕",
       conspiracyMilestone: "喜宴三声叩门依法拘捕，波拿巴党惊雷下唐格拉尔篡得代理船长",
@@ -622,6 +622,139 @@ window.DRAMA_CATALOG = [
       "./assets/ch05/audio/c5_79.m4a",
       "./assets/ch05/audio/c5_80.m4a",
       "./assets/ch05/audio/c5_81.m4a"
+    ]
+  },
+  {
+    id: "ch06",
+    number: 6,
+    rev: 1,
+    scriptUrl: "./js/data-ch06.js",
+    sourceUrl: "./data/source-ch06.json",
+    shortLabel: "第六章",
+    title: "代理国王检察官",
+    fullTitle: "第一卷 第六章：代理国王检察官",
+    roadmapBadge: "有声精配 · 急件互动",
+    cover: "./assets/ch06/bg_puget_banquet.webp",
+    sizeLabel: "2.5MB",
+    factCount: 20,
+    scriptLength: 71,
+    nextChapterId: null,
+    arcEvolution: {
+      arcTag: "豪宴 · 暗涌",
+      conspiracyMilestone: "维尔福切割诺瓦蒂埃旧账并得国王盛赞，匿名密报携人犯径入其宅",
+      castEvolution: "维尔福借大案谋扶正；勒内合十求恩；圣梅朗侯爵夫人铁腕督战"
+    },
+    speakers: [
+      { key: "narrator", gender: "male" },
+      { key: "villefort", gender: "male" },
+      { key: "renee", gender: "female" },
+      { key: "marquise", gender: "female" },
+      { key: "marquis", gender: "male" },
+      { key: "salvieux", gender: "male" }
+    ],
+    castPreview: [
+      { name: "维尔福", meta: "27岁代理检察官", src: "./assets/ch06/villefort_neutral.webp", border: "#5c7ca8" },
+      { name: "勒内", meta: "19岁贵族未婚妻", src: "./assets/ch06/renee_neutral.webp", border: "#d69eb8" },
+      { name: "圣梅朗侯爵夫人", meta: "50岁保王派贵妇", src: "./assets/ch06/marquise_neutral.webp", border: "#9c5578" },
+      { name: "圣梅朗侯爵", meta: "62岁老贵族", src: "./assets/ch06/marquis_neutral.webp", border: "#c9a86a" },
+      { name: "萨尔维厄伯爵", meta: "55岁王室侍从官", src: "./assets/ch06/salvieux_neutral.webp", border: "#a0895c" }
+    ],
+    sharedGroups: [],
+    chapterAssets: [
+      "./assets/ch06/bg_puget_banquet.webp",
+      "./assets/ch06/bg_salon_politics.webp",
+      "./assets/ch06/cg_villefort_letter.webp",
+      "./assets/ch06/villefort_neutral.webp",
+      "./assets/ch06/villefort_charm.webp",
+      "./assets/ch06/villefort_stern.webp",
+      "./assets/ch06/villefort_panic.webp",
+      "./assets/ch06/renee_neutral.webp",
+      "./assets/ch06/renee_tender.webp",
+      "./assets/ch06/renee_alarmed.webp",
+      "./assets/ch06/marquise_neutral.webp",
+      "./assets/ch06/marquise_stern.webp",
+      "./assets/ch06/marquise_tender.webp",
+      "./assets/ch06/marquis_neutral.webp",
+      "./assets/ch06/marquis_joy.webp",
+      "./assets/ch06/salvieux_neutral.webp"
+    ],
+    audioAssets: [
+      "./assets/ch06/audio/c6_01.m4a",
+      "./assets/ch06/audio/c6_02.m4a",
+      "./assets/ch06/audio/c6_03.m4a",
+      "./assets/ch06/audio/c6_04.m4a",
+      "./assets/ch06/audio/c6_05.m4a",
+      "./assets/ch06/audio/c6_06.m4a",
+      "./assets/ch06/audio/c6_08.m4a",
+      "./assets/ch06/audio/c6_09.m4a",
+      "./assets/ch06/audio/c6_10.m4a",
+      "./assets/ch06/audio/c6_11.m4a",
+      "./assets/ch06/audio/c6_12.m4a",
+      "./assets/ch06/audio/c6_13.m4a",
+      "./assets/ch06/audio/c6_14.m4a",
+      "./assets/ch06/audio/c6_15.m4a",
+      "./assets/ch06/audio/c6_16.m4a",
+      "./assets/ch06/audio/c6_17.m4a",
+      "./assets/ch06/audio/c6_18.m4a",
+      "./assets/ch06/audio/c6_19.m4a",
+      "./assets/ch06/audio/c6_19__e1_0.m4a",
+      "./assets/ch06/audio/c6_19__e1_1.m4a",
+      "./assets/ch06/audio/c6_19__e1_2.m4a",
+      "./assets/ch06/audio/c6_20.m4a",
+      "./assets/ch06/audio/c6_21.m4a",
+      "./assets/ch06/audio/c6_22.m4a",
+      "./assets/ch06/audio/c6_23.m4a",
+      "./assets/ch06/audio/c6_24.m4a",
+      "./assets/ch06/audio/c6_25.m4a",
+      "./assets/ch06/audio/c6_26.m4a",
+      "./assets/ch06/audio/c6_27.m4a",
+      "./assets/ch06/audio/c6_28.m4a",
+      "./assets/ch06/audio/c6_29.m4a",
+      "./assets/ch06/audio/c6_30.m4a",
+      "./assets/ch06/audio/c6_31.m4a",
+      "./assets/ch06/audio/c6_32.m4a",
+      "./assets/ch06/audio/c6_33.m4a",
+      "./assets/ch06/audio/c6_34.m4a",
+      "./assets/ch06/audio/c6_35.m4a",
+      "./assets/ch06/audio/c6_36.m4a",
+      "./assets/ch06/audio/c6_37.m4a",
+      "./assets/ch06/audio/c6_38.m4a",
+      "./assets/ch06/audio/c6_39.m4a",
+      "./assets/ch06/audio/c6_40.m4a",
+      "./assets/ch06/audio/c6_41.m4a",
+      "./assets/ch06/audio/c6_42.m4a",
+      "./assets/ch06/audio/c6_43.m4a",
+      "./assets/ch06/audio/c6_44.m4a",
+      "./assets/ch06/audio/c6_45.m4a",
+      "./assets/ch06/audio/c6_46.m4a",
+      "./assets/ch06/audio/c6_47.m4a",
+      "./assets/ch06/audio/c6_47b.m4a",
+      "./assets/ch06/audio/c6_48.m4a",
+      "./assets/ch06/audio/c6_49.m4a",
+      "./assets/ch06/audio/c6_50.m4a",
+      "./assets/ch06/audio/c6_51.m4a",
+      "./assets/ch06/audio/c6_52.m4a",
+      "./assets/ch06/audio/c6_53.m4a",
+      "./assets/ch06/audio/c6_54.m4a",
+      "./assets/ch06/audio/c6_55.m4a",
+      "./assets/ch06/audio/c6_56.m4a",
+      "./assets/ch06/audio/c6_57.m4a",
+      "./assets/ch06/audio/c6_58.m4a",
+      "./assets/ch06/audio/c6_58b.m4a",
+      "./assets/ch06/audio/c6_60.m4a",
+      "./assets/ch06/audio/c6_61.m4a",
+      "./assets/ch06/audio/c6_59.m4a",
+      "./assets/ch06/audio/c6_62.m4a",
+      "./assets/ch06/audio/c6_63.m4a",
+      "./assets/ch06/audio/c6_63__e1_0.m4a",
+      "./assets/ch06/audio/c6_63__e1_1.m4a",
+      "./assets/ch06/audio/c6_63__e1_2.m4a",
+      "./assets/ch06/audio/c6_64.m4a",
+      "./assets/ch06/audio/c6_64b.m4a",
+      "./assets/ch06/audio/c6_65.m4a",
+      "./assets/ch06/audio/c6_66.m4a",
+      "./assets/ch06/audio/c6_67.m4a",
+      "./assets/ch06/audio/c6_68.m4a"
     ]
   }
 ];

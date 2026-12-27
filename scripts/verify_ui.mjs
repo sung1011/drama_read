@@ -803,8 +803,18 @@ async function main() {
             const hasOfflineMiss = missCards.some(c => c.textContent.includes("非联网 AI"));
             return { ok: pharaonHit && lockedShield && morrelHit && jumpBtns >= 2 && hasOfflineMiss, detail: { pharaonHit, lockedShield, morrelHit, jumpBtns, hasOfflineMiss } };
           }
-          const q = ch === "ch02" ? "卡德鲁斯欠了多少钱" : ch === "ch04" ? "唐格拉尔几岁" : "梅塞苔丝几岁";
-          const exp = ch === "ch02" ? "140" : ch === "ch04" ? "25" : "17岁";
+          const queryMap = {
+            ch02: ["卡德鲁斯欠了多少钱", "140"],
+            ch03: ["梅塞苔丝几岁", "17岁"],
+            ch04: ["唐格拉尔几岁", "25"],
+            ch05: ["梅塞苔丝几岁", "17岁"],
+            ch06: ["维尔福几岁", "27岁"],
+            ch07: ["维尔福几岁", "27岁"],
+            ch08: ["爱德蒙几岁", "19岁"],
+            ch09: ["维尔福几岁", "27岁"],
+            ch10: ["维尔福几岁", "27岁"]
+          };
+          const [q, exp] = queryMap[ch] || ["梅塞苔丝几岁", "17岁"];
           await submitQ(q);
           const hitCards = [...document.querySelectorAll("#qa-thread .ask-result-card:not(.ask-miss-card)")];
           const primaryHit = hitCards.map(c => c.textContent).join(" ").includes(exp);

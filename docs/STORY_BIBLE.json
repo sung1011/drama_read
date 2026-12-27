@@ -6,18 +6,36 @@
     "originalTitle": "The Count of Monte Cristo",
     "author": "Alexandre Dumas",
     "sourceEdition": "1846 English Public-Domain Translation (Project Gutenberg #1184, Unabridged EN-CN)",
-    "completedChapters": ["ch01", "ch02", "ch03", "ch04", "ch05"],
-    "nextChapter": "ch06",
-    "currentTimeline": "1815年2月25日傍晚（订婚宴突遭警务专员持王室拘捕令逮捕，莫雷尔携“波拿巴党密探”噩耗奔赴司法宫求见维尔福，唐格拉尔已获授权暂代法老号船长并跃舟登船）"
+    "completedChapters": [
+      "ch01",
+      "ch02",
+      "ch03",
+      "ch04",
+      "ch05",
+      "ch06"
+    ],
+    "nextChapter": "ch07",
+    "currentTimeline": "1815年2月25日傍晚（圣梅朗府订婚宴上，维尔福切割参议员亲父诺瓦蒂埃旧账、获悉路易十八亲口垂青，旋即收到秘书急转指控爱德蒙的匿名密报，怀着满心天堂离席返宅提审）"
   },
   "antiSpoilerBoundary": {
-    "frontier": "截至第五章末尾：拉雷泽尔沃订婚宴上，两点半完婚前夕佩绶带的马赛警务专员率班长与四名持枪士兵持拘捕令带走爱德蒙；阳台诀别后莫雷尔惨白归来宣布其被控“波拿巴党派密探”。唐格拉尔先借海关私货烟雾弹与厄尔巴岛共犯威吓封住卡德鲁斯之口，又在旧港以船东叔叔波利卡尔曾仕前朝之隐忧卖好表忠，获莫雷尔正式授权暂代法老号船长；莫雷尔动身赴司法宫求见狂热保王但野心勃勃的代理国王检察官维尔福，唐格拉尔将罪责甩给费尔南后含笑跃入小舟划向法老号。",
+    "frontier": "截至第六章末尾：皮热贵族府邸订婚宴上，维尔福当众弃用曾任吉伦特派与帝国参议员的生父姓氏“诺瓦蒂埃”，向圣梅朗侯爵夫人立誓严惩乱党；萨尔维厄伯爵披露神圣同盟拟迁拿破仑至圣赫勒拿岛及杜伊勒里宫路易十八亲口盛赞“维尔福”；恰在此时仆人耳语送来指控爱德蒙·唐泰斯的匿名密报，人犯已押抵维尔福宅邸候审，维尔福对岳母起誓严惩、以眼波暗许未婚妻勒内仁慈，怀着满心天堂大步离席返宅。",
     "strictlyForbiddenBeforeRevealed": [
-      { "secret": "维尔福在圣梅朗侯爵府上的订婚宴详情与审讯前夜内心盘算", "unlockChapter": "ch06" },
-      { "secret": "代理检察官维尔福的亲父乃拿破仑派核心诺瓦蒂埃（Noirtier）以及当庭烧毁密信灭口", "unlockChapter": "ch07" },
-      { "secret": "爱德蒙被关押进伊夫堡地牢及长达14年的冤狱", "unlockChapter": "ch08" },
-      { "secret": "法利亚神父、地道越狱、基督山岛巨额宝藏与化身基督山伯爵复仇", "unlockChapter": "ch15+" },
-      { "secret": "梅塞苔丝日后改嫁费尔南、费尔南升任莫尔塞夫伯爵、唐格拉尔发迹为银行家", "unlockChapter": "ch26+" }
+      {
+        "secret": "爱德蒙携往巴黎的密信收信人正是维尔福生父诺瓦蒂埃，以及维尔福当庭烧毁密信灭口",
+        "unlockChapter": "ch07"
+      },
+      {
+        "secret": "爱德蒙被秘密押送关押进伊夫堡地牢及长达14年的冤狱",
+        "unlockChapter": "ch08"
+      },
+      {
+        "secret": "法利亚神父、地道越狱、基督山岛巨额宝藏与化身基督山伯爵复仇",
+        "unlockChapter": "ch15+"
+      },
+      {
+        "secret": "梅塞苔丝日后改嫁费尔南、费尔南升任莫尔塞夫伯爵、唐格拉尔发迹为银行家",
+        "unlockChapter": "ch26+"
+      }
     ]
   },
   "voicePolicy": {
@@ -286,6 +304,145 @@
         "率一名班长与四名持枪士兵于订婚宴两点整三声叩门闯入，持王室拘捕令以法律名义依法逮捕爱德蒙·唐泰斯",
         "严守保密纪律拒透案由（仅称初审讯问时告知），但被老唐泰斯涕泪哀求打动，温言以船货健康或货值登记疏漏宽慰老人"
       ]
+    },
+    "villefort": {
+      "name": "热拉尔·德·维尔福",
+      "ageAtFrontier": 27,
+      "roleAtFrontier": "马赛代理国王检察官（正返宅提审爱德蒙·唐泰斯）",
+      "firstAppearance": "ch06",
+      "shared": false,
+      "basePortrait": "./assets/ch06/villefort_neutral.webp",
+      "emotions": {
+        "neutral": "./assets/ch06/villefort_neutral.webp",
+        "charm": "./assets/ch06/villefort_charm.webp",
+        "stern": "./assets/ch06/villefort_stern.webp",
+        "panic": "./assets/ch06/villefort_panic.webp"
+      },
+      "visualAnchor": "27岁英俊冷峻贵族青年检察官；后梳栗金色微卷发、苍白雕塑感脸庞、锐利灰蓝算计眼眸；1815年午夜蓝修身礼服燕尾服、雪白层叠丝绸领结配银质领针、象牙白马甲，气质儒雅冷峭。",
+      "voice": {
+        "gender": "male",
+        "defaultPitch": 1.02,
+        "defaultRate": 0.96,
+        "ring": "ring-narrator",
+        "ringColor": "#5c7ca8",
+        "neuralVoice": "zh-CN-YunxiNeural",
+        "neuralRate": "-3%",
+        "neuralPitch": "-4Hz"
+      },
+      "revealedFacts": [
+        "生父乃吉伦特派兼前帝国参议员诺瓦蒂埃伯爵；为仕途与豪门联姻，公开弃用父姓诺瓦蒂埃、自号保王党德·维尔福",
+        "已五六次对政治密谋者求处死刑，以雄辩烧垮被告为傲；在杜伊勒里宫获路易十八亲口盛赞“维尔福必成大器”",
+        "渴望借“凶险顽疾”扶正为国王检察官，收到秘书急转爱德蒙匿名密报后怀着满心天堂离席返宅提审"
+      ]
+    },
+    "renee": {
+      "name": "勒内·德·圣梅朗",
+      "ageAtFrontier": 19,
+      "roleAtFrontier": "圣梅朗侯爵独女、维尔福未婚妻",
+      "firstAppearance": "ch06",
+      "shared": false,
+      "basePortrait": "./assets/ch06/renee_neutral.webp",
+      "emotions": {
+        "neutral": "./assets/ch06/renee_neutral.webp",
+        "tender": "./assets/ch06/renee_tender.webp",
+        "alarmed": "./assets/ch06/renee_alarmed.webp"
+      },
+      "visualAnchor": "19岁贵族美少女；丰盈浅棕金色帝政卷发配珍珠发梳、清澈水晶般灰蓝明眸、白皙瓷肌；淡象牙粉丝绸蕾丝帝政高腰晚礼服配珍珠项链，温婉慈悲。",
+      "voice": {
+        "gender": "female",
+        "defaultPitch": 1.18,
+        "defaultRate": 0.94,
+        "ring": "ring-mercedes",
+        "ringColor": "#d69eb8",
+        "neuralVoice": "zh-CN-XiaoyiNeural",
+        "neuralRate": "-4%",
+        "neuralPitch": "-2Hz"
+      },
+      "revealedFacts": [
+        "圣梅朗侯爵独女，性情慈悲畏惧铁血政治，惋惜未婚夫不是医生而是“毁灭天使”",
+        "在订婚宴上坚持纠正母亲称爱德蒙为“被告”而非“罪犯”，合十哀求维尔福在订婚吉日法外施恩"
+      ]
+    },
+    "marquise": {
+      "name": "圣梅朗侯爵夫人",
+      "ageAtFrontier": 50,
+      "roleAtFrontier": "马赛显赫保王派贵妇（维尔福准岳母）",
+      "firstAppearance": "ch06",
+      "shared": false,
+      "basePortrait": "./assets/ch06/marquise_neutral.webp",
+      "emotions": {
+        "neutral": "./assets/ch06/marquise_neutral.webp",
+        "stern": "./assets/ch06/marquise_stern.webp",
+        "tender": "./assets/ch06/marquise_tender.webp"
+      },
+      "visualAnchor": "50岁威严冷峻旧贵族贵妇；霜丝暗发罩米白蕾丝帽、锐利鹰眸高颧骨；深酒红紫天鹅绒帝政礼服配白色立领花边与古董钻扣，孤傲凛冽。",
+      "voice": {
+        "gender": "female",
+        "defaultPitch": 0.92,
+        "defaultRate": 0.9,
+        "ring": "ring-fernand",
+        "ringColor": "#9c5578",
+        "neuralVoice": "zh-CN-XiaoxiaoNeural",
+        "neuralRate": "-8%",
+        "neuralPitch": "-12Hz"
+      },
+      "revealedFacts": [
+        "父亲死于恐怖时期断头台、封地被革命党贱买，对拿破仑恨之入骨，唯独对独女勒内偶露母爱",
+        "当众揭破维尔福亲父诺瓦蒂埃的帝国参议员旧账，逼其弃姓切割后以王室担保之名督策其严惩一切乱党"
+      ]
+    },
+    "marquis": {
+      "name": "圣梅朗侯爵",
+      "ageAtFrontier": 62,
+      "roleAtFrontier": "波旁旧贵族、胸佩圣路易十字勋章",
+      "firstAppearance": "ch06",
+      "shared": false,
+      "basePortrait": "./assets/ch06/marquis_neutral.webp",
+      "emotions": {
+        "neutral": "./assets/ch06/marquis_neutral.webp",
+        "joy": "./assets/ch06/marquis_joy.webp"
+      },
+      "visualAnchor": "62岁儒雅波旁老贵族；雪白扑粉假发、温和慈祥面庞；深炭紫刺绣丝绸宫廷外套、白色蕾丝领巾、左襟醒目佩戴红丝带圣路易十字勋章。",
+      "voice": {
+        "gender": "male",
+        "defaultPitch": 0.82,
+        "defaultRate": 0.9,
+        "ring": "ring-morrel",
+        "ringColor": "#c9a86a",
+        "neuralVoice": "zh-CN-YunyangNeural",
+        "neuralRate": "-10%",
+        "neuralPitch": "-10Hz"
+      },
+      "revealedFacts": [
+        "曾在孔代亲王麾下流亡，席间起立提议依英式礼节为路易十八干杯",
+        "证实半年前进宫请旨赐婚时路易十八确曾盛赞维尔福，期盼女婿成为本省道德与政治良医"
+      ]
+    },
+    "salvieux": {
+      "name": "萨尔维厄伯爵",
+      "ageAtFrontier": 55,
+      "roleAtFrontier": "阿图瓦伯爵侍从官",
+      "firstAppearance": "ch06",
+      "shared": false,
+      "basePortrait": "./assets/ch06/salvieux_neutral.webp",
+      "emotions": {
+        "neutral": "./assets/ch06/salvieux_neutral.webp"
+      },
+      "visualAnchor": "55岁圆熟宫廷侍从官；整洁铁灰鬓发、世故锐利眼眸；暗枣红金线刺绣高领宫廷礼服、白缎领结配金链单片眼镜，举止老练。",
+      "voice": {
+        "gender": "male",
+        "defaultPitch": 0.88,
+        "defaultRate": 0.94,
+        "ring": "ring-morrel",
+        "ringColor": "#a0895c",
+        "neuralVoice": "zh-CN-YunjianNeural",
+        "neuralRate": "-6%",
+        "neuralPitch": "-5Hz"
+      },
+      "revealedFacts": [
+        "圣梅朗侯爵老友、王弟阿图瓦伯爵侍从官，席间透露神圣同盟拟迁拿破仑去两千法里外圣赫勒拿岛",
+        "转述杜伊勒里宫路易十八亲口盛赞“维尔福”避讳“诺瓦蒂埃”之奇遇，彻底点燃维尔福野心"
+      ]
     }
   },
   "foreshadowingLedger": [
@@ -327,9 +484,9 @@
     {
       "id": "FS_06",
       "plantedIn": "ch05",
-      "status": "open",
-      "summary": "船东莫雷尔辞别唐格拉尔直奔马赛司法宫求见代理国王检察官维尔福（莫雷尔称其虽是狂热保王党但心肠不坏，唐格拉尔却暗指“听说他颇具野心”）。",
-      "doNotRevealYet": "维尔福在圣梅朗府上的订婚宴、其父诺瓦蒂埃的真实身份及初审现场烧信灭口。"
+      "status": "escalated",
+      "summary": "维尔福在皮热府订婚宴切割帝国参议员亲父诺瓦蒂埃并得知路易十八盛赞自己后，收到秘书急转爱德蒙匿名密报，得知人犯已押抵自家宅邸，正怀着满心天堂赶回提审。",
+      "doNotRevealYet": "第七章审讯中发现巴黎密信收信人正是亲父诺瓦蒂埃并当庭烧信灭口、第八章送入伊夫堡。"
     }
   ]
 }
