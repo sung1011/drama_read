@@ -1057,7 +1057,9 @@
         if (opt.correct) {
           SoundEngine.playChime("brass");
           State.deductionSolved = true;
-          State.unlockedRels.add(CH.id === "ch01" ? "rel_danglars_plot" : "rel_conspiracy_born");
+          State.unlockedRels.add(
+            CH.id === "ch01" ? "rel_danglars_plot" : CH.id === "ch02" ? "rel_conspiracy_born" : "rel_paris_trap"
+          );
           $("dossier-dot").classList.remove("hidden");
           saveProgress();
           fb.className = "feedback-box ok";
@@ -1236,7 +1238,7 @@
         <img src="./assets/icons/icon-192.png" alt="剧读图标" style="width:56px;height:56px;border-radius:12px;border:1px solid rgba(200,162,86,0.5);" />
         <div>
           <div class="font-serif-cn" style="font-size:15px;font-weight:700;color:#f5ede0;">剧读 · DramaRead 桌面应用</div>
-          <div style="color:#c9beaa;">独立无边框窗口 · 已离线缓存第一、二章全部 952KB 压缩原画 · 分章自动断点续读</div>
+          <div style="color:#c9beaa;">独立无边框窗口 · 已离线缓存第一至三章全部 1.4MB 压缩原画 · 分章自动断点续读</div>
         </div>
       </div>
       <div class="d-card">
@@ -1327,7 +1329,7 @@
           <g><circle cx="82" cy="264" r="32" fill="#1a212a" stroke="#c8a256" stroke-width="1.4"/><text x="82" y="261" text-anchor="middle" fill="#f4ecdc" font-size="12" font-weight="bold">梅塞苔丝</text><text x="82" y="277" text-anchor="middle" fill="#9e9482" font-size="10">加泰罗尼亚</text></g>
           <g><circle cx="358" cy="264" r="32" fill="#1a212a" stroke="#c8a256" stroke-width="1.4"/><text x="358" y="261" text-anchor="middle" fill="#f4ecdc" font-size="12" font-weight="bold">老唐泰斯</text><text x="358" y="277" text-anchor="middle" fill="#9e9482" font-size="11">父亲</text></g>
         </svg>`;
-    } else {
+    } else if (CH.id === "ch02") {
       // Chapter 2: Meilhan & La Réserve Conspiracy Web
       const hasCad = State.unlockedRels.has("rel_caderousse_envy");
       const hasConsp = State.unlockedRels.has("rel_conspiracy_born");
@@ -1361,6 +1363,45 @@
           <g><circle cx="364" cy="188" r="32" fill="#26181c" stroke="${hasConsp ? '#e05a60' : '#6b9e8d'}" stroke-width="2"/><text x="364" y="185" text-anchor="middle" fill="#f4ecdc" font-size="12" font-weight="bold">唐格拉尔</text><text x="364" y="200" text-anchor="middle" fill="#f29ea2" font-size="10.5">幕后算计</text></g>
           <g><circle cx="78" cy="278" r="32" fill="#1a212a" stroke="#c8a256" stroke-width="1.5"/><text x="78" y="275" text-anchor="middle" fill="#f4ecdc" font-size="12" font-weight="bold">梅塞苔丝</text><text x="78" y="290" text-anchor="middle" fill="#9e9482" font-size="9.5">17岁未婚妻</text></g>
           <g><circle cx="296" cy="286" r="31" fill="#26181c" stroke="${hasCousin ? '#e05a60' : '#666'}" stroke-width="1.6" stroke-dasharray="4 3"/><text x="296" y="283" text-anchor="middle" fill="#f4ecdc" font-size="11.5" font-weight="bold">${hasCousin ? '神秘表哥' : '未登场'}</text><text x="296" y="298" text-anchor="middle" fill="#f29ea2" font-size="10">${hasCousin ? '第三章揭晓' : '伏笔'}</text></g>
+        </svg>`;
+    } else {
+      // Chapter 3: Les Catalans Love Triangle & Paris Conspiracy Trigger
+      const hasMorgion = State.unlockedRels.has("rel_morgion_vow");
+      const hasTrap    = State.unlockedRels.has("rel_arbor_trap");
+      const hasMaster  = State.unlockedRels.has("rel_danglars_mastermind");
+      const hasParis   = State.unlockedRels.has("rel_paris_trap");
+      svgHtml = `
+        <svg viewBox="0 0 440 340" style="width:100%;height:auto;display:block;" font-family="system-ui, sans-serif">
+          <line x1="90" y1="74" x2="220" y2="165" stroke="#7fd4ad" stroke-width="2.2" />
+          <line x1="90" y1="74" x2="352" y2="74" stroke="${hasMorgion ? '#c8a256' : '#6c7a89'}" stroke-width="2" stroke-dasharray="5 3" />
+          <line x1="220" y1="165" x2="352" y2="74" stroke="${hasTrap ? '#e05a60' : '#805a5c'}" stroke-width="${hasTrap ? 2.4 : 1.8}" stroke-dasharray="5 4" />
+          <line x1="352" y1="74" x2="350" y2="272" stroke="${hasMaster ? '#e05a60' : '#555d66'}" stroke-width="${hasMaster ? 2.4 : 1.8}" stroke-dasharray="6 3" />
+          <line x1="92" y1="272" x2="350" y2="272" stroke="#d48a42" stroke-width="1.8" stroke-dasharray="4 4" />
+          <line x1="220" y1="165" x2="350" y2="272" stroke="${hasParis ? '#ff5f67' : '#505b66'}" stroke-width="${hasParis ? 2.8 : 1.6}" stroke-dasharray="${hasParis ? '6 3' : '2 4'}" />
+
+          <rect x="162" y="64" width="118" height="20" rx="10" fill="#171612" stroke="${hasMorgion ? '#c8a256' : '#6c7a89'}" stroke-opacity="0.65"/>
+          <text x="221" y="78" text-anchor="middle" fill="${hasMorgion ? '#f0d48f' : '#9e9482'}" font-size="10">${hasMorgion ? '莫尔日翁角铁誓镇服' : '苦恋十年·拒爱'}</text>
+
+          <rect x="115" y="110" width="80" height="20" rx="10" fill="#0f1816" stroke="#7fd4ad" stroke-opacity="0.55"/>
+          <text x="155" y="124" text-anchor="middle" fill="#7fd4ad" font-size="10.5">生死相许</text>
+
+          <rect x="242" y="110" width="88" height="20" rx="10" fill="#1f1114" stroke="${hasTrap ? '#e05a60' : '#735558'}" stroke-opacity="0.65"/>
+          <text x="286" y="124" text-anchor="middle" fill="${hasTrap ? '#f4a2a6' : '#9e8b8c'}" font-size="10">${hasTrap ? '按刀碎杯·情敌' : '情敌暗怨'}</text>
+
+          <rect x="293" y="163" width="116" height="20" rx="10" fill="#1f1114" stroke="${hasMaster ? '#e05a60' : '#555'}" stroke-opacity="0.7"/>
+          <text x="351" y="177" text-anchor="middle" fill="${hasMaster ? '#f49ea2' : '#808892'}" font-size="10">${hasMaster ? '斗牛投镖·借刀布局' : '花棚冷眼窥伺'}</text>
+
+          <rect x="232" y="211" width="106" height="20" rx="10" fill="#241013" stroke="${hasParis ? '#ff5f67' : '#555'}" stroke-opacity="0.8"/>
+          <text x="285" y="225" text-anchor="middle" fill="${hasParis ? '#ff9ea3' : '#808892'}" font-size="10">${hasParis ? '巴黎密信·绝妙毒计' : '嫉恨船长之位'}</text>
+
+          <rect x="165" y="262" width="112" height="20" rx="10" fill="#1a1410" stroke="#d48a42" stroke-opacity="0.6"/>
+          <text x="221" y="276" text-anchor="middle" fill="#efb474" font-size="10">拉马尔格酒局推波</text>
+
+          <g><circle cx="90" cy="74" r="32" fill="#122626" stroke="#3ba89c" stroke-width="2"/><text x="90" y="71" text-anchor="middle" fill="#f7f0e2" font-size="12" font-weight="bold">梅塞苔丝</text><text x="90" y="86" text-anchor="middle" fill="#8ce0d5" font-size="9.5">17岁孤女</text></g>
+          <g><circle cx="352" cy="74" r="32" fill="#27141b" stroke="#a8425c" stroke-width="2"/><text x="352" y="71" text-anchor="middle" fill="#f7f0e2" font-size="12" font-weight="bold">费尔南</text><text x="352" y="86" text-anchor="middle" fill="#eba0b2" font-size="9.5">21岁渔夫</text></g>
+          <g><circle cx="220" cy="165" r="34" fill="#1e2a38" stroke="#d95b5b" stroke-width="2.2"/><text x="220" y="162" text-anchor="middle" fill="#f7f0e2" font-size="13" font-weight="bold">爱德蒙</text><text x="220" y="178" text-anchor="middle" fill="#e6c67e" font-size="10">19岁大副</text></g>
+          <g><circle cx="92" cy="272" r="31" fill="#251c14" stroke="#d48a42" stroke-width="1.8"/><text x="92" y="269" text-anchor="middle" fill="#f4ecdc" font-size="12" font-weight="bold">卡德鲁斯</text><text x="92" y="284" text-anchor="middle" fill="#efb474" font-size="10">醉酒裁缝</text></g>
+          <g><circle cx="350" cy="272" r="32" fill="#26181c" stroke="${hasParis ? '#ff5f67' : '#6b9e8d'}" stroke-width="2.2"/><text x="350" y="269" text-anchor="middle" fill="#f4ecdc" font-size="12" font-weight="bold">唐格拉尔</text><text x="350" y="284" text-anchor="middle" fill="#f29ea2" font-size="10">阴谋主使</text></g>
         </svg>`;
     }
 
@@ -1396,18 +1437,20 @@
     intro.innerHTML = `
       <div style="font-weight:700;color:#ebd08c;margin-bottom:4px;">🎙 分角色声优架构（当前设备检测到 ${voiceCount} 个中文语音）</div>
       <p style="margin:0;color:#d8ccb4;">
-        已实现<strong>独立旁白 + 跨章 1-to-1 固定声优绑定（爱德蒙、唐格拉尔跨章沿用同一专属声优）</strong>，底层预留 <code class="font-mono" style="color:#ebd08c;">24kbps Opus</code> 离线情感配音音轨接口。
+        已实现<strong>独立旁白 + 跨章 1-to-1 固定声优绑定（含梅塞苔丝专属女声、费尔南专属男声及爱德蒙/唐格拉尔跨章沿用）</strong>，底层预留 <code class="font-mono" style="color:#ebd08c;">24kbps Opus</code> 离线情感配音音轨接口。
       </p>
     `;
     container.appendChild(intro);
 
     const sampleLines = {
-      narrator: "1815年2月24日，马赛初春晴空下，暗流正在悄然涌动。",
-      edmond:   "我对梅塞苔丝深信不疑——无论我当不当船长，她都会忠于我！",
-      morrel:   "嘘！小声点孩子！这时候提拿破仑可是会招来灭顶之灾的！",
-      danglars: "只要我们愿意，他就永远只能留在原地——甚至变得比现在更惨！",
-      father:   "傻孩子，快起来，你知道我吃不了多少东西。如今你平安回来了，什么苦都过去了！",
-      caderousse:"嘿！爱德蒙你小子回来啦！桌上一大堆金币银币，看来你是要发大财了呀？"
+      narrator:  "1815年2月24日，马赛初春晴空下，暗流正在悄然涌动。",
+      edmond:    "我对梅塞苔丝深信不疑——无论我当不当船长，她都会忠于我！",
+      morrel:    "嘘！小声点孩子！这时候提拿破仑可是会招来灭顶之灾的！",
+      danglars:  "去巴黎送大元帅那封信……天哪，这封信给了我一个绝妙主意！",
+      father:    "傻孩子，快起来，你知道我吃不了多少东西。如今你平安回来了，什么苦都过去了！",
+      caderousse:"嘿！爱德蒙你小子回来啦！桌上一大堆金币银币，看来你是要发大财了呀？",
+      mercedes:  "我爱爱德蒙·唐泰斯，此生非他不嫁；他若死了，我便随他死！",
+      fernand:   "梅塞苔丝，我苦恋十年，你就真要再拒绝我第一百次吗？"
     };
 
     Object.entries(CH.SPEAKERS).forEach(([key, sp]) => {

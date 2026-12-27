@@ -20,7 +20,7 @@ window.DRAMA_CHAPTERS.push({
     { name: "卡德鲁斯", meta: "4套情绪", src: "./assets/ch02/caderousse_neutral.webp", border: "#d48a42" },
     { name: "唐格拉尔", meta: "4套情绪", src: "./assets/ch01/danglars_neutral.webp", border: "#6b9e8d" }
   ],
-  nextChapterId: null,
+  nextChapterId: "ch03",
   nextChapterPreview: "第三章：加泰罗尼亚人（梅塞苔丝与费尔南登场）",
   endingCopy: "你刚刚零删减体验了大仲马《基督山伯爵》第二章全部 18 条原子事实：从梅扬林荫道四楼窗台的旱金莲、老父为保儿子名声仅靠60法郎硬扛三个月、爱德蒙倒空金币护父体面，到塞纳克街角唐格拉尔与卡德鲁斯合谋、初春梧桐小鸟下酒馆守株待兔并牵出21岁加泰罗尼亚表哥的致命伏笔。",
   endingHighlights: [

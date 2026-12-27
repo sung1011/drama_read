@@ -1,5 +1,5 @@
-/* DramaRead Offline-First Service Worker (Ch.01 + Ch.02) */
-const CACHE_NAME = "dramaread-v1.1.0";
+/* DramaRead Offline-First Service Worker (Ch.01 + Ch.02 + Ch.03) */
+const CACHE_NAME = "dramaread-v1.2.0";
 
 const PRECACHE_URLS = [
   "./",
@@ -9,6 +9,7 @@ const PRECACHE_URLS = [
   "./css/styles.css",
   "./js/data-ch01.js",
   "./js/data-ch02.js",
+  "./js/data-ch03.js",
   "./js/app.js",
   "./assets/icons/icon-192.png",
   "./assets/icons/icon-512.png",
@@ -40,7 +41,18 @@ const PRECACHE_URLS = [
   "./assets/ch02/caderousse_neutral.webp",
   "./assets/ch02/caderousse_greedy.webp",
   "./assets/ch02/caderousse_sneer.webp",
-  "./assets/ch02/caderousse_angry.webp"
+  "./assets/ch02/caderousse_angry.webp",
+  "./assets/ch03/bg_catalan_cottage.webp",
+  "./assets/ch03/cg_sunlit_reunion.webp",
+  "./assets/ch03/bg_arbor_conspiracy.webp",
+  "./assets/ch03/mercedes_neutral.webp",
+  "./assets/ch03/mercedes_tender.webp",
+  "./assets/ch03/mercedes_firm.webp",
+  "./assets/ch03/mercedes_joy.webp",
+  "./assets/ch03/fernand_neutral.webp",
+  "./assets/ch03/fernand_pleading.webp",
+  "./assets/ch03/fernand_jealous.webp",
+  "./assets/ch03/fernand_dark.webp"
 ];
 
 self.addEventListener("install", (event) => {
