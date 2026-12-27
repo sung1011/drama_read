@@ -20,7 +20,7 @@ window.DRAMA_CHAPTERS.push({
     { name: "费尔南", meta: "21岁渔夫", src: "./assets/ch03/fernand_neutral.webp", border: "#a8425c" },
     { name: "卡德鲁斯", meta: "裁缝邻居", src: "./assets/ch02/caderousse_neutral.webp", border: "#d48a42" }
   ],
-  nextChapterId: null,
+  nextChapterId: "ch05",
   nextChapterPreview: "第五章：订婚宴（拉雷泽尔沃大宴正酣，匿名信的回响骤然降临）",
   endingTitle: "阴谋 · 毒计发动",
   endingQuote: "“好了，好了，我看这事如今已经顺利发动起来，接下来只需听凭它自行运转便是！”",

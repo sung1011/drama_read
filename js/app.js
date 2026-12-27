@@ -411,7 +411,11 @@
     cg_sunlit_reunion: "catalan",
     bg_arbor_plot: "tavern",
     cg_denunciation_letter: "tavern",
-    bg_marseille_dusk_post: "catalan"
+    bg_marseille_dusk_post: "catalan",
+    bg_feast_hall: "tavern",
+    cg_feast_arrest: "tavern",
+    bg_balcony_grief: "catalan",
+    bg_port_bargain: "harbor"
   };
 
   const AMBIENT_PRESETS = {
@@ -2189,7 +2193,8 @@
     father: "#c7b292",
     caderousse: "#d48a42",
     mercedes: "#3ba89c",
-    fernand: "#a8425c"
+    fernand: "#a8425c",
+    commissary: "#7e8ea8"
   };
 
   function getSpeakerAccentColor(speakerKey) {

@@ -4,10 +4,10 @@
    voice casting, and priority multi-bucket Service Worker caching.
    ========================================================================== */
 
-window.DRAMA_CATALOG_VERSION = 9;
+window.DRAMA_CATALOG_VERSION = 10;
 
 window.DRAMA_UPCOMING_CHAPTERS = [
-  { shortLabel: "第五章", title: "订婚宴", badge: "即将推出" }
+  { shortLabel: "第六章", title: "代理国王检察官", badge: "即将推出" }
 ];
 
 window.DRAMA_SHARED_ASSETS = {
@@ -17,11 +17,22 @@ window.DRAMA_SHARED_ASSETS = {
     "./assets/ch01/edmond_serious.webp",
     "./assets/ch01/edmond_tears.webp"
   ],
+  morrel: [
+    "./assets/ch01/morrel_neutral.webp",
+    "./assets/ch01/morrel_anxious.webp",
+    "./assets/ch01/morrel_joy.webp",
+    "./assets/ch01/morrel_suspicious.webp"
+  ],
   danglars: [
     "./assets/ch01/danglars_neutral.webp",
     "./assets/ch01/danglars_fawn.webp",
     "./assets/ch01/danglars_venom.webp",
     "./assets/ch01/danglars_blush.webp"
+  ],
+  father: [
+    "./assets/ch02/father_neutral.webp",
+    "./assets/ch02/father_weak.webp",
+    "./assets/ch02/father_joy.webp"
   ],
   caderousse: [
     "./assets/ch02/caderousse_neutral.webp",
@@ -47,7 +58,7 @@ window.DRAMA_CATALOG = [
   {
     id: "ch01",
     number: 1,
-    rev: 8,
+    rev: 9,
     scriptUrl: "./js/data-ch01.js",
     sourceUrl: "./data/source-ch01.json",
     shortLabel: "第一章",
@@ -75,16 +86,12 @@ window.DRAMA_CATALOG = [
       { name: "莫雷尔", meta: "法老号船东", src: "./assets/ch01/morrel_neutral.webp", border: "#d9a452" },
       { name: "唐格拉尔", meta: "随船会计", src: "./assets/ch01/danglars_neutral.webp", border: "#6b9e8d" }
     ],
-    sharedGroups: ["edmond", "danglars"],
+    sharedGroups: ["edmond", "morrel", "danglars"],
     chapterAssets: [
       "./assets/ch01/bg_harbor.webp",
       "./assets/ch01/bg_deck.webp",
       "./assets/ch01/cg_elba.webp",
-      "./assets/ch01/bg_quay.webp",
-      "./assets/ch01/morrel_neutral.webp",
-      "./assets/ch01/morrel_anxious.webp",
-      "./assets/ch01/morrel_joy.webp",
-      "./assets/ch01/morrel_suspicious.webp"
+      "./assets/ch01/bg_quay.webp"
     ],
     audioAssets: [
       "./assets/ch01/audio/n01.m4a",
@@ -144,7 +151,7 @@ window.DRAMA_CATALOG = [
   {
     id: "ch02",
     number: 2,
-    rev: 7,
+    rev: 8,
     scriptUrl: "./js/data-ch02.js",
     sourceUrl: "./data/source-ch02.json",
     shortLabel: "第二章",
@@ -174,14 +181,11 @@ window.DRAMA_CATALOG = [
       { name: "卡德鲁斯", meta: "裁缝邻居", src: "./assets/ch02/caderousse_neutral.webp", border: "#d48a42" },
       { name: "唐格拉尔", meta: "随船会计", src: "./assets/ch01/danglars_neutral.webp", border: "#6b9e8d" }
     ],
-    sharedGroups: ["edmond", "danglars", "caderousse"],
+    sharedGroups: ["edmond", "danglars", "father", "caderousse"],
     chapterAssets: [
       "./assets/ch02/bg_meilhan_room.webp",
       "./assets/ch02/cg_coins_table.webp",
-      "./assets/ch02/bg_reserve_tavern.webp",
-      "./assets/ch02/father_neutral.webp",
-      "./assets/ch02/father_weak.webp",
-      "./assets/ch02/father_joy.webp"
+      "./assets/ch02/bg_reserve_tavern.webp"
     ],
     audioAssets: [
       "./assets/ch02/audio/c2_01.m4a",
@@ -344,7 +348,7 @@ window.DRAMA_CATALOG = [
   {
     id: "ch04",
     number: 4,
-    rev: 1,
+    rev: 2,
     scriptUrl: "./js/data-ch04.js",
     sourceUrl: "./data/source-ch04.json",
     shortLabel: "第四章",
@@ -355,7 +359,7 @@ window.DRAMA_CATALOG = [
     sizeLabel: "2.4MB",
     factCount: 20,
     scriptLength: 88,
-    nextChapterId: null,
+    nextChapterId: "ch05",
     arcEvolution: {
       arcTag: "花棚 · 密信",
       conspiracyMilestone: "左手倒斜匿名密报写就，绕道圣维克托门纵费尔南携信奔城",
@@ -472,6 +476,152 @@ window.DRAMA_CATALOG = [
       "./assets/ch04/audio/c4_42.m4a",
       "./assets/ch04/audio/c4_43.m4a",
       "./assets/ch04/audio/c4_44.m4a"
+    ]
+  },
+  {
+    id: "ch05",
+    number: 5,
+    rev: 1,
+    scriptUrl: "./js/data-ch05.js",
+    sourceUrl: "./data/source-ch05.json",
+    shortLabel: "第五章",
+    title: "订婚宴",
+    fullTitle: "第一卷 第五章：订婚宴",
+    roadmapBadge: "有声精配 · 拘捕令互动",
+    cover: "./assets/ch05/bg_feast_hall.webp",
+    sizeLabel: "2.6MB",
+    factCount: 22,
+    scriptLength: 90,
+    nextChapterId: null,
+    arcEvolution: {
+      arcTag: "盛筵 · 骤捕",
+      conspiracyMilestone: "喜宴三声叩门依法拘捕，波拿巴党惊雷下唐格拉尔篡得代理船长",
+      castEvolution: "爱德蒙成阶下囚；卡德鲁斯畏祸闭口；莫雷尔赴司法宫求见维尔福"
+    },
+    speakers: [
+      { key: "narrator", gender: "male" },
+      { key: "edmond", gender: "male" },
+      { key: "mercedes", gender: "female" },
+      { key: "father", gender: "male" },
+      { key: "morrel", gender: "male" },
+      { key: "commissary", gender: "male" },
+      { key: "danglars", gender: "male" },
+      { key: "fernand", gender: "male" },
+      { key: "caderousse", gender: "male" }
+    ],
+    castPreview: [
+      { name: "爱德蒙", meta: "19岁新郎", src: "./assets/ch01/edmond_neutral.webp", border: "#d95b5b" },
+      { name: "梅塞苔丝", meta: "17岁新娘", src: "./assets/ch03/mercedes_neutral.webp", border: "#3ba89c" },
+      { name: "警务专员", meta: "马赛执法官", src: "./assets/ch05/commissary_neutral.webp", border: "#7e8ea8" },
+      { name: "莫雷尔", meta: "法老号船东", src: "./assets/ch01/morrel_neutral.webp", border: "#d9a452" },
+      { name: "唐格拉尔", meta: "随船会计", src: "./assets/ch01/danglars_neutral.webp", border: "#6b9e8d" }
+    ],
+    sharedGroups: ["edmond", "morrel", "danglars", "father", "caderousse", "mercedes", "fernand"],
+    chapterAssets: [
+      "./assets/ch05/bg_feast_hall.webp",
+      "./assets/ch05/cg_feast_arrest.webp",
+      "./assets/ch05/bg_balcony_grief.webp",
+      "./assets/ch05/bg_port_bargain.webp",
+      "./assets/ch05/commissary_neutral.webp",
+      "./assets/ch05/commissary_stern.webp",
+      "./assets/ch05/commissary_gentle.webp"
+    ],
+    audioAssets: [
+      "./assets/ch05/audio/c5_01.m4a",
+      "./assets/ch05/audio/c5_02.m4a",
+      "./assets/ch05/audio/c5_03.m4a",
+      "./assets/ch05/audio/c5_04.m4a",
+      "./assets/ch05/audio/c5_05.m4a",
+      "./assets/ch05/audio/c5_06.m4a",
+      "./assets/ch05/audio/c5_06b.m4a",
+      "./assets/ch05/audio/c5_07.m4a",
+      "./assets/ch05/audio/c5_08.m4a",
+      "./assets/ch05/audio/c5_09.m4a",
+      "./assets/ch05/audio/c5_09b.m4a",
+      "./assets/ch05/audio/c5_10.m4a",
+      "./assets/ch05/audio/c5_11.m4a",
+      "./assets/ch05/audio/c5_12.m4a",
+      "./assets/ch05/audio/c5_13.m4a",
+      "./assets/ch05/audio/c5_14.m4a",
+      "./assets/ch05/audio/c5_15.m4a",
+      "./assets/ch05/audio/c5_16.m4a",
+      "./assets/ch05/audio/c5_17.m4a",
+      "./assets/ch05/audio/c5_18.m4a",
+      "./assets/ch05/audio/c5_19.m4a",
+      "./assets/ch05/audio/c5_20.m4a",
+      "./assets/ch05/audio/c5_21.m4a",
+      "./assets/ch05/audio/c5_22.m4a",
+      "./assets/ch05/audio/c5_23.m4a",
+      "./assets/ch05/audio/c5_24.m4a",
+      "./assets/ch05/audio/c5_25.m4a",
+      "./assets/ch05/audio/c5_26.m4a",
+      "./assets/ch05/audio/c5_27.m4a",
+      "./assets/ch05/audio/c5_28.m4a",
+      "./assets/ch05/audio/c5_29.m4a",
+      "./assets/ch05/audio/c5_30.m4a",
+      "./assets/ch05/audio/c5_31.m4a",
+      "./assets/ch05/audio/c5_31b.m4a",
+      "./assets/ch05/audio/c5_32.m4a",
+      "./assets/ch05/audio/c5_33.m4a",
+      "./assets/ch05/audio/c5_34.m4a",
+      "./assets/ch05/audio/c5_35.m4a",
+      "./assets/ch05/audio/c5_36.m4a",
+      "./assets/ch05/audio/c5_37.m4a",
+      "./assets/ch05/audio/c5_38.m4a",
+      "./assets/ch05/audio/c5_39.m4a",
+      "./assets/ch05/audio/c5_40.m4a",
+      "./assets/ch05/audio/c5_40__e1_0.m4a",
+      "./assets/ch05/audio/c5_40__e1_1.m4a",
+      "./assets/ch05/audio/c5_40__e1_2.m4a",
+      "./assets/ch05/audio/c5_41.m4a",
+      "./assets/ch05/audio/c5_42.m4a",
+      "./assets/ch05/audio/c5_43.m4a",
+      "./assets/ch05/audio/c5_44.m4a",
+      "./assets/ch05/audio/c5_45.m4a",
+      "./assets/ch05/audio/c5_46.m4a",
+      "./assets/ch05/audio/c5_47.m4a",
+      "./assets/ch05/audio/c5_48.m4a",
+      "./assets/ch05/audio/c5_49.m4a",
+      "./assets/ch05/audio/c5_50.m4a",
+      "./assets/ch05/audio/c5_51.m4a",
+      "./assets/ch05/audio/c5_53.m4a",
+      "./assets/ch05/audio/c5_54.m4a",
+      "./assets/ch05/audio/c5_55.m4a",
+      "./assets/ch05/audio/c5_56.m4a",
+      "./assets/ch05/audio/c5_57.m4a",
+      "./assets/ch05/audio/c5_58.m4a",
+      "./assets/ch05/audio/c5_59.m4a",
+      "./assets/ch05/audio/c5_60.m4a",
+      "./assets/ch05/audio/c5_61.m4a",
+      "./assets/ch05/audio/c5_61b.m4a",
+      "./assets/ch05/audio/c5_61c.m4a",
+      "./assets/ch05/audio/c5_61d.m4a",
+      "./assets/ch05/audio/c5_61e.m4a",
+      "./assets/ch05/audio/c5_62.m4a",
+      "./assets/ch05/audio/c5_63.m4a",
+      "./assets/ch05/audio/c5_64.m4a",
+      "./assets/ch05/audio/c5_65.m4a",
+      "./assets/ch05/audio/c5_66.m4a",
+      "./assets/ch05/audio/c5_66__e1_0.m4a",
+      "./assets/ch05/audio/c5_66__e1_1.m4a",
+      "./assets/ch05/audio/c5_66__e1_2.m4a",
+      "./assets/ch05/audio/c5_67.m4a",
+      "./assets/ch05/audio/c5_67b.m4a",
+      "./assets/ch05/audio/c5_68.m4a",
+      "./assets/ch05/audio/c5_69.m4a",
+      "./assets/ch05/audio/c5_70.m4a",
+      "./assets/ch05/audio/c5_71.m4a",
+      "./assets/ch05/audio/c5_72.m4a",
+      "./assets/ch05/audio/c5_72b.m4a",
+      "./assets/ch05/audio/c5_73.m4a",
+      "./assets/ch05/audio/c5_74.m4a",
+      "./assets/ch05/audio/c5_75.m4a",
+      "./assets/ch05/audio/c5_76.m4a",
+      "./assets/ch05/audio/c5_77.m4a",
+      "./assets/ch05/audio/c5_78.m4a",
+      "./assets/ch05/audio/c5_79.m4a",
+      "./assets/ch05/audio/c5_80.m4a",
+      "./assets/ch05/audio/c5_81.m4a"
     ]
   }
 ];
