@@ -4,10 +4,10 @@
    voice casting, and priority multi-bucket Service Worker caching.
    ========================================================================== */
 
-window.DRAMA_CATALOG_VERSION = 14;
+window.DRAMA_CATALOG_VERSION = 15;
 
 window.DRAMA_UPCOMING_CHAPTERS = [
-  { shortLabel: "第十章", title: "杜伊勒里宫的国王密室", badge: "即将推出" }
+  { shortLabel: "第十一章", title: "科西嘉食人魔", badge: "即将推出" }
 ];
 
 window.DRAMA_SHARED_ASSETS = {
@@ -1010,7 +1010,7 @@ window.DRAMA_CATALOG = [
   {
     id: "ch09",
     number: 9,
-    rev: 1,
+    rev: 2,
     scriptUrl: "./js/data-ch09.js",
     sourceUrl: "./data/source-ch09.json",
     shortLabel: "第九章",
@@ -1021,7 +1021,7 @@ window.DRAMA_CATALOG = [
     sizeLabel: "1.6MB",
     factCount: 18,
     scriptLength: 45,
-    nextChapterId: null,
+    nextChapterId: "ch10",
     arcEvolution: {
       arcTag: "长夜 · 驰京",
       conspiracyMilestone: "抛售七八十万公债并索得萨尔维厄御前荐信，维尔福压下门前悔恨驰赴巴黎",
@@ -1100,6 +1100,128 @@ window.DRAMA_CATALOG = [
       "./assets/ch09/audio/c9_43.m4a",
       "./assets/ch09/audio/c9_44.m4a",
       "./assets/ch09/audio/c9_45.m4a"
+    ]
+  },
+  {
+    id: "ch10",
+    number: 10,
+    rev: 1,
+    scriptUrl: "./js/data-ch10.js",
+    sourceUrl: "./data/source-ch10.json",
+    shortLabel: "第十章",
+    title: "杜伊勒里宫的国王密室",
+    fullTitle: "第一卷 第十章：杜伊勒里宫的国王密室",
+    roadmapBadge: "有声精配 · 御前密报",
+    cover: "./assets/ch10/bg_tuileries_closet.webp",
+    sizeLabel: "2.2MB",
+    factCount: 20,
+    scriptLength: 66,
+    nextChapterId: null,
+    arcEvolution: {
+      arcTag: "御前 · 惊雷",
+      conspiracyMilestone: "维尔福隐父捏造水手口信直呈路易十八，十分钟后当德雷惨白剧颤现身门廊",
+      castEvolution: "路易十八毒辣洞悉“维尔福可牺牲亲父”；布拉卡斯死死按住欲退的维尔福"
+    },
+    speakers: [
+      { key: "narrator", gender: "male" },
+      { key: "louis18", gender: "male" },
+      { key: "blacas", gender: "male" },
+      { key: "dandre", gender: "male" },
+      { key: "villefort", gender: "male" }
+    ],
+    castPreview: [
+      { name: "路易十八", meta: "法兰西复辟国王", src: "./assets/ch10/louis18_neutral.webp", border: "#3e64a8" },
+      { name: "布拉卡斯公爵", meta: "约50岁国王近臣", src: "./assets/ch10/blacas_neutral.webp", border: "#8a4b68" },
+      { name: "当德雷男爵", meta: "波旁警务大臣", src: "./assets/ch10/dandre_neutral.webp", border: "#6b737d" },
+      { name: "维尔福", meta: "27岁代理检察官", src: "./assets/ch06/villefort_neutral.webp", border: "#5c7ca8" }
+    ],
+    sharedGroups: ["villefort"],
+    chapterAssets: [
+      "./assets/ch10/louis18_neutral.webp",
+      "./assets/ch10/louis18_amused.webp",
+      "./assets/ch10/louis18_shrewd.webp",
+      "./assets/ch10/louis18_serious.webp",
+      "./assets/ch10/blacas_neutral.webp",
+      "./assets/ch10/blacas_anxious.webp",
+      "./assets/ch10/blacas_shocked.webp",
+      "./assets/ch10/dandre_neutral.webp",
+      "./assets/ch10/dandre_panic.webp",
+      "./assets/ch10/bg_tuileries_closet.webp",
+      "./assets/ch10/bg_royal_audience.webp",
+      "./assets/ch10/cg_dandre_collapse.webp"
+    ],
+    audioAssets: [
+      "./assets/ch10/audio/c10_01.m4a",
+      "./assets/ch10/audio/c10_02.m4a",
+      "./assets/ch10/audio/c10_03.m4a",
+      "./assets/ch10/audio/c10_04.m4a",
+      "./assets/ch10/audio/c10_05.m4a",
+      "./assets/ch10/audio/c10_06.m4a",
+      "./assets/ch10/audio/c10_07.m4a",
+      "./assets/ch10/audio/c10_08.m4a",
+      "./assets/ch10/audio/c10_09.m4a",
+      "./assets/ch10/audio/c10_10.m4a",
+      "./assets/ch10/audio/c10_11.m4a",
+      "./assets/ch10/audio/c10_12.m4a",
+      "./assets/ch10/audio/c10_13.m4a",
+      "./assets/ch10/audio/c10_13__e1_0.m4a",
+      "./assets/ch10/audio/c10_13__e1_1.m4a",
+      "./assets/ch10/audio/c10_13__e1_2.m4a",
+      "./assets/ch10/audio/c10_14.m4a",
+      "./assets/ch10/audio/c10_15.m4a",
+      "./assets/ch10/audio/c10_16.m4a",
+      "./assets/ch10/audio/c10_17.m4a",
+      "./assets/ch10/audio/c10_18.m4a",
+      "./assets/ch10/audio/c10_19.m4a",
+      "./assets/ch10/audio/c10_20.m4a",
+      "./assets/ch10/audio/c10_21.m4a",
+      "./assets/ch10/audio/c10_22.m4a",
+      "./assets/ch10/audio/c10_24.m4a",
+      "./assets/ch10/audio/c10_25.m4a",
+      "./assets/ch10/audio/c10_26.m4a",
+      "./assets/ch10/audio/c10_27.m4a",
+      "./assets/ch10/audio/c10_28.m4a",
+      "./assets/ch10/audio/c10_29.m4a",
+      "./assets/ch10/audio/c10_30.m4a",
+      "./assets/ch10/audio/c10_31.m4a",
+      "./assets/ch10/audio/c10_32.m4a",
+      "./assets/ch10/audio/c10_33.m4a",
+      "./assets/ch10/audio/c10_34.m4a",
+      "./assets/ch10/audio/c10_35.m4a",
+      "./assets/ch10/audio/c10_36.m4a",
+      "./assets/ch10/audio/c10_37.m4a",
+      "./assets/ch10/audio/c10_38.m4a",
+      "./assets/ch10/audio/c10_39.m4a",
+      "./assets/ch10/audio/c10_40.m4a",
+      "./assets/ch10/audio/c10_41.m4a",
+      "./assets/ch10/audio/c10_42.m4a",
+      "./assets/ch10/audio/c10_43.m4a",
+      "./assets/ch10/audio/c10_44.m4a",
+      "./assets/ch10/audio/c10_45.m4a",
+      "./assets/ch10/audio/c10_46.m4a",
+      "./assets/ch10/audio/c10_47.m4a",
+      "./assets/ch10/audio/c10_48.m4a",
+      "./assets/ch10/audio/c10_49.m4a",
+      "./assets/ch10/audio/c10_50.m4a",
+      "./assets/ch10/audio/c10_51.m4a",
+      "./assets/ch10/audio/c10_52.m4a",
+      "./assets/ch10/audio/c10_52__e1_0.m4a",
+      "./assets/ch10/audio/c10_52__e1_1.m4a",
+      "./assets/ch10/audio/c10_52__e1_2.m4a",
+      "./assets/ch10/audio/c10_53.m4a",
+      "./assets/ch10/audio/c10_54.m4a",
+      "./assets/ch10/audio/c10_55.m4a",
+      "./assets/ch10/audio/c10_56.m4a",
+      "./assets/ch10/audio/c10_57.m4a",
+      "./assets/ch10/audio/c10_58.m4a",
+      "./assets/ch10/audio/c10_59.m4a",
+      "./assets/ch10/audio/c10_60.m4a",
+      "./assets/ch10/audio/c10_61.m4a",
+      "./assets/ch10/audio/c10_62.m4a",
+      "./assets/ch10/audio/c10_63.m4a",
+      "./assets/ch10/audio/c10_64.m4a",
+      "./assets/ch10/audio/c10_65.m4a",
+      "./assets/ch10/audio/c10_66.m4a"
     ]
   }
 ];

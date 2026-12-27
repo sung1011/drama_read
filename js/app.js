@@ -427,7 +427,10 @@
     bg_dif_cell_dungeon: "attic",
     bg_saint_meran_library: "attic",
     cg_mercedes_doorway: "harbor",
-    bg_catalans_dawn_vigil: "catalan"
+    bg_catalans_dawn_vigil: "catalan",
+    bg_tuileries_closet: "attic",
+    bg_royal_audience: "attic",
+    cg_dandre_collapse: "attic"
   };
 
   const AMBIENT_PRESETS = {
@@ -2213,7 +2216,10 @@
     marquis: "#c9a86a",
     salvieux: "#a0895c",
     gendarme: "#6d88a8",
-    jailer: "#8f816d"
+    jailer: "#8f816d",
+    louis18: "#3e64a8",
+    blacas: "#8a4b68",
+    dandre: "#6b737d"
   };
 
   function getSpeakerAccentColor(speakerKey) {

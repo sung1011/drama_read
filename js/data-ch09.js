@@ -22,8 +22,8 @@ window.DRAMA_CHAPTERS.push({
     { name: "梅塞苔丝", meta: "17岁孤女未婚妻", src: "./assets/ch03/mercedes_neutral.webp", border: "#3ba89c" },
     { name: "费尔南", meta: "21岁加泰罗尼亚渔夫", src: "./assets/ch03/fernand_neutral.webp", border: "#a8425c" }
   ],
-  nextChapterId: null,
-  nextChapterPreview: "第十章《杜伊勒里宫的国王密室》制作中：揣着萨尔维厄的御前荐信，维尔福正沿普罗旺斯艾克斯大道星夜驰向巴黎——杜伊勒里宫深处，路易十八的御书房即将迎来这位不速之客……",
+  nextChapterId: "ch10",
+  nextChapterPreview: "第十章《杜伊勒里宫的国王密室》已上线：揣着萨尔维厄的御前荐信，维尔福正沿普罗旺斯艾克斯大道星夜驰向巴黎——杜伊勒里宫拱形高窗的国王密室里，路易十八正伏案批注贺拉斯诗集，浑不知风暴已迫近御前……",
   endingTitle: "第九章终 · 众生不眠夜",
   endingQuote: "“从昨天起，我就一步也没离开过你。”",
   deduceSummary: "看穿一夜众生相：野心吞噬良知，无人再为冤者发声",
