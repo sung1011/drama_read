@@ -1,0 +1,394 @@
+{
+  "chapterId": "ch04",
+  "edition": "1846 公版英文全译本（Project Gutenberg #1184）与中文无删节全译对照",
+  "titleEn": "Chapter 4. Conspiracy",
+  "titleCn": "第四章：阴谋",
+  "sections": [
+    {
+      "act": 1,
+      "title": "第一段 · 圣尼古拉堡转角、古龙水瓶与《大洪水》酒歌（对应第一幕）",
+      "paragraphs": [
+        {
+          "cn": "唐格拉尔一直目送爱德蒙与梅塞苔丝，直到这对恋人消失在圣尼古拉堡的一处转角后面；随后他转过身来，看见费尔南脸色惨白、浑身发抖地跌坐在椅子里，而卡德鲁斯正含糊不清地哼着一首祝酒歌的歌词。",
+          "en": "Danglars followed Edmond and Mercédès with his eyes until the two lovers disappeared behind one of the angles of Fort Saint Nicolas; then, turning round, he perceived Fernand, who had fallen, pale and trembling, into his chair, while Caderousse stammered out the words of a drinking-song."
+        },
+        {
+          "cn": "“哎呀，我亲爱的先生，”唐格拉尔对费尔南说道，“看来这桩婚事并不是人人都乐见其成啊。”",
+          "en": "“Well, my dear sir,” said Danglars to Fernand, “here is a marriage which does not appear to make everybody happy.”"
+        },
+        {
+          "cn": "“它简直要把我逼疯了，”费尔南说。",
+          "en": "“It drives me to despair,” said Fernand."
+        },
+        {
+          "cn": "“这么说，您爱着梅塞苔丝？”",
+          "en": "“Do you, then, love Mercédès?”"
+        },
+        {
+          "cn": "“我爱她爱得发狂！”",
+          "en": "“I adore her!”"
+        },
+        {
+          "cn": "“爱了很久吗？”",
+          "en": "“For long?”"
+        },
+        {
+          "cn": "“从我认识她的那天起——一直都爱着她。”",
+          "en": "“As long as I have known her—always.”"
+        },
+        {
+          "cn": "“可您却坐在这儿干揪头发，不去想法子补救自己的处境；我可没想到你们加泰罗尼亚人是这副做派。”",
+          "en": "“And you sit there, tearing your hair, instead of seeking to remedy your condition; I did not think that was the way of your people.”"
+        },
+        {
+          "cn": "“那您要我怎么办呢？”费尔南问。",
+          "en": "“What would you have me do?” said Fernand."
+        },
+        {
+          "cn": "“我哪儿知道？这又不是我的事！爱上梅塞苔丝小姐的又不是我；不过换作您嘛——按《福音书》里的话说，寻找，就必寻见。”",
+          "en": "“How do I know? Is it my affair? I am not in love with Mademoiselle Mercédès; but for you—in the words of the gospel, seek, and you shall find.”"
+        },
+        {
+          "cn": "“我已经找到了。”",
+          "en": "“I have found already.”"
+        },
+        {
+          "cn": "“什么法子？”",
+          "en": "“What?”"
+        },
+        {
+          "cn": "“我本想一刀捅死那个男人，可那姑娘对我说了，要是她未婚夫出了任何不测，她就自杀。”",
+          "en": "“I would stab the man, but the woman told me that if any misfortune happened to her betrothed, she would kill herself.”"
+        },
+        {
+          "cn": "“呸！女人嘴上都爱这么说，可从来没有真这么干的。”",
+          "en": "“Pooh! Women say those things, but never do them.”"
+        },
+        {
+          "cn": "“您不了解梅塞苔丝；她发过的狠话，说到就一定会做到。”",
+          "en": "“You do not know Mercédès; what she threatens she will do.”"
+        },
+        {
+          "cn": "“蠢货！”唐格拉尔暗自咕哝了一句，“她自不自杀关我什么事，只要唐泰斯当不成船长就行！”",
+          "en": "“Idiot!” muttered Danglars; “whether she kill herself or not, what matter, provided Dantès is not captain?”"
+        },
+        {
+          "cn": "“与其眼睁睁看着梅塞苔丝去死，”费尔南答道，语气里带着毫不动摇的决绝，“我宁可自己先死！”",
+          "en": "“Before Mercédès should die,” replied Fernand, with the accents of unshaken resolution, “I would die myself!”"
+        },
+        {
+          "cn": "“这才叫爱情嘛！”卡德鲁斯用比方才更浓重的醉腔嚷道，“这才叫爱情，要不然我就压根儿不懂什么叫爱情了。”",
+          "en": "“That’s what I call love!” said Caderousse with a voice more tipsy than ever. “That’s love, or I don’t know what love is.”"
+        },
+        {
+          "cn": "“得了，”唐格拉尔说道，“我看您倒是个不错的小伙子，叫我上绞架我也乐意帮您一把，可是——”",
+          "en": "“Come,” said Danglars, “you appear to me a good sort of fellow, and hang me, I should like to help you, but——”"
+        },
+        {
+          "cn": "“是啊，”卡德鲁斯插嘴道，“可是怎么帮呢？”",
+          "en": "“Yes,” said Caderousse, “but how?”"
+        },
+        {
+          "cn": "“我亲爱的老兄，”唐格拉尔回敬道，“您已经喝得七八分醉了；把瓶里剩下的也干了吧，好彻底醉倒算了。您只管喝酒，别掺和咱们正商量的事，因为这事儿需要全副心智和冷静的头脑。”",
+          "en": "“My dear fellow,” replied Danglars, “you are three parts drunk; finish the bottle, and you will be completely so. Drink then, and do not meddle with what we are discussing, for that requires all one’s wit and cool judgment.”"
+        },
+        {
+          "cn": "“我——醉了！”卡德鲁斯叫道，“这可真是天大的笑话！这样的酒瓶我还能再喝四瓶呢；它们压根儿还没古龙水瓶大。庞菲尔老爹，再拿酒来！”",
+          "en": "“I—drunk!” said Caderousse; “well that’s a good one! I could drink four more such bottles; they are no bigger than cologne flasks. Père Pamphile, more wine!”"
+        },
+        {
+          "cn": "卡德鲁斯说着，把酒杯在桌上敲得咚咚作响。",
+          "en": "And Caderousse rattled his glass upon the table."
+        },
+        {
+          "cn": "“您刚才正说到，先生——”费尔南焦急万分地等着听他那句被打断的话的下文。",
+          "en": "“You were saying, sir——” said Fernand, awaiting with great anxiety the end of this interrupted remark."
+        },
+        {
+          "cn": "“我刚才说到哪儿来着？我忘了。这个醉鬼卡德鲁斯把我话头都给搅断了。”",
+          "en": "“What was I saying? I forget. This drunken Caderousse has made me lose the thread of my sentence.”"
+        },
+        {
+          "cn": "“醉鬼就醉鬼吧；怕酒的人活该倒霉，因为他们心里藏着歹念，生怕酒劲把心底的鬼主意全掏出来！”卡德鲁斯说着，放声唱起当时一首脍炙人口的流行酒歌的最后两句：",
+          "en": "“Drunk, if you like; so much the worse for those who fear wine, for it is because they have bad thoughts which they are afraid the liquor will extract from their hearts;” and Caderousse began to sing the two last lines of a song very popular at the time:"
+        },
+        {
+          "cn": "“坏人全都是喝白水的主；大洪水早就证明了这码事。”",
+          "en": "‘Tous les méchants sont buveurs d’eau; C’est bien prouvé par le déluge.’"
+        }
+      ]
+    },
+    {
+      "act": 2,
+      "title": "第二段 · 监狱高墙、出狱复仇预言与“恨者识恨”（对应第二幕）",
+      "paragraphs": [
+        {
+          "cn": "“您刚才说，先生，您愿意帮我一把，可是——”",
+          "en": "“You said, sir, you would like to help me, but——”"
+        },
+        {
+          "cn": "“对；可我紧接着是想说，要帮您其实很简单，只要让唐泰斯娶不成您心爱的姑娘就行了；在我看来，拆散这桩婚事轻而易举，而且根本用不着让唐泰斯送命。”",
+          "en": "“Yes; but I added, to help you it would be sufficient that Dantès did not marry her you love; and the marriage may easily be thwarted, methinks, and yet Dantès need not die.”"
+        },
+        {
+          "cn": "“只有死才能把他们拆散，”费尔南说道。",
+          "en": "“Death alone can separate them,” remarked Fernand."
+        },
+        {
+          "cn": "“你说话活像个死脑筋的傻瓜，我的朋友，”卡德鲁斯说，“这儿坐着的唐格拉尔可是个精明、机灵、城府深的人物，他能向你证明你错了。证明给他看吧，唐格拉尔，我都替你打包票了。告诉他根本没必要让唐泰斯死；他要是死了那可太可惜了。唐泰斯是个好小伙子，我喜欢唐泰斯。唐泰斯，敬你的健康！”",
+          "en": "“You talk like a noodle, my friend,” said Caderousse; “and here is Danglars, who is a wide-awake, clever, deep fellow, who will prove to you that you are wrong. Prove it, Danglars. I have answered for you. Say there is no need why Dantès should die; it would, indeed, be a pity he should. Dantès is a good fellow; I like Dantès. Dantès, your health.”"
+        },
+        {
+          "cn": "费尔南不耐烦地站起身。“随他胡说去吧，”唐格拉尔拉住年轻人说，“他虽说醉了，可刚才那话倒也不全错。生离同死别一样能把人隔断，倘若爱德蒙和梅塞苔丝之间横着一道监狱的高墙，那他们被隔开的程度，同他躺在墓碑底下也没什么两样。”",
+          "en": "Fernand rose impatiently. “Let him run on,” said Danglars, restraining the young man; “drunk as he is, he is not much out in what he says. Absence severs as well as death, and if the walls of a prison were between Edmond and Mercédès they would be as effectually separated as if he lay under a tombstone.”"
+        },
+        {
+          "cn": "“不错；可人总会出狱的，”卡德鲁斯凭着仅存的那点清醒，竖起耳朵紧盯着这段对话，“而且一个人出了狱，要是他的名字叫爱德蒙·唐泰斯，他可是会报仇的——”",
+          "en": "“Yes; but one gets out of prison,” said Caderousse, who, with what sense was left him, listened eagerly to the conversation, “and when one gets out and one’s name is Edmond Dantès, one seeks revenge——”"
+        },
+        {
+          "cn": "“那又有什么关系？”费尔南低声嘀咕道。",
+          "en": "“What matters that?” muttered Fernand."
+        },
+        {
+          "cn": "“再说，我倒很想知道，”卡德鲁斯执拗地追问，“凭什么把唐泰斯关进监狱？他既没偷没抢，又没杀人放火。”",
+          "en": "“And why, I should like to know,” persisted Caderousse, “should they put Dantès in prison? he has neither robbed, nor killed, nor murdered.”"
+        },
+        {
+          "cn": "“闭上你的嘴！”唐格拉尔喝道。",
+          "en": "“Hold your tongue!” said Danglars."
+        },
+        {
+          "cn": "“我偏不闭嘴！”卡德鲁斯顶撞道，“我说我就想知道凭什么把唐泰斯关进监狱；我喜欢唐泰斯！唐泰斯，敬你的健康！”说着他又灌下一大杯酒。",
+          "en": "“I won’t hold my tongue!” replied Caderousse; “I say I want to know why they should put Dantès in prison; I like Dantès; Dantès, your health!” and he swallowed another glass of wine."
+        },
+        {
+          "cn": "唐格拉尔从裁缝那副迷糊的眼神里看出酒劲已经彻底上头，便转向费尔南说道：“好了，您明白了吧，根本用不着杀他。”",
+          "en": "Danglars saw in the muddled look of the tailor the progress of his intoxication, and turning towards Fernand, said, “Well, you understand there is no need to kill him.”"
+        },
+        {
+          "cn": "“当然用不着，只要真像您刚才说的那样，您有法子让唐泰斯被捕。您真有这个法子吗？”",
+          "en": "“Certainly not, if, as you said just now, you have the means of having Dantès arrested. Have you that means?”"
+        },
+        {
+          "cn": "“只要肯找，法子总是找得到的。不过我为什么要多管这档子闲事呢？这根本不关我的事。”",
+          "en": "“It is to be found for the searching. But why should I meddle in the matter? it is no affair of mine.”"
+        },
+        {
+          "cn": "“我不知道您为什么要插手，”费尔南一把抓住他的胳膊说道，“但我清清楚楚地知道一件事：您对唐泰斯一定怀有私仇，因为心怀恨意的人，绝不会看错旁人心里的心思。”",
+          "en": "“I know not why you meddle,” said Fernand, seizing his arm; “but this I know, you have some motive of personal hatred against Dantès, for he who himself hates is never mistaken in the sentiments of others.”"
+        },
+        {
+          "cn": "“我？对唐泰斯怀有私仇？凭良心说，半点也没有！我见您闷闷不乐，同情您的苦恼罢了，仅此而已；既然您以为我是为了自己打算，那告辞了，我亲爱的朋友，这事您还是自己想办法去吧。”唐格拉尔说着站起身，作势要走。",
+          "en": "“I! motives of hatred against Dantès? None, on my word! I saw you were unhappy, and your unhappiness interested me; that’s all; but since you believe I act for my own account, adieu, my dear friend, get out of the affair as best you may;” and Danglars rose as if he meant to depart."
+        },
+        {
+          "cn": "“别，别走！”费尔南拉住他，“留步吧！说到底，您究竟恨不恨唐泰斯，对我来说根本无关紧要。我恨他！我敞亮地承认。您只管想出法子，由我来动手——只要不是要他的命就行，因为梅塞苔丝已经发过誓，只要唐泰斯被杀，她就立刻自尽。”",
+          "en": "“No, no,” said Fernand, restraining him, “stay! It is of very little consequence to me at the end of the matter whether you have any angry feeling or not against Dantès. I hate him! I confess it openly. Do you find the means, I will execute it, provided it is not to kill the man, for Mercédès has declared she will kill herself if Dantès is killed.”"
+        },
+        {
+          "cn": "方才把脑袋垂在桌上的卡德鲁斯此刻抬起头，用那双浑浊呆滞的眼睛盯着费尔南说道：“杀唐泰斯？谁在说杀唐泰斯？我不许你们杀他——我绝不许！他是我的朋友，今天早晨还主动提出要分钱给我，就像我当初分钱给他一样。我不许杀唐泰斯——绝不许！”",
+          "en": "Caderousse, who had let his head drop on the table, now raised it, and looking at Fernand with his dull and fishy eyes, he said, “Kill Dantès! who talks of killing Dantès? I won’t have him killed—I won’t! He’s my friend, and this morning offered to share his money with me, as I shared mine with him. I won’t have Dantès killed—I won’t!”"
+        },
+        {
+          "cn": "“谁提过一个杀字啦，糊涂虫？”唐格拉尔回道，“我们不过是开玩笑罢了；祝他健康吧，”他边说边给卡德鲁斯斟满酒杯，“别来搅和我们。”",
+          "en": "“And who has said a word about killing him, muddlehead?” replied Danglars. “We were merely joking; drink to his health,” he added, filling Caderousse’s glass, “and do not interfere with us.”"
+        },
+        {
+          "cn": "“对，对，祝唐泰斯身体健康！”卡德鲁斯把酒杯一饮而尽，“敬他的健康！祝他健康——万岁！”",
+          "en": "“Yes, yes, Dantès’ good health!” said Caderousse, emptying his glass, “here’s to his health! his health—hurrah!”"
+        }
+      ]
+    },
+    {
+      "act": 3,
+      "title": "第三段 · “纸笔胜刀枪”与左手倒斜体匿名诬告信全文（对应第三幕）",
+      "paragraphs": [
+        {
+          "cn": "“可是法子呢——法子在哪儿？”费尔南急切地问。",
+          "en": "“But the means—the means?” said Fernand."
+        },
+        {
+          "cn": "“您自己还没想出什么法子吗？”唐格拉尔反问。",
+          "en": "“Have you not hit upon any?” asked Danglars."
+        },
+        {
+          "cn": "“没有！——刚才可是您答应来想的。”",
+          "en": "“No!—you undertook to do so.”"
+        },
+        {
+          "cn": "“也是，”唐格拉尔答道，“法国人比西班牙人高明的地方就在这儿：西班牙人只会苦思冥想，法国人却懂得发明创造。”",
+          "en": "“True,” replied Danglars; “the French have the superiority over the Spaniards, that the Spaniards ruminate, while the French invent.”"
+        },
+        {
+          "cn": "“那您就赶紧发明一个吧，”费尔南不耐烦地催促。",
+          "en": "“Do you invent, then,” said Fernand impatiently."
+        },
+        {
+          "cn": "“伙计，”唐格拉尔喊道，“拿笔、墨水和纸来。”",
+          "en": "“Waiter,” said Danglars, “pen, ink, and paper.”"
+        },
+        {
+          "cn": "“笔、墨水和纸，”费尔南低声重复了一句。",
+          "en": "“Pen, ink, and paper,” muttered Fernand."
+        },
+        {
+          "cn": "“不错；我是个随船会计；笔、墨水和纸就是我的家伙事儿，离了家伙事儿我就什么也干不成。”",
+          "en": "“Yes; I am a supercargo; pen, ink, and paper are my tools, and without my tools I am fit for nothing.”"
+        },
+        {
+          "cn": "“那就拿笔、墨水和纸来！”费尔南高声喊道。",
+          "en": "“Pen, ink, and paper, then,” called Fernand loudly."
+        },
+        {
+          "cn": "“您要的东西就在那边桌子上呢，”伙计答道。",
+          "en": "“There’s what you want on that table,” said the waiter."
+        },
+        {
+          "cn": "“端过来吧。”伙计照吩咐端了过来。",
+          "en": "“Bring them here.” The waiter did as he was desired."
+        },
+        {
+          "cn": "“想想看吧，”卡德鲁斯把手往信纸上一按，说道，“就凭眼前这点玩意儿，害死一个人比躲在树林拐角里行刺还要十拿九稳！我向来怕一支鹅毛笔、一瓶墨水和一张信纸，胜过怕佩剑和手枪。”",
+          "en": "“When one thinks,” said Caderousse, letting his hand drop on the paper, “there is here wherewithal to kill a man more sure than if we waited at the corner of a wood to assassinate him! I have always had more dread of a pen, a bottle of ink, and a sheet of paper, than of a sword or pistol.”"
+        },
+        {
+          "cn": "“这家伙可没他装得那么醉啊，”唐格拉尔说，“再给他倒酒，费尔南。”费尔南给卡德鲁斯斟满杯子，卡德鲁斯本就是个老酒鬼，立刻把按在纸上的手抽开，一把抓起了酒杯。",
+          "en": "“The fellow is not so drunk as he appears to be,” said Danglars. “Give him some more wine, Fernand.” Fernand filled Caderousse’s glass, who, like the confirmed toper he was, lifted his hand from the paper and seized the glass."
+        },
+        {
+          "cn": "加泰罗尼亚青年紧盯着他，直到卡德鲁斯经不起这一轮新酒劲的冲击，几乎彻底昏沉过去，把酒杯放回——或者说重重摔回——了桌面上。",
+          "en": "The Catalan watched him until Caderousse, almost overcome by this fresh assault on his senses, rested, or rather dropped, his glass upon the table."
+        },
+        {
+          "cn": "“说吧！”加泰罗尼亚人见最后一杯红酒已经熄灭了卡德鲁斯残存的最后一星理智，立刻追问道。",
+          "en": "“Well!” resumed the Catalan, as he saw the final glimmer of Caderousse’s reason vanishing before the last glass of wine."
+        },
+        {
+          "cn": "“好吧，比方说，”唐格拉尔重新开口道，“像唐泰斯刚跑完这样一趟航程，中途还停靠过厄尔巴岛，要是有人向国王检察官告发他是个波拿巴党密探——”",
+          "en": "“Well, then, I should say, for instance,” resumed Danglars, “that if after a voyage such as Dantès has just made, in which he touched at the Island of Elba, someone were to denounce him to the king’s procureur as a Bonapartist agent——”"
+        },
+        {
+          "cn": "“我去告发他！”年轻人脱口喊道。",
+          "en": "“I will denounce him!” exclaimed the young man hastily."
+        },
+        {
+          "cn": "“行啊，可到时候官府会要您在告发状上签字画押，还要让您同被告发的人当庭对质；我倒是可以替您提供佐证的实据，因为内情我一清二楚。可唐泰斯不可能一辈子关在牢里，早晚有一天他会出来；等他出狱的那一天，当初害他坐牢的人可就要大祸临头了！”",
+          "en": "“Yes, but they will make you then sign your declaration, and confront you with him you have denounced; I will supply you with the means of supporting your accusation, for I know the fact well. But Dantès cannot remain forever in prison, and one day or other he will leave it, and the day when he comes out, woe betide him who was the cause of his incarceration!”"
+        },
+        {
+          "cn": "“哦，我巴不得他来找我算账呢。”",
+          "en": "“Oh, I should wish nothing better than that he would come and seek a quarrel with me.”"
+        },
+        {
+          "cn": "“是啊，还有梅塞苔丝呢！只要您不小心蹭破她心爱的爱德蒙哪怕一层皮，梅塞苔丝就会恨您入骨！”",
+          "en": "“Yes, and Mercédès! Mercédès, who will detest you if you have only the misfortune to scratch the skin of her dearly beloved Edmond!”"
+        },
+        {
+          "cn": "“说得对！”费尔南颓然道。",
+          "en": "“True!” said Fernand."
+        },
+        {
+          "cn": "“不，不，”唐格拉尔接着说，“如果真决定走这一步，稳妥得多的做法，是像我现在这样，拿起这支笔，蘸上墨水，用左手（好叫人认不出笔迹）写下我们打算投递的密报。”唐格拉尔说着便把理论付诸行动，真的用左手写出一种同他平日字迹截然相反、毫无相似之处的倒斜体字，写就了下面这几行字，递给费尔南，费尔南压低嗓音默读起来：",
+          "en": "“No, no,” continued Danglars; “if we resolve on such a step, it would be much better to take, as I now do, this pen, dip it into this ink, and write with the left hand (that the writing may not be recognized) the denunciation we propose.” And Danglars, uniting practice with theory, wrote with his left hand, and in a writing reversed from his usual style, and totally unlike it, the following lines, which he handed to Fernand, and which Fernand read in an undertone:"
+        },
+        {
+          "cn": "“谨禀尊敬的国王检察官大人：一位忠于王座与宗教之友特此密报，今晨自士麦那抵港、途经那不勒斯与费拉约港的‘法老号’商船大副爱德蒙·唐泰斯，受缪拉之托携信呈送篡位者，并受篡位者之托携信呈送巴黎波拿巴党委员会。一经逮捕即可获其罪证，因该信必藏于其随身衣物中、其父寓所内、或‘法老号’船上其舱房之中。”",
+          "en": "“The honorable, the king’s attorney, is informed by a friend of the throne and religion, that one Edmond Dantès, mate of the ship _Pharaon_, arrived this morning from Smyrna, after having touched at Naples and Porto-Ferrajo, has been intrusted by Murat with a letter for the usurper, and by the usurper with a letter for the Bonapartist committee in Paris. Proof of this crime will be found on arresting him, for the letter will be found upon him, or at his father’s, or in his cabin on board the _Pharaon_.”"
+        },
+        {
+          "cn": "“好极了，”唐格拉尔又开口道，“这么一来，您的报复才像样儿嘛，因为无论怎么查都牵连不到您自己头上，事情自会顺理成章地运转下去；眼下只需像我这样把信折好，在信封上写下‘呈国王检察官大人亲启’，就大功告成了。”唐格拉尔一边说着，一边写下了收信地址。",
+          "en": "“Very good,” resumed Danglars; “now your revenge looks like common sense, for in no way can it revert to yourself, and the matter will thus work its own way; there is nothing to do now but fold the letter as I am doing, and write upon it, ‘To the king’s attorney,’ and that’s all settled.” And Danglars wrote the address as he spoke."
+        }
+      ]
+    },
+    {
+      "act": 4,
+      "title": "第四段 · “无耻行径”、揉团掷角与阿库勒钟楼醉赌（对应第四幕）",
+      "paragraphs": [
+        {
+          "cn": "“没错，就大功告成了！”卡德鲁斯高声喊道——他拼尽最后一线清醒听完了这封信的宣读，本能地意识到了这样一封密报必将招致的灭顶之灾。“没错，就大功告成了；只不过这简直是无耻卑鄙的行径！”说着他便伸出手去抢桌上的信。",
+          "en": "“Yes, and that’s all settled!” exclaimed Caderousse, who, by a last effort of intellect, had followed the reading of the letter, and instinctively comprehended all the misery which such a denunciation must entail. “Yes, and that’s all settled; only it will be an infamous shame;” and he stretched out his hand to reach the letter."
+        },
+        {
+          "cn": "“是啊，”唐格拉尔把信推到他够不着的地方，“可我说的和做的全不过是开玩笑罢了，要是真叫唐泰斯——咱们的好唐泰斯——出了什么事，头一个替他难过的就是我；瞧着吧！”说着他抓起那封信，在手里揉成一团，随手扔进了花棚的一个角落里。",
+          "en": "“Yes,” said Danglars, taking it from beyond his reach; “and as what I say and do is merely in jest, and I, amongst the first and foremost, should be sorry if anything happened to Dantès—the worthy Dantès—look here!” And taking the letter, he squeezed it up in his hands and threw it into a corner of the arbor."
+        },
+        {
+          "cn": "“这就对了！”卡德鲁斯说，“唐泰斯是我的朋友，我不许任何人坑害他。”",
+          "en": "“All right!” said Caderousse. “Dantès is my friend, and I won’t have him ill-used.”"
+        },
+        {
+          "cn": "“谁又想着要坑害他了？反正既不是我，也不是费尔南，”唐格拉尔一边站起身一边说道，目光紧盯着依旧坐在原地的年轻人——费尔南的眼睛正死死盯在扔在角落里的那张诬告信纸上。",
+          "en": "“And who thinks of using him ill? Certainly neither I nor Fernand,” said Danglars, rising and looking at the young man, who still remained seated, but whose eye was fixed on the denunciatory sheet of paper flung into the corner."
+        },
+        {
+          "cn": "“既然如此，”卡德鲁斯答道，“咱们再多要些酒来吧！我要祝爱德蒙和美丽的梅塞苔丝幸福健康！”",
+          "en": "“In this case,” replied Caderousse, “let’s have some more wine. I wish to drink to the health of Edmond and the lovely Mercédès.”"
+        },
+        {
+          "cn": "“你已经喝得够多了，醉鬼，”唐格拉尔说，“要是再喝下去，你连腿都站不稳，非得睡在这儿不可了。”",
+          "en": "“You have had too much already, drunkard,” said Danglars; “and if you continue, you will be compelled to sleep here, because unable to stand on your legs.”"
+        },
+        {
+          "cn": "“我？”卡德鲁斯摆出醉汉特有的受辱尊严摇晃着站起身，“我站不稳？哼，我敢打赌，我能一口气爬上阿库勒教堂的钟楼，而且连晃都不晃一下！”",
+          "en": "“I?” said Caderousse, rising with all the offended dignity of a drunken man, “I can’t keep on my legs? Why, I’ll wager I can go up into the belfry of the Accoules, and without staggering, too!”"
+        },
+        {
+          "cn": "“一言为定！”唐格拉尔说，“这个赌我跟你打了；不过留待明天——今天时候不早，该回去了。挽着我的胳膊，咱们走吧。”",
+          "en": "“Done!” said Danglars, “I’ll take your bet; but tomorrow—today it is time to return. Give me your arm, and let us go.”"
+        },
+        {
+          "cn": "“好吧，走就走，”卡德鲁斯说，“但我可压根儿不需要挽你的胳膊。来呀，费尔南，你不跟我们一块儿回马赛城吗？”",
+          "en": "“Very well, let us go,” said Caderousse; “but I don’t want your arm at all. Come, Fernand, won’t you return to Marseilles with us?”"
+        },
+        {
+          "cn": "“不，”费尔南说，“我回加泰罗尼亚村去。”",
+          "en": "“No,” said Fernand; “I shall return to the Catalans.”"
+        },
+        {
+          "cn": "“你错了。跟我们一起去马赛吧——走吧。”",
+          "en": "“You’re wrong. Come with us to Marseilles—come along.”"
+        },
+        {
+          "cn": "“我不去。”",
+          "en": "“I will not.”"
+        },
+        {
+          "cn": "“你说什么？你不去？行吧，随你的便，我的大少爷；人人都有自由嘛。走吧，唐格拉尔，这位年轻公子愿意回加泰罗尼亚村，就由他去吧。”",
+          "en": "“What do you mean? you will not? Well, just as you like, my prince; there’s liberty for all the world. Come along, Danglars, and let the young gentleman return to the Catalans if he chooses.”"
+        }
+      ]
+    },
+    {
+      "act": 5,
+      "title": "第五段 · 绕行圣维克托门、二十步回眸与毒计启动（对应第五幕）",
+      "paragraphs": [
+        {
+          "cn": "唐格拉尔趁着卡德鲁斯眼下这股劲头，立刻领着他踉踉跄跄地经由圣维克托门往马赛城走去。",
+          "en": "Danglars took advantage of Caderousse’s temper at the moment, to take him off towards Marseilles by the Porte Saint-Victor, staggering as he went."
+        },
+        {
+          "cn": "走出大约二十码后，唐格拉尔回头一瞥，看见费尔南俯下身去，拾起那团揉皱的信纸塞进口袋，随即冲出花棚，径直奔向皮永方向。",
+          "en": "When they had advanced about twenty yards, Danglars looked back and saw Fernand stoop, pick up the crumpled paper, and putting it into his pocket then rush out of the arbor towards Pillon."
+        },
+        {
+          "cn": "“咦，”卡德鲁斯说道，“哎呀，他撒了多大的谎！嘴上说回加泰罗尼亚村，却往城里跑了。喂，费尔南！你要进城来吗，小伙子！”",
+          "en": "“Well,” said Caderousse, “why, what a lie he told! He said he was going to the Catalans, and he is going to the city. Hallo, Fernand! You are coming, my boy!”"
+        },
+        {
+          "cn": "“哦，你喝花眼看走偏啦，”唐格拉尔说，“他正笔直沿着老病舍路往村里走呢。”",
+          "en": "“Oh, you don’t see straight,” said Danglars; “he’s gone right by the road to the Vieilles Infirmeries.”"
+        },
+        {
+          "cn": "“怪了，”卡德鲁斯嘀咕道，“我刚才还敢发誓他明明往右边拐了——这酒可真是个叛徒啊！”",
+          "en": "“Well,” said Caderousse, “I should have sworn that he turned to the right—how treacherous wine is!”"
+        },
+        {
+          "cn": "“好了，好了，”唐格拉尔暗自思忖道，“如今这事已经发动起来了，用不着人推，它自会达成目的。”",
+          "en": "“Come, come,” said Danglars to himself, “now the thing is at work and it will effect its purpose unassisted.”"
+        }
+      ]
+    }
+  ]
+}

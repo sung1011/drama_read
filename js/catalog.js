@@ -4,10 +4,10 @@
    voice casting, and priority multi-bucket Service Worker caching.
    ========================================================================== */
 
-window.DRAMA_CATALOG_VERSION = 8;
+window.DRAMA_CATALOG_VERSION = 9;
 
 window.DRAMA_UPCOMING_CHAPTERS = [
-  { shortLabel: "第四章", title: "阴谋", badge: "即将推出" }
+  { shortLabel: "第五章", title: "订婚宴", badge: "即将推出" }
 ];
 
 window.DRAMA_SHARED_ASSETS = {
@@ -28,6 +28,18 @@ window.DRAMA_SHARED_ASSETS = {
     "./assets/ch02/caderousse_greedy.webp",
     "./assets/ch02/caderousse_sneer.webp",
     "./assets/ch02/caderousse_angry.webp"
+  ],
+  mercedes: [
+    "./assets/ch03/mercedes_neutral.webp",
+    "./assets/ch03/mercedes_tender.webp",
+    "./assets/ch03/mercedes_firm.webp",
+    "./assets/ch03/mercedes_joy.webp"
+  ],
+  fernand: [
+    "./assets/ch03/fernand_neutral.webp",
+    "./assets/ch03/fernand_pleading.webp",
+    "./assets/ch03/fernand_jealous.webp",
+    "./assets/ch03/fernand_dark.webp"
   ]
 };
 
@@ -219,7 +231,7 @@ window.DRAMA_CATALOG = [
   {
     id: "ch03",
     number: 3,
-    rev: 7,
+    rev: 8,
     scriptUrl: "./js/data-ch03.js",
     sourceUrl: "./data/source-ch03.json",
     shortLabel: "第三章",
@@ -230,7 +242,7 @@ window.DRAMA_CATALOG = [
     sizeLabel: "2.0MB",
     factCount: 20,
     scriptLength: 64,
-    nextChapterId: null,
+    nextChapterId: "ch04",
     arcEvolution: {
       arcTag: "孤村 · 落子",
       conspiracyMilestone: "爱德蒙幸福失言暴露巴黎之行，三路嫉妒正式合流",
@@ -251,19 +263,11 @@ window.DRAMA_CATALOG = [
       { name: "唐格拉尔", meta: "随船会计", src: "./assets/ch01/danglars_neutral.webp", border: "#6b9e8d" },
       { name: "卡德鲁斯", meta: "裁缝邻居", src: "./assets/ch02/caderousse_neutral.webp", border: "#d48a42" }
     ],
-    sharedGroups: ["edmond", "danglars", "caderousse"],
+    sharedGroups: ["edmond", "danglars", "caderousse", "mercedes", "fernand"],
     chapterAssets: [
       "./assets/ch03/bg_catalan_cottage.webp",
       "./assets/ch03/cg_sunlit_reunion.webp",
-      "./assets/ch03/bg_arbor_conspiracy.webp",
-      "./assets/ch03/mercedes_neutral.webp",
-      "./assets/ch03/mercedes_tender.webp",
-      "./assets/ch03/mercedes_firm.webp",
-      "./assets/ch03/mercedes_joy.webp",
-      "./assets/ch03/fernand_neutral.webp",
-      "./assets/ch03/fernand_pleading.webp",
-      "./assets/ch03/fernand_jealous.webp",
-      "./assets/ch03/fernand_dark.webp"
+      "./assets/ch03/bg_arbor_conspiracy.webp"
     ],
     audioAssets: [
       "./assets/ch03/audio/c3_01.m4a",
@@ -335,6 +339,139 @@ window.DRAMA_CATALOG = [
       "./assets/ch03/audio/c3_41.m4a",
       "./assets/ch03/audio/c3_41b.m4a",
       "./assets/ch03/audio/c3_42.m4a"
+    ]
+  },
+  {
+    id: "ch04",
+    number: 4,
+    rev: 1,
+    scriptUrl: "./js/data-ch04.js",
+    sourceUrl: "./data/source-ch04.json",
+    shortLabel: "第四章",
+    title: "阴谋",
+    fullTitle: "第一卷 第四章：阴谋",
+    roadmapBadge: "有声精配 · 书信互动",
+    cover: "./assets/ch04/bg_arbor_plot.webp",
+    sizeLabel: "2.4MB",
+    factCount: 20,
+    scriptLength: 88,
+    nextChapterId: null,
+    arcEvolution: {
+      arcTag: "花棚 · 密信",
+      conspiracyMilestone: "左手倒斜匿名密报写就，绕道圣维克托门纵费尔南携信奔城",
+      castEvolution: "唐格拉尔滴水不漏全身而退；费尔南拾信奔城；卡德鲁斯醉护无力"
+    },
+    speakers: [
+      { key: "narrator", gender: "male" },
+      { key: "danglars", gender: "male" },
+      { key: "fernand", gender: "male" },
+      { key: "caderousse", gender: "male" }
+    ],
+    castPreview: [
+      { name: "唐格拉尔", meta: "随船会计", src: "./assets/ch01/danglars_neutral.webp", border: "#6b9e8d" },
+      { name: "费尔南", meta: "21岁渔夫", src: "./assets/ch03/fernand_neutral.webp", border: "#a8425c" },
+      { name: "卡德鲁斯", meta: "裁缝邻居", src: "./assets/ch02/caderousse_neutral.webp", border: "#d48a42" }
+    ],
+    sharedGroups: ["edmond", "danglars", "caderousse", "mercedes", "fernand"],
+    chapterAssets: [
+      "./assets/ch04/bg_arbor_plot.webp",
+      "./assets/ch04/cg_denunciation_letter.webp",
+      "./assets/ch04/bg_marseille_dusk_post.webp"
+    ],
+    audioAssets: [
+      "./assets/ch04/audio/c4_01.m4a",
+      "./assets/ch04/audio/c4_01b.m4a",
+      "./assets/ch04/audio/c4_02.m4a",
+      "./assets/ch04/audio/c4_03.m4a",
+      "./assets/ch04/audio/c4_04.m4a",
+      "./assets/ch04/audio/c4_04b.m4a",
+      "./assets/ch04/audio/c4_05.m4a",
+      "./assets/ch04/audio/c4_05b.m4a",
+      "./assets/ch04/audio/c4_06.m4a",
+      "./assets/ch04/audio/c4_07.m4a",
+      "./assets/ch04/audio/c4_07b.m4a",
+      "./assets/ch04/audio/c4_08.m4a",
+      "./assets/ch04/audio/c4_08b.m4a",
+      "./assets/ch04/audio/c4_09.m4a",
+      "./assets/ch04/audio/c4_09b.m4a",
+      "./assets/ch04/audio/c4_10.m4a",
+      "./assets/ch04/audio/c4_10b.m4a",
+      "./assets/ch04/audio/c4_11.m4a",
+      "./assets/ch04/audio/c4_11b.m4a",
+      "./assets/ch04/audio/c4_12.m4a",
+      "./assets/ch04/audio/c4_12b.m4a",
+      "./assets/ch04/audio/c4_13.m4a",
+      "./assets/ch04/audio/c4_13b.m4a",
+      "./assets/ch04/audio/c4_14.m4a",
+      "./assets/ch04/audio/c4_14b.m4a",
+      "./assets/ch04/audio/c4_14c.m4a",
+      "./assets/ch04/audio/c4_15.m4a",
+      "./assets/ch04/audio/c4_15b.m4a",
+      "./assets/ch04/audio/c4_15c.m4a",
+      "./assets/ch04/audio/c4_16.m4a",
+      "./assets/ch04/audio/c4_16__e1_0.m4a",
+      "./assets/ch04/audio/c4_16__e1_1.m4a",
+      "./assets/ch04/audio/c4_16__e1_2.m4a",
+      "./assets/ch04/audio/c4_17.m4a",
+      "./assets/ch04/audio/c4_17b.m4a",
+      "./assets/ch04/audio/c4_18.m4a",
+      "./assets/ch04/audio/c4_18b.m4a",
+      "./assets/ch04/audio/c4_19.m4a",
+      "./assets/ch04/audio/c4_19b.m4a",
+      "./assets/ch04/audio/c4_20.m4a",
+      "./assets/ch04/audio/c4_20b.m4a",
+      "./assets/ch04/audio/c4_21.m4a",
+      "./assets/ch04/audio/c4_21b.m4a",
+      "./assets/ch04/audio/c4_22.m4a",
+      "./assets/ch04/audio/c4_22b.m4a",
+      "./assets/ch04/audio/c4_23.m4a",
+      "./assets/ch04/audio/c4_23b.m4a",
+      "./assets/ch04/audio/c4_24.m4a",
+      "./assets/ch04/audio/c4_24b.m4a",
+      "./assets/ch04/audio/c4_24c.m4a",
+      "./assets/ch04/audio/c4_25.m4a",
+      "./assets/ch04/audio/c4_25b.m4a",
+      "./assets/ch04/audio/c4_26.m4a",
+      "./assets/ch04/audio/c4_26b.m4a",
+      "./assets/ch04/audio/c4_26d.m4a",
+      "./assets/ch04/audio/c4_26c.m4a",
+      "./assets/ch04/audio/c4_27.m4a",
+      "./assets/ch04/audio/c4_27b.m4a",
+      "./assets/ch04/audio/c4_28.m4a",
+      "./assets/ch04/audio/c4_28b.m4a",
+      "./assets/ch04/audio/c4_29.m4a",
+      "./assets/ch04/audio/c4_29b.m4a",
+      "./assets/ch04/audio/c4_29c.m4a",
+      "./assets/ch04/audio/c4_30.m4a",
+      "./assets/ch04/audio/c4_31.m4a",
+      "./assets/ch04/audio/c4_31c.m4a",
+      "./assets/ch04/audio/c4_31b.m4a",
+      "./assets/ch04/audio/c4_33.m4a",
+      "./assets/ch04/audio/c4_33b.m4a",
+      "./assets/ch04/audio/c4_34.m4a",
+      "./assets/ch04/audio/c4_34b.m4a",
+      "./assets/ch04/audio/c4_35.m4a",
+      "./assets/ch04/audio/c4_36.m4a",
+      "./assets/ch04/audio/c4_36b.m4a",
+      "./assets/ch04/audio/c4_36g.m4a",
+      "./assets/ch04/audio/c4_36c.m4a",
+      "./assets/ch04/audio/c4_36d.m4a",
+      "./assets/ch04/audio/c4_36e.m4a",
+      "./assets/ch04/audio/c4_36f.m4a",
+      "./assets/ch04/audio/c4_38.m4a",
+      "./assets/ch04/audio/c4_37.m4a",
+      "./assets/ch04/audio/c4_37__e1_0.m4a",
+      "./assets/ch04/audio/c4_37__e1_1.m4a",
+      "./assets/ch04/audio/c4_37__e1_2.m4a",
+      "./assets/ch04/audio/c4_39.m4a",
+      "./assets/ch04/audio/c4_39b.m4a",
+      "./assets/ch04/audio/c4_40.m4a",
+      "./assets/ch04/audio/c4_40b.m4a",
+      "./assets/ch04/audio/c4_41.m4a",
+      "./assets/ch04/audio/c4_41b.m4a",
+      "./assets/ch04/audio/c4_42.m4a",
+      "./assets/ch04/audio/c4_43.m4a",
+      "./assets/ch04/audio/c4_44.m4a"
     ]
   }
 ];

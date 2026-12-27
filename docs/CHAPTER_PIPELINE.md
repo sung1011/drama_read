@@ -62,12 +62,17 @@
 4. **产出按需懒加载无删节全文 `data/source-chXX.json`**：按幕次切分、逐段配对 `{ "cn": "...", "en": "..." }`（剔除 Gutenberg 原始图版号如 `0023m`，保留 100% 全部正文段落、零省略号），供「📖 原文」抽屉中英逐段对照（支持 `_italic_` 斜体与粘性中英开关）；同时在 `data-chXX.js` 的 `SOURCE_SECTIONS` 中保留轻量 `cn` + `en` 离线回退摘录，供桌面端「本幕原著对照」卡片与离线兜底展示。
 
 ### Stage 2 · 编剧与交互导演
-1. **单拍字数硬门禁（`≤ 48` 字）**：主线台词与旁白（`SCRIPT[].text`）必须保持明快戏剧口语节拍，**严格控制在 `≤ 48` 字/拍**（由 `scripts/verify_chapter.mjs` `MAX_BEAT_CHARS = 48` 自动强制验收，长句须按戏剧停顿拆分并在 `synthesize_voices.py` 中分别配音），确保桌面与手机竖屏单眼可读、绝不撑破对话槽。
-2. **每章标准交互配比**：
-   - **画面勘查（`INSPECT`）**：1–2 处，每处 3–4 个实景细节热点（`hotspots`），承载环境描写与隐性伏笔。
-   - **命运回响（`ECHO_CHOICE`）**：1–2 处，提供 1 个原著正史选项（`isCanon: true`）与 1–2 个「假如」短分支（`echoBeats` 演完自动收束回正史，不改写原著主干）。
+1. **单拍字数与纯声口双铁律（`≤ 48` 字 + 纯第一人称）**：
+   - **单拍字数硬门禁（`≤ 48` 字）**：主线台词与旁白（`SCRIPT[].text`）必须保持明快戏剧口语节拍，**严格控制在 `≤ 48` 字/拍**（由 `scripts/verify_chapter.mjs` `MAX_BEAT_CHARS = 48` 自动强制验收，长句须按戏剧停顿拆拍并分别配音），确保桌面与手机竖屏单眼可读、绝不撑破对话槽。
+   - **纯第一人称声口铁律**：凡 `speaker !== "narrator"` 的角色拍，正文**严禁混入第三人称旁白描写或其他角色的直接引语**（内心独白可标 `（暗忖）` / `（低语）`），动作转场与他角发言必须独立拆拍，确保神经拟真配音与角色情绪头像 100% 不串戏。
+2. **每章标准交互配比（`v2.7.0` 六类无损互动）**：
+   - **画面勘查（`INSPECT`）**：1–2 处，每处 3–4 个实景细节热点（`hotspots`，`title` 建议用 `短标签 · 副标题` 避免画边裁切），承载环境描写与隐性伏笔。
+   - **✉️ 仿真书信 / 证物亲检（`DOCUMENT_INSPECT`，`v2.7.0` 新增）**：遇原著关键信件、密报、拘捕令或契约时启用，展开 19 世纪羊皮纸仿真信纸（支持折痕、火漆封缄、`handwritingStyle: "left-slanted"` 倒斜伪迹与 1846 英文原著摘录），让读者直接点击信纸内 2–3 处高亮破绽条款（`document.marks`）同步收录原子事实与线索。
+   - **👁 潜台词翻面（`node.subtext`，`v2.7.0` 新增）**：在笑面虎/双面人角色的关键 `BEAT` 挂载可选 `subtext: { label, text }`，台词下方出现「掀开面具」胶囊，点击展开原著真实心理算计并自动暂停追番，零破坏兼容既有章节。
+   - **✦ 跨章伏笔回收卡（`node.callback`，`v2.7.0` 新增）**：在回收前章草蛇灰线的 `BEAT` 挂载可选 `callback: { fromLabel, title, quote, note }`，触发非阻塞金色回收胶囊与羊皮纸对照弹卡（必须严守当幕防剧透边界并核准原章幕次）。
+   - **命运回响（`ECHO_CHOICE`）**：1–2 处，提供 1 个原著正史选项（`isCanon: true`）与 1–2 个「假如」短分支（`echoBeats` 演完自动收束回正史，题干与选项绝不可提前引用后续拍尚未发生的台词）。
    - **章末洞察推理（`DEDUCE`）**：1 处，串联本章收集的 3 条暗线，答对后按 `deduceUnlockRel` 自动点亮本章 `RELATION_GRAPH` 暗红阴谋线并进入结幕吸收报告。
-3. **内联实体词条与离线零剧透检索（`ENTITIES` / `QA_PRESETS`）**：所有人名与关键地标/典故必须录入 `aliases`（按长词优先自动超链）、准确的 `meta`（含年龄/身份/地标属性供本地知识库精确检索）与按幕推进的 `bioByAct: [{ minAct, ... }]`，严禁超前剧透；撰写 3–5 条 `QA_PRESETS` 供「🔍 检索」抽屉与离线知识库联合检索。
+3. **内联实体词条与离线零剧透检索（`ENTITIES` / `QA_PRESETS`）**：所有人名与关键地标/典故必须录入 `aliases`（按长词优先自动超链）、准确的 `meta`（含年龄/身份/地标属性供本地知识库精确检索）与按幕推进的 `bioByAct: [{ minAct, ... }]`，严禁超前剧透（注意引擎在当前幕次 `< bioByAct[0].minAct` 时会回退首条，早期幕次出现的词条必须有低 `minAct` 快照）；撰写 3–5 条 `QA_PRESETS` 供「🔍 检索」抽屉与离线知识库联合检索。
 4. **读者友好文学文案规范**：面向读者的章节卡、角色 `tier`/`castPreview[].meta`、结幕文案与热点提示一律使用自然文学表述，**禁止暴露 `Tier 1/2/3`、`4套情绪`、`锁脸`、`原子事实: FXX`、原始字节体积等内部工程黑话**（技术审计指标仅保留在「覆盖率审计」与「进度与缓存」抽屉内）。
 
 ### Stage 3 · 美术生图、锁脸规范与 VLM 质检
@@ -96,7 +101,7 @@
 1. **跨章固定声线表（双层兜底）**：
    - 在 `SPEAKERS` 中登记本章所有发言人，跨章老角色严格沿用 [`docs/STORY_BIBLE.json`](./STORY_BIBLE.json) 的 `defaultPitch`、`defaultRate`、`ring`、`gender` 与神经拟真声线配置（`neuralVoice`、`neuralRate`、`neuralPitch`）；新角色可直接填写 `ringColor` 与 `sampleLine`，无需改 `css/styles.css` 或 `js/app.js`。
 2. **主路径 · 离线神经拟真情感配音（[`scripts/synthesize_voices.py`](../scripts/synthesize_voices.py)）**：
-   - 新章剧本定稿后，一键批量合成整章所有主线拍与 `ECHO_CHOICE` 回响分支音轨（自动按角色情绪叠加语速/音高韵律微调、响度标准化 `-16 LUFS`、裁切头尾静音、增量 SHA-1 缓存）：
+   - 新章剧本定稿后，一键批量合成整章所有主线拍、`DOCUMENT_INSPECT` 导语与 `ECHO_CHOICE` 回响分支音轨（自动按角色情绪叠加语速/音高韵律微调、响度标准化 `-16 LUFS`、裁切头尾静音、增量 SHA-1 缓存）：
      ```bash
      python3 scripts/synthesize_voices.py --chapter chXX --format m4a --bitrate 24k --sync
      ```
@@ -107,38 +112,38 @@
    - `SoundEngine` 内置下 2 拍零延迟预加载；当弱网/离线未缓存、浏览器解码异常或用户在「声优设置」切换为系统语音时，自动无缝降级回 Web Speech API（旁白锁定 `Google 普通话（中国大陆）` `pitch = 1.0`），并将用户选角 `userOverrides`、音源模式与中英开关持久化至 `localStorage`。
 
 ### Stage 5 · 独立无损保真审计（机审 + 独立子 Agent 智审）
-1. **确定性机审（0 误差）**：先执行 `node scripts/verify_chapter.mjs`，由程序精确核验 100% 原子事实覆盖、单拍字数 `≤ 48` 字硬门禁、资源（含 `.m4a` 音轨与 `data/source-chXX.json` 无删节中英段落）零缺失零孤儿、追光命中率 `≥ 90%`、跨章声线防漂移、`RELATION_GRAPH` 节点边完整性及 `STORY_BIBLE.json` 同步。
+1. **确定性机审（0 误差）**：先执行 `node scripts/verify_chapter.mjs`，由程序精确核验 100% 原子事实覆盖（含 `DOCUMENT_INSPECT` `document.marks`）、单拍字数 `≤ 48` 字硬门禁、资源（含 `.m4a` 音轨与 `data/source-chXX.json` 无删节中英段落）零缺失零孤儿、`pov`/`hotspots`/`document` Schema 完整、追光命中率 `≥ 90%`、跨章声线防漂移、`RELATION_GRAPH` 节点边完整性及 `STORY_BIBLE.json` 同步。
 2. **导出精简审计包（去噪 + 启发式剧透扫描）**：
    ```bash
    node scripts/export_audit_pack.mjs chXX --out <scratch/chXX_audit_pack.md>
    ```
-   自动剔除坐标/路径噪声，并在顶部列出启发式剧透词命中清单与潜在漏链人名清单，把子 Agent 的上下文 100% 聚焦在语义审查上。
+   自动剔除坐标/路径噪声，导出完整剧本、`DOCUMENT_INSPECT` 书信与破绽、`subtext` 潜台词、`callback` 跨章伏笔、`ENTITIES` 与 `SOURCE_SECTIONS` / `data/source-chXX.json` 统计，并在顶部列出启发式剧透词命中清单与潜在漏链人名清单，把子 Agent 的上下文 100% 聚焦在语义审查上。
 3. **独立语义保真审计（必须隔离上下文）**：**严禁编剧自审！** 必须调用独立子 Agent（`invoke_subagent`），传入「1846 英文公版原著全文 + `data/source-chXX.json` + [`docs/AUDIT_RUBRIC.md`](./AUDIT_RUBRIC.md) 五维评分标准 + 导出的审计包」，逐项出具结构化 `PASS / REJECT` 结论。
-4. **打回机制**：机审或独立子 Agent 审计发现任何 Blocking Issue，立即退回 Stage 2/3 修复并复审，直到五维全部 PASS。
+4. **打回机制**：机审或独立子 Agent 审计发现任何 Blocking Issue，立即退回 Stage 2/3 修复（若改动对白须重跑 `synthesize_voices.py --chapter chXX --sync`）并复审，直到五维全部 PASS。
 
 ### Stage 6 · 零硬编码工程装配、实机验收与部署上线
-自 `v2.2` 起，引擎已全面数据驱动化（`v2.7.0` 完成全书级成长与结幕分享卡彻底解耦）。**新增常规章节时，无需修改 `index.html`、`css/styles.css` 或 `sw.js`**（仅新增全新环境声景时在 `js/app.js` 补一行 `AMBIENT_SCENE_MAP`），只需完成以下数据登记：
+自 `v2.2` 起，引擎已全面数据驱动化（`v2.8.0` 原生支持 `DOCUMENT_INSPECT`、`SUBTEXT_REVEAL`、`CALLBACK_TOAST`、离线零剧透全库检索、近 3 拍台词回看流、全书成长总览与 Canvas 9:16 分享海报及按需中英全文懒加载）。**新增常规章节时，无需修改 `index.html`、`css/styles.css` 或 `sw.js`**（仅在需要为新舞台映射声景时在 `js/app.js` 的 `AMBIENT_SCENE_MAP` 追加映射），只需完成以下数据登记：
 1. **编写章节数据与无删节中英全文**：
-   - `js/data-chXX.js`：按标准 Schema 挂载到 `window.DRAMA_CHAPTERS.push({ ... })`，包含 `FACT_MANIFEST`, `ENTITIES`, `EMOTION_LABELS`, `SPEAKERS`（支持 `ringColor` / `sampleLine`）, `STAGE_ANCHORS`, `ACTS`, `SCRIPT`（全拍 `≤ 48` 字，`DEDUCE` 内支持声明 `deduce.unlockRel`）, `HISTORICAL_NOTES`, `SOURCE_SECTIONS`（`cn` + `en` 离线回退）, `QA_PRESETS`, `AUDIO_CLIPS`（由 `synthesize_voices.py --sync` 自动写入）, `endingTitle`, `endingQuote`, `deduceSummary`, `endingPlate`, `deduceUnlockRel`, `RELATION_GRAPH`（`{ viewBox, nodes, edges }`）。
+   - `js/data-chXX.js`：按标准 Schema 挂载到 `window.DRAMA_CHAPTERS.push({ ... })`，包含 `FACT_MANIFEST`, `ENTITIES`, `EMOTION_LABELS`, `SPEAKERS`（支持 `ringColor` / `sampleLine`）, `STAGE_ANCHORS`, `ACTS`, `SCRIPT`（全拍 `≤ 48` 字，支持 `BEAT`+`subtext`/`callback`、`INSPECT`、`DOCUMENT_INSPECT`、`ECHO_CHOICE`、`DEDUCE` 内含 `deduce.unlockRel`）, `HISTORICAL_NOTES`, `SOURCE_SECTIONS`（`cn` + `en` 离线回退）, `QA_PRESETS`, `AUDIO_CLIPS`（由 `synthesize_voices.py --sync` 自动写入）, `endingTitle`, `endingQuote`, `deduceSummary`, `endingPlate`, `deduceUnlockRel`, `RELATION_GRAPH`（`{ viewBox, nodes, edges }`）。
    - `data/source-chXX.json`：按需懒加载的 100% 无删节逐段中英全文（`.github/workflows/deploy.yml` 已自动打包 `data/`，`sw.js` 自动归入对应章节缓存桶）。
 2. **联动更新 3 处数据清单**：
    - **上一章 `js/data-ch(XX-1).js`**：将 `nextChapterId` 指向上线的新章 `chXX`。
-   - **[`js/catalog.js`](../js/catalog.js)**：新增新章目录对象（含精确 `sizeLabel`、`rev: 1`、`arcEvolution: { arcTag, conspiracyMilestone, castEvolution }` 供全书卷宗总览零剧透演化脉络使用、面向读者的角色身份 `castPreview[].meta`、`scriptUrl`、`sourceUrl`、`speakers`、`castPreview`、`sharedGroups`、`chapterAssets`、`audioAssets`），更新上一章 `nextChapterId` 与 `rev`，更新 `DRAMA_UPCOMING_CHAPTERS` 路线图预告，递增 `DRAMA_CATALOG_VERSION`。如新角色将在多章复用，将其头像组加入 `DRAMA_SHARED_ASSETS`（`sw.js` 通过 `SYNC_REVS` 动态同步共享缓存，无需手改正则）。
+   - **[`js/catalog.js`](../js/catalog.js)**：新增新章目录对象（含精确 `sizeLabel`、`rev: 1`、`arcEvolution: { arcTag, conspiracyMilestone, castEvolution }` 供全书卷宗总览零剧透演化脉络使用、面向读者的角色身份 `castPreview[].meta`、`roadmapBadge`、`scriptUrl`、`sourceUrl`、`speakers`、`castPreview`、`sharedGroups`、`chapterAssets`、`audioAssets`），更新上一章 `nextChapterId` 与 `rev`，更新 `DRAMA_UPCOMING_CHAPTERS` 路线图预告，递增 `DRAMA_CATALOG_VERSION`。如新角色将在多章复用，将其头像组加入 `DRAMA_SHARED_ASSETS`（`sw.js` 通过 `SYNC_REVS` 动态同步共享缓存，无需手改正则）。
    - **[`docs/STORY_BIBLE.json`](./STORY_BIBLE.json)**：将 `chXX` 追加到 `book.completedChapters`，更新 `nextChapter`、`currentTimeline`、`antiSpoilerBoundary`、新角色档案（含 `neuralVoice` / `neuralRate` / `neuralPitch`）与伏笔台账。
    - *(仅当额外改动了 App Shell 代码 `index.html` / `css/styles.css` / `js/app.js` / `js/catalog.js` 时)*：**同步递增 [`sw.js`](../sw.js) 的 `SHELL_VERSION` 与 [`index.html`](../index.html) 的 `?v=` 版本参数**（`verify_chapter.mjs` 会强制校验二者一致）。
 3. **强制预推送本地一键门禁（全部绿灯才允许 commit，前两项同时挂入 CI `.github/workflows/deploy.yml`）**：
    ```bash
-   # 1) 自动化门禁（语法 / Shell版本同步 / 单拍<=48字 / 结幕声明字段 / PWA wide+narrow 截图 / 目录链与体积 / 无孤儿资源 / 无删节中英全文 / 100%事实 / 追光命中率 / 声线防漂移 / Story Bible 同步）
+   # 1) 全量自动化门禁（语法 / Shell版本同步 / 单拍<=48字 / 结幕声明字段 / PWA wide+narrow 截图 / 目录链与体积 / 无孤儿资源 / 无删节中英全文 / 100%事实 / DOCUMENT_INSPECT结构 / 追光命中率 / 声线防漂移 / Story Bible 同步）
    node scripts/verify_chapter.mjs
 
    # 2) 全库 WebP / 截图 / 图标 / 分章音轨体积预算审计
    python3 scripts/optimize_assets.py --check
 
-   # 3) 双端无头 Chrome 自动化布局、A11y 语义、真实 .m4a 解码、懒加载中英全文、台词回看、离线零剧透检索、全书总览、Canvas 900x1600 分享海报与幕布存档保护回归测试
+   # 3) 双端无头 Chrome 自动化布局、A11y 语义、新互动点击、真实 .m4a 解码、懒加载中英全文、台词回看、离线零剧透检索、全书总览、Canvas 900x1600 分享海报与幕布存档保护回归测试
    node scripts/verify_ui.mjs --chapter chXX --out <scratch/ui_proof>
    ```
 4. **肉眼终审拼图**：
-   - 用多模态识图（`view_file`）打开 `verify_ui.mjs` 生成的 `ui_regression_chXX.png` 2×2 回归拼图（桌面追光舞台与台词回看流、桌面 `INSPECT` 热点、桌面数据驱动关系墙、手机竖屏无裁剪舞台与单行快捷控键）、`poster_chXX.png` 分享海报以及 `grid_preview.py` 生成的 `chXX_anchors_sheet.png`，确认视觉观感全部过关。
+   - 用多模态识图（`view_file`）打开 `verify_ui.mjs` 生成的 `ui_regression_chXX.png` 回归拼图（桌面追光舞台与台词回看流、`DOCUMENT_INSPECT` 信纸、桌面 `INSPECT` 热点、桌面数据驱动关系墙、手机竖屏无裁剪舞台与单行快捷控键）、`poster_chXX.png` 分享海报以及 `grid_preview.py` 生成的 `chXX_anchors_sheet.png`，确认视觉观感全部过关。
 5. **直接推送与线上部署验收**：
    - 提交全部更改并 `git push origin main`（严禁对 `main` 强推；若远端有新提交先 `git fetch` 安全变基并复测）。
    - 使用 `gh run list` / `gh run watch --exit-status` 确认 GitHub Actions `Deploy DramaRead to GitHub Pages`（含自动跑 `optimize_assets.py --check` 与 `verify_chapter.mjs`）绿灯通过后再向用户汇报提交哈希与线上状态。
@@ -159,3 +164,4 @@
 | **v2.5.0** | 2026-12-27 | **无删节英文双语原文 + 4 场景声景 + 首映存档保护**：① 全面移除法文、切换为 **1846 英文公版全译本（Project Gutenberg #1184）**，新增按需懒加载无删节中英全文 `data/source-ch01..03.json`（合计 **332 段**逐段中英配对、支持 `_斜体_` 渲染与粘性双语开关，纳入 `sw.js` 章节桶、`.github/workflows/deploy.yml` 打包与 `verify_chapter.mjs` / `verify_ui.mjs` 门禁）；② 升级 4 套场景自适应程序化声景（海港波涛 / 阁楼静室钟摆 / 酒馆喧嚣 / 山坡海风）随舞台平滑过渡，并持久化用户选角与桌面未解锁角色防剧透过滤；③ 上线首映幕布存档防误覆写保护（有进度隐藏从头按钮、默认「继续进度」+「静音继续」+ 二次确认「从头重温」）。 |
 | **v2.6.0** | 2026-12-27 | **P1 体验精修与单拍硬门禁**：① 将「伪 AI 追问框」升级为**离线零剧透全库检索**（贯通已解锁 `ENTITIES` / `FACT_MANIFEST` / `HISTORICAL_NOTES` / `QA_PRESETS` / 已读 `SCRIPT`，支持人物年龄/欠款/航线等具体查询、未解锁幕次零剧透提示、直达档案/原文/回听按钮与坦诚离线未命中兜底）；② 桌面端右栏中段新增可点击渐隐「近 3 拍台词回看流」填补视觉留白，并在「📖 原文」抽屉新增移动端/全端通用「台词回看」标签页（同步修正残留「中法双语」文案）；③ 清理首映幕布与阅读界面全部内部研发黑话，修复章节卡左对齐与真 `3:4` 缩略图并去重底部路线图；④ 新增 **`MAX_BEAT_CHARS = 48` 单拍字数硬门禁**（将 Ch.03 拆分为 64 拍均长 34.7 字并重合成 69 条 `.m4a` 音轨至 1500.3 KB），上线桌面/移动端一触可达的「↻ 重听 (`R`)」与「倍速切换」快捷控键，加固声优覆盖持久化与一键复位。 |
 | **v2.7.0** | 2026-12-27 | **P2 Lighthouse 满分、PWA 规范、全书成长体系与精装分享海报**：① 修复 Lighthouse 无障碍项（移除 `viewport` 中的 `maximum-scale=1.0, user-scalable=no`、将 `#curtain-chapter-picker` 改为语义 `role="group"` + `aria-pressed`、补齐图标按钮 `aria-label`），实测桌面端与移动端 **Accessibility / Best Practices / SEO 均达 100/100**；② 为 `manifest.webmanifest` 补齐 `1280×720` `wide` 桌面精装双栏截屏（`assets/screenshots/desktop_folio_wide.webp`，90.1 KB）并纳入 `optimize_assets.py` 与 `verify_chapter.mjs` 强门禁；③ 完成结幕数据彻底解耦（每章声明 `endingTitle`、`endingQuote`、`deduceSummary`、`endingPlate`、`deduce.unlockRel` 与 `catalog.js` 的 `arcEvolution`）；④ 上线**全书级成长体系**（累计沉浸剧读计时器、首映幕布全卷成长条、卷宗抽屉「全书总览」4 KPI 与零剧透跨章演化脉络）；⑤ 上线**Canvas `900×1600` 9:16 章末精装分享海报**（含真 `3:4` 插画、原著金句、吸收度与推理结论，支持一键下载 PNG / 原生分享 / 复制文案）。 |
+| **v2.8.0** | 2026-12-27 | **三大无损互动玩法上线 + 第四章《阴谋》全流程首秀**：① 引擎新增 `DOCUMENT_INSPECT`（19 世纪羊皮纸火漆仿真书信亲检，支持左手倒斜伪迹、1846 英文原著摘录与条款破绽收集）、`SUBTEXT_REVEAL`（`BEAT` 级潜台词「掀开面具」翻面与自动暂停）与 `CALLBACK_TOAST`（跨章伏笔回收羊皮纸对照卡），并修复抽屉层叠在交互弹窗下方的 `z-index`（`64/66 > 56/58`）；② 全面升级 `verify_chapter.mjs`、`export_audit_pack.mjs` 与 `verify_ui.mjs` 统一验收单拍 `≤ 48` 字、结幕声明与分享海报、PWA 截图、无删节中英全文、离线零剧透检索、台词回看、首映存档保护与 `v2.8.0` 三项新互动实机点击；③ 严格走完 6 角色流水线交付 **第四章《阴谋》**（20/20 原子事实、89 段无删节中英全文 `data/source-ch04.json`、88 拍 `≤ 48` 字纯第一人称对白、3 幅真左手镜像锁脸 `3:4` 母画 + `AMBIENT_SCENE_MAP` 声景映射、93 条离线神经精配音轨、全书演化 `arcEvolution` 与 9:16 分享海报声明，历经 Stage 5 独立子 Agent 打回修订并最终 5/5 PASS），同时将「纯第一人称角色拍声口铁律」与「实体低幕次防剧透回退检查」固化入本规范。 |

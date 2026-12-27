@@ -15,7 +15,7 @@
   <link rel="icon" href="./favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="32x32" href="./assets/icons/favicon-32.png" />
   <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png" />
-  <link rel="stylesheet" href="./css/styles.css?v=2.7.0" />
+  <link rel="stylesheet" href="./css/styles.css?v=2.8.0" />
 </head>
 <body>
   <div id="app" class="theater-shell">
@@ -236,6 +236,68 @@
           </div>
         </div>
 
+        <!-- DOCUMENT_INSPECT: 19th-Century Vintage Parchment Letter / Evidence Overlay -->
+        <div id="document-overlay" class="stage-modal-wrap hidden" role="dialog" aria-modal="true" aria-labelledby="doc-title">
+          <div class="stage-modal-card doc-modal-card">
+            <div class="sheet-handle drawer-handle" aria-hidden="true"></div>
+            <div class="doc-modal-head">
+              <div>
+                <div id="doc-eyebrow" class="io-eyebrow" style="margin-bottom:4px;">✉️ 证物亲检</div>
+                <h2 id="doc-title" class="io-title font-serif-cn" style="margin:0;"></h2>
+              </div>
+              <span id="doc-progress" class="doc-progress-pill font-mono">已检视 0 / 3</span>
+            </div>
+            <p id="doc-subtitle" class="io-desc" style="margin:6px 0 12px;"></p>
+
+            <div class="doc-parchment">
+              <div class="doc-fold-crease" aria-hidden="true"></div>
+              <button id="doc-wax-seal" class="doc-wax-seal font-serif-cn" type="button" title="19世纪火漆封缄">密</button>
+              <div id="doc-envelope" class="doc-envelope font-mono"></div>
+              <div id="doc-dateline" class="doc-dateline"></div>
+              <div id="doc-salutation" class="doc-salutation font-serif-cn"></div>
+              <div id="doc-body" class="doc-body font-serif-cn"></div>
+              <div id="doc-fr-excerpt" class="doc-fr-excerpt"></div>
+            </div>
+
+            <div id="doc-inspect-box" class="doc-inspect-box">
+              <div class="doc-inspect-empty">👆 点击信纸上带金色下划线的高亮语句，逐条拆解这封信中的致命机关。</div>
+            </div>
+
+            <div class="doc-modal-foot">
+              <span id="doc-foot-hint" class="doc-foot-hint">每条破绽都将同步记入原著无损覆盖率与卷宗线索</span>
+              <button id="doc-continue" class="btn btn-primary" type="button" style="padding:8px 16px;font-size:12.5px;">
+                折好密信 · 继续剧情 ▶
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- CALLBACK_TOAST: Cross-Chapter Foreshadowing Recall Popover -->
+        <div id="callback-popover-wrap" class="entity-popover-wrap hidden" role="dialog" aria-modal="true" aria-labelledby="cb-title">
+          <div class="parchment-card callback-popover-card">
+            <div class="sheet-handle" aria-hidden="true"></div>
+            <div class="cb-head">
+              <div>
+                <div class="cb-kicker">✦ 跨章伏笔回收 · 草蛇灰线</div>
+                <h3 id="cb-title" class="cb-title font-serif-cn"></h3>
+              </div>
+              <button id="cb-close" type="button" class="cb-close-btn" title="关闭并继续追番">✕</button>
+            </div>
+            <div class="cb-tags">
+              <span id="cb-from" class="ep-tag-dark"></span>
+              <span class="ep-tag-safe">🛡 零剧透对照</span>
+            </div>
+            <blockquote id="cb-quote" class="cb-quote font-serif-cn"></blockquote>
+            <p id="cb-note" class="cb-note"></p>
+            <div class="ep-footer">
+              <span class="cb-foot-hint">原著前后草蛇灰线已自动串联</span>
+              <button id="cb-resume" type="button" style="padding:7px 14px;border-radius:7px;border:none;background:#241b12;color:#f5e7c9;font-weight:600;cursor:pointer;">
+                合上回响卡 · 继续追番 ▶
+              </button>
+            </div>
+          </div>
+        </div>
+
         <!-- Chapter Complete Curtain (Dynamic per Chapter!) -->
         <div id="ending-overlay" class="stage-modal-wrap hidden">
           <div class="stage-modal-card" style="max-width:660px;">
@@ -310,6 +372,25 @@
 
           <div id="dlg-click-area" class="dlg-column" title="点击空白推进下一拍 · 点击带下划线人名查看简介">
             <div id="dlg-text" class="dlg-text">准备就绪，即将启幕……</div>
+          </div>
+
+          <!-- Optional Beat Interactive Extras: Subtext Flip & Cross-Chapter Callback -->
+          <div id="beat-extras" class="beat-extras hidden">
+            <div class="beat-extras-pills">
+              <button id="btn-subtext-toggle" class="beat-extra-btn subtext-btn hidden" type="button" aria-expanded="false">
+                <span>👁</span><span id="subtext-btn-label">掀开面具 · 查看原著潜台词</span>
+              </button>
+              <button id="btn-callback-open" class="beat-extra-btn callback-btn hidden" type="button">
+                <span>✦</span><span id="callback-btn-label">伏笔回收</span>
+              </button>
+            </div>
+            <div id="subtext-panel" class="subtext-panel hidden">
+              <div class="subtext-panel-head">
+                <span id="subtext-panel-title" class="subtext-panel-title">👁 潜台词透视</span>
+                <button id="btn-subtext-close" type="button" class="subtext-close-btn">收起 ✕</button>
+              </div>
+              <p id="subtext-panel-body" class="subtext-panel-body font-serif-cn"></p>
+            </div>
           </div>
 
           <div class="deck-controls">
@@ -411,7 +492,7 @@
 
   </div>
 
-  <script src="./js/catalog.js?v=2.7.0"></script>
-  <script src="./js/app.js?v=2.7.0"></script>
+  <script src="./js/catalog.js?v=2.8.0"></script>
+  <script src="./js/app.js?v=2.8.0"></script>
 </body>
 </html>

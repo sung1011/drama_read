@@ -1,11 +1,11 @@
 /* ==========================================================================
-   DramaRead Priority Multi-Bucket Service Worker (v2.6.0 — P1 Experience + Unabridged EN-CN + Neural Voice)
+   DramaRead Priority Multi-Bucket Service Worker (v2.8.0 — Ch.04 + Interactive Mechanics + A11y/Poster + EN-CN)
    - SHELL_CACHE   : App Shell only (~500KB); code updates never wipe chapters
    - SHARED_CACHE  : Recurring cross-chapter character portraits (synced dynamically)
    - CHAPTER_CACHE : Per-chapter isolated buckets (dramaread-ch-<id>-v<rev>)
    ========================================================================== */
 
-const SHELL_VERSION = "2.7.0";
+const SHELL_VERSION = "2.8.0";
 const SHELL_CACHE = `dramaread-shell-v${SHELL_VERSION}`;
 const SHARED_CACHE = "dramaread-shared-v1";
 const CHAPTER_CACHE_PREFIX = "dramaread-ch-";

@@ -408,7 +408,10 @@
     bg_reserve_tavern: "tavern",
     bg_arbor_conspiracy: "tavern",
     bg_catalan_cottage: "catalan",
-    cg_sunlit_reunion: "catalan"
+    cg_sunlit_reunion: "catalan",
+    bg_arbor_plot: "tavern",
+    cg_denunciation_letter: "tavern",
+    bg_marseille_dusk_post: "catalan"
   };
 
   const AMBIENT_PRESETS = {
@@ -979,6 +982,7 @@
     speeds: [1.0, 1.25, 0.85],
     coveredFacts: new Set(),
     visitedHotspots: new Set(),
+    visitedDocMarks: new Set(),
     unlockedChars: new Set(),
     unlockedClues: new Set(),
     unlockedNotes: new Set(),
@@ -989,6 +993,8 @@
     activeDrawer: null,
     drawerSubTab: null,
     activePopoverEntity: null,
+    activeCallback: null,
+    subtextOpen: false,
     playSeq: 0,
     autoTimer: null,
     watchdogTimer: null,
@@ -1025,6 +1031,7 @@
         maxUnlockedAct: State.maxUnlockedAct,
         coveredFacts: [...State.coveredFacts],
         visitedHotspots: [...State.visitedHotspots],
+        visitedDocMarks: [...State.visitedDocMarks],
         unlockedChars: [...State.unlockedChars],
         unlockedClues: [...State.unlockedClues],
         unlockedNotes: [...State.unlockedNotes],
@@ -1101,6 +1108,8 @@
     State.echoQueue = [];
     State.activePopoverEntity = null;
     State.sourceTargetAct = null;
+    State.activeCallback = null;
+    State.subtextOpen = false;
 
     const saved = useSaved ? loadProgress(CH.id) : null;
     if (saved) {
@@ -1109,6 +1118,7 @@
       State.maxUnlockedAct = saved.maxUnlockedAct || 1;
       State.coveredFacts = new Set(saved.coveredFacts || []);
       State.visitedHotspots = new Set(saved.visitedHotspots || []);
+      State.visitedDocMarks = new Set(saved.visitedDocMarks || []);
       State.unlockedChars = new Set(saved.unlockedChars || CH.defaultUnlockedChars);
       State.unlockedClues = new Set(saved.unlockedClues || []);
       State.unlockedNotes = new Set(saved.unlockedNotes || CH.defaultUnlockedNotes);
@@ -1120,6 +1130,7 @@
       State.maxUnlockedAct = 1;
       State.coveredFacts = new Set();
       State.visitedHotspots = new Set();
+      State.visitedDocMarks = new Set();
       State.unlockedChars = new Set(CH.defaultUnlockedChars);
       State.unlockedClues = new Set();
       State.unlockedNotes = new Set(CH.defaultUnlockedNotes);
@@ -1380,7 +1391,8 @@
 
     $("btn-next").onclick = () => advanceStep();
     $("btn-prev").onclick = () => {
-      if (State.activePopoverEntity) closeEntityPopover();
+      if (State.activePopoverEntity) closeEntityPopover(true);
+      if (State.activeCallback) closeCallbackPopover(true);
       if (State.inEcho) { exitEcho(); return; }
       if (State.idx > 0) goToNode(State.idx - 1, true);
     };
@@ -1411,6 +1423,33 @@
         advanceStep();
       }
     };
+
+    if ($("btn-subtext-toggle")) {
+      $("btn-subtext-toggle").onclick = (e) => {
+        e.stopPropagation();
+        toggleSubtextPanel(!State.subtextOpen);
+      };
+    }
+    if ($("btn-subtext-close")) {
+      $("btn-subtext-close").onclick = (e) => {
+        e.stopPropagation();
+        toggleSubtextPanel(false);
+      };
+    }
+    if ($("btn-callback-open")) {
+      $("btn-callback-open").onclick = (e) => {
+        e.stopPropagation();
+        const node = CH?.SCRIPT?.[State.idx];
+        if (node?.callback) openCallbackPopover(node.callback);
+      };
+    }
+    if ($("cb-close")) $("cb-close").onclick = () => closeCallbackPopover();
+    if ($("cb-resume")) $("cb-resume").onclick = () => closeCallbackPopover();
+    if ($("callback-popover-wrap")) {
+      $("callback-popover-wrap").onclick = (e) => {
+        if (e.target.id === "callback-popover-wrap") closeCallbackPopover();
+      };
+    }
 
     $("dlg-portrait-btn").onclick = () => {
       const entId = CH.SPEAKERS[getCurrentSpeaker()]?.entityId;
@@ -1558,10 +1597,12 @@
       if (e.code === "Escape") {
         const posterModal = $("share-poster-modal");
         if (posterModal && !posterModal.classList.contains("hidden")) { closeSharePosterModal(); return; }
+        if (State.activeCallback) { closeCallbackPopover(); return; }
         if (State.activePopoverEntity) { closeEntityPopover(); return; }
         if (State.activeDrawer) { closeDrawer(); return; }
+        if (State.subtextOpen) { toggleSubtextPanel(false); return; }
       }
-      if (State.activeDrawer || State.activePopoverEntity) return;
+      if (State.activeDrawer || State.activePopoverEntity || State.activeCallback) return;
       if (e.code === "Space") { e.preventDefault(); $("btn-autoplay").click(); }
       else if (e.code === "KeyR") { e.preventDefault(); replayCurrentBeat(); }
       else if (e.code === "ArrowRight" && !State.pausedByOverlay) advanceStep();
@@ -1583,7 +1624,7 @@
   }
 
   function isBlockingPaused() {
-    return State.pausedByOverlay || !!State.activeDrawer || !!State.activePopoverEntity;
+    return State.pausedByOverlay || !!State.activeDrawer || !!State.activePopoverEntity || !!State.activeCallback || State.subtextOpen;
   }
 
   function replayCurrentBeat() {
@@ -1639,6 +1680,12 @@
       if (State.activePopoverEntity) {
         $("autoplay-icon").textContent = "📌";
         $("autoplay-label").textContent = "词条暂停";
+      } else if (State.activeCallback) {
+        $("autoplay-icon").textContent = "✦";
+        $("autoplay-label").textContent = "伏笔暂停";
+      } else if (State.subtextOpen) {
+        $("autoplay-icon").textContent = "👁";
+        $("autoplay-label").textContent = "潜台词暂停";
       } else if (State.pausedByOverlay) {
         $("autoplay-icon").textContent = "⏳";
         $("autoplay-label").textContent = "等待交互";
@@ -2109,7 +2156,7 @@
     const sections = CH.SOURCE_SECTIONS || [];
     const sec = sections[node.sourceIdx] || sections.find(s => s.act === node.act) || sections[0];
     if (sec) {
-      const cleanCn = (sec.cn || "").replace(/\s+/g, " ").trim();
+      const cleanCn = (sec.cn || sec.zh || "").replace(/\s+/g, " ").trim();
       excerptEl.textContent = `【${sec.title}】${cleanCn}`;
     } else {
       excerptEl.textContent = "";
@@ -2185,13 +2232,105 @@
     });
   }
 
+  /* ---------- v2.7 Beat Extras: SUBTEXT_REVEAL & CALLBACK_TOAST ---------- */
+  function toggleSubtextPanel(open) {
+    const panel = $("subtext-panel");
+    const btn = $("btn-subtext-toggle");
+    if (!panel || !btn) return;
+    State.subtextOpen = !!open;
+    panel.classList.toggle("hidden", !State.subtextOpen);
+    btn.classList.toggle("active", State.subtextOpen);
+    btn.setAttribute("aria-expanded", State.subtextOpen ? "true" : "false");
+    updateAutoplayButton();
+    if (State.subtextOpen) {
+      clearAutoTimer();
+      if (SoundEngine.enabled) SoundEngine.playChime("echo");
+    } else if (State.autoPlay && !isBlockingPaused() && State.started) {
+      scheduleAutoAdvance(getCurrentText(), getCurrentSpeaker(), getCurrentAudioClip());
+    }
+  }
+
+  function renderBeatExtras(node, fromBack = false) {
+    const wrap = $("beat-extras");
+    const subBtn = $("btn-subtext-toggle");
+    const subPanel = $("subtext-panel");
+    const cbBtn = $("btn-callback-open");
+    if (!wrap || !subBtn || !subPanel || !cbBtn) return;
+
+    State.subtextOpen = false;
+    subPanel.classList.add("hidden");
+    subBtn.classList.remove("active");
+    subBtn.setAttribute("aria-expanded", "false");
+
+    const hasSubtext = !!(node && node.subtext && node.subtext.text);
+    const hasCallback = !!(node && node.callback && node.callback.title);
+
+    if (!hasSubtext && !hasCallback) {
+      wrap.classList.add("hidden");
+      subBtn.classList.add("hidden");
+      cbBtn.classList.add("hidden");
+      return;
+    }
+
+    wrap.classList.remove("hidden");
+
+    if (hasSubtext) {
+      $("subtext-btn-label").textContent = node.subtext.label || "掀开面具 · 查看原著潜台词";
+      $("subtext-panel-title").textContent = `👁 ${node.subtext.title || node.subtext.label || "原著潜台词透视"}`;
+      $("subtext-panel-body").textContent = node.subtext.text;
+      subBtn.classList.remove("hidden");
+    } else {
+      subBtn.classList.add("hidden");
+    }
+
+    if (hasCallback) {
+      const cb = node.callback;
+      const fromText = cb.fromLabel ? `${cb.fromLabel} · ` : "";
+      $("callback-btn-label").textContent = `伏笔回收：${fromText}${cb.title}`;
+      cbBtn.classList.remove("hidden");
+      if (!fromBack) {
+        showFactToast(`跨章伏笔回收 · ${cb.fromLabel || "前文呼应"}`, cb.title);
+      }
+    } else {
+      cbBtn.classList.add("hidden");
+    }
+  }
+
+  function openCallbackPopover(cb) {
+    if (!cb || !$("callback-popover-wrap")) return;
+    clearAutoTimer();
+    SoundEngine.stopSpeech();
+    if (State.activePopoverEntity) closeEntityPopover(true);
+    State.activeCallback = cb;
+    updateAutoplayButton();
+
+    $("cb-title").textContent = cb.title || "跨章伏笔回收";
+    $("cb-from").textContent = cb.fromLabel || "前章回响";
+    $("cb-quote").textContent = cb.quote || "";
+    $("cb-quote").classList.toggle("hidden", !cb.quote);
+    $("cb-note").textContent = cb.note || "";
+    if (SoundEngine.enabled) SoundEngine.playChime("brass");
+    $("callback-popover-wrap").classList.remove("hidden");
+  }
+
+  function closeCallbackPopover(skipResume = false) {
+    State.activeCallback = null;
+    if ($("callback-popover-wrap")) $("callback-popover-wrap").classList.add("hidden");
+    updateAutoplayButton();
+    if (!skipResume && State.autoPlay && !isBlockingPaused() && State.started) {
+      scheduleAutoAdvance(getCurrentText(), getCurrentSpeaker(), getCurrentAudioClip());
+    }
+  }
+
   /* ---------- Stage & Dialogue Rendering ---------- */
   function goToNode(index, fromBack = false) {
     clearAutoTimer();
     clearOverlayTimer();
     SoundEngine.stopSpeech();
     hideInspectUI();
+    hideDocumentInspect();
     if (State.activePopoverEntity) closeEntityPopover(true);
+    if (State.activeCallback) closeCallbackPopover(true);
     $("interactive-overlay").classList.add("hidden");
     $("ending-overlay").classList.add("hidden");
     State.inEcho = false;
@@ -2210,10 +2349,11 @@
     renderActPips();
     renderDialogueBacklog(index);
 
-    $("hdr-location").textContent = node.location;
+    $("hdr-location").textContent = node.location || "";
     const povEl = $("hdr-pov");
-    povEl.textContent = node.pov;
-    povEl.className = "pov-badge" + (node.pov.includes("暗流") ? " pov-shadow" : node.pov.includes("回忆") ? " pov-memory" : "");
+    const povText = node.pov || "";
+    povEl.textContent = povText;
+    povEl.className = "pov-badge" + (povText.includes("暗流") ? " pov-shadow" : povText.includes("回忆") ? " pov-memory" : "");
 
     const actObj = CH.ACTS.find(a => a.id === node.act);
     if (actObj) {
@@ -2307,6 +2447,7 @@
     maybePrefetchNextChapter(CH, index);
 
     renderDialogue(node.speaker, node.emotion || "neutral", node.tone, node.text, `${index + 1} / ${CH.SCRIPT.length}`);
+    renderBeatExtras(node, fromBack);
     renderFolioContext(node, node.speaker);
 
     const clipUrl = resolveNodeAudioClip(node);
@@ -2325,6 +2466,14 @@
       updateAutoplayButton();
       renderInspectHotspots(node);
       if (SoundEngine.enabled) SoundEngine.speak(node.text, node.speaker, State.speed, null, false, clipUrl);
+    } else if (node.type === "DOCUMENT_INSPECT") {
+      State.pausedByOverlay = true;
+      updateAutoplayButton();
+      if (SoundEngine.enabled) SoundEngine.speak(node.text, node.speaker, State.speed, null, false, clipUrl);
+      State.overlayTimer = setTimeout(() => {
+        State.overlayTimer = null;
+        if (CH.SCRIPT[State.idx] === node) renderDocumentInspect(node);
+      }, 420);
     } else if (node.type === "ECHO_CHOICE") {
       State.pausedByOverlay = true;
       updateAutoplayButton();
@@ -2482,6 +2631,138 @@
     if (vp) vp.scrollLeft = 0;
   }
 
+  /* ---------- v2.5 DOCUMENT_INSPECT Vintage Letter / Evidence Inspection ---------- */
+  function renderDocumentInspect(node) {
+    const doc = node?.document;
+    const overlay = $("document-overlay");
+    if (!doc || !overlay) return;
+
+    const marks = doc.marks || [];
+    const markMap = Object.fromEntries(marks.map(m => [m.id, m]));
+    let activeMarkId = null;
+
+    $("doc-eyebrow").textContent = doc.eyebrow || "✉️ 证物亲检";
+    $("doc-title").textContent = doc.title || "";
+    $("doc-subtitle").textContent = doc.subtitle || "";
+    $("doc-envelope").textContent = doc.envelope || "";
+    $("doc-envelope").classList.toggle("hidden", !doc.envelope);
+    $("doc-dateline").textContent = doc.dateLine || "";
+    $("doc-dateline").classList.toggle("hidden", !doc.dateLine);
+    $("doc-salutation").textContent = doc.salutation || "";
+    $("doc-salutation").classList.toggle("hidden", !doc.salutation);
+    const excerptText = doc.enExcerpt || doc.frExcerpt || "";
+    $("doc-fr-excerpt").textContent = excerptText;
+    $("doc-fr-excerpt").classList.toggle("hidden", !excerptText);
+
+    const sealBtn = $("doc-wax-seal");
+    if (sealBtn) {
+      sealBtn.textContent = doc.waxSeal || "密";
+      sealBtn.classList.toggle("hidden", doc.waxSeal === false);
+      sealBtn.onclick = () => {
+        sealBtn.classList.remove("sealed-pulse");
+        void sealBtn.offsetWidth;
+        sealBtn.classList.add("sealed-pulse");
+        if (SoundEngine.enabled) SoundEngine.playChime("brass");
+      };
+    }
+
+    const bodyEl = $("doc-body");
+    bodyEl.className = "doc-body font-serif-cn" + (doc.handwritingStyle === "left-slanted" ? " left-slanted" : "");
+    bodyEl.innerHTML = "";
+
+    const inspectBox = $("doc-inspect-box");
+    const progressEl = $("doc-progress");
+    const continueBtn = $("doc-continue");
+    continueBtn.textContent = doc.doneButtonLabel || "折好密信 · 继续剧情 ▶";
+
+    const updateProgress = () => {
+      const doneCount = marks.filter(m => State.visitedDocMarks.has(m.id)).length;
+      progressEl.textContent = `已检视 ${doneCount} / ${marks.length}`;
+      progressEl.classList.toggle("complete", marks.length > 0 && doneCount >= marks.length);
+      $("doc-foot-hint").textContent = doneCount >= marks.length
+        ? "✓ 全部致命破绽已拆解收录，可继续推进剧情"
+        : "每条破绽都将同步记入原著无损覆盖率与卷宗线索";
+    };
+
+    const selectMark = (markId, btnEl) => {
+      const mark = markMap[markId];
+      if (!mark) return;
+      activeMarkId = markId;
+      State.visitedDocMarks.add(mark.id);
+      if (mark.covers) mark.covers.forEach(f => State.coveredFacts.add(f));
+      if (mark.unlockClue) { State.unlockedClues.add(mark.unlockClue); setDossierDot(true); }
+      if (mark.unlockNote) { State.unlockedNotes.add(mark.unlockNote); setDossierDot(true); }
+      updateCoverageUI();
+      saveProgress();
+      updateProgress();
+
+      bodyEl.querySelectorAll(".doc-mark").forEach(el => {
+        const mid = el.getAttribute("data-mark-id");
+        const isVisited = State.visitedDocMarks.has(mid);
+        el.classList.toggle("inspected", isVisited);
+        el.classList.toggle("active", mid === activeMarkId);
+        const badge = el.querySelector(".doc-mark-badge");
+        if (badge) badge.textContent = isVisited ? "✓" : "🔎";
+      });
+
+      if (SoundEngine.enabled) SoundEngine.playChime("brass");
+
+      const factTag = (mark.covers || []).length
+        ? `<div style="margin-top:6px;font-size:11px;color:#9eb5a8;" class="font-mono">已收录原子事实：${escapeHtml(mark.covers.join(", "))}</div>`
+        : "";
+      inspectBox.innerHTML = `
+        <div class="doc-inspect-head">
+          <span class="doc-inspect-title font-serif-cn">${escapeHtml(mark.label || "")}</span>
+          ${mark.tag ? `<span class="doc-inspect-tag">${escapeHtml(mark.tag)}</span>` : ""}
+        </div>
+        <p class="doc-inspect-body">${escapeHtml(mark.body || "")}</p>
+        ${mark.quote ? `<div class="doc-inspect-quote font-serif-cn">${escapeHtml(mark.quote)}</div>` : ""}
+        ${factTag}
+      `;
+      if (btnEl && typeof btnEl.focus === "function") btnEl.focus();
+    };
+
+    (doc.paragraphs || []).forEach(para => {
+      const p = document.createElement("p");
+      p.className = "doc-para";
+      const segs = Array.isArray(para) ? para : [para];
+      segs.forEach(seg => {
+        if (typeof seg === "string") {
+          p.appendChild(document.createTextNode(seg));
+        } else if (seg && seg.markId && markMap[seg.markId]) {
+          const isVisited = State.visitedDocMarks.has(seg.markId);
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `doc-mark${isVisited ? " inspected" : ""}`;
+          btn.setAttribute("data-mark-id", seg.markId);
+          btn.innerHTML = `<span class="doc-mark-badge">${isVisited ? "✓" : "🔎"}</span>${escapeHtml(seg.text || "")}`;
+          btn.onclick = (e) => {
+            e.stopPropagation();
+            selectMark(seg.markId, btn);
+          };
+          p.appendChild(btn);
+        }
+      });
+      bodyEl.appendChild(p);
+    });
+
+    inspectBox.innerHTML = `<div class="doc-inspect-empty">👆 点击信纸上带暗红虚线的高亮语句，逐条拆解这封信中的致命机关。</div>`;
+    updateProgress();
+
+    continueBtn.onclick = () => {
+      hideDocumentInspect();
+      State.pausedByOverlay = false;
+      SoundEngine.playChime("brass");
+      goToNode(State.idx + 1);
+    };
+
+    overlay.classList.remove("hidden");
+  }
+
+  function hideDocumentInspect() {
+    if ($("document-overlay")) $("document-overlay").classList.add("hidden");
+  }
+
   function renderEchoChoice(node) {
     const c = node.choice;
     $("io-eyebrow").textContent = c.eyebrow;
@@ -2535,6 +2816,7 @@
       renderStageSpotlights(baseNode.stage, baseNode.cam || "cam-wide", beat.speaker, beat.text, null, false);
       renderFolioContext(baseNode, beat.speaker);
     }
+    renderBeatExtras(null, true);
     const echoClip = resolveEchoAudioClip(baseNode, State.echoOptIdx || 0, State.echoStep);
     const nextEchoClip = State.echoStep + 1 < State.echoQueue.length
       ? resolveEchoAudioClip(baseNode, State.echoOptIdx || 0, State.echoStep + 1)
@@ -2706,6 +2988,7 @@
     clearAutoTimer();
     SoundEngine.stopSpeech();
     if (State.activePopoverEntity) closeEntityPopover(true);
+    if (State.activeCallback) closeCallbackPopover(true);
     State.activeDrawer = type;
     State.drawerSubTab = subTab;
     if (type === "dossier") setDossierDot(false);

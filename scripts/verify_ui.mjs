@@ -441,52 +441,180 @@ async function main() {
         shots.push([`Desktop 1366x800 · ${chId} Stage & Backlog`, p]);
       }
 
-      // Advance to first visible INSPECT beat in this chapter (if present)
-      const inspectRes = await cdp.evaluate(`async () => {
-        const wait = (ms) => new Promise(r => setTimeout(r, ms));
-        const acts = [...document.querySelectorAll("#act-rail button")];
-        const findInspect = async () => {
-          for (let step = 0; step < 18; step++) {
-            const hl = document.getElementById("hotspot-layer");
-            const visible = hl && !hl.classList.contains("hidden") && getComputedStyle(hl).display !== "none";
-            const pins = visible ? [...hl.querySelectorAll(".hotspot-pin")].filter(p => p.getBoundingClientRect().width > 0) : [];
-            if (pins.length > 0) {
-              const stageRect = document.querySelector(".stage-frame").getBoundingClientRect();
-              const allInside = pins.every(p => {
-                const r = p.getBoundingClientRect();
-                const cx = (r.left + r.right) / 2;
-                const cy = (r.top + r.bottom) / 2;
-                return cx >= stageRect.left && cx <= stageRect.right && cy >= stageRect.top && cy <= stageRect.bottom;
-              });
-              return { found: true, pinCount: pins.length, allInside };
-            }
-            const nextBtn = document.getElementById("btn-next");
-            if (!nextBtn || nextBtn.disabled) break;
-            nextBtn.click();
-            await wait(110);
-          }
-          return { found: false, pinCount: 0, allInside: false };
+      // Walk through chapter beats to verify v2.5 SUBTEXT_REVEAL, CALLBACK_TOAST, DOCUMENT_INSPECT, and INSPECT (when present)
+      const chDefCheck = await cdp.evaluate(`() => {
+        const ch = (window.DRAMA_CHAPTERS || []).find(c => c.id === ${JSON.stringify(chId)});
+        const sc = ch?.SCRIPT || [];
+        return {
+          hasSubtext: sc.some(n => Boolean(n.subtext?.text)),
+          hasCallback: sc.some(n => Boolean(n.callback?.title)),
+          hasDocInspect: sc.some(n => n.type === "DOCUMENT_INSPECT"),
+          hasInspect: sc.some(n => n.type === "INSPECT"),
+          len: sc.length
         };
-        let res = await findInspect();
-        for (let ai = 1; !res.found && ai < acts.length; ai++) {
-          acts[ai].click();
-          await wait(240);
-          res = await findInspect();
-        }
-        return res;
       }`);
 
-      if (inspectRes.found) {
+      let subtextVerified = false;
+      let callbackVerified = false;
+      let docInspectRes = { found: false, marksTotal: 0, marksClicked: 0, progressText: "" };
+      let inspectRes = { found: false, pinCount: 0, allInside: false };
+
+      const maxWalkSteps = chDefCheck.len + 10;
+      for (let step = 0; step < maxWalkSteps; step++) {
+        const allDone =
+          (!chDefCheck.hasSubtext || subtextVerified) &&
+          (!chDefCheck.hasCallback || callbackVerified) &&
+          (!chDefCheck.hasDocInspect || docInspectRes.found) &&
+          (!chDefCheck.hasInspect || inspectRes.found);
+        if (allDone) break;
+
+        const cur = await cdp.evaluate(`async () => {
+          const wait = (ms) => new Promise(r => setTimeout(r, ms));
+          const isVis = (id) => {
+            const el = document.getElementById(id);
+            return Boolean(el && !el.classList.contains("hidden") && getComputedStyle(el).display !== "none");
+          };
+          // Wait briefly if a modal timer (420-650ms) is about to pop
+          if (document.getElementById("autoplay-label")?.textContent === "等待交互" && !isVis("interactive-overlay") && !isVis("document-overlay") && !isVis("hotspot-layer")) {
+            await wait(720);
+          }
+          return {
+            hasSubBtn: isVis("btn-subtext-toggle"),
+            hasCbBtn: isVis("btn-callback-open"),
+            hasDocOverlay: isVis("document-overlay"),
+            hasInspectLayer: isVis("hotspot-layer"),
+            hasChoiceOverlay: isVis("interactive-overlay")
+          };
+        }`);
+
+        if (cur.hasSubBtn && !subtextVerified) {
+          const subOk = await cdp.evaluate(`async () => {
+            const wait = (ms) => new Promise(r => setTimeout(r, ms));
+            document.getElementById("btn-subtext-toggle")?.click();
+            await wait(160);
+            const panel = document.getElementById("subtext-panel");
+            const opened = Boolean(panel && !panel.classList.contains("hidden") && panel.textContent.trim().length > 10);
+            document.getElementById("btn-subtext-close")?.click();
+            await wait(100);
+            return opened;
+          }`);
+          subtextVerified = Boolean(subOk);
+        }
+
+        if (cur.hasCbBtn && !callbackVerified) {
+          const cbOk = await cdp.evaluate(`async () => {
+            const wait = (ms) => new Promise(r => setTimeout(r, ms));
+            document.getElementById("btn-callback-open")?.click();
+            await wait(160);
+            const wrap = document.getElementById("callback-popover-wrap");
+            const opened = Boolean(wrap && !wrap.classList.contains("hidden") && document.getElementById("cb-title")?.textContent.trim().length > 2);
+            document.getElementById("cb-close")?.click();
+            await wait(100);
+            return opened;
+          }`);
+          callbackVerified = Boolean(cbOk);
+        }
+
+        if (cur.hasDocOverlay && !docInspectRes.found) {
+          docInspectRes = await cdp.evaluate(`async () => {
+            const wait = (ms) => new Promise(r => setTimeout(r, ms));
+            const marks = [...document.querySelectorAll("#document-overlay .doc-mark")];
+            for (const m of marks) {
+              m.click();
+              await wait(100);
+            }
+            const progressText = document.getElementById("doc-progress")?.textContent || "";
+            const bodyLen = document.getElementById("doc-inspect-box")?.textContent?.trim().length || 0;
+            return { found: true, marksTotal: marks.length, marksClicked: marks.filter(m => m.classList.contains("inspected")).length, progressText, bodyLen };
+          }`);
+          if (outDir) {
+            const p = path.join(outDir, `desktop_${chId}_document.png`);
+            await cdp.screenshot(p);
+            shots.push([`Desktop 1366x800 · ${chId} DOCUMENT_INSPECT (${docInspectRes.marksClicked}/${docInspectRes.marksTotal})`, p]);
+          }
+          await cdp.evaluate(`async () => {
+            document.getElementById("doc-continue")?.click();
+            await new Promise(r => setTimeout(r, 180));
+            return true;
+          }`);
+          continue;
+        }
+
+        if (cur.hasInspectLayer && !inspectRes.found) {
+          inspectRes = await cdp.evaluate(`async () => {
+            const hl = document.getElementById("hotspot-layer");
+            const pins = [...hl.querySelectorAll(".hotspot-pin")].filter(p => p.getBoundingClientRect().width > 0);
+            const stageRect = document.querySelector(".stage-frame").getBoundingClientRect();
+            const allInside = pins.every(p => {
+              const r = p.getBoundingClientRect();
+              const cx = (r.left + r.right) / 2;
+              const cy = (r.top + r.bottom) / 2;
+              return cx >= stageRect.left && cx <= stageRect.right && cy >= stageRect.top && cy <= stageRect.bottom;
+            });
+            return { found: pins.length > 0, pinCount: pins.length, allInside };
+          }`);
+          if (outDir && inspectRes.found) {
+            const p = path.join(outDir, `desktop_${chId}_inspect.png`);
+            await cdp.screenshot(p);
+            shots.push([`Desktop 1366x800 · ${chId} INSPECT Hotspots (${inspectRes.pinCount})`, p]);
+          }
+          const moreToWalk =
+            (chDefCheck.hasSubtext && !subtextVerified) ||
+            (chDefCheck.hasCallback && !callbackVerified) ||
+            (chDefCheck.hasDocInspect && !docInspectRes.found);
+          if (moreToWalk) {
+            await cdp.evaluate(`async () => {
+              document.getElementById("btn-inspect-done")?.click();
+              await new Promise(r => setTimeout(r, 160));
+              return true;
+            }`);
+          }
+          continue;
+        }
+
+        if (cur.hasChoiceOverlay) {
+          await cdp.evaluate(`async () => {
+            document.querySelector("#interactive-overlay .choice-btn")?.click();
+            await new Promise(r => setTimeout(r, 180));
+            return true;
+          }`);
+          continue;
+        }
+
+        await cdp.evaluate(`async () => {
+          document.getElementById("btn-next")?.click();
+          await new Promise(r => setTimeout(r, 110));
+          return true;
+        }`);
+      }
+
+      if (chDefCheck.hasSubtext) {
         check(
-          inspectRes.pinCount >= 3 && inspectRes.allInside,
+          subtextVerified,
+          `[Desktop:${chId}] SUBTEXT_REVEAL mask toggle opened & closed cleanly`,
+          `[Desktop:${chId}] SUBTEXT_REVEAL check failed`
+        );
+      }
+      if (chDefCheck.hasCallback) {
+        check(
+          callbackVerified,
+          `[Desktop:${chId}] CALLBACK_TOAST cross-chapter recall popover verified`,
+          `[Desktop:${chId}] CALLBACK_TOAST check failed`
+        );
+      }
+      if (chDefCheck.hasDocInspect) {
+        check(
+          docInspectRes.found && docInspectRes.marksTotal >= 3 && docInspectRes.marksClicked === docInspectRes.marksTotal,
+          `[Desktop:${chId}] DOCUMENT_INSPECT letter verified (${docInspectRes.marksClicked}/${docInspectRes.marksTotal} marks, "${docInspectRes.progressText}")`,
+          `[Desktop:${chId}] DOCUMENT_INSPECT check failed: ${JSON.stringify(docInspectRes)}`
+        );
+      }
+      if (chDefCheck.hasInspect) {
+        check(
+          inspectRes.found && inspectRes.pinCount >= 3 && inspectRes.allInside,
           `[Desktop:${chId}] INSPECT overlay rendered ${inspectRes.pinCount} hotspots inside 3:4 stage`,
           `[Desktop:${chId}] INSPECT hotspot check failed: pinCount=${inspectRes.pinCount} allInside=${inspectRes.allInside}`
         );
-        if (outDir) {
-          const p = path.join(outDir, `desktop_${chId}_inspect.png`);
-          await cdp.screenshot(p);
-          shots.push([`Desktop 1366x800 · ${chId} INSPECT Hotspots (${inspectRes.pinCount})`, p]);
-        }
       }
 
       // Open Dossier -> Relationship Graph SVG + Full-Book Overview Tab
@@ -675,8 +803,8 @@ async function main() {
             const hasOfflineMiss = missCards.some(c => c.textContent.includes("非联网 AI"));
             return { ok: pharaonHit && lockedShield && morrelHit && jumpBtns >= 2 && hasOfflineMiss, detail: { pharaonHit, lockedShield, morrelHit, jumpBtns, hasOfflineMiss } };
           }
-          const q = ch === "ch02" ? "卡德鲁斯欠了多少钱" : "梅塞苔丝几岁";
-          const exp = ch === "ch02" ? "140" : "17岁";
+          const q = ch === "ch02" ? "卡德鲁斯欠了多少钱" : ch === "ch04" ? "唐格拉尔几岁" : "梅塞苔丝几岁";
+          const exp = ch === "ch02" ? "140" : ch === "ch04" ? "25" : "17岁";
           await submitQ(q);
           const hitCards = [...document.querySelectorAll("#qa-thread .ask-result-card:not(.ask-miss-card)")];
           const primaryHit = hitCards.map(c => c.textContent).join(" ").includes(exp);
@@ -723,7 +851,7 @@ async function main() {
       // Close drawer & switch to Mobile Portrait 390x844
       await cdp.evaluate(`async () => {
         document.getElementById("drawer-close")?.click();
-        const act1 = document.querySelector("#act-rail button");
+        const act1 = document.querySelector("#act-pips button");
         act1?.click();
         await new Promise(r => setTimeout(r, 250));
         return true;
@@ -738,6 +866,12 @@ async function main() {
         const wait = (ms) => new Promise(r => setTimeout(r, ms));
         window.dispatchEvent(new Event("resize"));
         await wait(250);
+        // Step 1 beat forward if beat 2 has a subtext/callback pill so mobile screenshot shows it too
+        const ch = (window.DRAMA_CHAPTERS || []).find(c => c.id === ${JSON.stringify(chId)});
+        if (ch?.SCRIPT?.[1]?.subtext?.text) {
+          document.getElementById("btn-next")?.click();
+          await wait(260);
+        }
         const stageRect = document.querySelector(".stage-frame")?.getBoundingClientRect();
         const deckRect = document.querySelector(".dialogue-deck")?.getBoundingClientRect();
         const spotLayer = document.getElementById("spotlight-layer")?.getBoundingClientRect();
@@ -773,7 +907,7 @@ async function main() {
 
         const sheetPath = path.join(outDir, `ui_regression_${chId}.png`);
         stitchUiSheet(shots, `DramaRead Dual-Viewport Regression Proof · ${chId}`, sheetPath);
-        passes.push(`[Screenshots:${chId}] Saved 2x2 regression sheet -> ${sheetPath}`);
+        passes.push(`[Screenshots:${chId}] Saved regression sheet -> ${sheetPath}`);
       }
     }
 

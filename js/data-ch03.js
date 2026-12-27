@@ -21,8 +21,8 @@ window.DRAMA_CHAPTERS.push({
     { name: "唐格拉尔", meta: "随船会计", src: "./assets/ch01/danglars_neutral.webp", border: "#6b9e8d" },
     { name: "卡德鲁斯", meta: "裁缝邻居", src: "./assets/ch02/caderousse_neutral.webp", border: "#d48a42" }
   ],
-  nextChapterId: null,
-  nextChapterPreview: "第四章：阴谋（唐格拉尔执笔诬告信，杀局正式落子）",
+  nextChapterId: "ch04",
+  nextChapterPreview: "第四章：阴谋（唐格拉尔左手拟就匿名诬告信，杀局正式发动）",
   endingTitle: "加泰罗尼亚人 · 毒计成形",
   endingQuote: "“幸福比骄傲更令人目盲。去巴黎送大元帅那封信——绝妙的主意，唐泰斯，你还没稳稳写进花名册第一号呢！”",
   deduceSummary: "锁定致命导火索：幸福失言暴露巴黎送密信之行",

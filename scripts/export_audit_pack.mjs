@@ -89,14 +89,24 @@ function scanSpoilers(ch) {
   for (const [idx, n] of (ch.SCRIPT || []).entries()) {
     checkText(`SCRIPT[${idx}] (${n.id || n.type})`, n.text);
     checkText(`SCRIPT[${idx}].prompt`, n.prompt);
+    if (n.subtext) checkText(`SCRIPT[${idx}].subtext`, `${n.subtext.label || ""} ${n.subtext.text || ""}`);
+    if (n.callback) checkText(`SCRIPT[${idx}].callback`, `${n.callback.fromLabel || ""} ${n.callback.title || ""} ${n.callback.quote || ""} ${n.callback.note || ""}`);
     for (const h of (n.hotspots || [])) {
-      checkText(`SCRIPT[${idx}].hotspot:${h.id}`, `${h.label} ${h.detail || h.text || ""}`);
+      checkText(`SCRIPT[${idx}].hotspot:${h.id}`, `${h.title || h.label || ""} ${h.body || h.detail || h.text || ""} ${h.quote || ""}`);
+    }
+    if (n.document) {
+      const docText = (n.document.paragraphs || []).flat().map((s) => (typeof s === "string" ? s : s?.text || "")).join(" ");
+      checkText(`SCRIPT[${idx}].document`, `${n.document.title || ""} ${n.document.envelope || ""} ${docText}`);
+      for (const m of (n.document.marks || [])) {
+        checkText(`SCRIPT[${idx}].document.mark:${m.id}`, `${m.label || ""} ${m.body || ""} ${m.quote || ""}`);
+      }
     }
     for (const o of (n.choice?.options || [])) {
       checkText(`SCRIPT[${idx}].choice:${o.label}`, o.label);
       for (const eb of (o.echoBeats || [])) checkText(`SCRIPT[${idx}].echoBeat`, eb.text);
     }
-    for (const o of (n.deduction?.options || [])) {
+    const ded = n.deduce || n.deduction;
+    for (const o of (ded?.options || [])) {
       checkText(`SCRIPT[${idx}].deduce`, `${o.label} ${o.feedback || ""}`);
     }
   }
@@ -125,7 +135,8 @@ function scanUnlinkedCharacters(ch, bible) {
   const fullScriptText = (ch.SCRIPT || [])
     .map((n) => [
       n.text || "",
-      ...(n.hotspots || []).map((h) => h.detail || h.text || ""),
+      n.subtext?.text || "",
+      ...(n.hotspots || []).map((h) => h.body || h.detail || h.text || ""),
       ...(n.choice?.options || []).flatMap((o) => (o.echoBeats || []).map((eb) => eb.text || ""))
     ].join(" "))
     .join("\n");
@@ -194,16 +205,28 @@ function buildMarkdown(ch, bible) {
   for (const [idx, n] of (ch.SCRIPT || []).entries()) {
     if (n.act !== currentAct) {
       currentAct = n.act;
-      const actMeta = (ch.ACTS || []).find((a) => a.act === currentAct);
+      const actMeta = (ch.ACTS || []).find((a) => (a.id ?? a.act) === currentAct);
       lines.push("");
       lines.push(`### 第 ${currentAct} 幕${actMeta ? `：${actMeta.title}` : ""}`);
     }
     const covers = (n.covers || []).length ? ` \`[${n.covers.join(",")}]\`` : "";
     if (n.type === "INSPECT") {
-      lines.push(`- **#${idx} [INSPECT · ${n.stage}]** ${n.prompt || ""}`);
+      lines.push(`- **#${idx} [INSPECT · ${n.stage}]** ${n.text || n.prompt || ""}`);
       for (const h of n.hotspots || []) {
         const hc = (h.covers || []).length ? ` \`[${h.covers.join(",")}]\`` : "";
-        lines.push(`  - 热点 **${h.title || h.label || h.id}**${hc}：${h.detail || h.text || ""}`);
+        lines.push(`  - 热点 **${h.title || h.label || h.id}**${hc}：${h.body || h.detail || h.text || ""}${h.quote ? `（原引：${h.quote}）` : ""}`);
+      }
+    } else if (n.type === "DOCUMENT_INSPECT") {
+      const doc = n.document || {};
+      lines.push(`- **#${idx} [DOCUMENT_INSPECT · ${doc.title || ""}]** ${n.text || ""}${covers}`);
+      if (doc.envelope) lines.push(`  - 信封抬头：${doc.envelope}`);
+      for (const para of doc.paragraphs || []) {
+        const lineStr = (Array.isArray(para) ? para : [para]).map((s) => (typeof s === "string" ? s : `【${s?.text || ""}】`)).join("");
+        lines.push(`  - 信文：${lineStr}`);
+      }
+      for (const m of doc.marks || []) {
+        const mc = (m.covers || []).length ? ` \`[${m.covers.join(",")}]\`` : "";
+        lines.push(`  - 破绽 **${m.label}**${mc}：${m.body || ""}`);
       }
     } else if (n.type === "ECHO_CHOICE") {
       const sp = ch.SPEAKERS?.[n.speaker]?.name || n.speaker || "旁白";
@@ -217,8 +240,9 @@ function buildMarkdown(ch, bible) {
         }
       }
     } else if (n.type === "DEDUCE") {
-      lines.push(`- **#${idx} [DEDUCE]** ${n.deduction?.question || n.text || ""}${covers}`);
-      for (const opt of n.deduction?.options || []) {
+      const ded = n.deduce || n.deduction;
+      lines.push(`- **#${idx} [DEDUCE]** ${n.text || ""} / 问题：${ded?.title || ded?.question || ""}${covers}`);
+      for (const opt of ded?.options || []) {
         lines.push(`  - 推理选项（${opt.correct ? "正解" : "干扰"}）：${opt.label} → 反馈：${opt.feedback || ""}`);
       }
     } else {
@@ -226,13 +250,19 @@ function buildMarkdown(ch, bible) {
       const tone = n.tone ? `（${n.tone}）` : "";
       lines.push(`- **#${idx}** **${sp}**${tone}：${n.text || ""}${covers}`);
     }
+    if (n.subtext?.text) {
+      lines.push(`  - 👁 潜台词（${n.subtext.label || "掀开面具"}）：${n.subtext.text}`);
+    }
+    if (n.callback?.title) {
+      lines.push(`  - ✦ 跨章伏笔回收（${n.callback.fromLabel || ""} · ${n.callback.title}）：${n.callback.note || ""}`);
+    }
   }
   lines.push("");
 
   // Section 4: ENTITIES
   lines.push(`## 4. 内联实体词条与防剧透分级 ENTITIES（共 ${Object.keys(ch.ENTITIES || {}).length} 条）`);
   for (const [ek, ent] of Object.entries(ch.ENTITIES || {})) {
-    lines.push(`- **${ent.name}** (\`${ek}\`, ${ent.type || "-"}) | 别名：${(ent.aliases || []).join("、")}`);
+    lines.push(`- **${ent.name}** (\`${ek}\`, ${ent.kind || ent.type || "-"}) | 别名：${(ent.aliases || []).join("、")}`);
     for (const tier of ent.bioByAct || []) {
       lines.push(`  - \`minAct=${tier.minAct}\`：${tier.summary || tier.bio || ""}`);
     }
@@ -242,7 +272,7 @@ function buildMarkdown(ch, bible) {
   // Section 5: HISTORICAL_NOTES & QA_PRESETS
   lines.push(`## 5. 时代注释 HISTORICAL_NOTES（共 ${Object.keys(ch.HISTORICAL_NOTES || {}).length} 条）`);
   for (const [nk, note] of Object.entries(ch.HISTORICAL_NOTES || {})) {
-    lines.push(`- **${note.title}** (\`${nk}\`)：${note.body || note.text || ""}`);
+    lines.push(`- **${note.title}** (\`${note.id || nk}\`)：${note.body || note.text || ""}`);
   }
   lines.push("");
 
@@ -268,8 +298,9 @@ function buildMarkdown(ch, bible) {
   }
   for (const s of ch.SOURCE_SECTIONS || []) {
     lines.push(`- **第${s.act}幕 · ${s.title || ""}**`);
-    if (s.zh) lines.push(`  - 中译：${s.zh}`);
+    if (s.cn || s.zh) lines.push(`  - 中译：${s.cn || s.zh}`);
     if (s.en) lines.push(`  - 英文：${s.en}`);
+    if (s.fr) lines.push(`  - 法文：${s.fr}`);
   }
   lines.push("");
 

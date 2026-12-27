@@ -260,6 +260,7 @@ for (const ch of chapters) {
   for (const [idx, n] of (ch.SCRIPT || []).entries()) {
     collectCovers(n.covers, `SCRIPT[${idx}]`);
     (n.hotspots || []).forEach((h, hi) => collectCovers(h.covers, `SCRIPT[${idx}].hotspots[${hi}]`));
+    (n.document?.marks || []).forEach((m, mi) => collectCovers(m.covers, `SCRIPT[${idx}].document.marks[${mi}]`));
     (n.choice?.options || []).forEach((o, oi) => collectCovers(o.covers, `SCRIPT[${idx}].choice.options[${oi}]`));
   }
   const missingFacts = [...factIds].filter((fid) => !covered.has(fid));
@@ -269,7 +270,7 @@ for (const ch of chapters) {
     pass(`[Facts] ${id}: ${factIds.size}/${factIds.size} atomic facts covered`);
   }
 
-  // 6. STAGE_ANCHORS & INSPECT coordinates + spotlight hit rate
+  // 6. STAGE_ANCHORS & INSPECT / DOCUMENT_INSPECT schema + spotlight hit rate
   for (const [stageKey, cfg] of Object.entries(ch.STAGE_ANCHORS || {})) {
     if (!ch.ASSETS || !ch.ASSETS[stageKey]) {
       fail(`[Anchor] ${id}.STAGE_ANCHORS.${stageKey} has no matching ASSETS.${stageKey}`);
@@ -295,6 +296,9 @@ for (const ch of chapters) {
   let beatTextSum = 0;
   let beatTextMax = 0;
   for (const [idx, n] of (ch.SCRIPT || []).entries()) {
+    if (typeof n.pov !== "string" || !n.pov.trim()) {
+      fail(`[Script] ${id}.SCRIPT[${idx}] missing required pov string`);
+    }
     if (n.stage && (!ch.ASSETS || !ch.ASSETS[n.stage])) {
       fail(`[Script] ${id}.SCRIPT[${idx}] references unknown stage "${n.stage}"`);
     }
@@ -319,6 +323,30 @@ for (const ch of chapters) {
       for (const [hi, h] of (n.hotspots || []).entries()) {
         checkCoord(`${id}.SCRIPT[${idx}].hotspots[${hi}].x`, h.x);
         checkCoord(`${id}.SCRIPT[${idx}].hotspots[${hi}].y`, h.y);
+        if (!h.body) fail(`[Inspect] ${id}.SCRIPT[${idx}].hotspots[${hi}] missing required body`);
+      }
+    } else if (n.type === "DOCUMENT_INSPECT") {
+      const doc = n.document;
+      if (!doc || !doc.title || !Array.isArray(doc.paragraphs) || !Array.isArray(doc.marks) || !doc.marks.length) {
+        fail(`[Document] ${id}.SCRIPT[${idx}] DOCUMENT_INSPECT missing valid document { title, paragraphs, marks }`);
+      } else {
+        const markIds = new Set(doc.marks.map((m) => m.id));
+        const usedMarks = new Set();
+        for (const para of doc.paragraphs) {
+          for (const seg of (Array.isArray(para) ? para : [para])) {
+            if (seg && typeof seg === "object" && seg.markId) {
+              if (!markIds.has(seg.markId)) {
+                fail(`[Document] ${id}.SCRIPT[${idx}] paragraph references unknown markId "${seg.markId}"`);
+              }
+              usedMarks.add(seg.markId);
+            }
+          }
+        }
+        for (const mid of markIds) {
+          if (!usedMarks.has(mid)) {
+            fail(`[Document] ${id}.SCRIPT[${idx}] mark "${mid}" is not linked inside document.paragraphs`);
+          }
+        }
       }
     } else {
       nonInspectTotal++;
