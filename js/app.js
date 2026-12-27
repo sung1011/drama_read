@@ -20,6 +20,7 @@
   let selectedCurtainId = CATALOG[0]?.id || "ch01";
   let activeChapterLoadToken = 0;
   let stageSwapToken = 0;
+  let lastRenderedChapterId = null;
 
   const chapterLoadPromises = new Map();
   const imageDecodeCache = new Map();
@@ -114,24 +115,28 @@
     if (imageDecodeCache.has(url)) return imageDecodeCache.get(url);
 
     const p = new Promise((resolve) => {
+      let settled = false;
+      const done = (evict = false) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(guardTimer);
+        if (evict) imageDecodeCache.delete(url);
+        resolve();
+      };
+      const guardTimer = setTimeout(() => done(true), 4000);
       const img = new Image();
       img.decoding = "async";
       if ("fetchPriority" in img && priority !== "auto") {
         try { img.fetchPriority = priority; } catch (e) {}
       }
-      const finish = () => resolve();
-      const fail = () => {
-        imageDecodeCache.delete(url);
-        resolve();
-      };
       img.onload = () => {
         if (typeof img.decode === "function") {
-          img.decode().then(finish, finish);
+          img.decode().then(() => done(false), () => done(false));
         } else {
-          finish();
+          done(false);
         }
       };
-      img.onerror = fail;
+      img.onerror = () => done(true);
       img.src = url;
     });
 
@@ -875,6 +880,12 @@
     const meta = CATALOG_MAP[chapterId];
     if (!meta) return false;
     const token = ++activeChapterLoadToken;
+
+    // Immediately halt old chapter playback & invalidate any pending stage swap
+    clearAutoTimer();
+    clearOverlayTimer();
+    SoundEngine.stopSpeech();
+    ++stageSwapToken;
 
     let target = CHAPTER_MAP[chapterId];
     if (!target) {
@@ -1779,27 +1790,62 @@
 
     const img = $("stage-img");
     const camClass = node.cam || "cam-wide";
-    const stageChanged = lastStageKey !== node.stage;
+    const targetSrc = CH.ASSETS[node.stage] || "";
+    const stageKey = `${CH.id}:${node.stage}`;
+    const isAlreadyShown =
+      lastStageKey === stageKey &&
+      img.dataset.stageSrc === targetSrc &&
+      img.complete &&
+      img.naturalWidth > 0;
+
     img.className = camClass;
     if ($("spotlight-rig")) $("spotlight-rig").className = `spotlight-rig ${camClass}`;
 
-    if (stageChanged) {
+    if (!isAlreadyShown) {
       const swapToken = ++stageSwapToken;
-      const targetSrc = CH.ASSETS[node.stage];
-      img.style.opacity = "0.25";
+      const chapterSwitched = lastRenderedChapterId !== CH.id;
+      lastRenderedChapterId = CH.id;
+      lastStageKey = null;
+      img.style.opacity = chapterSwitched ? "0" : "0.25";
       clearSpotlights();
-      Promise.all([
-        preloadImage(targetSrc, "high"),
-        new Promise(resolve => setTimeout(resolve, 110))
-      ]).then(() => {
+
+      const commitStage = () => {
         if (swapToken !== stageSwapToken) return;
-        img.src = targetSrc;
-        img.style.opacity = "1";
-        if (CH && CH.SCRIPT[State.idx] === node) {
-          renderStageSpotlights(node.stage, camClass, node.speaker, node.text, node, true);
+        let applied = false;
+        const applyReady = () => {
+          if (applied || swapToken !== stageSwapToken) return;
+          applied = true;
+          lastStageKey = stageKey;
+          img.dataset.stageSrc = targetSrc;
+          img.style.opacity = "1";
+          const curNode = CH && CH.SCRIPT[State.idx];
+          if (curNode && curNode.stage === node.stage) {
+            renderStageSpotlights(curNode.stage, curNode.cam || "cam-wide", curNode.speaker, curNode.text, curNode, true);
+          }
+        };
+
+        img.onload = applyReady;
+        img.onerror = () => {
+          if (swapToken !== stageSwapToken) return;
+          img.style.opacity = "1";
+        };
+
+        if (img.getAttribute("src") === targetSrc && img.complete && img.naturalWidth > 0) {
+          applyReady();
+        } else {
+          img.src = targetSrc;
+          if (img.complete && img.naturalWidth > 0) {
+            applyReady();
+          }
         }
-      });
-      lastStageKey = node.stage;
+      };
+
+      const waitDecode = Promise.race([
+        preloadImage(targetSrc, "high"),
+        new Promise(resolve => setTimeout(resolve, chapterSwitched ? 220 : 500))
+      ]);
+      const waitFade = new Promise(resolve => setTimeout(resolve, chapterSwitched ? 40 : 110));
+      Promise.all([waitDecode, waitFade]).then(commitStage);
     } else {
       renderStageSpotlights(node.stage, camClass, node.speaker, node.text, node, false);
     }
