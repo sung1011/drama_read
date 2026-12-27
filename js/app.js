@@ -1249,6 +1249,11 @@
       else if (e.code === "ArrowLeft") $("btn-prev").click();
     });
 
+    document.addEventListener("dblclick", (e) => {
+      if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+      e.preventDefault();
+    }, { passive: false });
+
     window.addEventListener("resize", () => syncSpotlightLayerRect());
     const panCanvas = $("stage-pan-canvas");
     if (panCanvas && typeof ResizeObserver !== "undefined") {

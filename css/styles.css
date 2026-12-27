@@ -38,11 +38,13 @@ html, body {
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+  touch-action: manipulation;
 }
 
-button, input, select {
+button, input, select, a, [role="button"] {
   font-family: inherit;
   color: inherit;
+  touch-action: manipulation;
 }
 
 .font-serif-cn {
