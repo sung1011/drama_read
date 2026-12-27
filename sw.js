@@ -1,5 +1,5 @@
-/* DramaRead Offline-First Service Worker (Ch.01 + Ch.02 + Ch.03 + Portrait + Settings) */
-const CACHE_NAME = "dramaread-v1.3.1";
+/* DramaRead Offline-First Service Worker (Ch.01 + Ch.02 + Ch.03 + Portrait + Settings + SyncFix) */
+const CACHE_NAME = "dramaread-v1.3.2";
 
 const PRECACHE_URLS = [
   "./",
