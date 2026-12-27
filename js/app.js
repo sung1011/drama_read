@@ -525,6 +525,7 @@
     autoStartTs: 0,
     pausedByOverlay: false,
     deductionSolved: false,
+    stageObjPos: { x: 50, y: 42 },
     chatHistory: []
   };
 
@@ -538,6 +539,7 @@
   let lastStageKey = null;
   let lastActId = null;
   let lastPortraitKey = null;
+  let lastSpotlightIds = [];
 
   function saveProgress() {
     try {
@@ -581,6 +583,7 @@
     lastStageKey = null;
     lastActId = null;
     lastPortraitKey = null;
+    clearSpotlights();
     State.chatHistory = [];
     State.inEcho = false;
     State.echoQueue = [];
@@ -886,6 +889,14 @@
       else if (e.code === "ArrowRight" && !State.pausedByOverlay) advanceStep();
       else if (e.code === "ArrowLeft") $("btn-prev").click();
     });
+
+    window.addEventListener("resize", () => syncSpotlightLayerRect());
+    const panCanvas = $("stage-pan-canvas");
+    if (panCanvas && typeof ResizeObserver !== "undefined") {
+      try {
+        new ResizeObserver(() => syncSpotlightLayerRect()).observe(panCanvas);
+      } catch (e) {}
+    }
   }
 
   function isBlockingPaused() {
@@ -1140,6 +1151,218 @@
     }
   }
 
+  /* ---------- Unified Brass Spotlight Pulse Engine ---------- */
+  function getCameraDefaultObjPos(camClass) {
+    if (camClass === "cam-if" || camClass === "cam-cabin" || camClass === "cam-quay-sun") {
+      return { x: 22, y: 38 };
+    }
+    if (camClass === "cam-fort" || camClass === "cam-sailors" || camClass === "cam-bertrand" || camClass === "cam-quay-shadow") {
+      return { x: 78, y: 38 };
+    }
+    return { x: 50, y: 42 };
+  }
+
+  function syncSpotlightLayerRect() {
+    const canvas = $("stage-pan-canvas");
+    const layer = $("spotlight-layer");
+    const img = $("stage-img");
+    if (!canvas || !layer || !img) return;
+
+    const isMobilePortrait = !!(window.matchMedia && window.matchMedia("(max-width: 768px)").matches);
+    const objX = isMobilePortrait ? State.stageObjPos.x : 50;
+    const objY = isMobilePortrait ? State.stageObjPos.y : 50;
+
+    if (img.style && typeof img.style.setProperty === "function") {
+      img.style.setProperty("--stage-obj-x", `${objX}%`);
+      img.style.setProperty("--stage-obj-y", `${objY}%`);
+    }
+
+    const rect = canvas.getBoundingClientRect ? canvas.getBoundingClientRect() : null;
+    if (!rect || rect.width <= 0 || rect.height <= 0) return;
+
+    const W = rect.width;
+    const H = rect.height;
+    const natR = 16 / 9;
+    const boxR = W / H;
+
+    let rendW = W;
+    let rendH = H;
+    let left = 0;
+    let top = 0;
+
+    if (boxR < natR) {
+      rendH = H;
+      rendW = H * natR;
+      left = (W - rendW) * (objX / 100);
+    } else {
+      rendW = W;
+      rendH = W / natR;
+      top = (H - rendH) * (objY / 100);
+    }
+
+    layer.style.left = `${left.toFixed(1)}px`;
+    layer.style.top = `${top.toFixed(1)}px`;
+    layer.style.width = `${rendW.toFixed(1)}px`;
+    layer.style.height = `${rendH.toFixed(1)}px`;
+  }
+
+  function clearSpotlights() {
+    lastSpotlightIds = [];
+    const layer = $("spotlight-layer");
+    if (layer) layer.innerHTML = "";
+  }
+
+  function resolveStageSpotlights(stageKey, speakerKey, text, node = null) {
+    const cfg = CH.STAGE_ANCHORS && CH.STAGE_ANCHORS[stageKey];
+    if (!cfg) return [];
+
+    const results = [];
+    const seen = new Set();
+    const addTarget = (item) => {
+      if (!item || seen.has(item.id) || results.length >= 2) return;
+      for (const ex of results) {
+        if (Math.hypot(ex.x - item.x, ex.y - item.y) < 13) return;
+      }
+      seen.add(item.id);
+      results.push(item);
+    };
+
+    if (node && Array.isArray(node.spotlights)) {
+      for (const sid of node.spotlights) {
+        if (cfg.chars && cfg.chars[sid]) {
+          addTarget({ ...cfg.chars[sid], id: `char_${sid}`, kind: "char" });
+        } else {
+          const prop = (cfg.props || []).find(p => p.id === sid);
+          if (prop) addTarget({ ...prop, id: `prop_${prop.id}`, kind: "prop" });
+        }
+      }
+      return results;
+    }
+
+    // 1. Active speaker standing in the scene gets primary golden spotlight
+    if (speakerKey && speakerKey !== "narrator" && cfg.chars && cfg.chars[speakerKey]) {
+      addTarget({ ...cfg.chars[speakerKey], id: `char_${speakerKey}`, kind: "char" });
+    }
+
+    // 2. Mentioned scenery / landmarks / objects in the dialogue or narration
+    const safeText = text || "";
+    const propHits = [];
+    for (const p of (cfg.props || [])) {
+      let bestIdx = Infinity;
+      for (const kw of (p.keywords || [])) {
+        const pos = safeText.indexOf(kw);
+        if (pos !== -1 && pos < bestIdx) bestIdx = pos;
+      }
+      if (bestIdx < Infinity) propHits.push({ pos: bestIdx, prop: p });
+    }
+    propHits.sort((a, b) => a.pos - b.pos);
+    for (const hit of propHits) {
+      addTarget({ ...hit.prop, id: `prop_${hit.prop.id}`, kind: "prop" });
+    }
+
+    // 3. Narrator beats (or off-stage speakers) referencing visible characters on stage
+    if (speakerKey === "narrator" || results.length === 0) {
+      const charHits = [];
+      for (const [ckey, cobj] of Object.entries(cfg.chars || {})) {
+        let bestIdx = Infinity;
+        for (const al of (cobj.aliases || [])) {
+          const pos = safeText.indexOf(al);
+          if (pos !== -1 && pos < bestIdx) bestIdx = pos;
+        }
+        if (bestIdx < Infinity) charHits.push({ pos: bestIdx, key: ckey, obj: cobj });
+      }
+      charHits.sort((a, b) => a.pos - b.pos);
+      for (const hit of charHits) {
+        addTarget({ ...hit.obj, id: `char_${hit.key}`, kind: "char" });
+      }
+    }
+
+    return results;
+  }
+
+  function renderStageSpotlights(stageKey, camClass, speakerKey, text, node = null, stageChanged = false) {
+    const layer = $("spotlight-layer");
+    const rig = $("spotlight-rig");
+    const cam = camClass || "cam-wide";
+    if (rig) rig.className = `spotlight-rig ${cam}`;
+
+    if (node && node.type === "INSPECT") {
+      clearSpotlights();
+      State.stageObjPos = getCameraDefaultObjPos(cam);
+      syncSpotlightLayerRect();
+      return;
+    }
+
+    const targets = resolveStageSpotlights(stageKey, speakerKey, text, node);
+
+    // Smart portrait focal panning: glide active speaker or mentioned landmark smoothly into frame
+    if (targets.length > 0) {
+      let focusX = targets[0].x;
+      if (targets.length === 2 && Math.abs(targets[0].x - targets[1].x) <= 36) {
+        focusX = Math.round((targets[0].x + targets[1].x) / 2);
+      }
+      const focusY = Math.min(58, Math.max(28, Math.round(targets[0].y * 0.78)));
+      State.stageObjPos = {
+        x: Math.min(92, Math.max(8, Math.round(focusX))),
+        y: focusY
+      };
+    } else {
+      State.stageObjPos = getCameraDefaultObjPos(cam);
+    }
+
+    syncSpotlightLayerRect();
+    if (!layer) return;
+
+    if (!targets.length) {
+      clearSpotlights();
+      return;
+    }
+
+    const prevIds = stageChanged ? [] : lastSpotlightIds;
+    lastSpotlightIds = targets.map(t => t.id);
+
+    // Re-create spotlight elements cleanly so the 3-flash pulse restarts sharply on each beat
+    layer.innerHTML = "";
+
+    const veil = document.createElement("div");
+    veil.className = "spot-veil";
+    if (targets.length === 1) {
+      const t = targets[0];
+      const rx = Math.max(Math.round(t.w * 0.95), 16);
+      const ry = Math.max(Math.round(t.h * 0.95), 22);
+      veil.style.background = `radial-gradient(ellipse ${rx}% ${ry}% at ${t.x}% ${t.y}%, transparent 0%, transparent 56%, rgba(8, 12, 18, 0.34) 100%)`;
+    } else {
+      veil.style.background = "radial-gradient(ellipse at center, rgba(8, 12, 18, 0.04) 28%, rgba(8, 12, 18, 0.24) 100%)";
+    }
+    layer.appendChild(veil);
+
+    for (const t of targets) {
+      const el = document.createElement("div");
+      const isContinue = !stageChanged && prevIds.includes(t.id);
+      const cls = ["spot-target", t.kind === "prop" ? "spot-prop" : "spot-char"];
+      if (isContinue) cls.push("spot-continue");
+      if (t.y - t.h / 2 < 15) cls.push("spot-tag-below");
+      if (t.x < 15) cls.push("spot-tag-left");
+      else if (t.x > 85) cls.push("spot-tag-right");
+
+      el.className = cls.join(" ");
+      el.setAttribute("data-spot-id", t.id);
+      el.style.left = `${t.x}%`;
+      el.style.top = `${t.y}%`;
+      el.style.width = `${t.w}%`;
+      el.style.height = `${t.h}%`;
+
+      const icon = t.kind === "char" ? "✦" : "◈";
+      el.innerHTML = `
+        <div class="spot-glow"></div>
+        <div class="spot-ring"></div>
+        <div class="spot-wave"></div>
+        <div class="spot-tag"><span>${icon}</span><span>${escapeHtml(t.label)}</span></div>
+      `;
+      layer.appendChild(el);
+    }
+  }
+
   /* ---------- Stage & Dialogue Rendering ---------- */
   function goToNode(index, fromBack = false) {
     clearAutoTimer();
@@ -1177,15 +1400,25 @@
     }
 
     const img = $("stage-img");
-    if (lastStageKey !== node.stage) {
+    const camClass = node.cam || "cam-wide";
+    const stageChanged = lastStageKey !== node.stage;
+    img.className = camClass;
+    if ($("spotlight-rig")) $("spotlight-rig").className = `spotlight-rig ${camClass}`;
+
+    if (stageChanged) {
       img.style.opacity = "0.25";
+      clearSpotlights();
       setTimeout(() => {
         img.src = CH.ASSETS[node.stage];
         img.style.opacity = "1";
+        if (CH.SCRIPT[State.idx] === node) {
+          renderStageSpotlights(node.stage, camClass, node.speaker, node.text, node, true);
+        }
       }, 130);
       lastStageKey = node.stage;
+    } else {
+      renderStageSpotlights(node.stage, camClass, node.speaker, node.text, node, false);
     }
-    img.className = node.cam || "cam-wide";
 
     let dossierNotified = false;
     if (node.covers) node.covers.forEach(f => State.coveredFacts.add(f));
@@ -1411,6 +1644,10 @@
 
   function playEchoBeat() {
     const beat = State.echoQueue[State.echoStep];
+    const baseNode = CH.SCRIPT[State.idx];
+    if (baseNode) {
+      renderStageSpotlights(baseNode.stage, baseNode.cam || "cam-wide", beat.speaker, beat.text, null, false);
+    }
     renderDialogue(beat.speaker, beat.emotion || "neutral", beat.tone, beat.text, `回响 ${State.echoStep + 1}/${State.echoQueue.length}`);
     if (State.autoPlay) scheduleAutoAdvance(beat.text, beat.speaker);
     else if (SoundEngine.enabled) SoundEngine.speak(beat.text, beat.speaker, State.speed);
@@ -1481,6 +1718,7 @@
   function showChapterComplete() {
     clearAutoTimer();
     SoundEngine.stopSpeech();
+    clearSpotlights();
     State.pausedByOverlay = true;
     updateAutoplayButton();
 

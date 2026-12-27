@@ -246,6 +246,41 @@ window.DRAMA_CHAPTERS.push({
     }
   },
 
+  STAGE_ANCHORS: {
+    bg_meilhan_room: {
+      chars: {
+        father: { x: 31, y: 51, w: 18, h: 62, label: "老唐泰斯", aliases: ["老唐泰斯", "父亲"] }
+      },
+      props: [
+        { id: "flowers",  x: 13, y: 58, w: 22, h: 54, label: "旱金莲与铁线莲", keywords: ["旱金莲", "铁线莲", "花架", "忍冬", "花园"] },
+        { id: "cupboard", x: 87, y: 54, w: 22, h: 66, label: "空荡碗柜", keywords: ["柜子", "一滴酒", "喝酒", "没了"] },
+        { id: "pitcher",  x: 62, y: 62, w: 14, h: 20, label: "清贫空桌", keywords: ["两百法郎", "六十法郎", "硬撑", "吃不了"] },
+        { id: "bed",      x: 47, y: 61, w: 22, h: 22, label: "阁楼窄床", keywords: ["歇会儿"] }
+      ]
+    },
+    cg_coins_table: {
+      chars: {
+        edmond:     { x: 22, y: 52, w: 24, h: 74, label: "爱德蒙", aliases: ["爱德蒙", "小子"] },
+        father:     { x: 40, y: 56, w: 22, h: 54, label: "老唐泰斯", aliases: ["老唐泰斯", "父亲"] },
+        caderousse: { x: 78, y: 52, w: 19, h: 68, label: "卡德鲁斯", aliases: ["卡德鲁斯", "裁缝", "老邻居"] }
+      },
+      props: [
+        { id: "coins", x: 52, y: 76, w: 22, h: 19, label: "金币与银币", keywords: ["金币", "银币", "发大财", "钱袋", "缺钱", "还清"] }
+      ]
+    },
+    bg_reserve_tavern: {
+      chars: {
+        caderousse: { x: 31, y: 55, w: 34, h: 72, label: "卡德鲁斯", aliases: ["卡德鲁斯"] },
+        danglars:   { x: 73, y: 56, w: 32, h: 74, label: "唐格拉尔", aliases: ["唐格拉尔"] }
+      },
+      props: [
+        { id: "wine",   x: 49, y: 71, w: 20, h: 30, label: "拉马尔格红酒", keywords: ["拉马尔格", "酒杯", "碰响", "请客", "酒馆"] },
+        { id: "birds",  x: 36, y: 14, w: 34, h: 24, label: "梧桐枝头欢鸟", keywords: ["梧桐", "欢鸟", "啼鸣"] },
+        { id: "harbor", x: 54, y: 45, w: 20, h: 18, label: "远方马赛海港", keywords: ["港口", "法老号", "老检疫所"] }
+      ]
+    }
+  },
+
   ACTS: [
     { id: 1, label: "第一幕", title: "四楼的旱金莲" },
     { id: 2, label: "第二幕", title: "六十法郎的骄傲" },

@@ -595,6 +595,181 @@ button, input, select {
     radial-gradient(ellipse at center, transparent 58%, rgba(10,14,19,0.52) 100%);
 }
 
+/* ---------- Unified Brass Spotlight Pulse (Speaking Characters & Mentioned Scenery) ---------- */
+.spotlight-rig {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 8;
+  transform-origin: center center;
+  transition: transform 1.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+  will-change: transform;
+}
+
+.stage-frame.is-inspecting .spotlight-rig {
+  opacity: 0 !important;
+  transform: none !important;
+}
+
+.spotlight-layer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  transition: left 0.95s cubic-bezier(0.22, 1, 0.36, 1), top 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.spot-veil {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  animation: spotVeilIn 0.42s ease forwards;
+}
+
+@keyframes spotVeilIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.spot-target {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+/* Soft warm gilded aura over highlighted character or mentioned landmark */
+.spot-glow {
+  position: absolute;
+  inset: -14%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 234, 170, 0.42) 0%,
+    rgba(235, 198, 108, 0.22) 44%,
+    rgba(200, 162, 86, 0.05) 72%,
+    transparent 100%
+  );
+  mix-blend-mode: screen;
+  animation: spotGlowFlash 0.72s ease-in-out 3, spotGlowRest 0.5s ease 2.16s forwards;
+}
+
+/* Unified golden brass reticle pulsing 3 times then resting calmly */
+.spot-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(246, 217, 138, 0.92);
+  box-shadow:
+    0 0 18px rgba(240, 202, 110, 0.74),
+    0 0 34px rgba(200, 162, 86, 0.38),
+    inset 0 0 18px rgba(255, 232, 164, 0.28);
+  animation: spotRingFlash 0.72s ease-in-out 3, spotRingRest 0.52s ease 2.16s forwards;
+}
+
+/* 3 outward expanding golden light ripples */
+.spot-wave {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(252, 228, 158, 0.92);
+  box-shadow: 0 0 16px rgba(235, 198, 108, 0.65);
+  opacity: 0;
+  animation: spotRipple 0.76s cubic-bezier(0.16, 0.84, 0.34, 1) 3;
+}
+
+/* Gentle single-pulse refresh when the same character speaks consecutive beats */
+.spot-target.spot-continue .spot-glow {
+  animation: spotGlowFlash 0.72s ease-in-out 1, spotGlowRest 0.45s ease 0.72s forwards;
+}
+.spot-target.spot-continue .spot-ring {
+  animation: spotRingFlash 0.72s ease-in-out 1, spotRingRest 0.45s ease 0.72s forwards;
+}
+.spot-target.spot-continue .spot-wave {
+  animation: spotRipple 0.76s cubic-bezier(0.16, 0.84, 0.34, 1) 1;
+}
+
+.spot-tag {
+  position: absolute;
+  left: 50%;
+  top: -8px;
+  transform: translate(-50%, -100%);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(13, 18, 25, 0.88);
+  border: 1px solid rgba(242, 210, 128, 0.76);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.56), 0 0 12px rgba(235, 198, 108, 0.30);
+  color: #f8e5b0;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  animation: spotTagPop 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.spot-target.spot-tag-below .spot-tag {
+  top: auto;
+  bottom: -8px;
+  transform: translate(-50%, 100%);
+}
+.spot-target.spot-tag-left .spot-tag {
+  left: 0;
+  transform: translate(0, -100%);
+}
+.spot-target.spot-tag-left.spot-tag-below .spot-tag {
+  transform: translate(0, 100%);
+}
+.spot-target.spot-tag-right .spot-tag {
+  left: auto;
+  right: 0;
+  transform: translate(0, -100%);
+}
+.spot-target.spot-tag-right.spot-tag-below .spot-tag {
+  transform: translate(0, 100%);
+}
+.spot-target.spot-prop .spot-tag {
+  border-color: rgba(162, 212, 245, 0.78);
+  color: #daf0ff;
+}
+
+@keyframes spotGlowFlash {
+  0%   { opacity: 0.25; transform: scale(0.94); }
+  45%  { opacity: 1;    transform: scale(1.06); }
+  100% { opacity: 0.38; transform: scale(0.99); }
+}
+@keyframes spotGlowRest {
+  to { opacity: 0.44; transform: scale(1); }
+}
+@keyframes spotRingFlash {
+  0%   { opacity: 0.34; transform: scale(0.96); }
+  45%  { opacity: 1;    transform: scale(1.03); }
+  100% { opacity: 0.56; transform: scale(1); }
+}
+@keyframes spotRingRest {
+  to { opacity: 0.62; transform: scale(1); }
+}
+@keyframes spotRipple {
+  0%   { opacity: 0.96; transform: scale(0.96); }
+  100% { opacity: 0;    transform: scale(1.25); }
+}
+@keyframes spotTagPop {
+  0%   { opacity: 0; filter: brightness(1.35); }
+  100% { opacity: 1; filter: brightness(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spot-glow, .spot-ring, .spot-wave, .spot-tag { animation: none !important; }
+  .spot-wave { display: none; }
+  .spot-ring { opacity: 0.72; }
+  .spot-glow { opacity: 0.42; }
+}
+
 /* Overlays inside Stage */
 .act-banner {
   position: absolute;
@@ -1488,27 +1663,32 @@ button, input, select {
     margin: 0;
   }
   #stage-img {
+    object-position: var(--stage-obj-x, 50%) var(--stage-obj-y, 42%);
     transition: object-position 0.95s cubic-bezier(0.22, 1, 0.36, 1), transform 1.2s ease, filter 0.8s ease, opacity 0.38s ease;
+  }
+  .spotlight-rig {
+    transition: transform 1.2s ease, opacity 0.28s ease;
   }
   .cam-wide,
   .cam-ship,
   .cam-chest,
   .cam-napoleon {
     transform: scale(1.02) translate(0%, 0%);
-    object-position: 50% 42%;
   }
   .cam-if,
   .cam-cabin,
   .cam-quay-sun {
     transform: scale(1.04) translate(0%, 0%);
-    object-position: 22% 38%;
   }
   .cam-fort,
   .cam-sailors,
   .cam-bertrand,
   .cam-quay-shadow {
     transform: scale(1.04) translate(0%, 0%);
-    object-position: 78% 38%;
+  }
+  .spot-tag {
+    font-size: 10.5px;
+    padding: 2px 8px;
   }
 
   /* Panoramic touch-scrollable 16:9 canvas during INSPECT mode */

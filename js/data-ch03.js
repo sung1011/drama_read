@@ -267,6 +267,46 @@ window.DRAMA_CHAPTERS.push({
     }
   },
 
+  STAGE_ANCHORS: {
+    bg_catalan_cottage: {
+      chars: {
+        mercedes: { x: 28, y: 52, w: 20, h: 76, label: "梅塞苔丝", aliases: ["梅塞苔丝"] },
+        fernand:  { x: 51, y: 57, w: 22, h: 62, label: "费尔南", aliases: ["费尔南"] }
+      },
+      props: [
+        { id: "dagger",   x: 55, y: 56, w: 11, h: 15, label: "腰间短刀", keywords: ["短刀", "拼命"] },
+        { id: "nets",     x: 92, y: 44, w: 15, h: 48, label: "旧渔网与绳索", keywords: ["旧网", "破屋", "分来的鱼"] },
+        { id: "door_sea", x: 79, y: 46, w: 14, h: 44, label: "加泰罗尼亚海角", keywords: ["海角", "小村", "大海", "出海", "西班牙"] }
+      ]
+    },
+    cg_sunlit_reunion: {
+      chars: {
+        edmond:   { x: 30, y: 54, w: 16, h: 64, label: "爱德蒙", aliases: ["爱德蒙", "唐泰斯"] },
+        mercedes: { x: 38, y: 57, w: 16, h: 60, label: "梅塞苔丝", aliases: ["梅塞苔丝"] },
+        fernand:  { x: 80, y: 56, w: 28, h: 72, label: "费尔南", aliases: ["费尔南"] }
+      },
+      props: [
+        { id: "fernand_dagger", x: 78, y: 66, w: 17, h: 18, label: "紧按短刀刀柄", keywords: ["短刀", "刀柄", "毒蛇"] },
+        { id: "sunlight",       x: 34, y: 54, w: 26, h: 68, label: "烈日光海重逢", keywords: ["炙烈阳光", "光海", "紧紧相拥"] }
+      ]
+    },
+    bg_arbor_conspiracy: {
+      chars: {
+        fernand:    { x: 33, y: 64, w: 26, h: 60, label: "费尔南", aliases: ["费尔南"] },
+        caderousse: { x: 59, y: 52, w: 26, h: 58, label: "卡德鲁斯", aliases: ["卡德鲁斯"] },
+        danglars:   { x: 79, y: 58, w: 24, h: 66, label: "唐格拉尔", aliases: ["唐格拉尔"] },
+        edmond:     { x: 26, y: 31, w: 11, h: 16, label: "山道上的爱德蒙", aliases: ["爱德蒙", "唐泰斯"] },
+        mercedes:   { x: 28, y: 31, w: 11, h: 16, label: "山道上的梅塞苔丝", aliases: ["梅塞苔丝"] }
+      },
+      props: [
+        { id: "hill_lovers",     x: 27, y: 31, w: 13, h: 17, label: "山丘上的恋人", keywords: ["山丘上", "一对恋人", "手拉手", "山坡上", "阳光海", "走远"] },
+        { id: "shattered_glass", x: 11, y: 89, w: 13, h: 15, label: "摔碎的红酒杯", keywords: ["摔碎", "红酒如血", "碎玻璃"] },
+        { id: "village_hill",    x: 38, y: 27, w: 20, h: 17, label: "远方加泰罗尼亚村", keywords: ["加泰罗尼亚故乡", "加泰罗尼亚人"] },
+        { id: "table_wine",      x: 55, y: 66, w: 24, h: 24, label: "拉马尔格红酒", keywords: ["满满一瓶", "斟满酒", "拉马尔格酒"] }
+      ]
+    }
+  },
+
   ACTS: [
     { id: 1, label: "第一幕", title: "枯叶色小屋" },
     { id: 2, label: "第二幕", title: "烈日与按刀" },
