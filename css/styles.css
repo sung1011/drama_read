@@ -251,6 +251,75 @@ button, input, select {
   color: var(--emerald);
 }
 
+.chapter-picker {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0 auto 18px;
+  text-align: left;
+}
+
+.chapter-card {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 9px 11px;
+  border-radius: 8px;
+  border: 1.5px solid rgba(255, 255, 255, 0.14);
+  background: rgba(23, 31, 42, 0.88);
+  cursor: pointer;
+  transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.14s ease;
+}
+.chapter-card:hover {
+  border-color: rgba(200, 162, 86, 0.58);
+  background: rgba(31, 43, 58, 0.94);
+}
+.chapter-card.selected {
+  border-color: var(--brass);
+  background: rgba(40, 35, 25, 0.72);
+  box-shadow: 0 0 0 1px rgba(200, 162, 86, 0.35);
+}
+.chapter-card-thumb {
+  width: 72px;
+  height: 44px;
+  border-radius: 5px;
+  object-fit: cover;
+  border: 1px solid rgba(200, 162, 86, 0.35);
+  flex-shrink: 0;
+}
+.chapter-card-info { min-width: 0; flex: 1; }
+.chapter-card-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--parchment);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.chapter-card-meta {
+  font-size: 11px;
+  color: var(--parchment-muted);
+  margin-top: 2px;
+}
+
+.hdr-chapter-select {
+  background: var(--ink-card);
+  border: 1px solid rgba(200, 162, 86, 0.38);
+  border-radius: var(--radius-sm);
+  color: var(--brass-bright);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 8px;
+  cursor: pointer;
+  outline: none;
+  flex-shrink: 0;
+}
+.hdr-chapter-select:hover { background: var(--ink-card-hover); }
+
+@media (max-width: 640px) {
+  .chapter-picker { grid-template-columns: 1fr; }
+}
+
 /* ---------- Buttons ---------- */
 .btn {
   display: inline-flex;
@@ -338,7 +407,9 @@ button, input, select {
   display: flex;
   align-items: center;
   gap: 9px;
+  flex: 1 1 auto;
   min-width: 0;
+  overflow: hidden;
 }
 
 .brand-btn {
@@ -370,6 +441,8 @@ button, input, select {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  min-width: 0;
+  flex: 0 1 auto;
 }
 
 .pov-badge {
@@ -377,7 +450,10 @@ button, input, select {
   border-radius: 4px;
   font-size: 11px;
   white-space: nowrap;
-  flex-shrink: 0;
+  flex-shrink: 1;
+  max-width: 136px;
+  overflow: hidden;
+  text-overflow: ellipsis;
   border: 1px solid rgba(200, 162, 86, 0.35);
   background: rgba(200, 162, 86, 0.12);
   color: var(--brass-bright);

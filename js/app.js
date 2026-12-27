@@ -1,16 +1,46 @@
 /* ==========================================================================
-   剧读 DramaRead — Interactive Theater Engine, Voice Caster & Desktop PWA
+   剧读 DramaRead — Multi-Chapter Interactive Theater Engine & Desktop PWA
    ========================================================================== */
 
 (() => {
-  const DATA = window.DRAMA_CH01;
-  const {
-    ASSETS, FACT_MANIFEST, ENTITIES, EMOTION_LABELS, SPEAKERS,
-    ACTS, SCRIPT, HISTORICAL_NOTES, SOURCE_SECTIONS, QA_PRESETS
-  } = DATA;
-
-  const SAVE_KEY = "dramaread_ch01_progress_v1";
+  const CHAPTERS = (window.DRAMA_CHAPTERS || []).slice().sort((a, b) => a.number - b.number);
+  const CHAPTER_MAP = Object.fromEntries(CHAPTERS.map(c => [c.id, c]));
+  const SAVE_PREFIX = "dramaread_progress_v2_";
   const $ = (id) => document.getElementById(id);
+
+  // Active chapter reference
+  let CH = CHAPTERS[0];
+  let selectedCurtainId = CH.id;
+
+  // Dynamic inline Entity Linker (rebuilt per chapter)
+  let entityRegex = null;
+  let aliasLookup = {};
+
+  function rebuildEntityLinker() {
+    const arr = [];
+    Object.entries(CH.ENTITIES).forEach(([id, ent]) => {
+      ent.aliases.forEach(alias => arr.push({ alias, id, kind: ent.kind }));
+    });
+    arr.sort((a, b) => b.alias.length - a.alias.length);
+    aliasLookup = Object.fromEntries(arr.map(a => [a.alias, a]));
+    entityRegex = arr.length
+      ? new RegExp("(" + arr.map(a => a.alias.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")", "g")
+      : null;
+  }
+
+  function escapeHtml(str) {
+    return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  function renderLinkedSubtitle(text) {
+    if (!entityRegex) return escapeHtml(text);
+    return text.split(entityRegex).map(part => {
+      const hit = aliasLookup[part];
+      if (!hit) return escapeHtml(part);
+      const cls = hit.kind === "char" ? "entity-link entity-char" : "entity-link entity-lore";
+      return `<span class="${cls}" data-entity-id="${hit.id}" title="点击暂停并查看「${CH.ENTITIES[hit.id].name}」简介">${escapeHtml(part)}</span>`;
+    }).join("");
+  }
 
   /* ---------- PWA Registration & Desktop Install Controller ---------- */
   let deferredInstallPrompt = null;
@@ -53,7 +83,6 @@
       deferredInstallPrompt = null;
       return;
     }
-    // Helpful native instructions for Safari / Firefox / already-supported desktops
     openDrawer("pwa", "guide");
   }
 
@@ -65,7 +94,7 @@
     activeAudioEl: null,
     enabled: false,
     zhVoices: [],
-    casting: { narrator: null, edmond: null, morrel: null, danglars: null },
+    casting: {},
 
     initVoices() {
       if (!("speechSynthesis" in window)) return;
@@ -81,25 +110,34 @@
         };
         zh.sort((a, b) => score(b) - score(a));
         this.zhVoices = zh;
-
-        const isMale = (v) => /yunxi|yunjian|yunyang|yunze|yushu|kangkang|danny|male|男|eddy|reed|rocko|grandpa|sandy/i.test(v.name);
-        const isFemale = (v) => /xiaoxiao|xiaoyi|xiaochen|xiaohan|tingting|sinji|meijia|yaoyao|huihui|female|女|shelley|flo|grandma/i.test(v.name);
-        const pool = [...zh.filter(isMale), ...zh.filter(v => !isMale(v) && !isFemale(v)), ...zh];
-
-        const used = new Set();
-        const pickUnique = (list) => {
-          for (const v of list) {
-            if (!used.has(v.voiceURI)) { used.add(v.voiceURI); return v.voiceURI; }
-          }
-          return list[0]?.voiceURI || zh[0]?.voiceURI || null;
-        };
-        if (!this.casting.narrator) this.casting.narrator = pickUnique(pool);
-        if (!this.casting.edmond)   this.casting.edmond   = pickUnique(pool);
-        if (!this.casting.morrel)   this.casting.morrel   = pickUnique(pool);
-        if (!this.casting.danglars) this.casting.danglars = pickUnique(pool);
+        this.ensureCastForAllChapters();
       };
       assign();
       window.speechSynthesis.onvoiceschanged = assign;
+    },
+
+    ensureCastForAllChapters() {
+      const zh = this.zhVoices;
+      const isMale = (v) => /yunxi|yunjian|yunyang|yunze|yushu|kangkang|danny|male|男|eddy|reed|rocko|grandpa|sandy/i.test(v.name);
+      const isFemale = (v) => /xiaoxiao|xiaoyi|xiaochen|xiaohan|tingting|sinji|meijia|yaoyao|huihui|female|女|shelley|flo|grandma/i.test(v.name);
+      const malePool = [...zh.filter(isMale), ...zh.filter(v => !isMale(v) && !isFemale(v)), ...zh];
+      const femalePool = [...zh.filter(isFemale), ...zh];
+
+      const used = new Set(Object.values(this.casting).filter(Boolean));
+      const pickUnique = (list) => {
+        for (const v of list) {
+          if (!used.has(v.voiceURI)) { used.add(v.voiceURI); return v.voiceURI; }
+        }
+        return list[0]?.voiceURI || zh[0]?.voiceURI || null;
+      };
+
+      CHAPTERS.forEach(ch => {
+        Object.entries(ch.SPEAKERS).forEach(([key, sp]) => {
+          if (!this.casting[key]) {
+            this.casting[key] = pickUnique(sp.gender === "female" ? femalePool : malePool);
+          }
+        });
+      });
     },
 
     getVoiceObj(speakerKey) {
@@ -117,7 +155,7 @@
         }
         if (this.ctx.state === "suspended") this.ctx.resume();
         if (this.ambientNode) {
-          this.ambientGain.gain.setTargetAtTime(0.048, this.ctx.currentTime, 0.4);
+          this.ambientGain.gain.setTargetAtTime(0.046, this.ctx.currentTime, 0.4);
           return;
         }
         const bufferSize = this.ctx.sampleRate * 4;
@@ -139,7 +177,7 @@
         filter.frequency.value = 320;
 
         const waveGain = this.ctx.createGain();
-        waveGain.gain.value = 0.042;
+        waveGain.gain.value = 0.04;
 
         const lfo = this.ctx.createOscillator();
         lfo.frequency.value = 0.13;
@@ -149,7 +187,7 @@
         lfoGain.connect(waveGain.gain);
 
         const master = this.ctx.createGain();
-        master.gain.value = 0.048;
+        master.gain.value = 0.046;
 
         noise.connect(filter);
         filter.connect(waveGain);
@@ -212,7 +250,6 @@
       try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch (e) {}
     },
 
-    // Supports pre-rendered Opus voice clip URL if supplied on node, with seamless TTS fallback
     speak(text, speakerKey, speedMultiplier, onComplete, forceSpeak = false, audioClipUrl = null) {
       this.stopSpeech();
       if (!this.enabled && !forceSpeak) return false;
@@ -234,12 +271,12 @@
       if (!("speechSynthesis" in window)) return false;
       try {
         const utter = new SpeechSynthesisUtterance(text);
-        const prof = SPEAKERS[speakerKey] || SPEAKERS.narrator;
+        const prof = CH.SPEAKERS[speakerKey] || CH.SPEAKERS.narrator;
         utter.lang = "zh-CN";
         const voiceObj = this.getVoiceObj(speakerKey);
         if (voiceObj) utter.voice = voiceObj;
         const distinctCount = new Set(Object.values(this.casting).filter(Boolean)).size;
-        utter.pitch = distinctCount >= 3 ? Math.min(1.08, Math.max(0.92, prof.defaultPitch)) : prof.defaultPitch;
+        utter.pitch = distinctCount >= 4 ? Math.min(1.08, Math.max(0.88, prof.defaultPitch)) : prof.defaultPitch;
         utter.rate  = Math.min(1.55, Math.max(0.72, prof.defaultRate * speedMultiplier));
         let done = false;
         const finish = () => { if (!done) { done = true; if (onComplete) onComplete(); } };
@@ -253,36 +290,7 @@
     }
   };
 
-  /* ---------- Inline Entity Linker ---------- */
-  const ALIAS_LIST = (() => {
-    const arr = [];
-    Object.entries(ENTITIES).forEach(([id, ent]) => {
-      ent.aliases.forEach(alias => arr.push({ alias, id, kind: ent.kind }));
-    });
-    arr.sort((a, b) => b.alias.length - a.alias.length);
-    return arr;
-  })();
-
-  const ENTITY_REGEX = new RegExp(
-    "(" + ALIAS_LIST.map(a => a.alias.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")",
-    "g"
-  );
-  const ALIAS_LOOKUP = Object.fromEntries(ALIAS_LIST.map(a => [a.alias, a]));
-
-  function escapeHtml(str) {
-    return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-  }
-
-  function renderLinkedSubtitle(text) {
-    return text.split(ENTITY_REGEX).map(part => {
-      const hit = ALIAS_LOOKUP[part];
-      if (!hit) return escapeHtml(part);
-      const cls = hit.kind === "char" ? "entity-link entity-char" : "entity-link entity-lore";
-      return `<span class="${cls}" data-entity-id="${hit.id}" title="点击暂停并查看「${ENTITIES[hit.id].name}」简介">${escapeHtml(part)}</span>`;
-    }).join("");
-  }
-
-  /* ---------- State & Persistence ---------- */
+  /* ---------- Per-Chapter State & Persistence ---------- */
   const State = {
     started: false,
     idx: 0,
@@ -292,10 +300,10 @@
     speeds: [1.0, 1.25, 0.85],
     coveredFacts: new Set(),
     visitedHotspots: new Set(),
-    unlockedChars: new Set(["edmond"]),
+    unlockedChars: new Set(),
     unlockedClues: new Set(),
-    unlockedNotes: new Set(["note_1815"]),
-    unlockedRels: new Set(["rel_morrel_owner"]),
+    unlockedNotes: new Set(),
+    unlockedRels: new Set(),
     inEcho: false,
     echoQueue: [],
     echoStep: 0,
@@ -303,6 +311,7 @@
     drawerSubTab: null,
     activePopoverEntity: null,
     autoTimer: null,
+    overlayTimer: null,
     autoRaf: null,
     autoStartTs: 0,
     pausedByOverlay: false,
@@ -310,9 +319,20 @@
     chatHistory: []
   };
 
+  function clearOverlayTimer() {
+    if (State.overlayTimer) {
+      clearTimeout(State.overlayTimer);
+      State.overlayTimer = null;
+    }
+  }
+
+  let lastStageKey = null;
+  let lastActId = null;
+  let lastPortraitKey = null;
+
   function saveProgress() {
     try {
-      localStorage.setItem(SAVE_KEY, JSON.stringify({
+      localStorage.setItem(SAVE_PREFIX + CH.id, JSON.stringify({
         idx: State.idx,
         maxUnlockedAct: State.maxUnlockedAct,
         coveredFacts: [...State.coveredFacts],
@@ -320,82 +340,169 @@
         unlockedChars: [...State.unlockedChars],
         unlockedClues: [...State.unlockedClues],
         unlockedNotes: [...State.unlockedNotes],
-        unlockedRels: [...State.unlockedRels]
+        unlockedRels: [...State.unlockedRels],
+        deductionSolved: State.deductionSolved
       }));
     } catch (e) {}
   }
 
-  function loadProgress() {
+  function loadProgress(chapterId) {
     try {
-      const raw = localStorage.getItem(SAVE_KEY);
+      const raw = localStorage.getItem(SAVE_PREFIX + chapterId);
       if (!raw) return null;
       const d = JSON.parse(raw);
-      if (typeof d.idx !== "number" || d.idx <= 0 || d.idx >= SCRIPT.length) return null;
+      const target = CHAPTER_MAP[chapterId];
+      if (!target || typeof d.idx !== "number" || d.idx < 0 || d.idx >= target.SCRIPT.length) return null;
       return d;
     } catch (e) {
       return null;
     }
   }
 
-  function applySavedProgress(d) {
-    State.maxUnlockedAct = d.maxUnlockedAct || 1;
-    State.coveredFacts = new Set(d.coveredFacts || []);
-    State.visitedHotspots = new Set(d.visitedHotspots || []);
-    State.unlockedChars = new Set(d.unlockedChars || ["edmond"]);
-    State.unlockedClues = new Set(d.unlockedClues || []);
-    State.unlockedNotes = new Set(d.unlockedNotes || ["note_1815"]);
-    State.unlockedRels = new Set(d.unlockedRels || ["rel_morrel_owner"]);
+  function loadChapter(chapterId, useSaved = true) {
+    const target = CHAPTER_MAP[chapterId];
+    if (!target) return;
+    clearAutoTimer();
+    clearOverlayTimer();
+    CH = target;
+    selectedCurtainId = CH.id;
+    rebuildEntityLinker();
+    SoundEngine.ensureCastForAllChapters();
+
+    lastStageKey = null;
+    lastActId = null;
+    lastPortraitKey = null;
+    State.chatHistory = [];
+    State.inEcho = false;
+    State.echoQueue = [];
+    State.activePopoverEntity = null;
+
+    const saved = useSaved ? loadProgress(CH.id) : null;
+    if (saved) {
+      State.idx = saved.idx;
+      State.maxUnlockedAct = saved.maxUnlockedAct || 1;
+      State.coveredFacts = new Set(saved.coveredFacts || []);
+      State.visitedHotspots = new Set(saved.visitedHotspots || []);
+      State.unlockedChars = new Set(saved.unlockedChars || CH.defaultUnlockedChars);
+      State.unlockedClues = new Set(saved.unlockedClues || []);
+      State.unlockedNotes = new Set(saved.unlockedNotes || CH.defaultUnlockedNotes);
+      State.unlockedRels = new Set(saved.unlockedRels || CH.defaultUnlockedRels);
+      State.deductionSolved = !!saved.deductionSolved;
+    } else {
+      State.idx = 0;
+      State.maxUnlockedAct = 1;
+      State.coveredFacts = new Set();
+      State.visitedHotspots = new Set();
+      State.unlockedChars = new Set(CH.defaultUnlockedChars);
+      State.unlockedClues = new Set();
+      State.unlockedNotes = new Set(CH.defaultUnlockedNotes);
+      State.unlockedRels = new Set(CH.defaultUnlockedRels);
+      State.deductionSolved = false;
+    }
+
+    $("hdr-chapter-select").value = CH.id;
+    document.title = `剧读 DramaRead — 《基督山伯爵》${CH.shortLabel}：${CH.title}`;
+    renderActPips();
+    updateCoverageUI();
+  }
+
+  /* ---------- Curtain Multi-Chapter Picker ---------- */
+  function renderCurtainPicker() {
+    const picker = $("curtain-chapter-picker");
+    picker.innerHTML = "";
+    CHAPTERS.forEach(c => {
+      const saved = loadProgress(c.id);
+      const pct = saved ? Math.round(((saved.coveredFacts || []).length / c.FACT_MANIFEST.length) * 100) : 0;
+      const isSelected = c.id === selectedCurtainId;
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = `chapter-card ${isSelected ? "selected" : ""}`;
+      card.innerHTML = `
+        <img src="${c.cover}" alt="${c.title}" class="chapter-card-thumb" />
+        <div class="chapter-card-info">
+          <div class="chapter-card-title font-serif-cn">${c.shortLabel}：${c.title}</div>
+          <div class="chapter-card-meta">${c.FACT_MANIFEST.length}条无损事实 · ${pct > 0 ? `已吸收 ${pct}%` : c.sizeLabel}</div>
+        </div>
+      `;
+      card.onclick = () => {
+        selectedCurtainId = c.id;
+        renderCurtainPicker();
+      };
+      picker.appendChild(card);
+    });
+
+    const cur = CHAPTER_MAP[selectedCurtainId] || CHAPTERS[0];
+    $("curtain-bg").src = cur.cover;
+    $("curtain-chapter-title").textContent = cur.fullTitle;
+
+    const strip = $("curtain-cast-strip");
+    strip.innerHTML = cur.castPreview.map(p => `
+      <div class="cast-preview-item">
+        <img src="${p.src}" alt="${p.name}" style="border:2px solid ${p.border};" />
+        <span class="cast-preview-name">${p.name}</span>
+        <span class="cast-preview-meta">${p.meta}</span>
+      </div>
+    `).join("");
+
+    const saved = loadProgress(cur.id);
+    const resumeBtn = $("btn-resume-saved");
+    if (saved && saved.idx > 0) {
+      const actNum = cur.SCRIPT[saved.idx]?.act || 1;
+      resumeBtn.textContent = `▶ 继续${cur.shortLabel}进度（第${actNum}幕 · ${saved.idx + 1}/${cur.SCRIPT.length}）`;
+      resumeBtn.classList.remove("hidden");
+      resumeBtn.onclick = () => {
+        loadChapter(cur.id, true);
+        startExperience(true, State.idx);
+      };
+    } else {
+      resumeBtn.classList.add("hidden");
+    }
+  }
+
+  function populateHeaderChapterSelect() {
+    const sel = $("hdr-chapter-select");
+    sel.innerHTML = CHAPTERS.map(c => `<option value="${c.id}">${c.shortLabel} · ${c.title}</option>`).join("");
+    sel.onchange = () => {
+      saveProgress();
+      loadChapter(sel.value, true);
+      goToNode(State.idx);
+    };
   }
 
   /* ---------- Init & Event Wiring ---------- */
   function init() {
     initPWA();
     SoundEngine.initVoices();
+    populateHeaderChapterSelect();
 
-    const saved = loadProgress();
-    if (saved) {
-      const actNum = SCRIPT[saved.idx]?.act || 1;
-      const btn = $("btn-resume-saved");
-      btn.textContent = `▶ 继续上次进度（第${actNum}幕 · ${saved.idx + 1}/${SCRIPT.length}）`;
-      btn.classList.remove("hidden");
-      btn.onclick = () => {
-        applySavedProgress(saved);
-        startExperience(true, saved.idx);
-      };
+    const urlCh = new URLSearchParams(window.location.search).get("chapter");
+    if (urlCh && CHAPTER_MAP[urlCh]) {
+      selectedCurtainId = urlCh;
     }
 
-    renderActPips();
+    loadChapter(selectedCurtainId, true);
+    renderCurtainPicker();
     bindEvents();
-    updateCoverageUI();
 
-    // Handle PWA shortcut launch (?autoplay=resume)
-    if (new URLSearchParams(window.location.search).get("autoplay") === "resume" && saved) {
-      applySavedProgress(saved);
-      startExperience(false, saved.idx);
+    if (urlCh && CHAPTER_MAP[urlCh]) {
+      // Allow direct launch from PWA shortcut cleanly with curtain ready on that chapter
+      renderCurtainPicker();
     }
   }
 
   function bindEvents() {
-    $("btn-start-audio").onclick  = () => startExperience(true, 0);
-    $("btn-start-silent").onclick = () => startExperience(false, 0);
+    $("btn-start-audio").onclick  = () => { loadChapter(selectedCurtainId, false); startExperience(true, 0); };
+    $("btn-start-silent").onclick = () => { loadChapter(selectedCurtainId, false); startExperience(false, 0); };
     $("btn-pwa-install").onclick     = triggerPWAInstall;
     $("btn-curtain-install").onclick = triggerPWAInstall;
 
     $("btn-brand-home").onclick = () => {
       clearAutoTimer();
       SoundEngine.stopSpeech();
+      saveProgress();
+      selectedCurtainId = CH.id;
+      renderCurtainPicker();
       const curtain = $("curtain-screen");
-      const saved = loadProgress();
-      if (saved) {
-        const actNum = SCRIPT[saved.idx]?.act || 1;
-        const btn = $("btn-resume-saved");
-        btn.textContent = `▶ 继续当前进度（第${actNum}幕 · ${saved.idx + 1}/${SCRIPT.length}）`;
-        btn.classList.remove("hidden");
-        btn.onclick = () => {
-          applySavedProgress(saved);
-          startExperience(SoundEngine.enabled, saved.idx);
-        };
-      }
       curtain.classList.remove("hidden");
       requestAnimationFrame(() => { curtain.style.opacity = "1"; });
     };
@@ -424,14 +531,14 @@
         openEntityPopover(link.getAttribute("data-entity-id"));
         return;
       }
-      const node = SCRIPT[State.idx];
+      const node = CH.SCRIPT[State.idx];
       if (!isBlockingPaused() && (!node || node.type === "BEAT" || State.inEcho)) {
         advanceStep();
       }
     };
 
     $("dlg-portrait-btn").onclick = () => {
-      const entId = SPEAKERS[getCurrentSpeaker()]?.entityId;
+      const entId = CH.SPEAKERS[getCurrentSpeaker()]?.entityId;
       if (entId) openEntityPopover(entId);
     };
 
@@ -482,6 +589,15 @@
       State.pausedByOverlay = false;
       State.deductionSolved = false;
       goToNode(0);
+    };
+    $("end-btn-next-ch").onclick = () => {
+      if (CH.nextChapterId && CHAPTER_MAP[CH.nextChapterId]) {
+        saveProgress();
+        $("ending-overlay").classList.add("hidden");
+        State.pausedByOverlay = false;
+        loadChapter(CH.nextChapterId, false);
+        goToNode(0);
+      }
     };
 
     window.addEventListener("keydown", (e) => {
@@ -547,15 +663,15 @@
 
   function getCurrentText() {
     if (State.inEcho) return State.echoQueue[State.echoStep]?.text || "";
-    return SCRIPT[State.idx]?.text || "";
+    return CH.SCRIPT[State.idx]?.text || "";
   }
   function getCurrentSpeaker() {
     if (State.inEcho) return State.echoQueue[State.echoStep]?.speaker || "narrator";
-    return SCRIPT[State.idx]?.speaker || "narrator";
+    return CH.SCRIPT[State.idx]?.speaker || "narrator";
   }
   function getCurrentAudioClip() {
     if (State.inEcho) return State.echoQueue[State.echoStep]?.audioClip || null;
-    return SCRIPT[State.idx]?.audioClip || null;
+    return CH.SCRIPT[State.idx]?.audioClip || null;
   }
 
   function scheduleAutoAdvance(text, speakerKey, audioClipUrl = null) {
@@ -606,7 +722,7 @@
   }
 
   function openEntityPopover(entityId) {
-    const ent = ENTITIES[entityId];
+    const ent = CH.ENTITIES[entityId];
     if (!ent) return;
 
     clearAutoTimer();
@@ -614,12 +730,12 @@
     State.activePopoverEntity = entityId;
     updateAutoplayButton();
 
-    const curAct = SCRIPT[State.idx]?.act || 1;
+    const curAct = CH.SCRIPT[State.idx]?.act || 1;
     const snap = getSpoilerSafeBio(ent, curAct);
 
     const mediaEl = $("ep-media");
-    if (ent.portrait && ASSETS[ent.portrait]) {
-      mediaEl.innerHTML = `<img src="${ASSETS[ent.portrait]}" alt="${ent.name}" class="ep-avatar" />`;
+    if (ent.portrait && CH.ASSETS[ent.portrait]) {
+      mediaEl.innerHTML = `<img src="${CH.ASSETS[ent.portrait]}" alt="${ent.name}" class="ep-avatar" />`;
     } else {
       mediaEl.innerHTML = `<div class="ep-badge-box">${ent.badge || "📜"}</div>`;
     }
@@ -628,7 +744,7 @@
     $("ep-en").textContent = ent.en;
     $("ep-tier").textContent = ent.tier;
     $("ep-meta").textContent = ent.meta;
-    $("ep-spoiler-lock").textContent = `🛡 锚定第${curAct}幕 · 零剧透`;
+    $("ep-spoiler-lock").textContent = `🛡 锚定${CH.shortLabel}第${curAct}幕 · 零剧透`;
     $("ep-bio").textContent = snap.bio;
     $("ep-relation").textContent = "当前局势关联：" + snap.rel;
 
@@ -645,12 +761,9 @@
   }
 
   /* ---------- Stage & Dialogue Rendering ---------- */
-  let lastStageKey = null;
-  let lastActId = null;
-  let lastPortraitKey = null;
-
   function goToNode(index, fromBack = false) {
     clearAutoTimer();
+    clearOverlayTimer();
     SoundEngine.stopSpeech();
     hideInspectUI();
     if (State.activePopoverEntity) closeEntityPopover(true);
@@ -660,10 +773,10 @@
     $("stage-img").classList.remove("stage-echo");
     $("echo-banner").classList.add("hidden");
 
-    if (index >= SCRIPT.length) { showChapterComplete(); return; }
+    if (index >= CH.SCRIPT.length) { showChapterComplete(); return; }
 
     State.idx = index;
-    const node = SCRIPT[index];
+    const node = CH.SCRIPT[index];
 
     if (node.act > State.maxUnlockedAct) State.maxUnlockedAct = node.act;
     renderActPips();
@@ -673,13 +786,13 @@
     povEl.textContent = node.pov;
     povEl.className = "pov-badge" + (node.pov.includes("暗流") ? " pov-shadow" : node.pov.includes("回忆") ? " pov-memory" : "");
 
-    const actObj = ACTS.find(a => a.id === node.act);
+    const actObj = CH.ACTS.find(a => a.id === node.act);
     if (actObj) {
-      $("act-banner-sub").textContent = `${actObj.label} / 共六幕`;
+      $("act-banner-sub").textContent = `${CH.shortLabel} · ${actObj.label} / 共${CH.ACTS.length}幕`;
       $("act-banner-title").textContent = actObj.title;
       if (lastActId !== node.act) {
         lastActId = node.act;
-        if (!fromBack) SoundEngine.playChime(node.act === 3 || node.act === 6 ? "ominous" : "brass");
+        if (!fromBack) SoundEngine.playChime(node.act >= CH.ACTS.length - 1 ? "ominous" : "brass");
       }
     }
 
@@ -687,7 +800,7 @@
     if (lastStageKey !== node.stage) {
       img.style.opacity = "0.25";
       setTimeout(() => {
-        img.src = ASSETS[node.stage];
+        img.src = CH.ASSETS[node.stage];
         img.style.opacity = "1";
       }, 130);
       lastStageKey = node.stage;
@@ -708,7 +821,7 @@
     updateCoverageUI();
     saveProgress();
 
-    renderDialogue(node.speaker, node.emotion || "neutral", node.tone, node.text, `${index + 1} / ${SCRIPT.length}`);
+    renderDialogue(node.speaker, node.emotion || "neutral", node.tone, node.text, `${index + 1} / ${CH.SCRIPT.length}`);
 
     if (node.type === "BEAT") {
       State.pausedByOverlay = false;
@@ -727,17 +840,23 @@
       State.pausedByOverlay = true;
       updateAutoplayButton();
       if (SoundEngine.enabled) SoundEngine.speak(node.text, node.speaker, State.speed);
-      setTimeout(() => renderEchoChoice(node), 650);
+      State.overlayTimer = setTimeout(() => {
+        State.overlayTimer = null;
+        if (CH.SCRIPT[State.idx] === node) renderEchoChoice(node);
+      }, 650);
     } else if (node.type === "DEDUCE") {
       State.pausedByOverlay = true;
       updateAutoplayButton();
       if (SoundEngine.enabled) SoundEngine.speak(node.text, node.speaker, State.speed);
-      setTimeout(() => renderDeduceModal(node), 650);
+      State.overlayTimer = setTimeout(() => {
+        State.overlayTimer = null;
+        if (CH.SCRIPT[State.idx] === node) renderDeduceModal(node);
+      }, 650);
     }
   }
 
   function renderDialogue(speakerKey, emotionKey, tone, text, counterLabel) {
-    const prof = SPEAKERS[speakerKey] || SPEAKERS.narrator;
+    const prof = CH.SPEAKERS[speakerKey] || CH.SPEAKERS.narrator;
     $("dlg-speaker").textContent = prof.name;
     $("dlg-role").textContent = prof.role;
     $("dlg-tone").textContent = tone || "";
@@ -752,17 +871,17 @@
     const emoBadge = $("dlg-emotion-badge");
     const assetKey = `${speakerKey}_${emotionKey}`;
 
-    if (speakerKey !== "narrator" && ASSETS[assetKey]) {
+    if (speakerKey !== "narrator" && CH.ASSETS[assetKey]) {
       if (lastPortraitKey !== assetKey) {
         pImg.classList.remove("portrait-pop");
         void pImg.offsetWidth;
-        pImg.src = ASSETS[assetKey];
+        pImg.src = CH.ASSETS[assetKey];
         pImg.classList.add("portrait-pop");
         lastPortraitKey = assetKey;
       }
       pImg.classList.remove("hidden");
       crest.classList.add("hidden");
-      emoBadge.textContent = EMOTION_LABELS[emotionKey] || "平静";
+      emoBadge.textContent = CH.EMOTION_LABELS[emotionKey] || "平静";
       emoBadge.classList.remove("hidden");
     } else {
       lastPortraitKey = null;
@@ -938,13 +1057,13 @@
         if (opt.correct) {
           SoundEngine.playChime("brass");
           State.deductionSolved = true;
-          State.unlockedRels.add("rel_danglars_plot");
+          State.unlockedRels.add(CH.id === "ch01" ? "rel_danglars_plot" : "rel_conspiracy_born");
           $("dossier-dot").classList.remove("hidden");
           saveProgress();
           fb.className = "feedback-box ok";
-          fb.innerHTML = `<strong style="color:#7fd4ad;display:block;margin-bottom:4px;">✓ 洞察精准！已点亮马赛关系墙首条暗红阴谋线</strong>${opt.feedback}`;
+          fb.innerHTML = `<strong style="color:#7fd4ad;display:block;margin-bottom:4px;">✓ 洞察精准！已点亮本章关系墙暗红阴谋线</strong>${opt.feedback}`;
           $("io-footer").classList.remove("hidden");
-          $("io-continue").textContent = "合上第一章幕布 · 查看吸收报告 ▶";
+          $("io-continue").textContent = `合上${CH.shortLabel}幕布 · 查看吸收报告 ▶`;
           $("io-continue").onclick = () => {
             $("interactive-overlay").classList.add("hidden");
             showChapterComplete();
@@ -965,8 +1084,37 @@
     SoundEngine.stopSpeech();
     State.pausedByOverlay = true;
     updateAutoplayButton();
-    const pct = Math.round((State.coveredFacts.size / FACT_MANIFEST.length) * 100);
-    $("end-coverage-badge").textContent = `原著信息吸收度 ${pct}% (${State.coveredFacts.size}/${FACT_MANIFEST.length})`;
+
+    const total = CH.FACT_MANIFEST.length;
+    const pct = Math.round((State.coveredFacts.size / total) * 100);
+    $("end-eyebrow").textContent = `剧读 DramaRead · ${CH.fullTitle} 完`;
+    $("end-coverage-badge").textContent = `原著信息吸收度 ${pct}% (${State.coveredFacts.size}/${total})`;
+    $("end-title").textContent = `${CH.title} · 暗流已起`;
+    $("end-copy").textContent = CH.endingCopy;
+
+    const statsEl = $("end-stats");
+    statsEl.innerHTML = [
+      ...CH.endingHighlights.map(h => `
+        <div class="d-card">
+          <div style="color:#9e9482;font-size:11px;margin-bottom:3px;">${h.label}</div>
+          <div style="font-weight:600;color:#f5ede0;">${h.value}</div>
+        </div>
+      `),
+      `<div class="d-card" style="border-color:rgba(184,68,73,0.45);">
+        <div style="color:#e79ea1;font-size:11px;margin-bottom:3px;">下一章预告</div>
+        <div style="font-weight:600;color:#f5ede0;">${CH.nextChapterPreview}</div>
+      </div>`
+    ].join("");
+
+    const nextBtn = $("end-btn-next-ch");
+    if (CH.nextChapterId && CHAPTER_MAP[CH.nextChapterId]) {
+      const nxt = CHAPTER_MAP[CH.nextChapterId];
+      nextBtn.textContent = `▶ 进入下一章：${nxt.shortLabel} · ${nxt.title}`;
+      nextBtn.classList.remove("hidden");
+    } else {
+      nextBtn.classList.add("hidden");
+    }
+
     $("ending-overlay").classList.remove("hidden");
   }
 
@@ -974,8 +1122,8 @@
   function renderActPips() {
     const wrap = $("act-pips");
     wrap.innerHTML = "";
-    const curAct = SCRIPT[State.idx]?.act || 1;
-    ACTS.forEach(a => {
+    const curAct = CH.SCRIPT[State.idx]?.act || 1;
+    CH.ACTS.forEach(a => {
       const unlocked = a.id <= State.maxUnlockedAct;
       const isCur = a.id === curAct;
       const btn = document.createElement("button");
@@ -985,7 +1133,7 @@
       btn.title = `${a.label}：${a.title}`;
       if (unlocked) {
         btn.onclick = () => {
-          const firstIdx = SCRIPT.findIndex(n => n.act === a.id);
+          const firstIdx = CH.SCRIPT.findIndex(n => n.act === a.id);
           if (firstIdx >= 0) goToNode(firstIdx);
         };
       }
@@ -995,8 +1143,9 @@
 
   function updateCoverageUI() {
     const count = State.coveredFacts.size;
-    const pct = Math.round((count / FACT_MANIFEST.length) * 100);
-    $("hdr-coverage").textContent = `${pct}% (${count}/${FACT_MANIFEST.length})`;
+    const total = CH.FACT_MANIFEST.length;
+    const pct = Math.round((count / total) * 100);
+    $("hdr-coverage").textContent = `${pct}% (${count}/${total})`;
   }
 
   let toastTimeout = null;
@@ -1009,7 +1158,7 @@
     toastTimeout = setTimeout(() => { el.style.opacity = "0"; }, 3400);
   }
 
-  /* ---------- Drawers (Dossier / Voice / Source / Ask / PWA Guide) ---------- */
+  /* ---------- Drawers ---------- */
   function openDrawer(type, subTab) {
     clearAutoTimer();
     SoundEngine.stopSpeech();
@@ -1049,8 +1198,8 @@
 
     if (State.activeDrawer === "dossier") {
       $("drawer-icon").textContent = "🗂";
-      $("drawer-title").textContent = "卷宗、多情绪定妆集与关系墙";
-      makeTab("chars", "核心人物与4情绪集");
+      $("drawer-title").textContent = `${CH.shortLabel}卷宗、情绪定妆集与关系墙`;
+      makeTab("chars", "人物档案与情绪集");
       makeTab("graph", "关系网图谱");
       makeTab("notes", "时代注释与线索");
       if (State.drawerSubTab === "chars") renderDossierChars(bodyEl);
@@ -1058,20 +1207,20 @@
       else renderDossierNotes(bodyEl);
     } else if (State.activeDrawer === "voice") {
       $("drawer-icon").textContent = "🎙";
-      $("drawer-title").textContent = "分角色声优选角台（Voice Bible）";
+      $("drawer-title").textContent = `分角色声优选角台（${CH.shortLabel}阵容）`;
       makeTab("cast", "1对1固定声优绑定");
       renderVoiceDrawer(bodyEl);
     } else if (State.activeDrawer === "source") {
       $("drawer-icon").textContent = "📖";
-      $("drawer-title").textContent = "无删节原著对照与保真审计";
+      $("drawer-title").textContent = `${CH.shortLabel}无删节原著对照与保真审计`;
       makeTab("text", "中法双语无删节原文");
-      makeTab("audit", `20/20 覆盖率审计 (${State.coveredFacts.size}/20)`);
+      makeTab("audit", `覆盖率审计 (${State.coveredFacts.size}/${CH.FACT_MANIFEST.length})`);
       if (State.drawerSubTab === "text") renderSourceText(bodyEl);
       else renderAuditTable(bodyEl);
     } else if (State.activeDrawer === "ask") {
       $("drawer-icon").textContent = "💬";
-      $("drawer-title").textContent = "随时暂停追问（零剧透书童）";
-      makeTab("qa", "锚定第一章 · 即时答疑");
+      $("drawer-title").textContent = `随时暂停追问（零剧透书童 · ${CH.shortLabel}）`;
+      makeTab("qa", `锚定${CH.shortLabel} · 即时答疑`);
       renderAskDrawer(bodyEl);
     } else if (State.activeDrawer === "pwa") {
       $("drawer-icon").textContent = "⬇";
@@ -1087,7 +1236,7 @@
         <img src="./assets/icons/icon-192.png" alt="剧读图标" style="width:56px;height:56px;border-radius:12px;border:1px solid rgba(200,162,86,0.5);" />
         <div>
           <div class="font-serif-cn" style="font-size:15px;font-weight:700;color:#f5ede0;">剧读 · DramaRead 桌面应用</div>
-          <div style="color:#c9beaa;">独立无边框窗口 · 离线缓存 571KB 轻量化原画 · 自动保存追番进度</div>
+          <div style="color:#c9beaa;">独立无边框窗口 · 已离线缓存第一、二章全部 952KB 压缩原画 · 分章自动断点续读</div>
         </div>
       </div>
       <div class="d-card">
@@ -1102,35 +1251,30 @@
   }
 
   function renderDossierChars(container) {
-    const curAct = SCRIPT[State.idx]?.act || 1;
-    const emotionSets = {
-      edmond:   [["neutral","朝气"],["grief","痛悼"],["serious","肃穆"],["tears","热泪"]],
-      morrel:   [["neutral","宽厚"],["anxious","焦急"],["joy","欣喜"],["suspicious","警觉"]],
-      danglars: [["neutral","冷眼"],["fawn","谄媚"],["venom","阴鸷"],["blush","脸红"]]
-    };
-
-    ["edmond", "morrel", "danglars", "father", "mercedes"].forEach(key => {
-      const ent = ENTITIES[key];
+    const curAct = CH.SCRIPT[State.idx]?.act || 1;
+    CH.characterOrder.forEach(key => {
+      const ent = CH.ENTITIES[key];
+      if (!ent) return;
       const unlocked = State.unlockedChars.has(key);
       const snap = getSpoilerSafeBio(ent, curAct);
       const card = document.createElement("div");
       card.className = `d-card ${unlocked ? "" : "locked"}`;
 
       if (!unlocked) {
-        card.innerHTML = `<div style="color:#8f8778;">🔒 尚未登场/提及人物 · 随第一章剧情自动解锁</div>`;
+        card.innerHTML = `<div style="color:#8f8778;">🔒 尚未登场/提及人物 · 随${CH.shortLabel}剧情推进自动解锁</div>`;
       } else {
-        const emos = emotionSets[key];
+        const emos = CH.emotionSets[key];
         const emoStrip = emos ? `
-          <div class="emo-grid">
+          <div class="emo-grid" style="grid-template-columns:repeat(${emos.length}, minmax(0, 1fr));">
             ${emos.map(([ek, label]) => `
               <div class="emo-tile">
-                <img src="${ASSETS[key + '_' + ek]}" alt="${ent.name}-${label}" loading="lazy" />
+                <img src="${CH.ASSETS[key + '_' + ek]}" alt="${ent.name}-${label}" loading="lazy" />
                 <span>${label}</span>
               </div>
             `).join("")}
           </div>` : "";
-        const headImg = ent.portrait
-          ? `<img src="${ASSETS[ent.portrait]}" alt="${ent.name}" style="width:48px;height:48px;border-radius:50%;object-fit:cover;border:1.5px solid rgba(200,162,86,0.55);flex-shrink:0;" />`
+        const headImg = ent.portrait && CH.ASSETS[ent.portrait]
+          ? `<img src="${CH.ASSETS[ent.portrait]}" alt="${ent.name}" style="width:48px;height:48px;border-radius:50%;object-fit:cover;border:1.5px solid rgba(200,162,86,0.55);flex-shrink:0;" />`
           : `<div style="width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,0.16);background:#111720;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;">${ent.badge || "📜"}</div>`;
 
         card.innerHTML = `
@@ -1153,13 +1297,12 @@
   }
 
   function renderDossierGraph(container) {
-    const hasEnvy = State.unlockedRels.has("rel_danglars_envy");
-    const hasPlot = State.unlockedRels.has("rel_danglars_plot");
-    const hasTrust = State.unlockedRels.has("rel_morrel_trust");
-
-    container.innerHTML = `
-      <p style="margin:0;color:#b8ae9c;">告别欧洲长人名脸盲症——随剧情实时点亮的人物立场与暗流关系网：</p>
-      <div class="d-card" style="background:#0f151d;padding:12px;">
+    let svgHtml = "";
+    if (CH.id === "ch01") {
+      const hasEnvy = State.unlockedRels.has("rel_danglars_envy");
+      const hasPlot = State.unlockedRels.has("rel_danglars_plot");
+      const hasTrust = State.unlockedRels.has("rel_morrel_trust");
+      svgHtml = `
         <svg viewBox="0 0 440 320" style="width:100%;height:auto;display:block;" font-family="system-ui, sans-serif">
           <line x1="220" y1="160" x2="82" y2="56" stroke="${hasTrust ? '#7fd4ad' : '#6c7a89'}" stroke-width="2" />
           <line x1="220" y1="160" x2="358" y2="56" stroke="${hasPlot ? '#e05a60' : hasEnvy ? '#b34247' : '#505b66'}" stroke-width="${hasPlot ? 2.6 : 2}" stroke-dasharray="${hasEnvy ? '6 4' : '2 4'}" />
@@ -1178,35 +1321,54 @@
           <rect x="256" y="206" width="88" height="20" rx="10" fill="#0f151d" stroke="#c8a256" stroke-opacity="0.45"/>
           <text x="300" y="220" text-anchor="middle" fill="#e6c67e" font-size="11">清贫老父·奉养</text>
 
-          <g>
-            <circle cx="220" cy="160" r="36" fill="#1e2a38" stroke="#d95b5b" stroke-width="2.2"/>
-            <text x="220" y="157" text-anchor="middle" fill="#f7f0e2" font-size="13" font-weight="bold">爱德蒙</text>
-            <text x="220" y="173" text-anchor="middle" fill="#e6c67e" font-size="11">19岁大副</text>
-          </g>
-          <g>
-            <circle cx="82" cy="56" r="32" fill="#19242f" stroke="#d9a452" stroke-width="1.8"/>
-            <text x="82" y="53" text-anchor="middle" fill="#f4ecdc" font-size="12" font-weight="bold">莫雷尔</text>
-            <text x="82" y="69" text-anchor="middle" fill="#9e9482" font-size="11">船东</text>
-          </g>
-          <g>
-            <circle cx="358" cy="56" r="32" fill="#26181c" stroke="${hasEnvy ? '#e05a60' : '#6b9e8d'}" stroke-width="1.8"/>
-            <text x="358" y="53" text-anchor="middle" fill="#f4ecdc" font-size="12" font-weight="bold">唐格拉尔</text>
-            <text x="358" y="69" text-anchor="middle" fill="#f29ea2" font-size="11">随船会计</text>
-          </g>
-          <g>
-            <circle cx="82" cy="264" r="32" fill="#1a212a" stroke="#c8a256" stroke-width="1.4"/>
-            <text x="82" y="261" text-anchor="middle" fill="#f4ecdc" font-size="12" font-weight="bold">梅塞苔丝</text>
-            <text x="82" y="277" text-anchor="middle" fill="#9e9482" font-size="10">加泰罗尼亚</text>
-          </g>
-          <g>
-            <circle cx="358" cy="264" r="32" fill="#1a212a" stroke="#c8a256" stroke-width="1.4"/>
-            <text x="358" y="261" text-anchor="middle" fill="#f4ecdc" font-size="12" font-weight="bold">老唐泰斯</text>
-            <text x="358" y="277" text-anchor="middle" fill="#9e9482" font-size="11">父亲</text>
-          </g>
-        </svg>
-      </div>
+          <g><circle cx="220" cy="160" r="36" fill="#1e2a38" stroke="#d95b5b" stroke-width="2.2"/><text x="220" y="157" text-anchor="middle" fill="#f7f0e2" font-size="13" font-weight="bold">爱德蒙</text><text x="220" y="173" text-anchor="middle" fill="#e6c67e" font-size="11">19岁大副</text></g>
+          <g><circle cx="82" cy="56" r="32" fill="#19242f" stroke="#d9a452" stroke-width="1.8"/><text x="82" y="53" text-anchor="middle" fill="#f4ecdc" font-size="12" font-weight="bold">莫雷尔</text><text x="82" y="69" text-anchor="middle" fill="#9e9482" font-size="11">船东</text></g>
+          <g><circle cx="358" cy="56" r="32" fill="#26181c" stroke="${hasEnvy ? '#e05a60' : '#6b9e8d'}" stroke-width="1.8"/><text x="358" y="53" text-anchor="middle" fill="#f4ecdc" font-size="12" font-weight="bold">唐格拉尔</text><text x="358" y="69" text-anchor="middle" fill="#f29ea2" font-size="11">随船会计</text></g>
+          <g><circle cx="82" cy="264" r="32" fill="#1a212a" stroke="#c8a256" stroke-width="1.4"/><text x="82" y="261" text-anchor="middle" fill="#f4ecdc" font-size="12" font-weight="bold">梅塞苔丝</text><text x="82" y="277" text-anchor="middle" fill="#9e9482" font-size="10">加泰罗尼亚</text></g>
+          <g><circle cx="358" cy="264" r="32" fill="#1a212a" stroke="#c8a256" stroke-width="1.4"/><text x="358" y="261" text-anchor="middle" fill="#f4ecdc" font-size="12" font-weight="bold">老唐泰斯</text><text x="358" y="277" text-anchor="middle" fill="#9e9482" font-size="11">父亲</text></g>
+        </svg>`;
+    } else {
+      // Chapter 2: Meilhan & La Réserve Conspiracy Web
+      const hasCad = State.unlockedRels.has("rel_caderousse_envy");
+      const hasConsp = State.unlockedRels.has("rel_conspiracy_born");
+      const hasCousin = State.unlockedChars.has("cousin");
+      svgHtml = `
+        <svg viewBox="0 0 440 340" style="width:100%;height:auto;display:block;" font-family="system-ui, sans-serif">
+          <line x1="150" y1="165" x2="72" y2="62" stroke="#7fd4ad" stroke-width="2" />
+          <line x1="150" y1="165" x2="78" y2="278" stroke="#c8a256" stroke-width="2" />
+          <line x1="150" y1="165" x2="318" y2="66" stroke="${hasCad ? '#d48a42' : '#5c6670'}" stroke-width="2" stroke-dasharray="5 4" />
+          <line x1="318" y1="66" x2="364" y2="188" stroke="${hasConsp ? '#e05a60' : '#505b66'}" stroke-width="${hasConsp ? 2.6 : 1.8}" stroke-dasharray="${hasConsp ? '6 3' : '2 4'}" />
+          <line x1="78" y1="278" x2="296" y2="286" stroke="${hasCousin ? '#e05a60' : '#505b66'}" stroke-width="1.8" stroke-dasharray="4 4" />
+
+          <rect x="64" y="102" width="92" height="20" rx="10" fill="#0f151d" stroke="#7fd4ad" stroke-opacity="0.5"/>
+          <text x="110" y="116" text-anchor="middle" fill="#7fd4ad" font-size="10.5">60法郎护子深情</text>
+
+          <rect x="190" y="96" width="98" height="20" rx="10" fill="#1a1410" stroke="#d48a42" stroke-opacity="0.6"/>
+          <text x="239" y="110" text-anchor="middle" fill="#efb474" font-size="10.5">${hasCad ? '140法郎·贪财嫉妒' : '楼下邻居'}</text>
+
+          <rect x="284" y="122" width="112" height="20" rx="10" fill="#1f1114" stroke="${hasConsp ? '#e05a60' : '#555'}" stroke-opacity="0.7"/>
+          <text x="340" y="136" text-anchor="middle" fill="${hasConsp ? '#f49ea2' : '#808892'}" font-size="10.5">${hasConsp ? '酒馆请酒·暗谋合流' : '塞纳克街角接头'}</text>
+
+          <rect x="78" y="211" width="72" height="20" rx="10" fill="#0f151d" stroke="#c8a256" stroke-opacity="0.5"/>
+          <text x="114" y="225" text-anchor="middle" fill="#e6c67e" font-size="10.5">深爱未婚妻</text>
+
+          <rect x="128" y="274" width="112" height="20" rx="10" fill="#1a1114" stroke="${hasCousin ? '#e05a60' : '#555'}" stroke-opacity="0.6"/>
+          <text x="184" y="288" text-anchor="middle" fill="${hasCousin ? '#f4a6aa' : '#808892'}" font-size="10.5">${hasCousin ? '21岁炽热表哥追求' : '加泰罗尼亚暗线'}</text>
+
+          <g><circle cx="150" cy="165" r="35" fill="#1e2a38" stroke="#d95b5b" stroke-width="2.2"/><text x="150" y="162" text-anchor="middle" fill="#f7f0e2" font-size="13" font-weight="bold">爱德蒙</text><text x="150" y="178" text-anchor="middle" fill="#e6c67e" font-size="10.5">19岁大副</text></g>
+          <g><circle cx="72" cy="62" r="31" fill="#19242f" stroke="#7fd4ad" stroke-width="1.8"/><text x="72" y="59" text-anchor="middle" fill="#f4ecdc" font-size="12" font-weight="bold">老唐泰斯</text><text x="72" y="74" text-anchor="middle" fill="#9e9482" font-size="10.5">清贫老父</text></g>
+          <g><circle cx="318" cy="66" r="31" fill="#251c14" stroke="#d48a42" stroke-width="1.8"/><text x="318" y="63" text-anchor="middle" fill="#f4ecdc" font-size="12" font-weight="bold">卡德鲁斯</text><text x="318" y="78" text-anchor="middle" fill="#efb474" font-size="10.5">裁缝邻居</text></g>
+          <g><circle cx="364" cy="188" r="32" fill="#26181c" stroke="${hasConsp ? '#e05a60' : '#6b9e8d'}" stroke-width="2"/><text x="364" y="185" text-anchor="middle" fill="#f4ecdc" font-size="12" font-weight="bold">唐格拉尔</text><text x="364" y="200" text-anchor="middle" fill="#f29ea2" font-size="10.5">幕后算计</text></g>
+          <g><circle cx="78" cy="278" r="32" fill="#1a212a" stroke="#c8a256" stroke-width="1.5"/><text x="78" y="275" text-anchor="middle" fill="#f4ecdc" font-size="12" font-weight="bold">梅塞苔丝</text><text x="78" y="290" text-anchor="middle" fill="#9e9482" font-size="9.5">17岁未婚妻</text></g>
+          <g><circle cx="296" cy="286" r="31" fill="#26181c" stroke="${hasCousin ? '#e05a60' : '#666'}" stroke-width="1.6" stroke-dasharray="4 3"/><text x="296" y="283" text-anchor="middle" fill="#f4ecdc" font-size="11.5" font-weight="bold">${hasCousin ? '神秘表哥' : '未登场'}</text><text x="296" y="298" text-anchor="middle" fill="#f29ea2" font-size="10">${hasCousin ? '第三章揭晓' : '伏笔'}</text></g>
+        </svg>`;
+    }
+
+    container.innerHTML = `
+      <p style="margin:0;color:#b8ae9c;">告别欧洲长人名脸盲症——随${CH.shortLabel}剧情实时点亮的人物立场与暗流关系网：</p>
+      <div class="d-card" style="background:#0f151d;padding:12px;">${svgHtml}</div>
       <div class="d-card">
-        <div style="color:#ebd08c;font-weight:700;margin-bottom:8px;">已收录关键伏笔线索（${State.unlockedClues.size} 条）</div>
+        <div style="color:#ebd08c;font-weight:700;margin-bottom:8px;">本章已收录关键伏笔线索（${State.unlockedClues.size} 条）</div>
         ${State.unlockedClues.size === 0
           ? '<div style="color:#8f8778;">继续推进剧情或点击画面热点即可收集线索。</div>'
           : `<div class="clue-chip-row" style="margin:0;">${[...State.unlockedClues].map(c => `<span class="clue-chip">✦ ${c}</span>`).join("")}</div>`}
@@ -1215,7 +1377,7 @@
   }
 
   function renderDossierNotes(container) {
-    HISTORICAL_NOTES.forEach(n => {
+    CH.HISTORICAL_NOTES.forEach(n => {
       const unlocked = State.unlockedNotes.has(n.id);
       const div = document.createElement("div");
       div.className = `d-card ${unlocked ? "" : "locked"}`;
@@ -1234,23 +1396,26 @@
     intro.innerHTML = `
       <div style="font-weight:700;color:#ebd08c;margin-bottom:4px;">🎙 分角色声优架构（当前设备检测到 ${voiceCount} 个中文语音）</div>
       <p style="margin:0;color:#d8ccb4;">
-        已实现<strong>独立旁白 + 核心角色 1-to-1 固定声优绑定 + 龙套按性别/年龄防错池</strong>，并在引擎底层预留 <code class="font-mono" style="color:#ebd08c;">audioClip</code>（24kbps Opus）离线情感配音音轨接口。
+        已实现<strong>独立旁白 + 跨章 1-to-1 固定声优绑定（爱德蒙、唐格拉尔跨章沿用同一专属声优）</strong>，底层预留 <code class="font-mono" style="color:#ebd08c;">24kbps Opus</code> 离线情感配音音轨接口。
       </p>
     `;
     container.appendChild(intro);
 
-    const samples = {
-      narrator: "1815年2月24日，守护圣母院瞭望台打出旗号：三桅帆船法老号回来了。",
-      edmond:   "不是情妇，莫雷尔先生——梅塞苔丝是我的未婚妻。",
+    const sampleLines = {
+      narrator: "1815年2月24日，马赛初春晴空下，暗流正在悄然涌动。",
+      edmond:   "我对梅塞苔丝深信不疑——无论我当不当船长，她都会忠于我！",
       morrel:   "嘘！小声点孩子！这时候提拿破仑可是会招来灭顶之灾的！",
-      danglars: "您瞧，船长刚死他便擅自掌权，还在厄尔巴岛白白耽搁了一天半。"
+      danglars: "只要我们愿意，他就永远只能留在原地——甚至变得比现在更惨！",
+      father:   "傻孩子，快起来，你知道我吃不了多少东西。如今你平安回来了，什么苦都过去了！",
+      caderousse:"嘿！爱德蒙你小子回来啦！桌上一大堆金币银币，看来你是要发大财了呀？"
     };
 
-    Object.entries(SPEAKERS).forEach(([key, sp]) => {
+    Object.entries(CH.SPEAKERS).forEach(([key, sp]) => {
       const card = document.createElement("div");
       card.className = "d-card";
-      const imgHtml = key !== "narrator"
-        ? `<img src="${ASSETS[key + '_neutral']}" alt="${sp.name}" class="${sp.ring}" style="width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid;flex-shrink:0;" />`
+      const avatarAsset = CH.ASSETS[key + "_neutral"];
+      const imgHtml = key !== "narrator" && avatarAsset
+        ? `<img src="${avatarAsset}" alt="${sp.name}" class="${sp.ring}" style="width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid;flex-shrink:0;" />`
         : `<div style="width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(200,162,86,0.45);background:#121821;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;">🧭</div>`;
 
       const optionsHtml = voiceCount > 0
@@ -1282,13 +1447,13 @@
     container.querySelectorAll("button[data-test-key]").forEach(btn => {
       btn.onclick = () => {
         const k = btn.getAttribute("data-test-key");
-        SoundEngine.speak(samples[k], k, State.speed, null, true);
+        SoundEngine.speak(sampleLines[k] || "试听语音", k, State.speed, null, true);
       };
     });
   }
 
   function renderSourceText(container) {
-    const curSourceIdx = SCRIPT[State.idx]?.sourceIdx ?? 0;
+    const curSourceIdx = CH.SCRIPT[State.idx]?.sourceIdx ?? 0;
     let showFr = false;
 
     const ctrl = document.createElement("div");
@@ -1305,7 +1470,7 @@
 
     const draw = () => {
       list.innerHTML = "";
-      SOURCE_SECTIONS.forEach((sec, i) => {
+      CH.SOURCE_SECTIONS.forEach((sec, i) => {
         const active = i === curSourceIdx;
         const box = document.createElement("div");
         box.className = `d-card ${active ? "highlight" : ""}`;
@@ -1331,20 +1496,21 @@
   }
 
   function renderAuditTable(container) {
+    const total = CH.FACT_MANIFEST.length;
     const covered = State.coveredFacts.size;
-    const pct = Math.round((covered / FACT_MANIFEST.length) * 100);
+    const pct = Math.round((covered / total) * 100);
     container.innerHTML = `
       <div class="d-card highlight">
         <div style="display:flex;align-items:center;justify-content:space-between;">
-          <span style="font-weight:700;color:#f5ede0;">离线编译管线 · 原著信息保真审计</span>
-          <span class="font-mono" style="font-weight:700;color:#7fd4ad;">${pct}% (${covered}/20)</span>
+          <span style="font-weight:700;color:#f5ede0;">${CH.shortLabel} · 原著信息保真审计</span>
+          <span class="font-mono" style="font-weight:700;color:#7fd4ad;">${pct}% (${covered}/${total})</span>
         </div>
         <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:${pct}%;"></div></div>
-        <p style="margin:0;color:#b8ae9c;">第一章法文原著共拆解为 20 条不可删减的原子事实。点击任意尚未点亮的条目可直接补读并记入吸收度。</p>
+        <p style="margin:0;color:#b8ae9c;">${CH.shortLabel}法文原著共拆解为 ${total} 条不可删减的原子事实。点击任意尚未点亮的条目可直接补读并记入吸收度。</p>
       </div>
     `;
 
-    FACT_MANIFEST.forEach(f => {
+    CH.FACT_MANIFEST.forEach(f => {
       const done = State.coveredFacts.has(f.id);
       const row = document.createElement("div");
       row.className = `d-card ${done ? "done" : ""}`;
@@ -1369,19 +1535,19 @@
   function renderAskDrawer(container) {
     container.innerHTML = `
       <div class="d-card highlight">
-        <strong style="color:#ebd08c;display:block;margin-bottom:4px;">零剧透随停随问（实时 Token 唯一入口）</strong>
-        内置第一章高频历史与伏笔知识库，点击快捷问题或输入关键词即可即时解答，严格不剧透后续章节。
+        <strong style="color:#ebd08c;display:block;margin-bottom:4px;">零剧透随停随问（锚定${CH.shortLabel}）</strong>
+        内置${CH.shortLabel}高频历史与伏笔知识库，点击快捷问题或输入关键词即可即时解答，严格不剧透后续章节。
       </div>
       <div id="qa-chips" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
       <div id="qa-thread" style="display:flex;flex-direction:column;gap:10px;min-height:150px;"></div>
       <form id="qa-form" class="qa-form">
-        <input id="qa-input" type="text" class="qa-input" placeholder="例如：拿破仑、密信、基督山岛、莫雷尔…" />
+        <input id="qa-input" type="text" class="qa-input" placeholder="输入本章相关人物、地标或历史疑问…" />
         <button type="submit" class="btn btn-primary" style="padding:7px 14px;font-size:12px;">提问</button>
       </form>
     `;
 
     const chips = container.querySelector("#qa-chips");
-    QA_PRESETS.forEach(item => {
+    CH.QA_PRESETS.forEach(item => {
       const b = document.createElement("button");
       b.type = "button";
       b.className = "btn btn-ghost";
@@ -1396,7 +1562,7 @@
       const thread = container.querySelector("#qa-thread");
       thread.innerHTML = "";
       if (State.chatHistory.length === 0) {
-        thread.innerHTML = `<div style="text-align:center;color:#7f796e;padding:28px 0;">点击上方问题，或在下方输入任何第一章相关的历史/人物疑问。</div>`;
+        thread.innerHTML = `<div style="text-align:center;color:#7f796e;padding:28px 0;">点击上方问题，或在下方输入任何${CH.shortLabel}相关的历史/人物疑问。</div>`;
         return;
       }
       State.chatHistory.forEach(msg => {
@@ -1406,7 +1572,7 @@
         box.style.marginRight = msg.role === "user" ? "0" : "14px";
         box.innerHTML = msg.role === "user"
           ? `<div style="font-size:11px;color:#ebd08c;margin-bottom:2px;">你的追问</div>${escapeHtml(msg.text)}`
-          : `<div style="font-size:11px;color:#7fd4ad;margin-bottom:2px;">📜 零剧透书童（锚定第一章）</div>${escapeHtml(msg.text)}`;
+          : `<div style="font-size:11px;color:#7fd4ad;margin-bottom:2px;">📜 零剧透书童（锚定${CH.shortLabel}）</div>${escapeHtml(msg.text)}`;
         thread.appendChild(box);
       });
     };
@@ -1423,10 +1589,10 @@
       const q = inp.value.trim();
       if (!q) return;
       inp.value = "";
-      const hit = QA_PRESETS.find(p => p.keywords.some(k => q.includes(k)));
+      const hit = CH.QA_PRESETS.find(p => p.keywords.some(k => q.includes(k)));
       const ans = hit
         ? hit.a
-        : `关于“${q}”：在第一章《马赛——抵港》语境下，建议直接点击台词中的金色人名或打开「📖 原文」核对；也可以提问：拿破仑、密信、基督山岛或莫雷尔！`;
+        : `关于“${q}”：在${CH.shortLabel}《${CH.title}》语境下，建议直接点击台词中的金色人名或打开「📖 原文」核对；也可以直接点击上方快捷问题！`;
       pushQA(q, ans);
     };
 

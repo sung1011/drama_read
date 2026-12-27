@@ -1,5 +1,5 @@
-/* DramaRead Offline-First Service Worker */
-const CACHE_NAME = "dramaread-v1.0.0";
+/* DramaRead Offline-First Service Worker (Ch.01 + Ch.02) */
+const CACHE_NAME = "dramaread-v1.1.0";
 
 const PRECACHE_URLS = [
   "./",
@@ -8,6 +8,7 @@ const PRECACHE_URLS = [
   "./favicon.ico",
   "./css/styles.css",
   "./js/data-ch01.js",
+  "./js/data-ch02.js",
   "./js/app.js",
   "./assets/icons/icon-192.png",
   "./assets/icons/icon-512.png",
@@ -29,7 +30,17 @@ const PRECACHE_URLS = [
   "./assets/ch01/danglars_neutral.webp",
   "./assets/ch01/danglars_fawn.webp",
   "./assets/ch01/danglars_venom.webp",
-  "./assets/ch01/danglars_blush.webp"
+  "./assets/ch01/danglars_blush.webp",
+  "./assets/ch02/bg_meilhan_room.webp",
+  "./assets/ch02/cg_coins_table.webp",
+  "./assets/ch02/bg_reserve_tavern.webp",
+  "./assets/ch02/father_neutral.webp",
+  "./assets/ch02/father_weak.webp",
+  "./assets/ch02/father_joy.webp",
+  "./assets/ch02/caderousse_neutral.webp",
+  "./assets/ch02/caderousse_greedy.webp",
+  "./assets/ch02/caderousse_sneer.webp",
+  "./assets/ch02/caderousse_angry.webp"
 ];
 
 self.addEventListener("install", (event) => {
@@ -52,7 +63,6 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // Navigation requests: network-first with offline cache fallback
   if (req.mode === "navigate") {
     event.respondWith(
       fetch(req)
@@ -66,7 +76,6 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Static assets (CSS/JS/WebP/Opus/Icons): cache-first, populate on miss
   event.respondWith(
     caches.match(req).then((cached) => {
       if (cached) return cached;

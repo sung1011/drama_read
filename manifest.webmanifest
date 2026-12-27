@@ -38,22 +38,27 @@
       "sizes": "1024x576",
       "type": "image/webp",
       "form_factor": "wide",
-      "label": "剧读 DramaRead — 《基督山伯爵》第一章：马赛抵港横屏剧场"
+      "label": "剧读 DramaRead — 《基督山伯爵》第一章：马赛抵港"
     },
     {
-      "src": "./assets/ch01/cg_elba.webp",
+      "src": "./assets/ch02/bg_reserve_tavern.webp",
       "sizes": "1024x576",
       "type": "image/webp",
       "form_factor": "wide",
-      "label": "剧读 DramaRead — 19世纪古典水彩分镜与厄尔巴岛闪回"
+      "label": "剧读 DramaRead — 《基督山伯爵》第二章：父与子 · 梧桐树下的密谋"
     }
   ],
   "shortcuts": [
     {
-      "name": "继续《基督山伯爵》第一章",
-      "short_name": "基督山伯爵 Ch.1",
-      "description": "直接进入第一卷第一章：马赛——抵港",
-      "url": "./?autoplay=resume",
+      "name": "第一章：马赛——抵港",
+      "short_name": "Ch.1 马赛抵港",
+      "url": "./?chapter=ch01",
+      "icons": [{ "src": "./assets/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "第二章：父与子",
+      "short_name": "Ch.2 父与子",
+      "url": "./?chapter=ch02",
       "icons": [{ "src": "./assets/icons/icon-192.png", "sizes": "192x192" }]
     }
   ]

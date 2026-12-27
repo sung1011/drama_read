@@ -3,7 +3,39 @@
    Compiled losslessly from 1889 public-domain French original (20/20 facts)
    ========================================================================== */
 
-window.DRAMA_CH01 = {
+window.DRAMA_CHAPTERS = window.DRAMA_CHAPTERS || [];
+
+window.DRAMA_CHAPTERS.push({
+  id: "ch01",
+  number: 1,
+  shortLabel: "第一章",
+  title: "马赛——抵港",
+  fullTitle: "第一卷 第一章：马赛——抵港",
+  cover: "./assets/ch01/bg_harbor.webp",
+  sizeLabel: "571KB",
+  summary: "1815年2月24日法老号挂黑旗归港，老船长病逝海葬、厄尔巴岛偶遇拿破仑、半开舱门窥见的密信，以及第一章便埋下的“基督山岛”伏笔。",
+  castPreview: [
+    { name: "爱德蒙", meta: "4套情绪", src: "./assets/ch01/edmond_neutral.webp", border: "#d95b5b" },
+    { name: "莫雷尔", meta: "4套情绪", src: "./assets/ch01/morrel_neutral.webp", border: "#d9a452" },
+    { name: "唐格拉尔", meta: "4套情绪", src: "./assets/ch01/danglars_neutral.webp", border: "#6b9e8d" }
+  ],
+  nextChapterId: "ch02",
+  nextChapterPreview: "第二章：父与子（路易·唐泰斯与卡德鲁斯登场）",
+  endingCopy: "你刚刚零删减体验了大仲马《基督山伯爵》第一章全部 20 条原子事实：从法老号擦过伊夫堡入港、老船长海葬遗物、厄尔巴岛偶遇拿破仑、半开舱门窥见的密信，到第一章便已埋下的“基督山岛”伏笔与卡纳比埃尔码头的双重视线。",
+  endingHighlights: [
+    { label: "已收录关键线索", value: "厄尔巴岛 · 密信 · 巴黎之行" },
+    { label: "视觉与情绪演出", value: "3大主角 × 4套锁脸表情" }
+  ],
+  defaultUnlockedChars: ["edmond"],
+  defaultUnlockedNotes: ["note_1815"],
+  defaultUnlockedRels: ["rel_morrel_owner"],
+  characterOrder: ["edmond", "morrel", "danglars", "father", "mercedes"],
+  emotionSets: {
+    edmond:   [["neutral","朝气"],["grief","痛悼"],["serious","肃穆"],["tears","热泪"]],
+    morrel:   [["neutral","宽厚"],["anxious","焦急"],["joy","欣喜"],["suspicious","警觉"]],
+    danglars: [["neutral","冷眼"],["fawn","谄媚"],["venom","阴鸷"],["blush","脸红"]]
+  },
+
   ASSETS: {
     bg_harbor:         "./assets/ch01/bg_harbor.webp",
     bg_deck:           "./assets/ch01/bg_deck.webp",
@@ -805,4 +837,4 @@ window.DRAMA_CH01 = {
       a: "这是大仲马极高明的写实笔法！莫雷尔是本地商行老板，一艘满载货物的三桅船关乎全商行存亡。确认 25,000 法郎利润安全后，他立刻展现宽厚重情的一面，力排众议提拔无权无势的十九岁爱德蒙。"
     }
   ]
-};
+});

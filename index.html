@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>剧读 DramaRead — 《基督山伯爵》第一章：马赛——抵港</title>
+  <title>剧读 DramaRead — 《基督山伯爵》互动剧场</title>
   <meta name="description" content="剧读 (DramaRead)：不必啃字，剧读原著。将世界经典无损编译为横屏有声互动戏剧绘本，书中的内容和信息并不减少。" />
   <meta name="theme-color" content="#0d1218" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -35,52 +35,20 @@
         </div>
 
         <h1 class="curtain-title font-serif-cn">基督山伯爵</h1>
-        <p class="curtain-chapter font-serif-cn">第一卷 第一章：马赛——抵港</p>
+        <p id="curtain-chapter-title" class="curtain-chapter font-serif-cn">第一卷 第一章：马赛——抵港</p>
 
-        <!-- Cast Lineup Strip -->
-        <div class="cast-preview-strip">
-          <div class="cast-preview-item">
-            <img src="./assets/ch01/edmond_neutral.webp" alt="爱德蒙·唐泰斯" class="ring-edmond" style="border:2px solid #d95b5b;" />
-            <span class="cast-preview-name">爱德蒙</span>
-            <span class="cast-preview-meta">4套情绪</span>
-          </div>
-          <div class="cast-preview-item">
-            <img src="./assets/ch01/morrel_neutral.webp" alt="皮埃尔·莫雷尔" class="ring-morrel" style="border:2px solid #d9a452;" />
-            <span class="cast-preview-name">莫雷尔</span>
-            <span class="cast-preview-meta">4套情绪</span>
-          </div>
-          <div class="cast-preview-item">
-            <img src="./assets/ch01/danglars_neutral.webp" alt="唐格拉尔" class="ring-danglars" style="border:2px solid #6b9e8d;" />
-            <span class="cast-preview-name">唐格拉尔</span>
-            <span class="cast-preview-meta">4套情绪</span>
-          </div>
-        </div>
+        <!-- Dynamic Multi-Chapter Selector -->
+        <div id="curtain-chapter-picker" class="chapter-picker" role="listbox" aria-label="选择章节"></div>
 
-        <div class="feature-grid">
-          <div class="feature-cell">
-            <strong>人名即点弹窗</strong>
-            <span>防剧透·自动暂停</span>
-          </div>
-          <div class="feature-cell">
-            <strong>100% 信息无损</strong>
-            <span>20条原子事实全覆盖</span>
-          </div>
-          <div class="feature-cell">
-            <strong>12套锁脸表情</strong>
-            <span>场景头像严密一致</span>
-          </div>
-          <div class="feature-cell">
-            <strong>离线桌面 PWA</strong>
-            <span>WebP压缩·随时续读</span>
-          </div>
-        </div>
+        <!-- Cast Lineup Strip (updates dynamically for selected chapter) -->
+        <div id="curtain-cast-strip" class="cast-preview-strip"></div>
 
         <div class="curtain-actions">
           <button id="btn-resume-saved" class="btn btn-primary hidden" type="button">
             ▶ 继续上次进度
           </button>
           <button id="btn-start-audio" class="btn btn-primary" type="button">
-            ▶ 开启半自动追番（含配音与海港声景）
+            ▶ 开启半自动追番（含配音与声景）
           </button>
           <button id="btn-start-silent" class="btn btn-secondary" type="button">
             静音追番进入
@@ -95,8 +63,8 @@
         </p>
 
         <div class="season-roadmap">
-          <span class="roadmap-pill live">✓ 第一章：马赛——抵港（已上线 · 571KB）</span>
-          <span class="roadmap-pill">第二章：父与子（规划中）</span>
+          <span class="roadmap-pill live">✓ 第一章：马赛——抵港（571KB）</span>
+          <span class="roadmap-pill live">✓ 第二章：父与子（381KB）</span>
           <span class="roadmap-pill">第三章：加泰罗尼亚人（规划中）</span>
         </div>
       </div>
@@ -110,6 +78,7 @@
             <img src="./assets/icons/favicon-32.png" alt="剧读图标" />
             <span class="font-serif-cn">剧读</span>
           </button>
+          <select id="hdr-chapter-select" class="hdr-chapter-select" aria-label="切换章节"></select>
           <span id="hdr-location" class="hdr-loc">1815.2.24 · 马赛旧港</span>
           <span id="hdr-pov" class="pov-badge">全知海港</span>
         </div>
@@ -250,44 +219,32 @@
           </div>
         </div>
 
-        <!-- Chapter Complete Curtain -->
+        <!-- Chapter Complete Curtain (Dynamic per Chapter!) -->
         <div id="ending-overlay" class="stage-modal-wrap hidden">
-          <div class="stage-modal-card" style="max-width:650px;">
+          <div class="stage-modal-card" style="max-width:660px;">
             <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
-              <span class="io-eyebrow" style="margin:0;">剧读 DramaRead · 第一卷 第一章 完</span>
+              <span id="end-eyebrow" class="io-eyebrow" style="margin:0;">剧读 DramaRead · 第一卷 第一章 完</span>
               <span id="end-coverage-badge" class="font-mono" style="padding:3px 10px;border-radius:999px;font-size:12px;background:rgba(74,154,118,0.2);border:1px solid rgba(127,212,173,0.45);color:#7fd4ad;">
-                原著信息吸收度 100% (20/20)
+                原著信息吸收度 100%
               </span>
             </div>
-            <h2 class="io-title font-serif-cn" style="font-size:24px;">马赛——抵港 · 暗流已起</h2>
-            <p class="io-desc">
-              你刚刚零删减体验了大仲马《基督山伯爵》第一章全部 20 条原子事实：从法老号擦过伊夫堡入港、老船长海葬遗物、厄尔巴岛偶遇拿破仑、半开舱门窥见的密信，到第一章便已埋下的“基督山岛”伏笔与卡纳比埃尔码头的双重视线。
-            </p>
-            <div class="ending-stats">
-              <div class="d-card">
-                <div style="color:#9e9482;font-size:11px;margin-bottom:3px;">已收录关键线索</div>
-                <div style="font-weight:600;color:#f5ede0;">厄尔巴岛 · 密信 · 巴黎之行</div>
-              </div>
-              <div class="d-card">
-                <div style="color:#9e9482;font-size:11px;margin-bottom:3px;">视觉与情绪演出</div>
-                <div style="font-weight:600;color:#f5ede0;">3大主角 × 4套锁脸表情</div>
-              </div>
-              <div class="d-card" style="border-color:rgba(184,68,73,0.45);">
-                <div style="color:#e79ea1;font-size:11px;margin-bottom:3px;">下一章预告</div>
-                <div style="font-weight:600;color:#f5ede0;">第二章：父与子（路易·唐泰斯）</div>
-              </div>
-            </div>
+            <h2 id="end-title" class="io-title font-serif-cn" style="font-size:24px;">马赛——抵港 · 暗流已起</h2>
+            <p id="end-copy" class="io-desc"></p>
+            <div id="end-stats" class="ending-stats"></div>
             <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.1);">
               <div style="display:flex;gap:8px;flex-wrap:wrap;">
                 <button id="end-btn-audit" class="btn btn-secondary" type="button" style="padding:7px 14px;font-size:12px;">
-                  查看 20/20 保真审计表
+                  查看保真审计表
                 </button>
                 <button id="end-btn-dossier" class="btn btn-ghost" type="button" style="padding:7px 14px;">
-                  查看人物情绪集与关系墙
+                  人物情绪集与关系墙
+                </button>
+                <button id="end-btn-replay" class="btn btn-ghost" type="button" style="padding:7px 14px;">
+                  ↺ 重温本章
                 </button>
               </div>
-              <button id="end-btn-replay" class="btn btn-primary" type="button" style="padding:8px 16px;font-size:12.5px;">
-                ↺ 重新体验第一章
+              <button id="end-btn-next-ch" class="btn btn-primary hidden" type="button" style="padding:8px 16px;font-size:12.5px;">
+                ▶ 进入下一章
               </button>
             </div>
           </div>
@@ -369,6 +326,7 @@
   </div>
 
   <script src="./js/data-ch01.js"></script>
+  <script src="./js/data-ch02.js"></script>
   <script src="./js/app.js"></script>
 </body>
 </html>
