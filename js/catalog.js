@@ -4,10 +4,10 @@
    voice casting, and priority multi-bucket Service Worker caching.
    ========================================================================== */
 
-window.DRAMA_CATALOG_VERSION = 17;
+window.DRAMA_CATALOG_VERSION = 18;
 
 window.DRAMA_UPCOMING_CHAPTERS = [
-  { shortLabel: "第十三章", title: "百日王朝", badge: "即将推出" }
+  { shortLabel: "第十四章", title: "两名囚徒", badge: "即将推出" }
 ];
 
 window.DRAMA_SHARED_ASSETS = {
@@ -1361,7 +1361,7 @@ window.DRAMA_CATALOG = [
   {
     id: "ch12",
     number: 12,
-    rev: 1,
+    rev: 2,
     scriptUrl: "./js/data-ch12.js",
     sourceUrl: "./data/source-ch12.json",
     shortLabel: "第十二章",
@@ -1372,7 +1372,7 @@ window.DRAMA_CATALOG = [
     sizeLabel: "2.1MB",
     factCount: 20,
     scriptLength: 59,
-    nextChapterId: null,
+    nextChapterId: "ch13",
     arcEvolution: {
       arcTag: "密谈 · 易容",
       conspiracyMilestone: "诺瓦蒂埃自承五十三号副主席并当场剃须易容脱险，父子缔结乱世双押互保契约",
@@ -1459,6 +1459,114 @@ window.DRAMA_CATALOG = [
       "./assets/ch12/audio/c12_57.m4a",
       "./assets/ch12/audio/c12_58.m4a",
       "./assets/ch12/audio/c12_59.m4a"
+    ]
+  },
+  {
+    id: "ch13",
+    number: 13,
+    rev: 1,
+    scriptUrl: "./js/data-ch13.js",
+    sourceUrl: "./data/source-ch13.json",
+    shortLabel: "第十三章",
+    title: "百日王朝",
+    fullTitle: "第一卷 第十三章：百日王朝",
+    roadmapBadge: "有声精配 · 沧桑五个月",
+    cover: "./assets/ch13/bg_villefort_petition.webp",
+    sizeLabel: "2.0MB",
+    factCount: 20,
+    scriptLength: 61,
+    nextChapterId: null,
+    arcEvolution: {
+      arcTag: "百日 · 沧桑",
+      conspiracyMilestone: "维尔福口述并副署夸大罪责的请愿书密藏待变，滑铁卢后高升图卢兹迎娶圣梅朗小姐",
+      castEvolution: "唐格拉尔遁往马德里、费尔南与卡德鲁斯应征离村，老唐泰斯辞世于梅塞苔丝怀中，莫雷尔冒烈焰奔丧"
+    },
+    speakers: [
+      { key: "narrator", gender: "male" },
+      { key: "villefort", gender: "male" },
+      { key: "morrel", gender: "male" },
+      { key: "mercedes", gender: "female" },
+      { key: "fernand", gender: "male" }
+    ],
+    castPreview: [
+      { name: "维尔福", meta: "27岁代理检察官", src: "./assets/ch06/villefort_neutral.webp", border: "#5c7ca8" },
+      { name: "莫雷尔", meta: "48岁法老号船东", src: "./assets/ch01/morrel_neutral.webp", border: "#d9a452" },
+      { name: "梅塞苔丝", meta: "17岁加泰罗尼亚姑娘", src: "./assets/ch03/mercedes_neutral.webp", border: "#3ba89c" },
+      { name: "费尔南", meta: "21岁加泰罗尼亚渔夫", src: "./assets/ch03/fernand_neutral.webp", border: "#a8425c" }
+    ],
+    sharedGroups: ["villefort", "morrel", "mercedes", "fernand", "father"],
+    chapterAssets: [
+      "./assets/ch13/bg_villefort_petition.webp",
+      "./assets/ch13/bg_cape_pharo_farewell.webp",
+      "./assets/ch13/cg_old_dantes_passing.webp"
+    ],
+    audioAssets: [
+      "./assets/ch13/audio/c13_01.m4a",
+      "./assets/ch13/audio/c13_02.m4a",
+      "./assets/ch13/audio/c13_03.m4a",
+      "./assets/ch13/audio/c13_04.m4a",
+      "./assets/ch13/audio/c13_05.m4a",
+      "./assets/ch13/audio/c13_06.m4a",
+      "./assets/ch13/audio/c13_07.m4a",
+      "./assets/ch13/audio/c13_08.m4a",
+      "./assets/ch13/audio/c13_09.m4a",
+      "./assets/ch13/audio/c13_10.m4a",
+      "./assets/ch13/audio/c13_11.m4a",
+      "./assets/ch13/audio/c13_12.m4a",
+      "./assets/ch13/audio/c13_13.m4a",
+      "./assets/ch13/audio/c13_14.m4a",
+      "./assets/ch13/audio/c13_15.m4a",
+      "./assets/ch13/audio/c13_16.m4a",
+      "./assets/ch13/audio/c13_17.m4a",
+      "./assets/ch13/audio/c13_18.m4a",
+      "./assets/ch13/audio/c13_19.m4a",
+      "./assets/ch13/audio/c13_20.m4a",
+      "./assets/ch13/audio/c13_21.m4a",
+      "./assets/ch13/audio/c13_22.m4a",
+      "./assets/ch13/audio/c13_23.m4a",
+      "./assets/ch13/audio/c13_24.m4a",
+      "./assets/ch13/audio/c13_25.m4a",
+      "./assets/ch13/audio/c13_26.m4a",
+      "./assets/ch13/audio/c13_27.m4a",
+      "./assets/ch13/audio/c13_28.m4a",
+      "./assets/ch13/audio/c13_29.m4a",
+      "./assets/ch13/audio/c13_31.m4a",
+      "./assets/ch13/audio/c13_32.m4a",
+      "./assets/ch13/audio/c13_33.m4a",
+      "./assets/ch13/audio/c13_34.m4a",
+      "./assets/ch13/audio/c13_35.m4a",
+      "./assets/ch13/audio/c13_35__e1_0.m4a",
+      "./assets/ch13/audio/c13_35__e1_1.m4a",
+      "./assets/ch13/audio/c13_35__e1_2.m4a",
+      "./assets/ch13/audio/c13_36.m4a",
+      "./assets/ch13/audio/c13_37.m4a",
+      "./assets/ch13/audio/c13_38.m4a",
+      "./assets/ch13/audio/c13_39.m4a",
+      "./assets/ch13/audio/c13_40.m4a",
+      "./assets/ch13/audio/c13_41.m4a",
+      "./assets/ch13/audio/c13_42.m4a",
+      "./assets/ch13/audio/c13_43.m4a",
+      "./assets/ch13/audio/c13_44.m4a",
+      "./assets/ch13/audio/c13_45.m4a",
+      "./assets/ch13/audio/c13_46.m4a",
+      "./assets/ch13/audio/c13_47.m4a",
+      "./assets/ch13/audio/c13_48.m4a",
+      "./assets/ch13/audio/c13_49.m4a",
+      "./assets/ch13/audio/c13_50.m4a",
+      "./assets/ch13/audio/c13_51.m4a",
+      "./assets/ch13/audio/c13_52.m4a",
+      "./assets/ch13/audio/c13_53.m4a",
+      "./assets/ch13/audio/c13_53__e1_0.m4a",
+      "./assets/ch13/audio/c13_53__e1_1.m4a",
+      "./assets/ch13/audio/c13_53__e1_2.m4a",
+      "./assets/ch13/audio/c13_54.m4a",
+      "./assets/ch13/audio/c13_54b.m4a",
+      "./assets/ch13/audio/c13_55.m4a",
+      "./assets/ch13/audio/c13_56.m4a",
+      "./assets/ch13/audio/c13_57.m4a",
+      "./assets/ch13/audio/c13_58.m4a",
+      "./assets/ch13/audio/c13_59.m4a",
+      "./assets/ch13/audio/c13_60.m4a"
     ]
   }
 ];

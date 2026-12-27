@@ -436,7 +436,10 @@
     bg_hotel_madrid_door: "attic",
     bg_madrid_confrontation: "attic",
     cg_noirtier_disguise: "attic",
-    bg_rue_tournon_escape: "attic"
+    bg_rue_tournon_escape: "attic",
+    bg_villefort_petition: "attic",
+    bg_cape_pharo_farewell: "catalan",
+    cg_old_dantes_passing: "attic"
   };
 
   const AMBIENT_PRESETS = {

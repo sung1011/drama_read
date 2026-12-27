@@ -19,8 +19,8 @@ window.DRAMA_CHAPTERS.push({
     { name: "诺瓦蒂埃", meta: "51岁前帝国参议员", src: "./assets/ch11/noirtier_neutral.webp", border: "#4a5d78" },
     { name: "维尔福", meta: "27岁代理检察官", src: "./assets/ch06/villefort_neutral.webp", border: "#5c7ca8" }
   ],
-  nextChapterId: null,
-  nextChapterPreview: "第十三章《百日王朝》即将推出：拿破仑果真挥师北进，法兰西天平骤然倾覆；当马赛风云再变，维尔福、莫雷尔、梅塞苔丝、费尔南与苦盼归子的老唐泰斯各自将迎来怎样的命运浪潮？",
+  nextChapterId: "ch13",
+  nextChapterPreview: "第十三章《百日王朝》已解锁：拿破仑果真挥师北进，法兰西天平骤然倾覆；当马赛风云再变，维尔福、莫雷尔、梅塞苔丝、费尔南与苦盼归子的老唐泰斯各自将迎来怎样的命运浪潮？",
   endingTitle: "第十二章终 · 易容脱身",
   endingQuote: "“在政治里我们从不杀害一个人，我们只是搬开一块障碍，仅此而已。”",
   deduceSummary: "看穿铁血父子的生死博弈：政治障碍论、当场剃须易容与食人魔至皇帝预言",
