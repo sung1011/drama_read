@@ -20,8 +20,8 @@ window.DRAMA_CHAPTERS.push({
     { name: "法利亚神父", meta: "传道授图的27号恩师", src: "./assets/ch14/faria_neutral.webp", border: "#b89658" },
     { name: "伊夫堡典狱长", meta: "严守律例的要塞长官", src: "./assets/ch19/governor2_neutral.webp", border: "#4f6d8c" }
   ],
-  nextChapterId: null,
-  nextChapterPreview: "第二十章《伊夫堡的墓地》即将推出：十点至十一点的夜葬时辰步步逼近，独自钻进空荡27号牢房的爱德蒙面对床榻上冰冷的新麻袋，将会生出怎样惊天动地的决断？",
+  nextChapterId: "ch20",
+  nextChapterPreview: "第二十章《伊夫堡的墓地》已上线：十点至十一点的夜葬时辰步步逼近，独自钻进空荡27号牢房的爱德蒙面对床榻上冰冷的新麻袋，将会生出怎样惊天动地的决断？",
   endingTitle: "第十九章终 · 勿忘基督山",
   endingQuote: "“基督山！切莫忘了基督山！”",
   deduceSummary: "恩师赐福永诀高墙，红铁验尸与十时夜葬引出空室悬念",

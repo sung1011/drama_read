@@ -458,7 +458,10 @@
     cg_spada_will_reunited: "attic",
     bg_monte_cristo_map: "attic",
     cg_faria_last_blessing: "attic",
-    bg_hot_iron_inspection: "attic"
+    bg_hot_iron_inspection: "attic",
+    bg_shroud_resolve: "attic",
+    bg_midnight_bier_cannonball: "harbor",
+    cg_sea_cemetery_plunge: "harbor"
   };
 
   const AMBIENT_PRESETS = {
@@ -2405,7 +2408,9 @@
     governor: "#7d684c",
     faria: "#b89658",
     governor2: "#4f6d8c",
-    doctor: "#6e7d63"
+    doctor: "#6e7d63",
+    gravedigger1: "#8a6d4b",
+    gravedigger2: "#6e7a64"
   };
 
   function getSpeakerAccentColor(speakerKey) {

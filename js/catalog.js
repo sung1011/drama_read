@@ -4,10 +4,10 @@
    voice casting, and priority multi-bucket Service Worker caching.
    ========================================================================== */
 
-window.DRAMA_CATALOG_VERSION = 24;
+window.DRAMA_CATALOG_VERSION = 25;
 
 window.DRAMA_UPCOMING_CHAPTERS = [
-  { shortLabel: "第二十章", title: "伊夫堡的墓地", badge: "即将推出" }
+  { shortLabel: "第二十一章", title: "蒂布朗岛", badge: "即将推出" }
 ];
 
 window.DRAMA_ARCS = [
@@ -2119,7 +2119,7 @@ window.DRAMA_CATALOG = [
   {
     id: "ch19",
     number: 19,
-    rev: 1,
+    rev: 2,
     scriptUrl: "./js/data-ch19.js",
     sourceUrl: "./data/source-ch19.json",
     shortLabel: "第十九章",
@@ -2130,7 +2130,7 @@ window.DRAMA_CATALOG = [
     sizeLabel: "1.7MB",
     factCount: 20,
     scriptLength: 46,
-    nextChapterId: null,
+    nextChapterId: "ch20",
     arcEvolution: {
       arcTag: "永诀 · 空窗",
       conspiracyMilestone: "海滨外廊突遭巨石封死；法利亚在第三次僵直恶疾中以“勿忘基督山”辞世，狱方红铁验尸定性偏执狂并敲定今晚十时无人守尸夜葬",
@@ -2208,6 +2208,89 @@ window.DRAMA_CATALOG = [
       "./assets/ch19/audio/c19_43.m4a",
       "./assets/ch19/audio/c19_44.m4a",
       "./assets/ch19/audio/c19_45.m4a"
+    ]
+  },
+  {
+    id: "ch20",
+    number: 20,
+    rev: 1,
+    scriptUrl: "./js/data-ch20.js",
+    sourceUrl: "./data/source-ch20.json",
+    shortLabel: "第二十章",
+    title: "伊夫堡的墓地",
+    fullTitle: "第一卷 第二十章：伊夫堡的墓地",
+    roadmapBadge: "有声精配 · 绝境夜葬",
+    cover: "./assets/ch20/bg_shroud_resolve.webp",
+    sizeLabel: "1.3MB",
+    factCount: 18,
+    scriptLength: 34,
+    nextChapterId: null,
+    arcEvolution: {
+      arcTag: "空室 · 夜葬",
+      conspiracyMilestone: "爱德蒙孤注一掷割袋替尸、自内缝入麻袋熬过七时晚饭大险；却在二十步石坪被粗绳勒上三十六磅铁炮弹，随“一！二！三！”呼喊抛入地中海狂涛——大海，便是伊夫堡的墓地",
+      castEvolution: "爱德蒙携神父小刀坠入冰冷深渊冲出伊夫堡高墙；掘墓人甲、乙浑然不知已亲手将活着的34号抛入黑海深渊"
+    },
+    speakers: [
+      { key: "narrator", gender: "male" },
+      { key: "edmond", gender: "male" },
+      { key: "gravedigger1", gender: "male" },
+      { key: "gravedigger2", gender: "male" }
+    ],
+    castPreview: [
+      { name: "爱德蒙", meta: "孤守空室的34号囚徒", src: "./assets/ch01/edmond_neutral.webp", border: "#d95b5b" },
+      { name: "掘墓人甲", meta: "夜葬抬尸的要塞役夫", src: "./assets/ch20/gravedigger1_neutral.webp", border: "#8a6d4b" },
+      { name: "掘墓人乙", meta: "夜葬抬尸的要塞同伴", src: "./assets/ch20/gravedigger2_neutral.webp", border: "#6e7a64" }
+    ],
+    sharedGroups: ["edmond"],
+    chapterAssets: [
+      "./assets/ch20/bg_shroud_resolve.webp",
+      "./assets/ch20/bg_midnight_bier_cannonball.webp",
+      "./assets/ch20/cg_sea_cemetery_plunge.webp",
+      "./assets/ch20/gravedigger1_neutral.webp",
+      "./assets/ch20/gravedigger1_smirk.webp",
+      "./assets/ch20/gravedigger2_neutral.webp",
+      "./assets/ch20/gravedigger2_smirk.webp"
+    ],
+    audioAssets: [
+      "./assets/ch20/audio/c20_01.m4a",
+      "./assets/ch20/audio/c20_02.m4a",
+      "./assets/ch20/audio/c20_03.m4a",
+      "./assets/ch20/audio/c20_04.m4a",
+      "./assets/ch20/audio/c20_05.m4a",
+      "./assets/ch20/audio/c20_06.m4a",
+      "./assets/ch20/audio/c20_07.m4a",
+      "./assets/ch20/audio/c20_08.m4a",
+      "./assets/ch20/audio/c20_08__e1_0.m4a",
+      "./assets/ch20/audio/c20_08__e1_1.m4a",
+      "./assets/ch20/audio/c20_08__e1_2.m4a",
+      "./assets/ch20/audio/c20_09.m4a",
+      "./assets/ch20/audio/c20_11.m4a",
+      "./assets/ch20/audio/c20_12.m4a",
+      "./assets/ch20/audio/c20_13.m4a",
+      "./assets/ch20/audio/c20_14.m4a",
+      "./assets/ch20/audio/c20_15.m4a",
+      "./assets/ch20/audio/c20_16.m4a",
+      "./assets/ch20/audio/c20_17.m4a",
+      "./assets/ch20/audio/c20_18.m4a",
+      "./assets/ch20/audio/c20_19.m4a",
+      "./assets/ch20/audio/c20_20.m4a",
+      "./assets/ch20/audio/c20_21.m4a",
+      "./assets/ch20/audio/c20_22.m4a",
+      "./assets/ch20/audio/c20_22__e1_0.m4a",
+      "./assets/ch20/audio/c20_22__e1_1.m4a",
+      "./assets/ch20/audio/c20_22__e1_2.m4a",
+      "./assets/ch20/audio/c20_22b.m4a",
+      "./assets/ch20/audio/c20_23.m4a",
+      "./assets/ch20/audio/c20_24.m4a",
+      "./assets/ch20/audio/c20_25.m4a",
+      "./assets/ch20/audio/c20_26.m4a",
+      "./assets/ch20/audio/c20_27.m4a",
+      "./assets/ch20/audio/c20_28.m4a",
+      "./assets/ch20/audio/c20_29.m4a",
+      "./assets/ch20/audio/c20_30.m4a",
+      "./assets/ch20/audio/c20_31.m4a",
+      "./assets/ch20/audio/c20_32.m4a",
+      "./assets/ch20/audio/c20_33.m4a"
     ]
   }
 ];
