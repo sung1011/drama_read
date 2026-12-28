@@ -549,18 +549,19 @@ window.DRAMA_CHAPTERS.push({
       text: "既然只隔十五英尺，那咱们该怎样打通外廊、闯过巡逻哨兵这一关？",
       covers: ["F16_12"], sourceIdx: 4,
       choice: {
+        eyebrow: "✦ 命运回响 · 假如分支",
         title: "外廊十五英尺：如何面对巡逻哨兵？",
         desc: "走廊中段距露天外廊仅十五英尺，但外廊昼夜有持枪哨兵巡逻。面对脱逃与杀戮的正面冲突，爱德蒙脱口而出了什么主意？",
         options: [
           {
             label: "中段朝侧面凿出十字横臂钻进外廊，干掉哨兵脱逃",
-            hint: "顺应原著正史",
+            sub: "顺应原著正史",
             isCanon: true,
             echoBeats: []
           },
           {
             label: "中段挖通外廊后趁隙潜行，绕开巡逻哨兵直接纵身跃海",
-            hint: "假如回响",
+            sub: "假如回响",
             isCanon: false,
             echoBeats: [
               { speaker: "edmond", emotion: "serious", text: "既然相距仅十五英尺，何不挖通后趁哨兵转身的空隙溜出去直接跃海？" },
@@ -805,18 +806,19 @@ window.DRAMA_CHAPTERS.push({
       text: "那么我什么时候，才能亲眼见识这一切呢？",
       covers: ["F16_20"], sourceIdx: 5,
       choice: {
+        eyebrow: "✦ 命运回响 · 假如分支",
         title: "27号暗室之邀：何时踏入地道？",
         desc: "法利亚笑着回答“随时都行，随你的便”。眼下离狱卒傍晚巡查还有充裕时辰，满心震撼的爱德蒙会怎么选？",
         options: [
           {
             label: "“哦，那就立刻去吧！”——刻不容缓钻入暗道奔赴27号牢房",
-            hint: "顺应原著正史",
+            sub: "顺应原著正史",
             isCanon: true,
             echoBeats: []
           },
           {
             label: "担心白日钻道惹狱卒生疑，提议先等到深夜再悄悄去拜访",
-            hint: "假如回响",
+            sub: "假如回响",
             isCanon: false,
             echoBeats: [
               { speaker: "edmond", emotion: "serious", text: "神父，白日里钻道会不会太冒险？不如等今晚狱卒巡完再悄悄过去吧？" },
@@ -856,7 +858,9 @@ window.DRAMA_CHAPTERS.push({
       text: "为什么明明四壁皆绝、逃生落空，法利亚神父却在短短一席长谈里彻底重塑了爱德蒙的灵魂？",
       covers: ["F16_20"], sourceIdx: 5,
       deduce: {
-        prompt: "串联本章收集的核心线索，点破法利亚真正赋予爱德蒙的精神薪火：",
+        eyebrow: "🧩 幕末洞察推理 · 第十六章终",
+        title: "超越铁窗的精神薪火：法利亚究竟赋予了爱德蒙什么？",
+        desc: "串联本章收集的核心线索，点破法利亚真正赋予爱德蒙的精神薪火：",
         clues: [
           "老者以床架铁夹板磨凿掘进五十英尺、四年制具两年抠石，令绝望水手顿悟“凡是前人做得到的事，后人同样做得到”",
           "面对爱德蒙凿十字岔道杀哨兵之计，法利亚以人性厌血天性凛然止杀，并举博福尔、迪比夸与拉蒂德旧例教其静候良机",

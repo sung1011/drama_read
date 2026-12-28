@@ -452,7 +452,10 @@
     cg_scholar_revelation: "attic",
     bg_faria_chamber_wonders: "attic",
     bg_conspiracy_deduction: "attic",
-    cg_catalepsy_vigil: "attic"
+    cg_catalepsy_vigil: "attic",
+    bg_burnt_parchment_morning: "attic",
+    bg_borgia_vineyard_feast: "tavern",
+    cg_spada_will_reunited: "attic"
   };
 
   const AMBIENT_PRESETS = {
@@ -2865,8 +2868,9 @@
 
     const sealBtn = $("doc-wax-seal");
     if (sealBtn) {
-      sealBtn.textContent = doc.waxSeal || "密";
-      sealBtn.classList.toggle("hidden", doc.waxSeal === false);
+      const sealVal = doc.waxSeal !== undefined ? doc.waxSeal : doc.sealText;
+      sealBtn.textContent = sealVal || "密";
+      sealBtn.classList.toggle("hidden", sealVal === false);
       sealBtn.onclick = () => {
         sealBtn.classList.remove("sealed-pulse");
         void sealBtn.offsetWidth;
@@ -2882,7 +2886,7 @@
     const inspectBox = $("doc-inspect-box");
     const progressEl = $("doc-progress");
     const continueBtn = $("doc-continue");
-    continueBtn.textContent = doc.doneButtonLabel || "折好密信 · 继续剧情 ▶";
+    continueBtn.textContent = doc.doneButtonLabel || doc.closeLabel || "折好密信 · 继续剧情 ▶";
 
     const updateProgress = () => {
       const doneCount = marks.filter(m => State.visitedDocMarks.has(m.id)).length;
@@ -2921,7 +2925,7 @@
         : "";
       inspectBox.innerHTML = `
         <div class="doc-inspect-head">
-          <span class="doc-inspect-title font-serif-cn">${escapeHtml(mark.label || "")}</span>
+          <span class="doc-inspect-title font-serif-cn">${escapeHtml(mark.label || mark.title || "")}</span>
           ${mark.tag ? `<span class="doc-inspect-tag">${escapeHtml(mark.tag)}</span>` : ""}
         </div>
         <p class="doc-inspect-body">${escapeHtml(mark.body || "")}</p>
@@ -2974,9 +2978,9 @@
 
   function renderEchoChoice(node) {
     const c = node.choice;
-    $("io-eyebrow").textContent = c.eyebrow;
-    $("io-title").textContent = c.title;
-    $("io-desc").textContent = c.desc;
+    $("io-eyebrow").textContent = c.eyebrow || "✦ 命运回响 · 假如分支";
+    $("io-title").textContent = c.title || "";
+    $("io-desc").textContent = c.desc || "";
     $("io-clues").classList.add("hidden");
     $("io-feedback").classList.add("hidden");
     $("io-footer").classList.add("hidden");
@@ -2987,9 +2991,10 @@
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "choice-btn";
+      const subText = opt.sub || opt.hint || "";
       btn.innerHTML = `
-        <div class="choice-btn-main">${opt.label}</div>
-        <div class="choice-btn-sub">${opt.sub}</div>
+        <div class="choice-btn-main">${escapeHtml(opt.label || "")}</div>
+        ${subText ? `<div class="choice-btn-sub">${escapeHtml(subText)}</div>` : ""}
       `;
       btn.onclick = () => {
         $("interactive-overlay").classList.add("hidden");
@@ -3046,9 +3051,9 @@
 
   function renderDeduceModal(node) {
     const d = node.deduce;
-    $("io-eyebrow").textContent = d.eyebrow;
-    $("io-title").textContent = d.title;
-    $("io-desc").textContent = d.desc;
+    $("io-eyebrow").textContent = d.eyebrow || "🧩 幕末洞察推理";
+    $("io-title").textContent = d.title || "串联暗线 · 锁定本章真相";
+    $("io-desc").textContent = d.desc || d.prompt || "";
 
     const cluesEl = $("io-clues");
     cluesEl.innerHTML = "";
@@ -3068,11 +3073,11 @@
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "choice-btn";
-      btn.innerHTML = `<div class="choice-btn-main" style="margin:0;">${opt.label}</div>`;
+      btn.innerHTML = `<div class="choice-btn-main" style="margin:0;">${escapeHtml(opt.label || "")}</div>`;
       btn.onclick = () => {
         const fb = $("io-feedback");
         fb.classList.remove("hidden");
-        if (opt.correct) {
+        if (opt.correct || opt.ok) {
           SoundEngine.playChime("brass");
           State.deductionSolved = true;
           const relKey = d.unlockRel || CH.deduceUnlockRel;

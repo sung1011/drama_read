@@ -4,10 +4,10 @@
    voice casting, and priority multi-bucket Service Worker caching.
    ========================================================================== */
 
-window.DRAMA_CATALOG_VERSION = 22;
+window.DRAMA_CATALOG_VERSION = 23;
 
 window.DRAMA_UPCOMING_CHAPTERS = [
-  { shortLabel: "第十八章", title: "宝藏", badge: "即将推出" }
+  { shortLabel: "第十九章", title: "第三次发作", badge: "即将推出" }
 ];
 
 window.DRAMA_ARCS = [
@@ -1585,7 +1585,7 @@ window.DRAMA_CATALOG = [
   {
     id: "ch14",
     number: 14,
-    rev: 2,
+    rev: 3,
     scriptUrl: "./js/data-ch14.js",
     sourceUrl: "./data/source-ch14.json",
     shortLabel: "第十四章",
@@ -1698,7 +1698,7 @@ window.DRAMA_CATALOG = [
   {
     id: "ch15",
     number: 15,
-    rev: 2,
+    rev: 3,
     scriptUrl: "./js/data-ch15.js",
     sourceUrl: "./data/source-ch15.json",
     shortLabel: "第十五章",
@@ -1807,7 +1807,7 @@ window.DRAMA_CATALOG = [
   {
     id: "ch16",
     number: 16,
-    rev: 2,
+    rev: 3,
     scriptUrl: "./js/data-ch16.js",
     sourceUrl: "./data/source-ch16.json",
     shortLabel: "第十六章",
@@ -1912,7 +1912,7 @@ window.DRAMA_CATALOG = [
   {
     id: "ch17",
     number: 17,
-    rev: 1,
+    rev: 3,
     scriptUrl: "./js/data-ch17.js",
     sourceUrl: "./data/source-ch17.json",
     shortLabel: "第十七章",
@@ -1923,7 +1923,7 @@ window.DRAMA_CATALOG = [
     sizeLabel: "2.3MB",
     factCount: 22,
     scriptLength: 65,
-    nextChapterId: null,
+    nextChapterId: "ch18",
     arcEvolution: {
       arcTag: "破幕 · 蜕变",
       conspiracyMilestone: "法利亚以左手试笔与伊特鲁里亚旧识彻底揭穿唐格拉尔、费尔南、卡德鲁斯及诺瓦蒂埃之子德·维尔福四凶铁案",
@@ -2016,6 +2016,104 @@ window.DRAMA_CATALOG = [
       "./assets/ch17/audio/c17_63.m4a",
       "./assets/ch17/audio/c17_64.m4a",
       "./assets/ch17/audio/c17_65.m4a"
+    ]
+  },
+  {
+    id: "ch18",
+    number: 18,
+    rev: 1,
+    scriptUrl: "./js/data-ch18.js",
+    sourceUrl: "./data/source-ch18.json",
+    shortLabel: "第十八章",
+    title: "宝藏",
+    fullTitle: "第一卷 第十八章：宝藏",
+    roadmapBadge: "有声精配 · 秘藏托孤",
+    cover: "./assets/ch18/bg_burnt_parchment_morning.webp",
+    sizeLabel: "2.0MB",
+    factCount: 20,
+    scriptLength: 58,
+    nextChapterId: null,
+    arcEvolution: {
+      arcTag: "秘藏 · 托孤",
+      conspiracyMilestone: "法利亚凭1807年圣诞炉烬烘出的1498年斯帕达隐墨合璧遗嘱，揭晓基督山岛第二洞两百万罗马埃居（近一千三百万法郎）惊世秘藏",
+      castEvolution: "爱德蒙由惊疑疯病复发转为彻底信服却婉拒受赠；法利亚高呼“你就是我的儿子，我铁窗生涯的孩儿”，单臂相拥托付全部合法巨富"
+    },
+    speakers: [
+      { key: "narrator", gender: "male" },
+      { key: "edmond", gender: "male" },
+      { key: "faria", gender: "male" }
+    ],
+    castPreview: [
+      { name: "爱德蒙", meta: "重返27号的34号囚徒", src: "./assets/ch01/edmond_neutral.webp", border: "#d95b5b" },
+      { name: "法利亚神父", meta: "半身瘫痪的27号恩师", src: "./assets/ch14/faria_neutral.webp", border: "#b89658" }
+    ],
+    sharedGroups: ["edmond", "faria"],
+    chapterAssets: [
+      "./assets/ch18/bg_burnt_parchment_morning.webp",
+      "./assets/ch18/bg_borgia_vineyard_feast.webp",
+      "./assets/ch18/cg_spada_will_reunited.webp"
+    ],
+    audioAssets: [
+      "./assets/ch18/audio/c18_01.m4a",
+      "./assets/ch18/audio/c18_02.m4a",
+      "./assets/ch18/audio/c18_03.m4a",
+      "./assets/ch18/audio/c18_04.m4a",
+      "./assets/ch18/audio/c18_05.m4a",
+      "./assets/ch18/audio/c18_06.m4a",
+      "./assets/ch18/audio/c18_07.m4a",
+      "./assets/ch18/audio/c18_08.m4a",
+      "./assets/ch18/audio/c18_09.m4a",
+      "./assets/ch18/audio/c18_10.m4a",
+      "./assets/ch18/audio/c18_11.m4a",
+      "./assets/ch18/audio/c18_12.m4a",
+      "./assets/ch18/audio/c18_13.m4a",
+      "./assets/ch18/audio/c18_14.m4a",
+      "./assets/ch18/audio/c18_15.m4a",
+      "./assets/ch18/audio/c18_16.m4a",
+      "./assets/ch18/audio/c18_17.m4a",
+      "./assets/ch18/audio/c18_18.m4a",
+      "./assets/ch18/audio/c18_19.m4a",
+      "./assets/ch18/audio/c18_20.m4a",
+      "./assets/ch18/audio/c18_21.m4a",
+      "./assets/ch18/audio/c18_22.m4a",
+      "./assets/ch18/audio/c18_23.m4a",
+      "./assets/ch18/audio/c18_24.m4a",
+      "./assets/ch18/audio/c18_25.m4a",
+      "./assets/ch18/audio/c18_26.m4a",
+      "./assets/ch18/audio/c18_27.m4a",
+      "./assets/ch18/audio/c18_28.m4a",
+      "./assets/ch18/audio/c18_29.m4a",
+      "./assets/ch18/audio/c18_31.m4a",
+      "./assets/ch18/audio/c18_32.m4a",
+      "./assets/ch18/audio/c18_33.m4a",
+      "./assets/ch18/audio/c18_34.m4a",
+      "./assets/ch18/audio/c18_35.m4a",
+      "./assets/ch18/audio/c18_36.m4a",
+      "./assets/ch18/audio/c18_37.m4a",
+      "./assets/ch18/audio/c18_38.m4a",
+      "./assets/ch18/audio/c18_39.m4a",
+      "./assets/ch18/audio/c18_40.m4a",
+      "./assets/ch18/audio/c18_41.m4a",
+      "./assets/ch18/audio/c18_42.m4a",
+      "./assets/ch18/audio/c18_43.m4a",
+      "./assets/ch18/audio/c18_44.m4a",
+      "./assets/ch18/audio/c18_45.m4a",
+      "./assets/ch18/audio/c18_46.m4a",
+      "./assets/ch18/audio/c18_47.m4a",
+      "./assets/ch18/audio/c18_48.m4a",
+      "./assets/ch18/audio/c18_49.m4a",
+      "./assets/ch18/audio/c18_50.m4a",
+      "./assets/ch18/audio/c18_51.m4a",
+      "./assets/ch18/audio/c18_52.m4a",
+      "./assets/ch18/audio/c18_53.m4a",
+      "./assets/ch18/audio/c18_54.m4a",
+      "./assets/ch18/audio/c18_54__e1_0.m4a",
+      "./assets/ch18/audio/c18_54__e1_1.m4a",
+      "./assets/ch18/audio/c18_54__e1_2.m4a",
+      "./assets/ch18/audio/c18_55.m4a",
+      "./assets/ch18/audio/c18_56.m4a",
+      "./assets/ch18/audio/c18_57.m4a",
+      "./assets/ch18/audio/c18_58.m4a"
     ]
   }
 ];

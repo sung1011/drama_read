@@ -330,6 +330,12 @@ for (const ch of chapters) {
       if (!doc || !doc.title || !Array.isArray(doc.paragraphs) || !Array.isArray(doc.marks) || !doc.marks.length) {
         fail(`[Document] ${id}.SCRIPT[${idx}] DOCUMENT_INSPECT missing valid document { title, paragraphs, marks }`);
       } else {
+        if (!doc.eyebrow) fail(`[Document] ${id}.SCRIPT[${idx}] missing canonical document.eyebrow`);
+        if (doc.waxSeal === undefined) fail(`[Document] ${id}.SCRIPT[${idx}] missing canonical document.waxSeal (do not use sealText)`);
+        if (!doc.doneButtonLabel && !doc.closeLabel) fail(`[Document] ${id}.SCRIPT[${idx}] missing document.doneButtonLabel/closeLabel`);
+        for (const [mi, m] of doc.marks.entries()) {
+          if (!m.label) fail(`[Document] ${id}.SCRIPT[${idx}].document.marks[${mi}] missing canonical label (do not use title)`);
+        }
         const markIds = new Set(doc.marks.map((m) => m.id));
         const usedMarks = new Set();
         for (const para of doc.paragraphs) {
@@ -349,6 +355,35 @@ for (const ch of chapters) {
         }
       }
     } else {
+      if (n.type === "ECHO_CHOICE") {
+        const c = n.choice;
+        if (!c || !c.eyebrow || !c.title || !c.desc || !Array.isArray(c.options) || !c.options.length) {
+          fail(`[Choice] ${id}.SCRIPT[${idx}] ECHO_CHOICE missing canonical { eyebrow, title, desc, options }`);
+        } else {
+          if (!c.options.some((o) => o.isCanon === true)) {
+            fail(`[Choice] ${id}.SCRIPT[${idx}] ECHO_CHOICE needs at least one isCanon: true option`);
+          }
+          for (const [oi, o] of c.options.entries()) {
+            if (!o.label || !o.sub) {
+              fail(`[Choice] ${id}.SCRIPT[${idx}].choice.options[${oi}] missing canonical label/sub (do not use hint)`);
+            }
+          }
+        }
+      } else if (n.type === "DEDUCE") {
+        const d = n.deduce;
+        if (!d || !d.eyebrow || !d.title || !d.desc || !Array.isArray(d.clues) || !d.clues.length || !Array.isArray(d.options) || !d.options.length) {
+          fail(`[Deduce] ${id}.SCRIPT[${idx}] DEDUCE missing canonical { eyebrow, title, desc, clues, options }`);
+        } else {
+          if (!d.options.some((o) => o.correct === true)) {
+            fail(`[Deduce] ${id}.SCRIPT[${idx}] DEDUCE needs at least one correct: true option (do not use ok)`);
+          }
+          for (const [oi, o] of d.options.entries()) {
+            if (typeof o.correct !== "boolean" || !o.label || !o.feedback) {
+              fail(`[Deduce] ${id}.SCRIPT[${idx}].deduce.options[${oi}] missing canonical { label, correct, feedback }`);
+            }
+          }
+        }
+      }
       nonInspectTotal++;
       if (resolveSpotlightCount(ch, n) > 0) spotlightHits++;
     }
@@ -407,7 +442,10 @@ for (const ch of chapters) {
     }
   }
 
-  // 7c. Zero-touch RELATION_GRAPH, endingTitle/endingQuote & deduceUnlockRel check
+  // 7c. Zero-touch RELATION_GRAPH, fullTitle/endingTitle/endingQuote & deduceUnlockRel check
+  if (!ch.fullTitle || typeof ch.fullTitle !== "string") {
+    fail(`[Meta] ${id} missing required canonical fullTitle string (do not use volumeLabel)`);
+  }
   if (!ch.deduceUnlockRel || typeof ch.deduceUnlockRel !== "string") {
     fail(`[Graph] ${id} missing required deduceUnlockRel string`);
   }

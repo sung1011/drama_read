@@ -456,18 +456,19 @@ window.DRAMA_CHAPTERS.push({
       text: "（暗忖）我必须弄清壁后究竟是囚犯还是工匠，可绝不能冒失连累任何人！",
       covers: ["F15_10"], sourceIdx: 2,
       choice: {
+        eyebrow: "✦ 命运回响 · 假如分支",
         title: "石墙之后：如何试探身份？",
         desc: "肉汤让爱德蒙重获清醒的推理力。面对石墙另一侧越来越清晰的凿击声，他该如何试探对方是囚犯还是典狱长派来的修缮工匠？",
         options: [
           {
             label: "撬一块石头连敲三下，凭对方是否立刻停手辨明真伪",
-            hint: "顺应原著正史",
+            sub: "顺应原著正史",
             isCanon: true,
             echoBeats: []
           },
           {
             label: "趁狱卒下次送饭时指着石墙发问，暗中观察狱卒神色",
-            hint: "假如回响",
+            sub: "假如回响",
             isCanon: false,
             echoBeats: [
               { speaker: "edmond", emotion: "serious", text: "（暗忖）若指着墙声试探狱卒，倒能一眼看穿他是不是知情……" },
@@ -735,18 +736,19 @@ window.DRAMA_CHAPTERS.push({
       text: "这么说，您不信任我……",
       covers: ["F15_19"], sourceIdx: 4,
       choice: {
+        eyebrow: "✦ 命运回响 · 假如分支",
         title: "地底来客欲去之际",
         desc: "27号只肯冷冷报出编号并叫你堵洞停工，显见心存戒备、打算抛下你另谋他计。面对四五年来唯一一道人声，爱德蒙将怎样挽留？",
         options: [
           {
             label: "以基督徒之名立誓绝不泄密，宁撞墙自尽也求别抛下自己",
-            hint: "顺应原著正史",
+            sub: "顺应原著正史",
             isCanon: true,
             echoBeats: []
           },
           {
             label: "遵从对方吩咐默默推回条石、不敢多言静候消息",
-            hint: "假如回响",
+            sub: "假如回响",
             isCanon: false,
             echoBeats: [
               { speaker: "edmond", emotion: "grief", text: "好吧……既然您信不过我，我就乖乖堵上洞口，不再打扰您了。" },
@@ -918,7 +920,9 @@ window.DRAMA_CHAPTERS.push({
       text: "一场十五英尺的勘测失误，为何反倒同时救活了濒死的34号与孤身一人的27号？",
       covers: ["F15_20"], sourceIdx: 5,
       deduce: {
-        prompt: "串联本章收集的核心线索，点破34号与27号得以破壁重逢的关键因果：",
+        eyebrow: "🧩 幕末洞察推理 · 第十五章终",
+        title: "绝境破壁：十五英尺偏差如何化作命运重逢？",
+        desc: "串联本章收集的核心线索，点破34号与27号得以破壁重逢的关键因果：",
         clues: [
           "绝食濒死之夜闻九时刮声，爱德蒙饮肉汤自制并连敲三下试探，经七十二小时死寂确认对方系谨慎囚犯",
           "爱德蒙摔水壶抠湿灰泥，再借门边碎盘巧计永久留住铁柄平底锅，撬出条石直抵横梁唤出地底人声",

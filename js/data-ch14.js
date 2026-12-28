@@ -471,18 +471,19 @@ window.DRAMA_CHAPTERS.push({
       text: "当然，总督察先生；不过您一翻开名册，就会看到极其骇人的罪状。",
       covers: ["F14_08"], sourceIdx: 1,
       choice: {
+        eyebrow: "✦ 命运回响 · 假如分支",
         title: "生死悬于一线的申诉",
         desc: "典狱长冷冰冰抛出“骇人罪状”试图浇灭总督察难得的恻隐之心，火把即将移动。爱德蒙将抓住最后几秒喊出什么？",
         options: [
           {
             label: "退一步不求释放，只恳求上达法庭受审、明知罪名",
-            hint: "顺应原著正史",
+            sub: "顺应原著正史",
             isCanon: true,
             echoBeats: []
           },
           {
             label: "拼死追问未婚妻与老父如今是否安在人世",
-            hint: "假如回响",
+            sub: "假如回响",
             isCanon: false,
             echoBeats: [
               { speaker: "edmond", emotion: "tears", text: "先生，哪怕不放我，也求您发发慈悲告诉我——我的未婚妻和年迈的老父还活着吗？" },
@@ -696,18 +697,19 @@ window.DRAMA_CHAPTERS.push({
       text: "出门走一百里格？这种把戏司空见惯，连半点新意都没有！我刚才问过你——伙食吃得还好吗？",
       covers: ["F14_15", "F14_16"], sourceIdx: 3,
       choice: {
+        eyebrow: "✦ 命运回响 · 假如分支",
         title: "面对铁板般嘲弄的最后底牌",
         desc: "二人把一百里格掘宝之约嗤为陈腐越狱花招，总督察更以“伙食如何”生硬打断。法利亚神父会亮出什么破局底牌？",
         options: [
           {
             label: "提出自己留在牢里绝不外出，只求起誓掘真放人",
-            hint: "顺应原著正史",
+            sub: "顺应原著正史",
             isCanon: true,
             echoBeats: []
           },
           {
             label: "主动提议戴上重镣、由武装士兵押送前往百里格外",
-            hint: "假如回响",
+            sub: "假如回响",
             isCanon: false,
             echoBeats: [
               { speaker: "faria", emotion: "intense", text: "倘若您怕我逃跑，大可给我戴上最沉的铁镣，派一整队士兵押着我赴百里格外验证！" },
@@ -938,7 +940,9 @@ window.DRAMA_CHAPTERS.push({
       text: "爱德蒙沦为34号，二十英尺外则是27号法利亚。为何两名清醒囚徒双双被判处无期暗夜？",
       covers: ["F14_20"], sourceIdx: 5,
       deduce: {
-        prompt: "结合本章解锁的三条核心线索，点破伊夫堡两名囚徒陷入绝境的根本症结：",
+        eyebrow: "🧩 幕末洞察推理 · 第十四章终",
+        title: "双囚暗夜：为何两名清醒囚徒皆被判无期？",
+        desc: "结合本章解锁的三条核心线索，点破伊夫堡两名囚徒陷入绝境的根本症结：",
         clues: [
           "爱德蒙错信远赴图卢兹的维尔福，名册上却被异手补添波拿巴党死罪批注，换来总督察四字“无从置议”",
           "27号法利亚神父纵使愿留牢待验百里格六百万宝藏，仍因“狱中发疯”标签与现代君王的耳目忌惮被判终身囚禁",

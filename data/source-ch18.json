@@ -1,0 +1,493 @@
+{
+  "id": "ch18",
+  "number": 18,
+  "title": "宝藏",
+  "enTitle": "The Treasure",
+  "edition": "1846 English Public Domain Translation (Project Gutenberg #1184)",
+  "sections": [
+    {
+      "act": 1,
+      "title": "第一幕：次晨残纸 · 惊疑疯病复发",
+      "paragraphs": [
+        {
+          "cn": "次日清晨，当唐泰斯回到患难伙伴的牢房时，看见法利亚静静端坐着，神色安详。从狭小牢窗射进的一束晨光里，他用自己唯一尚能活动的左手——读者想必记得他右臂已经瘫痪——展开了一张纸；由于长年卷成极小的一卷，纸片已呈圆筒状，颇难摊平。他一言不发，只是把纸递到唐泰斯眼前。",
+          "en": "When Dantès returned next morning to the chamber of his companion in captivity, he found Faria seated and looking composed. In the ray of light which entered by the narrow window of his cell, he held open in his left hand, of which alone, it will be recollected, he retained the use, a sheet of paper, which, from being constantly rolled into a small compass, had the form of a cylinder, and was not easily kept open. He did not speak, but showed the paper to Dantès."
+        },
+        {
+          "cn": "“这是什么？”他问道。",
+          "en": "“What is that?” he inquired."
+        },
+        {
+          "cn": "“你瞧瞧看。”神父微笑着说。",
+          "en": "“Look at it,” said the abbé with a smile."
+        },
+        {
+          "cn": "“我已经全神贯注地看过了，”唐泰斯说，“可我只看到一张烧去半边的纸，上面用某种奇特的墨水写着些哥特体字迹。”",
+          "en": "“I have looked at it with all possible attention,” said Dantès, “and I only see a half-burnt paper, on which are traces of Gothic characters inscribed with a peculiar kind of ink.”"
+        },
+        {
+          "cn": "“我的朋友，这张纸，”法利亚说，“如今我已经见证了你的忠义，便可以对你坦白——这张纸就是我的宝藏，从今天起，其中一半归你所有。”",
+          "en": "“This paper, my friend,” said Faria, “I may now avow to you, since I have the proof of your fidelity—this paper is my treasure, of which, from this day forth, one-half belongs to you.”"
+        },
+        {
+          "cn": "唐泰斯额上顿时冒出冷汗。直到今天——多么漫长的一段岁月啊！——他一直刻意避谈这桩令神父背上疯子恶名的宝藏。凭着天生的体贴，爱德蒙宁愿不去触碰这根痛弦，法利亚也同样讳莫如深。他原以为老人的沉默意味着理智早已复原；如今法利亚在经历如此惨痛的发作之后忽然吐出这番话，在他看来简直是神志再度严重错乱的征兆。",
+          "en": "The sweat started forth on Dantès’ brow. Until this day and for how long a time!—he had refrained from talking of the treasure, which had brought upon the abbé the accusation of madness. With his instinctive delicacy Edmond had preferred avoiding any touch on this painful chord, and Faria had been equally silent. He had taken the silence of the old man for a return to reason; and now these few words uttered by Faria, after so painful a crisis, seemed to indicate a serious relapse into mental alienation."
+        },
+        {
+          "cn": "“您的宝藏？”唐泰斯结结巴巴地说。法利亚笑了。",
+          "en": "“Your treasure?” stammered Dantès. Faria smiled."
+        },
+        {
+          "cn": "“是的，”他说，“爱德蒙，你的天性真是高尚，看你脸色苍白、心神激荡，我便知道你此刻心里在想什么。不，请放心，我并没有疯。这笔宝藏确然存在，唐泰斯；倘若命运不许我亲手拥有它，那么你将会拥有它。是的——就是你。世人皆以为我疯癫，无人肯听我一言、信我一字；可你明知我并未发疯，听我讲完，之后你若仍愿当我是疯子，再那样想也不迟。”",
+          "en": "“Yes,” said he. “You have, indeed, a noble nature, Edmond, and I see by your paleness and agitation what is passing in your heart at this moment. No, be assured, I am not mad. This treasure exists, Dantès, and if I have not been allowed to possess it, you will. Yes—you. No one would listen or believe me, because everyone thought me mad; but you, who must know that I am not, listen to me, and believe me so afterwards if you will.”"
+        },
+        {
+          "cn": "“唉，”爱德蒙暗自低叹，“真是可怕的复发！偏偏还缺这最后一击。”随后他高声说道：“我亲爱的朋友，方才那场大病或许让您太疲惫了；您何不先歇息片刻？明天若您愿意，我再听您细讲；但今天我只想好生照料您。再说，”他接着道，“宝藏这种事，也不必急在一时。”",
+          "en": "“Alas,” murmured Edmond to himself, “this is a terrible relapse! There was only this blow wanting.” Then he said aloud, “My dear friend, your attack has, perhaps, fatigued you; had you not better repose awhile? Tomorrow, if you will, I will hear your narrative; but today I wish to nurse you carefully. Besides,” he said, “a treasure is not a thing we need hurry about.”"
+        },
+        {
+          "cn": "“恰恰相反，爱德蒙，这是头等紧要的大事！”老人回答，“谁知道明天或者后天，第三次发作会不会骤然降临？到那时岂不一切皆休？是的，我曾不止一次怀着苦涩的快意暗想：这笔足以令十几个家族富甲一方的巨财，将永远失落于迫害我的人之手。这念头曾是我复仇的慰藉，我在地牢长夜与囚徒绝望中细细咀嚼它。可如今为了爱护你，我已宽恕了这世间；如今见你年富力强、前程可期，一想到这桩秘密能为你带来怎样的造化，我便害怕哪怕片刻的延误，唯恐不能亲手把如此浩瀚的秘藏托付给像你这样当之无愧的人。”",
+          "en": "“On the contrary, it is a matter of the utmost importance, Edmond!” replied the old man. “Who knows if tomorrow, or the next day after, the third attack may not come on? and then must not all be over? Yes, indeed, I have often thought with a bitter joy that these riches, which would make the wealth of a dozen families, will be forever lost to those men who persecute me. This idea was one of vengeance to me, and I tasted it slowly in the night of my dungeon and the despair of my captivity. But now I have forgiven the world for the love of you; now that I see you, young and with a promising future,—now that I think of all that may result to you in the good fortune of such a disclosure, I shudder at any delay, and tremble lest I should not assure to one as worthy as yourself the possession of so vast an amount of hidden wealth.”"
+        },
+        {
+          "cn": "爱德蒙叹了口气，别过脸去。",
+          "en": "Edmond turned away his head with a sigh."
+        },
+        {
+          "cn": "“你还是执意不信，爱德蒙，”法利亚继续道，“我的言语没能说服你。我明白你需要证据。好吧，那就读一读这张我从未示人的纸。”",
+          "en": "“You persist in your incredulity, Edmond,” continued Faria. “My words have not convinced you. I see you require proofs. Well, then, read this paper, which I have never shown to anyone.”"
+        },
+        {
+          "cn": "“明天再读吧，我亲爱的朋友，”爱德蒙不想顺着老人的疯话往下走，“我以为咱们说好了明天再谈这事。”",
+          "en": "“Tomorrow, my dear friend,” said Edmond, desirous of not yielding to the old man’s madness. “I thought it was understood that we should not talk of that until tomorrow.”"
+        },
+        {
+          "cn": "“那咱们就明天再谈；可这张纸今天你得先看一看。”",
+          "en": "“Then we will not talk of it until tomorrow; but read this paper today.”"
+        },
+        {
+          "cn": "“别惹他动气吧。”爱德蒙心想，于是接过那张缺失了一半——想必是某次意外被火烧毁——的残纸，念道：",
+          "en": "“I will not irritate him,” thought Edmond, and taking the paper, of which half was wanting,—having been burnt, no doubt, by some accident,—he read:"
+        },
+        {
+          "cn": "“这笔宝藏，约计可达两……",
+          "en": "“this treasure, which may amount to two..."
+        },
+        {
+          "cn": "罗马埃居，藏于最深处一……",
+          "en": "of Roman crowns in the most distant a..."
+        },
+        {
+          "cn": "第二道入口之内，此……",
+          "en": "of the second opening wh..."
+        },
+        {
+          "cn": "宣告独归其一人所……",
+          "en": "declare to belong to him alo..."
+        },
+        {
+          "cn": "继承人。",
+          "en": "heir."
+        },
+        {
+          "cn": "“一四九■年四月二十五日”",
+          "en": "“25th April, 149’”"
+        },
+        {
+          "cn": "“怎么样！”年轻人念完后，法利亚问道。",
+          "en": "“Well!” said Faria, when the young man had finished reading it."
+        },
+        {
+          "cn": "“这……，”唐泰斯答道，“我只看到被火烧得残缺难辨的断句和毫不连贯的零散字眼。”",
+          "en": "“Why,” replied Dantès, “I see nothing but broken lines and unconnected words, which are rendered illegible by fire.”"
+        },
+        {
+          "cn": "“是的，对你这个初次见到它的人而言确乎如此；可对我这个无数个夜晚呕心沥血、绞尽脑汁，早已补全每一句残文、贯通每一层原意的人而言，却绝非如此。”",
+          "en": "“Yes, to you, my friend, who read them for the first time; but not for me, who have grown pale over them by many nights’ study, and have reconstructed every phrase, completed every thought.”"
+        },
+        {
+          "cn": "“您相信自己已经参透了其中的隐秘含义？”",
+          "en": "“And do you believe you have discovered the hidden meaning?”"
+        },
+        {
+          "cn": "“我敢断言我已参透，你可以亲自评判；不过先听听这张纸的来历。”",
+          "en": "“I am sure I have, and you shall judge for yourself; but first listen to the history of this paper.”"
+        },
+        {
+          "cn": "“噤声！”唐泰斯低呼，“有脚步声过来了——我走啦——再见！”",
+          "en": "“Silence!” exclaimed Dantès. “Steps approach—I go—adieu!”"
+        },
+        {
+          "cn": "唐泰斯暗暗庆幸能躲开那番势必证实挚友神志失常的来历与解说，像蛇一般悄无声息地滑进狭窄暗道；而法利亚也在惊警之下恢复了几分敏捷，用脚将石板推回原位，再盖上草席，以免露出丝毫破绽。",
+          "en": "And Dantès, happy to escape the history and explanation which would be sure to confirm his belief in his friend’s mental instability, glided like a snake along the narrow passage; while Faria, restored by his alarm to a certain amount of activity, pushed the stone into place with his foot, and covered it with a mat in order the more effectually to avoid discovery."
+        }
+      ]
+    },
+    {
+      "act": 2,
+      "title": "第二幕：典狱长探病 · 拖肢潜入34号",
+      "paragraphs": [
+        {
+          "cn": "来者正是典狱长，他听狱卒禀报法利亚生了病，特地亲自前来探视。",
+          "en": "It was the governor, who, hearing of Faria’s illness from the jailer, had come in person to see him."
+        },
+        {
+          "cn": "法利亚端坐起来迎接，刻意避免一切手势动作，以向典狱长隐瞒那已令自己半身濒死的瘫痪。他唯恐典狱长动了恻隐之心，下令将他移往条件稍好的牢室，从而把他和年轻伙伴隔绝开来。所幸事未至此，典狱长离去时坚信这个令他心底颇有几分怜爱的可怜疯子不过是略感微恙罢了。",
+          "en": "Faria sat up to receive him, avoiding all gestures in order that he might conceal from the governor the paralysis that had already half stricken him with death. His fear was lest the governor, touched with pity, might order him to be removed to better quarters, and thus separate him from his young companion. But fortunately this was not the case, and the governor left him, convinced that the poor madman, for whom in his heart he felt a kind of affection, was only troubled with a slight indisposition."
+        },
+        {
+          "cn": "在这段时间里，爱德蒙坐在床沿双手抱头，竭力理清纷乱的思绪。自结识以来，法利亚在一切事理上都如此清醒缜密、洞见惊人，他实在无法理解如此超群的智慧何以会与癫狂共存于一身。究竟是法利亚被宝藏蒙蔽了心智，还是全天下都被蒙蔽而误判了法利亚？",
+          "en": "During this time, Edmond, seated on his bed with his head in his hands, tried to collect his scattered thoughts. Faria, since their first acquaintance, had been on all points so rational and logical, so wonderfully sagacious, in fact, that he could not understand how so much wisdom on all points could be allied with madness. Was Faria deceived as to his treasure, or was all the world deceived as to Faria?"
+        },
+        {
+          "cn": "唐泰斯整日留在自己牢房，不敢回去见挚友，盘算着借此推迟那个彻底确信神父发疯的时刻——一旦坐实，那打击实在太过惨痛！",
+          "en": "Dantès remained in his cell all day, not daring to return to his friend, thinking thus to defer the moment when he should be convinced, once for all, that the abbé was mad—such a conviction would be so terrible!"
+        },
+        {
+          "cn": "然而到了傍晚，惯常查房的时辰一过，法利亚久候年轻人不至，便竭力挪动身躯，要自行跨越隔开两人的那段距离。听见老人艰难拖曳着身体前行的声响，爱德蒙不禁浑身一颤；老人一条腿已全然不听使唤，一只手臂也再不能着力。爱德蒙只得上前相搀，否则老人根本钻不过通往唐泰斯牢房的那道窄口。",
+          "en": "But, towards the evening after the hour for the customary visit had gone by, Faria, not seeing the young man appear, tried to move and get over the distance which separated them. Edmond shuddered when he heard the painful efforts which the old man made to drag himself along; his leg was inert, and he could no longer make use of one arm. Edmond was obliged to assist him, for otherwise he would not have been able to enter by the small aperture which led to Dantès’ chamber."
+        },
+        {
+          "cn": "“我到底还是追来找你了，绝不肯放过你，”他带着慈祥的微笑说，“你想躲开我的馈赠，那是徒劳的。听我说吧。”",
+          "en": "“Here I am, pursuing you remorselessly,” he said with a benignant smile. “You thought to escape my munificence, but it is in vain. Listen to me.”"
+        },
+        {
+          "cn": "爱德蒙自知无处可躲，只得将老人扶上自己的床铺，自己在床畔的木凳上坐了下来。",
+          "en": "Edmond saw there was no escape, and placing the old man on his bed, he seated himself on the stool beside him."
+        }
+      ]
+    },
+    {
+      "act": 3,
+      "title": "第三幕：博尔吉亚毒宴 · 罗马葡萄园陷阱",
+      "paragraphs": [
+        {
+          "cn": "“你知道，”神父开口道，“我曾是斯帕达枢机——这个名门望族最后一位亲王——的秘书兼挚友。我平生体会过的一切幸福，全拜这位仁厚大人所赐。他其实并不富裕，尽管斯帕达家族的富庶早已成了谚语，我也常听人挂在嘴边说‘富比斯帕达’。然而他就像世间的流言一样，靠着这桩豪富的虚名过活；他的府邸便是我的乐园。我曾担任他几位亡故侄儿的家庭教师；当他孑然一身留在世上时，我竭尽全力顺承他的心意，以报答他十年来对我无微不至的恩遇。枢机府邸对我毫无秘密可言。我常看见这位高贵的恩主批注古卷，在尘封的家族手稿堆里焦灼翻检。有一天，我劝他别再做徒劳的搜寻，叹息每次搜寻之后他总是神思萎顿；他看着我，苦笑一声，翻开了一卷关于罗马城史的典籍。在《教宗亚历山大六世传》第二十章里，写着下面这几行我永世难忘的文字：——",
+          "en": "“You know,” said the abbé, “that I was the secretary and intimate friend of Cardinal Spada, the last of the princes of that name. I owe to this worthy lord all the happiness I ever knew. He was not rich, although the wealth of his family had passed into a proverb, and I heard the phrase very often, ‘As rich as a Spada.’ But he, like public rumor, lived on this reputation for wealth; his palace was my paradise. I was tutor to his nephews, who are dead; and when he was alone in the world, I tried by absolute devotion to his will, to make up to him all he had done for me during ten years of unremitting kindness. The cardinal’s house had no secrets for me. I had often seen my noble patron annotating ancient volumes, and eagerly searching amongst dusty family manuscripts. One day when I was reproaching him for his unavailing searches, and deploring the prostration of mind that followed them, he looked at me, and, smiling bitterly, opened a volume relating to the History of the City of Rome. There, in the twentieth chapter of the Life of Pope Alexander VI., were the following lines, which I can never forget:—"
+        },
+        {
+          "cn": "“‘罗马涅的大战业已告终；完成征服大业的切萨雷·博尔吉亚急需钱财以收买整个意大利。教宗也急需钱财以了结与法王路易十二的纠葛——尽管法王近来受挫，实力依然可畏；因此必须想出一桩一本万利的妙计，而在民穷财尽、满目疮痍的意大利，这殊非易事。教宗陛下灵机一动，决定册封两位枢机主教。’",
+          "en": "“‘The great wars of Romagna had ended; Cæsar Borgia, who had completed his conquest, had need of money to purchase all Italy. The pope had also need of money to bring matters to an end with Louis XII. King of France, who was formidable still in spite of his recent reverses; and it was necessary, therefore, to have recourse to some profitable scheme, which was a matter of great difficulty in the impoverished condition of exhausted Italy. His holiness had an idea. He determined to make two cardinals.’"
+        },
+        {
+          "cn": "“挑选罗马城里两位显赫权贵，尤其是腰缠万贯的富翁——这正是圣父打的如意算盘。首先，他可以把两位新枢机原先占据的显要官缺与肥美职位拿去卖钱；其次，这两顶红衣枢机帽本身又能卖上一笔。此外，他心里还打着第三重算盘，下文便见分晓。",
+          "en": "“By choosing two of the greatest personages of Rome, especially rich men—_this_ was the return the Holy Father looked for. In the first place, he could sell the great appointments and splendid offices which the cardinals already held; and then he had the two hats to sell besides. There was a third point in view, which will appear hereafter."
+        },
+        {
+          "cn": "“教宗与切萨雷·博尔吉亚先挑中了两位未来的枢机：一位是身兼圣座四项最高显职的乔瓦尼·罗斯皮利奥西，另一位则是罗马贵族中最高贵也最富有的切萨雷·斯帕达；两人都深感蒙受教宗如此隆恩莫大荣耀。他们热衷功名，切萨雷·博尔吉亚很快便替他们原有的官职找好了买主。结果，罗斯皮利奥西与斯帕达花钱买下了枢机之位，另有八个人花钱买下了两位枢机升迁前腾出的官缺，于是足足八十万埃居滚进了这对投机父子的金库。",
+          "en": "“The pope and Cæsar Borgia first found the two future cardinals; they were Giovanni Rospigliosi, who held four of the highest dignities of the Holy See, and Cæsar Spada, one of the noblest and richest of the Roman nobility; both felt the high honor of such a favor from the pope. They were ambitious, and Cæsar Borgia soon found purchasers for their appointments. The result was, that Rospigliosi and Spada paid for being cardinals, and eight other persons paid for the offices the cardinals held before their elevation, and thus eight hundred thousand crowns entered into the coffers of the speculators."
+        },
+        {
+          "cn": "“现在该轮到这场买卖的最后一环了。教宗对罗斯皮利奥西和斯帕达恩宠备至，颁赐枢机徽章，劝他们安顿好家务、移居罗马。随后，教宗与切萨雷·博尔吉亚邀两位枢机赴宴。为此圣父与儿子还起了一番争执。切萨雷觉得大可动用他向来替‘朋友’备妥的惯技：头一样是那把著名的钥匙，交给特定客人请他去开指定橱柜；锁匠‘一时疏忽’在钥匙柄上留了一根细铁针，那橱柜锁涩难开，客人用力一拧便会刺破手指，次日毙命。另一样是切萨雷与朋友握手致意时戴的狮头戒指；那狮子会咬伤蒙受恩宠的手掌，二十四小时之内便毒发身亡。",
+          "en": "“It is time now to proceed to the last part of the speculation. The pope heaped attentions upon Rospigliosi and Spada, conferred upon them the insignia of the cardinalate, and induced them to arrange their affairs and take up their residence at Rome. Then the pope and Cæsar Borgia invited the two cardinals to dinner. This was a matter of dispute between the Holy Father and his son. Cæsar thought they could make use of one of the means which he always had ready for his friends, that is to say, in the first place, the famous key which was given to certain persons with the request that they go and open a designated cupboard. This key was furnished with a small iron point,—a negligence on the part of the locksmith. When this was pressed to effect the opening of the cupboard, of which the lock was difficult, the person was pricked by this small point, and died next day. Then there was the ring with the lion’s head, which Cæsar wore when he wanted to greet his friends with a clasp of the hand. The lion bit the hand thus favored, and at the end of twenty-four hours, the bite was mortal."
+        },
+        {
+          "cn": "“切萨雷向父亲提议，不妨请两位枢机去开那橱柜，或与他们握一握手；可亚历山大六世答道：‘至于这两位可敬的斯帕达与罗斯皮利奥西枢机，还是把他们一并请来赴宴吧，冥冥中有个声音告诉我，这笔钱准能收回囊中。再说，切萨雷，你忘了，食物中毒当场便会发作，刺一下或咬一口却要拖延一两天呢。’切萨雷在这番雄辩面前让了步，两位枢机遂接到了赴宴的请柬。",
+          "en": "“Cæsar proposed to his father, that they should either ask the cardinals to open the cupboard, or shake hands with them; but Alexander VI. replied: ‘Now as to the worthy cardinals, Spada and Rospigliosi, let us ask both of them to dinner, something tells me that we shall get that money back. Besides, you forget, Cæsar, an indigestion declares itself immediately, while a prick or a bite occasions a delay of a day or two.’ Cæsar gave way before such cogent reasoning, and the cardinals were consequently invited to dinner."
+        },
+        {
+          "cn": "“宴席设在教宗位于圣皮耶尔达雷纳附近的一座葡萄园里，那是两位枢机久闻其名的幽雅别业。罗斯皮利奥西因新晋显位得意洋洋，带着好胃口和满面谄笑赴约而去。斯帕达则素来审慎，又极疼爱自己唯一的侄儿——一位前程无量的年轻军官，于是提笔写下遗嘱，并派人传话让侄儿在葡萄园附近等候自己；可仆人似乎并未找到他。",
+          "en": "“The table was laid in a vineyard belonging to the pope, near San Pierdarena, a charming retreat which the cardinals knew very well by report. Rospigliosi, quite set up with his new dignities, went with a good appetite and his most ingratiating manner. Spada, a prudent man, and greatly attached to his only nephew, a young captain of the highest promise, took paper and pen, and made his will. He then sent word to his nephew to wait for him near the vineyard; but it appeared the servant did not find him."
+        },
+        {
+          "cn": "“斯帕达深知这种请柬意味着什么；自从教化人心的基督教在罗马昌明以来，暴君不再派百夫长带着冷冰冰的谕旨‘凯撒命你去死’上门，而是改派教宗特使含笑传话：‘圣父恭请阁下共进晚餐。’",
+          "en": "“Spada knew what these invitations meant; since Christianity, so eminently civilizing, had made progress in Rome, it was no longer a centurion who came from the tyrant with a message, ‘Cæsar wills that you die.’ but it was a legate _à latere_, who came with a smile on his lips to say from the pope, ‘His holiness requests you to dine with him.’"
+        },
+        {
+          "cn": "“斯帕达大约两点钟动身前往圣皮耶尔达雷纳。教宗已在等候。映入斯帕达眼帘的第一幕，竟是盛装打扮的侄儿，而切萨雷·博尔吉亚正对他殷勤备至。斯帕达脸色骤白，切萨雷则以满含讥讽的目光注视着他，显然早已洞悉一切、布下了天罗地网。",
+          "en": "“Spada set out about two o’clock to San Pierdarena. The pope awaited him. The first sight that attracted the eyes of Spada was that of his nephew, in full costume, and Cæsar Borgia paying him most marked attentions. Spada turned pale, as Cæsar looked at him with an ironical air, which proved that he had anticipated all, and that the snare was well spread."
+        },
+        {
+          "cn": "“酒宴开始，斯帕达只来得及低声问侄儿是否收到自己的口信。侄儿答说没有，瞬间明白叔父此问的深意。可惜为时已晚，他早已喝下一杯教宗总管特意替他斟上的醇酒。同一刻，斯帕达也见另一瓶酒端到自己面前，众人殷殷劝他品尝。一个钟头后，御医宣称二人皆因误食毒蘑菇而中毒。斯帕达死在葡萄园门槛边；侄儿咽气在自家门口，临终拼命打着手势，妻子却完全无法领会。",
+          "en": "“They began dinner and Spada was only able to inquire of his nephew if he had received his message. The nephew replied no; perfectly comprehending the meaning of the question. It was too late, for he had already drunk a glass of excellent wine, placed for him expressly by the pope’s butler. Spada at the same moment saw another bottle approach him, which he was pressed to taste. An hour afterwards a physician declared they were both poisoned through eating mushrooms. Spada died on the threshold of the vineyard; the nephew expired at his own door, making signs which his wife could not comprehend."
+        },
+        {
+          "cn": "“随后切萨雷与教宗借口搜寻死者文书，迫不及待地扑向遗产。谁知全部遗产竟只是一张字条，上面写着斯帕达的话：——‘余将衣箱、藏书，尤其是镶金角之日课经一卷，尽数遗赠挚爱之侄，祈其珍藏以念慈叔。’",
+          "en": "“Then Cæsar and the pope hastened to lay hands on the heritage, under pretense of seeking for the papers of the dead man. But the inheritance consisted in this only, a scrap of paper on which Spada had written:—‘I bequeath to my beloved nephew my coffers, my books, and, amongst others, my breviary with the gold corners, which I beg he will preserve in remembrance of his affectionate uncle.’"
+        },
+        {
+          "cn": "“这对继承人四处翻检，把玩那卷日课经，搜刮了全部家具，却惊愕地发现大富豪斯帕达竟是世上最寒酸的叔父——分文财宝也无，除却书房与实验室里的学问瑰宝之外空空如也。切萨雷父子翻箱倒柜、详查细审，却一无所获，至多只找到区区几千埃居的银器与差不多等额的现款；而那位侄儿在咽气前好歹来得及对妻子留下一句话：‘好好翻找叔父的文书，里面藏着一份遗嘱。’",
+          "en": "“The heirs sought everywhere, admired the breviary, laid hands on the furniture, and were greatly astonished that Spada, the rich man, was really the most miserable of uncles—no treasures—unless they were those of science, contained in the library and laboratories. That was all. Cæsar and his father searched, examined, scrutinized, but found nothing, or at least very little; not exceeding a few thousand crowns in plate, and about the same in ready money; but the nephew had time to say to his wife before he expired: ‘Look well among my uncle’s papers; there is a will.’"
+        },
+        {
+          "cn": "“家人比那两位尊贵的继承人搜查得还要彻底，依然徒劳无功。名下虽留有两座宫邸和帕拉蒂尼山后一座葡萄园，可在那年头地产并不值钱，这两座宫邸与葡萄园因入不了教宗父子的贪婪法眼，才得以留在家族手中。日月流转，亚历山大六世误饮毒酒身亡——你想必知道那桩阴差阳错。切萨雷同时中毒，竟如蛇蜕皮般侥幸逃过一劫，可新长出的皮肤却因剧毒斑驳如虎皮。其后他被迫逃离罗马，最终在一场史书几乎不屑一提的夜间遭遇战中默默无闻地丧了命。",
+          "en": "“They sought even more thoroughly than the august heirs had done, but it was fruitless. There were two palaces and a vineyard behind the Palatine Hill; but in these days landed property had not much value, and the two palaces and the vineyard remained to the family since they were beneath the rapacity of the pope and his son. Months and years rolled on. Alexander VI. died, poisoned,—you know by what mistake. Cæsar, poisoned at the same time, escaped by shedding his skin like a snake; but the new skin was spotted by the poison till it looked like a tiger’s. Then, compelled to quit Rome, he went and got himself obscurely killed in a night skirmish, scarcely noticed in history."
+        },
+        {
+          "cn": "“教宗毙命、其子流亡之后，世人原以为斯帕达家族定能重振昔日枢机在世时的赫赫家声；谁知事与愿违。斯帕达一族从此在半明半暗的清贫中度日，一团迷雾笼罩着这桩阴暗旧案，坊间流言皆说切萨雷比父亲更有城府，早已背着教宗独吞了两位枢机的全部家产。我说两位，是因为毫无防备的罗斯皮利奥西枢机确已被洗劫一空。",
+          "en": "“After the pope’s death and his son’s exile, it was supposed that the Spada family would resume the splendid position they had held before the cardinal’s time; but this was not the case. The Spadas remained in doubtful ease, a mystery hung over this dark affair, and the public rumor was, that Cæsar, a better politician than his father, had carried off from the pope the fortune of the two cardinals. I say the two, because Cardinal Rospigliosi, who had not taken any precaution, was completely despoiled."
+        },
+        {
+          "cn": "“听到这里，”法利亚暂歇话头，“你大概觉得这故事索然无味吧，嗯？”",
+          "en": "“Up to this point,” said Faria, interrupting the thread of his narrative, “this seems to you very meaningless, no doubt, eh?”"
+        },
+        {
+          "cn": "“噢，我的朋友，”唐泰斯高声道，“恰恰相反，我简直像在读一部扣人心弦的奇书；求您快讲下去。”",
+          "en": "“Oh, my friend,” cried Dantès, “on the contrary, it seems as if I were reading a most interesting narrative; go on, I beg of you.”"
+        }
+      ]
+    },
+    {
+      "act": 4,
+      "title": "第四幕：圣诞残火 · 隐墨破译奇遇",
+      "paragraphs": [
+        {
+          "cn": "“好，我接着讲。家族渐渐习惯了寂寂无闻的境遇。寒暑更迭，后辈中有人从军，有人出使，有人入教，有人开钱庄；有人暴富，也有人破产。现在说到我曾侍奉的末代传人——斯帕达伯爵。我常听他感叹爵位与家资极不相称，便劝他把全部家产投入终身年金。他采纳了我的建议，收入顿时翻倍。那卷著名的日课经一直留在家族中，由伯爵珍藏。它父死子继、代代相传，正因为唯一寻获的遗嘱里那条奇特遗言，令合族上下都怀着近乎迷信的虔敬把它视作圣物。那是一部彩绘精装古书，满纸优美的哥特字体，书上镶金如此沉重，每逢隆重庆典，总得由一名仆人捧在枢机前头开路。",
+          "en": "“I will. The family began to get accustomed to their obscurity. Years rolled on, and amongst the descendants some were soldiers, others diplomatists; some churchmen, some bankers; some grew rich, and some were ruined. I come now to the last of the family, whose secretary I was—the Count of Spada. I had often heard him complain of the disproportion of his rank with his fortune; and I advised him to invest all he had in an annuity. He did so, and thus doubled his income. The celebrated breviary remained in the family, and was in the count’s possession. It had been handed down from father to son; for the singular clause of the only will that had been found, had caused it to be regarded as a genuine relic, preserved in the family with superstitious veneration. It was an illuminated book, with beautiful Gothic characters, and so weighty with gold, that a servant always carried it before the cardinal on days of great solemnity."
+        },
+        {
+          "cn": "“面对先祖枢机传下来的满屋契据、地契、羊皮纸卷宗，我像此前二十位管事、总管与秘书一样，将那堆积如山的档案细细检视了一遍；可无论搜寻多么详尽，依然一无所得。然而我不仅读过、甚至亲笔撰写了一部翔实的博尔吉亚家族史，唯一目的便是核实切萨雷·斯帕达枢机死后，博尔吉亚家财可有激增；结果却只能查实他们吞并了同遭厄运的罗斯皮利奥西枢机的财产。",
+          "en": "“At the sight of papers of all sorts,—titles, contracts, parchments, which were kept in the archives of the family, all descending from the poisoned cardinal, I in my turn examined the immense bundles of documents, like twenty servitors, stewards, secretaries before me; but in spite of the most exhaustive researches, I found—nothing. Yet I had read, I had even written a precise history of the Borgia family, for the sole purpose of assuring myself whether any increase of fortune had occurred to them on the death of the Cardinal Cæsar Spada; but could only trace the acquisition of the property of the Cardinal Rospigliosi, his companion in misfortune."
+        },
+        {
+          "cn": "“那时我几乎确信，这笔遗产既未落入博尔吉亚之手，也未惠及斯帕达后人，而是像《天方夜谭》里的宝藏一样，在精灵守望之下深埋大地怀中无人认领。我翻检、搜括、核算、推演了家族三百年来每一笔进项与开销，不下千百遍。一切皆是徒劳。我依旧茫然无解，斯帕达伯爵依旧清贫如故。",
+          "en": "“I was then almost assured that the inheritance had neither profited the Borgias nor the family, but had remained unpossessed like the treasures of the Arabian Nights, which slept in the bosom of the earth under the eyes of the genie. I searched, ransacked, counted, calculated a thousand and a thousand times the income and expenditure of the family for three hundred years. It was useless. I remained in my ignorance, and the Count of Spada in his poverty."
+        },
+        {
+          "cn": "“我的恩主辞世了。他在购买终身年金时特意保留了家族档案、那座藏书五千卷的图书馆，以及那卷著名的日课经。他把这些连同手头一千罗马埃居现款尽数遗赠给我，条件是我须每年为他超度灵魂做周年弥撒，并替他修撰家族世系谱与家史。凡此种种，我都一丝不苟地遵行无违。放心吧，亲爱的爱德蒙，咱们马上就说到结局了。",
+          "en": "“My patron died. He had reserved from his annuity his family papers, his library, composed of five thousand volumes, and his famous breviary. All these he bequeathed to me, with a thousand Roman crowns, which he had in ready money, on condition that I would have anniversary masses said for the repose of his soul, and that I would draw up a genealogical tree and history of his house. All this I did scrupulously. Be easy, my dear Edmond, we are near the conclusion."
+        },
+        {
+          "cn": "“一八〇七年——就在我被捕前一个月、斯帕达伯爵去世后半个月——十二月二十五日那天（你待会儿就会明白为什么这个日子深深烙在我记忆里），我正在第一千次翻阅待整理的文书，因为府邸已卖给外人，我正打算带着自己仅有的一万两千法郎、我的藏书和那卷著名的日课经离开罗马，迁往佛罗伦萨定居；当时因连日劳顿，又刚用过一顿丰盛的午膳，大约下午三点钟，我头垂在双手上沉沉睡了过去。",
+          "en": "“In 1807, a month before I was arrested, and a fortnight after the death of the Count of Spada, on the 25th of December (you will see presently how the date became fixed in my memory), I was reading, for the thousandth time, the papers I was arranging, for the palace was sold to a stranger, and I was going to leave Rome and settle at Florence, intending to take with me twelve thousand francs I possessed, my library, and the famous breviary, when, tired with my constant labor at the same thing, and overcome by a heavy dinner I had eaten, my head dropped on my hands, and I fell asleep about three o’clock in the afternoon."
+        },
+        {
+          "cn": "“钟敲六下时我惊醒过来。抬起头，满室漆黑。我摇铃唤人点灯，却无人应答，便决定自己动手。这倒也算提前适应我即将不得不过的简朴生活了。我一手拿起蜡烛，另一只手在暗中摸索着想找一张废纸（我的火柴盒已经空了），好从炉膛余烬里尚在跳动的一星微火引燃蜡烛。然而我生怕误烧了珍贵文书，犹豫片刻，忽然想起手边桌上那卷著名的日课经里夹着一张年代久远、泛黄发脆的旧纸，几个世纪以来一直被历代继承人遵嘱夹在书里当书签。我摸索着找出它，卷成纸捻，伸向将熄的炭火点着了。",
+          "en": "“I awoke as the clock was striking six. I raised my head; I was in utter darkness. I rang for a light, but, as no one came, I determined to find one for myself. It was indeed but anticipating the simple manners which I should soon be under the necessity of adopting. I took a wax-candle in one hand, and with the other groped about for a piece of paper (my match-box being empty), with which I proposed to get a light from the small flame still playing on the embers. Fearing, however, to make use of any valuable piece of paper, I hesitated for a moment, then recollected that I had seen in the famous breviary, which was on the table beside me, an old paper quite yellow with age, and which had served as a marker for centuries, kept there by the request of the heirs. I felt for it, found it, twisted it up together, and putting it into the expiring flame, set light to it."
+        },
+        {
+          "cn": "“可就在我指尖之下，仿佛施了魔法一般，随着火苗一路往上窜，我看见纸上浮现出淡黄色的字迹！我一把攥紧纸片，用最快的速度扑灭火苗，直接凑近炭火点亮蜡烛，怀着难以言喻的激动摊开那张揉皱的纸——定睛一看，原来这些字是用神秘的隐形药水写成的，唯独遇火烘烤方才显形；将近三分之一的纸面已被火焰吞噬。那就是你今晨读过的那张纸；再读一遍吧，唐泰斯，随后我便为你补全那些残缺的字句与断绝的文意。”",
+          "en": "“But beneath my fingers, as if by magic, in proportion as the fire ascended, I saw yellowish characters appear on the paper. I grasped it in my hand, put out the flame as quickly as I could, lighted my taper in the fire itself, and opened the crumpled paper with inexpressible emotion, recognizing, when I had done so, that these characters had been traced in mysterious and sympathetic ink, only appearing when exposed to the fire; nearly one-third of the paper had been consumed by the flame. It was that paper you read this morning; read it again, Dantès, and then I will complete for you the incomplete words and unconnected sense.”"
+        }
+      ]
+    },
+    {
+      "act": 5,
+      "title": "第五幕：双笺合璧 · 基督山岛两百万埃居",
+      "paragraphs": [
+        {
+          "cn": "法利亚带着胜利的神气把纸递给唐泰斯，这一回唐泰斯读出了如下字句，皆由一种酷似铁锈的红褐色墨水写成：",
+          "en": "Faria, with an air of triumph, offered the paper to Dantès, who this time read the following words, traced with an ink of a reddish color resembling rust:"
+        },
+        {
+          "cn": "“一四九八年四月二十五日，蒙……",
+          "en": "“This 25th day of April, 1498, be..."
+        },
+        {
+          "cn": "亚历山大六世，且恐其犹……",
+          "en": "Alexander VI., and fearing that not..."
+        },
+        {
+          "cn": "或欲袭取余之遗产，而令……",
+          "en": "he may desire to become my heir, and re..."
+        },
+        {
+          "cn": "与本蒂沃利奥二枢机惨遭毒杀之覆辙，……",
+          "en": "and Bentivoglio, who were poisoned,..."
+        },
+        {
+          "cn": "余之唯一继承人，余已将……",
+          "en": "my sole heir, that I have bu..."
+        },
+        {
+          "cn": "且曾偕余同往之地，即藏于……",
+          "en": "and has visited with me, that is, in..."
+        },
+        {
+          "cn": "基督山岛，凡余所拥……",
+          "en": "Island of Monte Cristo, all I poss..."
+        },
+        {
+          "cn": "珠宝、钻石、宝石；唯余独……",
+          "en": "jewels, diamonds, gems; that I alone..."
+        },
+        {
+          "cn": "约计可达近两百……",
+          "en": "may amount to nearly two mil..."
+        },
+        {
+          "cn": "掘起第二十块岩……",
+          "en": "will find on raising the twentieth ro..."
+        },
+        {
+          "cn": "湾向东笔直前行。两道入……",
+          "en": "creek to the east in a right line. Two open..."
+        },
+        {
+          "cn": "此等洞窟之内；宝藏正在最深一……",
+          "en": "in these caves; the treasure is in the furthest a..."
+        },
+        {
+          "cn": "兹将此宝藏尽数遗赠并全……",
+          "en": "which treasure I bequeath and leave en..."
+        },
+        {
+          "cn": "为余之唯一继承人。",
+          "en": "as my sole heir."
+        },
+        {
+          "cn": "“一四九八年四月二十五日。",
+          "en": "“25th April, 1498."
+        },
+        {
+          "cn": "“切萨……",
+          "en": "“Cæs..."
+        },
+        {
+          "cn": "“现在，”神父说道，“再读一读这另一张纸；”说着他向唐泰斯递出第二张写满断句残行的纸片，爱德蒙照着念道：",
+          "en": "“And now,” said the abbé, “read this other paper;” and he presented to Dantès a second leaf with fragments of lines written on it, which Edmond read as follows:"
+        },
+        {
+          "cn": "“……圣父陛下延请赴宴，",
+          "en": "“...ing invited to dine by his Holiness"
+        },
+        {
+          "cn": "……不满于令余破费购帽，",
+          "en": "...content with making me pay for my hat,"
+        },
+        {
+          "cn": "……余重蹈卡普拉拉",
+          "en": "...serves for me the fate of Cardinals Caprara"
+        },
+        {
+          "cn": "……兹向余侄吉多·斯帕达宣告：",
+          "en": "...I declare to my nephew, Guido Spada"
+        },
+        {
+          "cn": "……埋藏于彼所熟知",
+          "en": "...ried in a place he knows"
+        },
+        {
+          "cn": "……洞窟之内，即小小",
+          "en": "...the caves of the small"
+        },
+        {
+          "cn": "……有之金锭、黄金、钱币、",
+          "en": "...essed of ingots, gold, money,"
+        },
+        {
+          "cn": "……知此宝藏之所在，其值",
+          "en": "...know of the existence of this treasure, which"
+        },
+        {
+          "cn": "……万罗马埃居，彼须自",
+          "en": "...lions of Roman crowns, and which he"
+        },
+        {
+          "cn": "……石即可寻获，自小",
+          "en": "...ck from the small"
+        },
+        {
+          "cn": "……口业已凿成于",
+          "en": "...ings have been made"
+        },
+        {
+          "cn": "……隅，即第二洞中；",
+          "en": "...ngle in the second;"
+        },
+        {
+          "cn": "……数交付于彼",
+          "en": "...tire to him"
+        },
+        {
+          "cn": "……雷 † 斯帕达。”",
+          "en": "...ar † Spada.”"
+        },
+        {
+          "cn": "法利亚满眼兴奋地紧盯着他。",
+          "en": "Faria followed him with an excited look."
+        },
+        {
+          "cn": "“现在，”见唐泰斯读完最后一行，他说道，“把两张残片拼在一起，你自己评判吧。”唐泰斯依言拼合，两纸相接竟呈现出如下全文：",
+          "en": "“And now,” he said, when he saw that Dantès had read the last line, “put the two fragments together, and judge for yourself.” Dantès obeyed, and the conjointed pieces gave the following:"
+        },
+        {
+          "cn": "“一四九八年四月二十五日，蒙……圣父陛下延请赴宴，亚历山大六世，且恐其犹……不满于令余破费购帽，或欲袭取余之遗产，而令……余重蹈卡普拉拉与本蒂沃利奥二枢机惨遭毒杀之覆辙，……兹向余侄吉多·斯帕达宣告，余之唯一继承人，余已将……埋藏于彼所熟知且曾偕余同往之地，即藏于……洞窟之内，即小小基督山岛，凡余所拥……有之金锭、黄金、钱币、珠宝、钻石、宝石；唯余独……知此宝藏之所在，其值约计可达近两百……万罗马埃居，彼须掘起第二十块岩……石即可寻获，自小湾向东笔直前行。两道入……口业已凿成于此等洞窟之内；宝藏正在最深一……隅，即第二洞中；兹将此宝藏尽数遗赠并全……数交付于彼，为余之唯一继承人。一四九八年四月二十五日。切萨……雷 † 斯帕达。”",
+          "en": "“This 25th day of April, 1498, be...ing invited to dine by his Holiness Alexander VI., and fearing that not...content with making me pay for my hat, he may desire to become my heir, and re...serves for me the fate of Cardinals Caprara and Bentivoglio, who were poisoned,...I declare to my nephew, Guido Spada, my sole heir, that I have bu...ried in a place he knows and has visited with me, that is, in...the caves of the small Island of Monte Cristo, all I poss...essed of ingots, gold, money, jewels, diamonds, gems; that I alone...know of the existence of this treasure, which may amount to nearly two mil...lions of Roman crowns, and which he will find on raising the twentieth ro...ck from the small creek to the east in a right line. Two open...ings have been made in these caves; the treasure is in the furthest a...ngle in the second; which treasure I bequeath and leave en...tire to him as my sole heir. “25th April, 1498. “Cæs...ar † Spada.”"
+        },
+        {
+          "cn": "“怎么样，现在你全明白了吗？”法利亚问道。",
+          "en": "“Well, do you comprehend now?” inquired Faria."
+        },
+        {
+          "cn": "“这正是斯帕达枢机的声明，是苦寻数百年而不得的真遗嘱！”爱德蒙回答，语气里却仍带着几分难以置信。",
+          "en": "“It is the declaration of Cardinal Spada, and the will so long sought for,” replied Edmond, still incredulous."
+        },
+        {
+          "cn": "“是的；千真万确，正是！”",
+          "en": "“Yes; a thousand times, yes!”"
+        },
+        {
+          "cn": "“那么是谁把它补全成如今这副模样的？”",
+          "en": "“And who completed it as it now is?”"
+        },
+        {
+          "cn": "“是我。借助残存的那半张纸，我推演出其余部分；按纸幅宽度丈量每行字数，借已显露的一鳞半爪参破隐没的文意，正如我们置身幽暗洞穴之中，凭头顶透下的一线微光寻得前路。”",
+          "en": "“I did. Aided by the remaining fragment, I guessed the rest; measuring the length of the lines by those of the paper, and divining the hidden meaning by means of what was in part revealed, as we are guided in a cavern by the small ray of light above us.”"
+        }
+      ]
+    },
+    {
+      "act": 6,
+      "title": "第六幕：皮翁比诺被捕 · 囚牢之子相拥",
+      "paragraphs": [
+        {
+          "cn": "“您在得出这个结论之后，又做了什么？”",
+          "en": "“And what did you do when you arrived at this conclusion?”"
+        },
+        {
+          "cn": "“我当机立断决定启程，并且立刻就动了身，随身还带着我那部鸿篇巨著《意大利王国统一论》的初稿；然而此前帝国警方（彼时恰好与拿破仑后来得子后的想法相反，执意主张分裂意大利各省）早已盯上了我；我这番匆忙离去令他们猜不透缘由，反而勾起了他们的猜疑，于是正当我要离开皮翁比诺之际，便遭到了逮捕。",
+          "en": "“I resolved to set out, and did set out at that very instant, carrying with me the beginning of my great work, the unity of the Italian kingdom; but for some time the imperial police (who at this period, quite contrary to what Napoleon desired so soon as he had a son born to him, wished for a partition of provinces) had their eyes on me; and my hasty departure, the cause of which they were unable to guess, having aroused their suspicions, I was arrested at the very moment I was leaving Piombino."
+        },
+        {
+          "cn": "“如今，”法利亚神色近乎慈父般地对唐泰斯说，“如今，我亲爱的好孩子，你知道的已经和我一样多了。倘若咱们有朝一日能一同越狱，这笔宝藏分你一半；倘若我死在这里，由你独自逃出生天，那全部宝藏都归你所有。”",
+          "en": "“Now,” continued Faria, addressing Dantès with an almost paternal expression, “now, my dear fellow, you know as much as I do myself. If we ever escape together, half this treasure is yours; if I die here, and you escape alone, the whole belongs to you.”"
+        },
+        {
+          "cn": "“可是，”唐泰斯迟疑着问道，“这笔宝藏在世上难道没有比咱们更合法的主人了吗？”",
+          "en": "“But,” inquired Dantès hesitating, “has this treasure no more legitimate possessor in the world than ourselves?”"
+        },
+        {
+          "cn": "“没有，绝没有，这点你大可宽心；斯帕达一族已经绝嗣。况且末代斯帕达伯爵指定我为他的继承人，把这卷象征性的日课经遗赠给我，便等于把其中所藏的一切一并赠予了我；放心吧，这点你尽可坦然。咱们若能取出这笔财富，便可问心无愧地享用它。”",
+          "en": "“No, no, be easy on that score; the family is extinct. The last Count of Spada, moreover, made me his heir, bequeathing to me this symbolic breviary, he bequeathed to me all it contained; no, no, make your mind satisfied on that point. If we lay hands on this fortune, we may enjoy it without remorse.”"
+        },
+        {
+          "cn": "“您说这笔宝藏总值达到——”",
+          "en": "“And you say this treasure amounts to——”"
+        },
+        {
+          "cn": "“两百万罗马埃居；折合咱们法国的钱，将近一千三百万法郎。”",
+          "en": "“Two millions of Roman crowns; nearly thirteen millions of our money.”2"
+        },
+        {
+          "cn": "“不可能！”唐泰斯被这天文数字惊得目瞪口呆。",
+          "en": "“Impossible!” said Dantès, staggered at the enormous amount."
+        },
+        {
+          "cn": "“不可能？何出此言？”老人反问，“斯帕达家族是十五世纪最古老显赫的望族之一；在那个缺乏其他生财投资门路的年代，积攒如此巨额的黄金与珠宝绝非罕见；即便在今日，罗马城里也还有不少贵族家族守着祖传限定继承、分毫不得变卖的近百万钻石珠宝，却活活忍饥挨饿。”",
+          "en": "“Impossible? and why?” asked the old man. “The Spada family was one of the oldest and most powerful families of the fifteenth century; and in those times, when other opportunities for investment were wanting, such accumulations of gold and jewels were by no means rare; there are at this day Roman families perishing of hunger, though possessed of nearly a million in diamonds and jewels, handed down by entail, and which they cannot touch.”"
+        },
+        {
+          "cn": "爱德蒙觉得自己仿佛置身梦中——他的心在将信将疑与狂喜之间摇摆不定。",
+          "en": "Edmond thought he was in a dream—he wavered between incredulity and joy."
+        },
+        {
+          "cn": "“我之所以瞒了你这么久才吐露这个秘密，”法利亚继续说道，“原是想先考验你的品性，再给你一个惊喜。倘若在僵直病发作之前咱们就已逃脱，本该由我带你前往基督山岛；如今，”他叹息着补了一句，“却得由你带我前去了。怎么，唐泰斯，你还不谢我吗？”",
+          "en": "“I have only kept this secret so long from you,” continued Faria, “that I might test your character, and then surprise you. Had we escaped before my attack of catalepsy, I should have conducted you to Monte Cristo; now,” he added, with a sigh, “it is you who will conduct me thither. Well, Dantès, you do not thank me?”"
+        },
+        {
+          "cn": "“这笔宝藏属于您，我亲爱的朋友，”唐泰斯回答，“只属于您一个人。我没有权利要它，我又不是您的亲属。”",
+          "en": "“This treasure belongs to you, my dear friend,” replied Dantès, “and to you only. I have no right to it. I am no relation of yours.”"
+        },
+        {
+          "cn": "“你就是我的儿子，唐泰斯，”老人动情地呼喊道，“你是我铁窗生涯中天赐的孩儿。我的神职注定我终身独身。上帝派你来到我身边，一下子抚慰了一个不能为人父的老人，和一个不能得自由的囚徒。”",
+          "en": "“You are my son, Dantès,” exclaimed the old man. “You are the child of my captivity. My profession condemns me to celibacy. God has sent you to me to console, at one and the same time, the man who could not be a father, and the prisoner who could not get free.”"
+        },
+        {
+          "cn": "说罢，法利亚伸出自己唯一还能动弹的那只手臂，年轻人一头扑进他的怀抱，放声痛哭起来。",
+          "en": "And Faria extended the arm of which alone the use remained to him to the young man, who threw himself upon his neck and wept."
+        }
+      ]
+    }
+  ]
+}
