@@ -4,10 +4,10 @@
    voice casting, and priority multi-bucket Service Worker caching.
    ========================================================================== */
 
-window.DRAMA_CATALOG_VERSION = 23;
+window.DRAMA_CATALOG_VERSION = 24;
 
 window.DRAMA_UPCOMING_CHAPTERS = [
-  { shortLabel: "第十九章", title: "第三次发作", badge: "即将推出" }
+  { shortLabel: "第二十章", title: "伊夫堡的墓地", badge: "即将推出" }
 ];
 
 window.DRAMA_ARCS = [
@@ -2021,7 +2021,7 @@ window.DRAMA_CATALOG = [
   {
     id: "ch18",
     number: 18,
-    rev: 1,
+    rev: 2,
     scriptUrl: "./js/data-ch18.js",
     sourceUrl: "./data/source-ch18.json",
     shortLabel: "第十八章",
@@ -2032,7 +2032,7 @@ window.DRAMA_CATALOG = [
     sizeLabel: "2.0MB",
     factCount: 20,
     scriptLength: 58,
-    nextChapterId: null,
+    nextChapterId: "ch19",
     arcEvolution: {
       arcTag: "秘藏 · 托孤",
       conspiracyMilestone: "法利亚凭1807年圣诞炉烬烘出的1498年斯帕达隐墨合璧遗嘱，揭晓基督山岛第二洞两百万罗马埃居（近一千三百万法郎）惊世秘藏",
@@ -2114,6 +2114,100 @@ window.DRAMA_CATALOG = [
       "./assets/ch18/audio/c18_56.m4a",
       "./assets/ch18/audio/c18_57.m4a",
       "./assets/ch18/audio/c18_58.m4a"
+    ]
+  },
+  {
+    id: "ch19",
+    number: 19,
+    rev: 1,
+    scriptUrl: "./js/data-ch19.js",
+    sourceUrl: "./data/source-ch19.json",
+    shortLabel: "第十九章",
+    title: "第三次发作",
+    fullTitle: "第一卷 第十九章：第三次发作",
+    roadmapBadge: "有声精配 · 勿忘基督山",
+    cover: "./assets/ch19/bg_monte_cristo_map.webp",
+    sizeLabel: "1.7MB",
+    factCount: 20,
+    scriptLength: 46,
+    nextChapterId: null,
+    arcEvolution: {
+      arcTag: "永诀 · 空窗",
+      conspiracyMilestone: "海滨外廊突遭巨石封死；法利亚在第三次僵直恶疾中以“勿忘基督山”辞世，狱方红铁验尸定性偏执狂并敲定今晚十时无人守尸夜葬",
+      castEvolution: "爱德蒙背熟遗嘱销毁后半笺并痛失铁窗慈父；待脚步锁声远去、死寂笼罩，年轻人顶开石板独自钻入空无一人的27号牢房"
+    },
+    speakers: [
+      { key: "narrator", gender: "male" },
+      { key: "edmond", gender: "male" },
+      { key: "faria", gender: "male" },
+      { key: "governor2", gender: "male" },
+      { key: "doctor", gender: "male" },
+      { key: "jailer", gender: "male" }
+    ],
+    castPreview: [
+      { name: "爱德蒙", meta: "绘岛求道的34号囚徒", src: "./assets/ch01/edmond_neutral.webp", border: "#d95b5b" },
+      { name: "法利亚神父", meta: "传道授图的27号恩师", src: "./assets/ch14/faria_neutral.webp", border: "#b89658" },
+      { name: "伊夫堡典狱长", meta: "严守律例的要塞长官", src: "./assets/ch19/governor2_neutral.webp", border: "#4f6d8c" }
+    ],
+    sharedGroups: ["edmond", "faria", "jailer"],
+    chapterAssets: [
+      "./assets/ch19/bg_monte_cristo_map.webp",
+      "./assets/ch19/cg_faria_last_blessing.webp",
+      "./assets/ch19/bg_hot_iron_inspection.webp",
+      "./assets/ch19/governor2_neutral.webp",
+      "./assets/ch19/governor2_stern.webp",
+      "./assets/ch19/doctor_neutral.webp",
+      "./assets/ch19/doctor_smirk.webp"
+    ],
+    audioAssets: [
+      "./assets/ch19/audio/c19_01.m4a",
+      "./assets/ch19/audio/c19_02.m4a",
+      "./assets/ch19/audio/c19_03.m4a",
+      "./assets/ch19/audio/c19_04.m4a",
+      "./assets/ch19/audio/c19_05.m4a",
+      "./assets/ch19/audio/c19_06.m4a",
+      "./assets/ch19/audio/c19_08.m4a",
+      "./assets/ch19/audio/c19_09.m4a",
+      "./assets/ch19/audio/c19_10.m4a",
+      "./assets/ch19/audio/c19_11.m4a",
+      "./assets/ch19/audio/c19_12.m4a",
+      "./assets/ch19/audio/c19_13.m4a",
+      "./assets/ch19/audio/c19_14.m4a",
+      "./assets/ch19/audio/c19_15.m4a",
+      "./assets/ch19/audio/c19_16.m4a",
+      "./assets/ch19/audio/c19_17.m4a",
+      "./assets/ch19/audio/c19_18.m4a",
+      "./assets/ch19/audio/c19_19.m4a",
+      "./assets/ch19/audio/c19_20.m4a",
+      "./assets/ch19/audio/c19_21.m4a",
+      "./assets/ch19/audio/c19_22.m4a",
+      "./assets/ch19/audio/c19_23.m4a",
+      "./assets/ch19/audio/c19_23b.m4a",
+      "./assets/ch19/audio/c19_24.m4a",
+      "./assets/ch19/audio/c19_24__e1_0.m4a",
+      "./assets/ch19/audio/c19_24__e1_1.m4a",
+      "./assets/ch19/audio/c19_24__e1_2.m4a",
+      "./assets/ch19/audio/c19_25.m4a",
+      "./assets/ch19/audio/c19_26.m4a",
+      "./assets/ch19/audio/c19_27.m4a",
+      "./assets/ch19/audio/c19_28.m4a",
+      "./assets/ch19/audio/c19_29.m4a",
+      "./assets/ch19/audio/c19_30.m4a",
+      "./assets/ch19/audio/c19_31.m4a",
+      "./assets/ch19/audio/c19_32.m4a",
+      "./assets/ch19/audio/c19_33.m4a",
+      "./assets/ch19/audio/c19_34.m4a",
+      "./assets/ch19/audio/c19_35.m4a",
+      "./assets/ch19/audio/c19_36.m4a",
+      "./assets/ch19/audio/c19_37.m4a",
+      "./assets/ch19/audio/c19_38.m4a",
+      "./assets/ch19/audio/c19_39.m4a",
+      "./assets/ch19/audio/c19_40.m4a",
+      "./assets/ch19/audio/c19_41.m4a",
+      "./assets/ch19/audio/c19_42.m4a",
+      "./assets/ch19/audio/c19_43.m4a",
+      "./assets/ch19/audio/c19_44.m4a",
+      "./assets/ch19/audio/c19_45.m4a"
     ]
   }
 ];

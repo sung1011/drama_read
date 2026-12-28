@@ -455,7 +455,10 @@
     cg_catalepsy_vigil: "attic",
     bg_burnt_parchment_morning: "attic",
     bg_borgia_vineyard_feast: "tavern",
-    cg_spada_will_reunited: "attic"
+    cg_spada_will_reunited: "attic",
+    bg_monte_cristo_map: "attic",
+    cg_faria_last_blessing: "attic",
+    bg_hot_iron_inspection: "attic"
   };
 
   const AMBIENT_PRESETS = {
@@ -2400,7 +2403,9 @@
     germain: "#8a8578",
     inspector: "#5c6d82",
     governor: "#7d684c",
-    faria: "#b89658"
+    faria: "#b89658",
+    governor2: "#4f6d8c",
+    doctor: "#6e7d63"
   };
 
   function getSpeakerAccentColor(speakerKey) {

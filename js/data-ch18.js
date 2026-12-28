@@ -19,8 +19,8 @@ window.DRAMA_CHAPTERS.push({
     { name: "爱德蒙", meta: "重返27号的34号囚徒", src: "./assets/ch01/edmond_neutral.webp", border: "#d95b5b" },
     { name: "法利亚神父", meta: "半身瘫痪的27号恩师", src: "./assets/ch14/faria_neutral.webp", border: "#b89658" }
   ],
-  nextChapterId: null,
-  nextChapterPreview: "第十九章《第三次发作》即将推出：师徒如父子般相拥之后，手握基督山岛惊天秘藏的二人又将迎来命运怎样的骤变？",
+  nextChapterId: "ch19",
+  nextChapterPreview: "第十九章《第三次发作》已上线：师徒如父子般相拥之后，手握基督山岛惊天秘藏的二人又将迎来命运怎样的骤变？",
   endingTitle: "第十八章终 · 囚牢之子",
   endingQuote: "“你就是我的儿子，唐泰斯——你是我铁窗生涯的孩儿。”",
   deduceSummary: "圣诞残火显出1498隐墨真嘱，两百万埃居托付囚牢之子",
