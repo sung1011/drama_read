@@ -4,10 +4,16 @@
    voice casting, and priority multi-bucket Service Worker caching.
    ========================================================================== */
 
-window.DRAMA_CATALOG_VERSION = 21;
+window.DRAMA_CATALOG_VERSION = 22;
 
 window.DRAMA_UPCOMING_CHAPTERS = [
-  { shortLabel: "第十七章", title: "神父的牢房", badge: "即将推出" }
+  { shortLabel: "第十八章", title: "宝藏", badge: "即将推出" }
+];
+
+window.DRAMA_ARCS = [
+  { id: "arc_marseille", label: "马赛阴谋", range: [1, 7] },
+  { id: "arc_paris",     label: "暗潮巴黎", range: [8, 13] },
+  { id: "arc_chateau",   label: "伊夫堡",   range: [14, 20] }
 ];
 
 window.DRAMA_SHARED_ASSETS = {
@@ -1801,7 +1807,7 @@ window.DRAMA_CATALOG = [
   {
     id: "ch16",
     number: 16,
-    rev: 1,
+    rev: 2,
     scriptUrl: "./js/data-ch16.js",
     sourceUrl: "./data/source-ch16.json",
     shortLabel: "第十六章",
@@ -1812,7 +1818,7 @@ window.DRAMA_CATALOG = [
     sizeLabel: "2.0MB",
     factCount: 20,
     scriptLength: 61,
-    nextChapterId: null,
+    nextChapterId: "ch17",
     arcEvolution: {
       arcTag: "暗室 · 启蒙",
       conspiracyMilestone: "法利亚神父查明五十英尺计算偏差与34号四壁绝路，自陈1807年意大利统一宏图被囚内情并断然拒绝杀哨兵越狱",
@@ -1901,6 +1907,115 @@ window.DRAMA_CATALOG = [
       "./assets/ch16/audio/c16_55.m4a",
       "./assets/ch16/audio/c16_56.m4a",
       "./assets/ch16/audio/c16_57.m4a"
+    ]
+  },
+  {
+    id: "ch17",
+    number: 17,
+    rev: 1,
+    scriptUrl: "./js/data-ch17.js",
+    sourceUrl: "./data/source-ch17.json",
+    shortLabel: "第十七章",
+    title: "神父的牢房",
+    fullTitle: "第一卷 第十七章：神父的牢房",
+    roadmapBadge: "有声精配 · 破案授业",
+    cover: "./assets/ch17/bg_faria_chamber_wonders.webp",
+    sizeLabel: "2.3MB",
+    factCount: 22,
+    scriptLength: 65,
+    nextChapterId: null,
+    arcEvolution: {
+      arcTag: "破幕 · 蜕变",
+      conspiracyMilestone: "法利亚以左手试笔与伊特鲁里亚旧识彻底揭穿唐格拉尔、费尔南、卡德鲁斯及诺瓦蒂埃之子德·维尔福四凶铁案",
+      castEvolution: "爱德蒙两年拜师通晓多语与名门风度；十五月坑道功成前夕法利亚突发僵直右肢瘫痪，爱德蒙立圣血誓言永不相弃并静待明晨重托"
+    },
+    speakers: [
+      { key: "narrator", gender: "male" },
+      { key: "edmond", gender: "male" },
+      { key: "faria", gender: "male" }
+    ],
+    castPreview: [
+      { name: "爱德蒙", meta: "求知觉醒的34号囚徒", src: "./assets/ch01/edmond_neutral.webp", border: "#d95b5b" },
+      { name: "法利亚神父", meta: "27号智者与恩师", src: "./assets/ch14/faria_neutral.webp", border: "#b89658" },
+      { name: "维尔福", meta: "旧案主审 · 代理检察官", src: "./assets/ch06/villefort_neutral.webp", border: "#4d6fa3" }
+    ],
+    sharedGroups: ["edmond", "faria", "mercedes", "danglars", "fernand", "caderousse", "villefort", "noirtier"],
+    chapterAssets: [
+      "./assets/ch17/bg_faria_chamber_wonders.webp",
+      "./assets/ch17/bg_conspiracy_deduction.webp",
+      "./assets/ch17/cg_catalepsy_vigil.webp"
+    ],
+    audioAssets: [
+      "./assets/ch17/audio/c17_01.m4a",
+      "./assets/ch17/audio/c17_02.m4a",
+      "./assets/ch17/audio/c17_03.m4a",
+      "./assets/ch17/audio/c17_04.m4a",
+      "./assets/ch17/audio/c17_05.m4a",
+      "./assets/ch17/audio/c17_06.m4a",
+      "./assets/ch17/audio/c17_07.m4a",
+      "./assets/ch17/audio/c17_08.m4a",
+      "./assets/ch17/audio/c17_09.m4a",
+      "./assets/ch17/audio/c17_11.m4a",
+      "./assets/ch17/audio/c17_12.m4a",
+      "./assets/ch17/audio/c17_13.m4a",
+      "./assets/ch17/audio/c17_14.m4a",
+      "./assets/ch17/audio/c17_15.m4a",
+      "./assets/ch17/audio/c17_16.m4a",
+      "./assets/ch17/audio/c17_17.m4a",
+      "./assets/ch17/audio/c17_18.m4a",
+      "./assets/ch17/audio/c17_19.m4a",
+      "./assets/ch17/audio/c17_20.m4a",
+      "./assets/ch17/audio/c17_21.m4a",
+      "./assets/ch17/audio/c17_22.m4a",
+      "./assets/ch17/audio/c17_23.m4a",
+      "./assets/ch17/audio/c17_24.m4a",
+      "./assets/ch17/audio/c17_25.m4a",
+      "./assets/ch17/audio/c17_26.m4a",
+      "./assets/ch17/audio/c17_27.m4a",
+      "./assets/ch17/audio/c17_28.m4a",
+      "./assets/ch17/audio/c17_29.m4a",
+      "./assets/ch17/audio/c17_30.m4a",
+      "./assets/ch17/audio/c17_31.m4a",
+      "./assets/ch17/audio/c17_32.m4a",
+      "./assets/ch17/audio/c17_33.m4a",
+      "./assets/ch17/audio/c17_34.m4a",
+      "./assets/ch17/audio/c17_34__e1_0.m4a",
+      "./assets/ch17/audio/c17_34__e1_1.m4a",
+      "./assets/ch17/audio/c17_34__e1_2.m4a",
+      "./assets/ch17/audio/c17_35.m4a",
+      "./assets/ch17/audio/c17_36.m4a",
+      "./assets/ch17/audio/c17_37.m4a",
+      "./assets/ch17/audio/c17_38.m4a",
+      "./assets/ch17/audio/c17_39.m4a",
+      "./assets/ch17/audio/c17_40.m4a",
+      "./assets/ch17/audio/c17_41.m4a",
+      "./assets/ch17/audio/c17_42.m4a",
+      "./assets/ch17/audio/c17_43.m4a",
+      "./assets/ch17/audio/c17_44.m4a",
+      "./assets/ch17/audio/c17_45.m4a",
+      "./assets/ch17/audio/c17_46.m4a",
+      "./assets/ch17/audio/c17_47.m4a",
+      "./assets/ch17/audio/c17_48.m4a",
+      "./assets/ch17/audio/c17_49.m4a",
+      "./assets/ch17/audio/c17_50.m4a",
+      "./assets/ch17/audio/c17_51.m4a",
+      "./assets/ch17/audio/c17_52.m4a",
+      "./assets/ch17/audio/c17_53.m4a",
+      "./assets/ch17/audio/c17_54.m4a",
+      "./assets/ch17/audio/c17_55.m4a",
+      "./assets/ch17/audio/c17_56.m4a",
+      "./assets/ch17/audio/c17_57.m4a",
+      "./assets/ch17/audio/c17_58.m4a",
+      "./assets/ch17/audio/c17_59.m4a",
+      "./assets/ch17/audio/c17_60.m4a",
+      "./assets/ch17/audio/c17_61.m4a",
+      "./assets/ch17/audio/c17_61__e1_0.m4a",
+      "./assets/ch17/audio/c17_61__e1_1.m4a",
+      "./assets/ch17/audio/c17_61__e1_2.m4a",
+      "./assets/ch17/audio/c17_62.m4a",
+      "./assets/ch17/audio/c17_63.m4a",
+      "./assets/ch17/audio/c17_64.m4a",
+      "./assets/ch17/audio/c17_65.m4a"
     ]
   }
 ];

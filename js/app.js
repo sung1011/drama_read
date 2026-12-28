@@ -18,6 +18,7 @@
   // Active chapter reference (loaded lazily on demand)
   let CH = CHAPTER_MAP[CATALOG[0]?.id] || null;
   let selectedCurtainId = CATALOG[0]?.id || "ch01";
+  let selectedCurtainArc = null;
   let activeChapterLoadToken = 0;
   let stageSwapToken = 0;
   let lastRenderedChapterId = null;
@@ -448,7 +449,10 @@
     cg_faria_breakthrough: "attic",
     bg_cell_window_scout: "attic",
     bg_cross_tunnel_debate: "attic",
-    cg_scholar_revelation: "attic"
+    cg_scholar_revelation: "attic",
+    bg_faria_chamber_wonders: "attic",
+    bg_conspiracy_deduction: "attic",
+    cg_catalepsy_vigil: "attic"
   };
 
   const AMBIENT_PRESETS = {
@@ -1189,11 +1193,104 @@
     return true;
   }
 
-  /* ---------- Curtain Multi-Chapter Picker ---------- */
-  function renderCurtainPicker() {
+  /* ---------- Curtain Multi-Chapter Picker (Plan A: Arcs + Preview + Sticky Dock) ---------- */
+  function getCurtainArcGroups() {
+    const rawArcs = Array.isArray(window.DRAMA_ARCS) ? window.DRAMA_ARCS : [];
+    const groups = [];
+    const matchedIds = new Set();
+
+    rawArcs.forEach(arc => {
+      const [lo, hi] = arc.range || [1, 999];
+      const items = CATALOG.filter(c => c.number >= lo && c.number <= hi);
+      if (items.length > 0) {
+        items.forEach(c => matchedIds.add(c.id));
+        const minN = items[0].number;
+        const maxN = items[items.length - 1].number;
+        groups.push({
+          id: arc.id,
+          label: `${arc.label} (${minN}–${maxN})`,
+          items
+        });
+      }
+    });
+
+    const extra = CATALOG.filter(c => !matchedIds.has(c.id));
+    if (extra.length > 0) {
+      groups.push({
+        id: "arc_more",
+        label: `后续篇章 (${extra[0].number}–${extra[extra.length - 1].number})`,
+        items: extra
+      });
+    }
+
+    return [{ id: "all", label: `全部 (${CATALOG.length})`, items: CATALOG }, ...groups];
+  }
+
+  function getArcForChapter(chapterId) {
+    const groups = getCurtainArcGroups();
+    for (let i = 1; i < groups.length; i++) {
+      if (groups[i].items.some(c => c.id === chapterId)) return groups[i].id;
+    }
+    return "all";
+  }
+
+  function pulseCurtainDock() {
+    const mainBtn = !$("btn-resume-saved")?.classList.contains("hidden")
+      ? $("btn-resume-saved")
+      : $("btn-start-audio");
+    if (!mainBtn) return;
+    mainBtn.classList.remove("dock-pulse");
+    void mainBtn.offsetWidth;
+    mainBtn.classList.add("dock-pulse");
+  }
+
+  async function launchSelectedCurtainChapter(withAudio = true) {
+    const cur = CATALOG_MAP[selectedCurtainId] || CATALOG[0];
+    if (!cur) return;
+    const saved = loadProgress(cur.id);
+    const hasSaved = Boolean(saved && (saved.idx > 0 || (saved.coveredFacts && saved.coveredFacts.length > 0)));
+    const ok = await loadChapter(cur.id, hasSaved);
+    if (ok) startExperience(withAudio, hasSaved ? State.idx : 0);
+  }
+
+  function renderCurtainPicker(opts = {}) {
+    const { scrollIntoView = false, pulseDock = false } = opts;
+    const groups = getCurtainArcGroups();
+    if (!selectedCurtainArc || !groups.some(g => g.id === selectedCurtainArc)) {
+      selectedCurtainArc = getArcForChapter(selectedCurtainId);
+    }
+
+    const arcTabsEl = $("curtain-arc-tabs");
+    if (arcTabsEl) {
+      arcTabsEl.innerHTML = "";
+      groups.forEach(g => {
+        const isActive = g.id === selectedCurtainArc;
+        const tab = document.createElement("button");
+        tab.type = "button";
+        tab.role = "tab";
+        tab.className = `arc-tab ${isActive ? "active" : ""}`;
+        tab.setAttribute("aria-selected", isActive ? "true" : "false");
+        tab.textContent = g.label;
+        tab.onclick = () => {
+          selectedCurtainArc = g.id;
+          // If current selected chapter isn't inside this arc, smoothly preview its first chapter
+          if (!g.items.some(c => c.id === selectedCurtainId) && g.items.length > 0) {
+            selectedCurtainId = g.items[0].id;
+          }
+          renderCurtainPicker({ scrollIntoView: true, pulseDock: true });
+        };
+        arcTabsEl.appendChild(tab);
+      });
+    }
+
+    const activeGroup = groups.find(g => g.id === selectedCurtainArc) || groups[0];
+    const visibleChapters = activeGroup ? activeGroup.items : CATALOG;
+
     const picker = $("curtain-chapter-picker");
     picker.innerHTML = "";
-    CATALOG.forEach(c => {
+    let selectedCardEl = null;
+
+    visibleChapters.forEach(c => {
       const saved = loadProgress(c.id);
       const pct = saved ? Math.round(((saved.coveredFacts || []).length / c.factCount) * 100) : 0;
       const estMin = Math.max(4, Math.round((c.scriptLength || 45) * 0.12));
@@ -1201,31 +1298,74 @@
       const card = document.createElement("button");
       card.type = "button";
       card.className = `chapter-card ${isSelected ? "selected" : ""}`;
+      card.dataset.chapterId = c.id;
       card.setAttribute("aria-pressed", isSelected ? "true" : "false");
+      const quickBadge = isSelected
+        ? `<span class="chapter-card-play" aria-hidden="true">${pct > 0 ? "▶ 继续" : "▶ 进入"}</span>`
+        : "";
       card.innerHTML = `
         <img src="${c.cover}" alt="${c.title}" class="chapter-card-thumb" loading="${isSelected ? "eager" : "lazy"}" decoding="async" />
         <div class="chapter-card-info">
           <div class="chapter-card-title font-serif-cn">${c.shortLabel}：${c.title}</div>
           <div class="chapter-card-meta">约 ${estMin} 分钟 · ${pct > 0 ? `已探索 ${pct}%` : "原著无删节"}</div>
         </div>
+        ${quickBadge}
       `;
       card.onclick = () => {
+        if (selectedCurtainId === c.id) {
+          // Second click on already-selected card (or clicking its ▶ badge) jumps straight into theater
+          launchSelectedCurtainChapter(true);
+          return;
+        }
         selectedCurtainId = c.id;
-        renderCurtainPicker();
+        renderCurtainPicker({ pulseDock: true });
       };
+      card.ondblclick = () => {
+        selectedCurtainId = c.id;
+        launchSelectedCurtainChapter(true);
+      };
+      if (isSelected) selectedCardEl = card;
       picker.appendChild(card);
     });
+
+    if (scrollIntoView && selectedCardEl) {
+      requestAnimationFrame(() => {
+        try {
+          selectedCardEl.scrollIntoView({ block: "nearest", behavior: "auto" });
+        } catch (e) {}
+      });
+    }
 
     const cur = CATALOG_MAP[selectedCurtainId] || CATALOG[0];
     if (!cur) return;
 
     const bgEl = $("curtain-bg");
-    if (bgEl.dataset.currentSrc !== cur.cover) {
+    if (bgEl && bgEl.dataset.currentSrc !== cur.cover) {
       bgEl.dataset.currentSrc = cur.cover;
       bgEl.alt = cur.fullTitle;
       bgEl.src = cur.cover;
     }
+
+    const previewImg = $("curtain-preview-img");
+    if (previewImg && previewImg.dataset.currentSrc !== cur.cover) {
+      previewImg.dataset.currentSrc = cur.cover;
+      previewImg.alt = cur.fullTitle;
+      previewImg.src = cur.cover;
+    }
+
+    const previewBadge = $("curtain-preview-badge");
+    if (previewBadge) {
+      previewBadge.textContent = cur.roadmapBadge || "有声精配 · 原著无删节";
+    }
+
     $("curtain-chapter-title").textContent = cur.fullTitle;
+
+    const subEl = $("curtain-chapter-sub");
+    if (subEl) {
+      const estMin = Math.max(4, Math.round((cur.scriptLength || 45) * 0.12));
+      const arcTag = cur.arcEvolution?.arcTag ? `${cur.arcEvolution.arcTag} · ` : "";
+      subEl.textContent = `${arcTag}全章 ${cur.factCount} 处原著细节无损收录 · 约 ${estMin} 分钟`;
+    }
 
     const strip = $("curtain-cast-strip");
     strip.innerHTML = cur.castPreview.map(p => `
@@ -1254,7 +1394,7 @@
       const loaded = CHAPTER_MAP[cur.id];
       const actNum = loaded?.SCRIPT?.[saved.idx]?.act || saved.act || saved.maxUnlockedAct || 1;
       const totalLen = loaded?.SCRIPT?.length || cur.scriptLength;
-      resumeBtn.textContent = `▶ 继续${cur.shortLabel}进度（第${actNum}幕 · ${saved.idx + 1}/${totalLen}）`;
+      resumeBtn.textContent = `▶ 继续${cur.shortLabel}（第${actNum}幕 · ${saved.idx + 1}/${totalLen}）`;
       resumeBtn.classList.remove("hidden");
       resumeBtn.onclick = async () => {
         const ok = await loadChapter(cur.id, true);
@@ -1268,16 +1408,16 @@
         };
       }
       if (restartBtn) {
-        restartBtn.textContent = `↺ 从头重温${cur.shortLabel}`;
+        restartBtn.textContent = `↺ 重温${cur.shortLabel}`;
         restartBtn.classList.remove("hidden");
         restartBtn.dataset.armed = "0";
         restartBtn.onclick = async () => {
           if (restartBtn.dataset.armed !== "1") {
             restartBtn.dataset.armed = "1";
-            restartBtn.textContent = `⚠ 再点一次确认清空${cur.shortLabel}进度并重温`;
+            restartBtn.textContent = `⚠ 再点确认重温${cur.shortLabel}`;
             restartBtn._armTimer = setTimeout(() => {
               restartBtn.dataset.armed = "0";
-              restartBtn.textContent = `↺ 从头重温${cur.shortLabel}`;
+              restartBtn.textContent = `↺ 重温${cur.shortLabel}`;
               restartBtn._armTimer = null;
             }, 4000);
             return;
@@ -1294,13 +1434,18 @@
       resumeBtn.classList.add("hidden");
       if (resumeSilentBtn) resumeSilentBtn.classList.add("hidden");
       if (restartBtn) restartBtn.classList.add("hidden");
-      if (startAudioBtn) startAudioBtn.classList.remove("hidden");
+      if (startAudioBtn) {
+        startAudioBtn.textContent = `▶ 开启${cur.shortLabel}追番（含配音与声景）`;
+        startAudioBtn.classList.remove("hidden");
+      }
       if (startSilentBtn) startSilentBtn.classList.remove("hidden");
     }
 
+    if (pulseDock) pulseCurtainDock();
+
     const roadmapEl = $("curtain-roadmap");
     if (roadmapEl) {
-      const summaryPill = `<span class="roadmap-pill live">第一卷 · 马赛与伊夫堡篇 · 已上线 ${CATALOG.length} 章（全角色精配 · 中英无删节）</span>`;
+      const summaryPill = `<span class="roadmap-pill live">第一卷 · 已上线 ${CATALOG.length} 章（全角色精配 · 中英无删节）</span>`;
       const upcomingPills = (window.DRAMA_UPCOMING_CHAPTERS || []).map(u => {
         const badge = u.badge ? `（${escapeHtml(u.badge)}）` : "";
         return `<span class="roadmap-pill">预告 · ${escapeHtml(u.shortLabel)}：${escapeHtml(u.title)}${badge}</span>`;
@@ -1381,7 +1526,8 @@
     populateHeaderChapterSelect();
 
     selectedCurtainId = resolveInitialChapterId();
-    renderCurtainPicker();
+    selectedCurtainArc = getArcForChapter(selectedCurtainId);
+    renderCurtainPicker({ scrollIntoView: true });
     bindEvents();
 
     const ok = await loadChapter(selectedCurtainId, true);
@@ -1400,6 +1546,14 @@
       if (ok) startExperience(false, 0);
     };
     if ($("btn-curtain-install")) $("btn-curtain-install").onclick = triggerPWAInstall;
+    if ($("btn-curtain-locate")) {
+      $("btn-curtain-locate").onclick = () => {
+        const targetId = resolveInitialChapterId();
+        selectedCurtainId = targetId;
+        selectedCurtainArc = getArcForChapter(targetId);
+        renderCurtainPicker({ scrollIntoView: true, pulseDock: true });
+      };
+    }
 
     $("btn-brand-home").onclick = () => {
       flushReadingTimer();
@@ -1409,7 +1563,8 @@
       SoundEngine.stopSpeech();
       saveProgress();
       if (CH) selectedCurtainId = CH.id;
-      renderCurtainPicker();
+      selectedCurtainArc = getArcForChapter(selectedCurtainId);
+      renderCurtainPicker({ scrollIntoView: true });
       const curtain = $("curtain-screen");
       curtain.classList.remove("hidden");
       requestAnimationFrame(() => { curtain.style.opacity = "1"; });
@@ -3333,6 +3488,7 @@
         setDossierDot(false);
         closeDrawer();
         selectedCurtainId = CATALOG[0]?.id || "ch01";
+        selectedCurtainArc = getArcForChapter(selectedCurtainId);
         renderCurtainPicker();
         await loadChapter(selectedCurtainId, false);
         renderCurtainPicker();

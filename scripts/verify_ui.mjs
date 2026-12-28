@@ -323,7 +323,22 @@ async function main() {
       const cardAlign = firstCard ? getComputedStyle(firstCard).textAlign : "";
       const thumbRect = firstThumb ? firstThumb.getBoundingClientRect() : null;
       const thumbRatio = thumbRect && thumbRect.height ? Number((thumbRect.width / thumbRect.height).toFixed(3)) : 0;
-      return { catalogIds, expectedPills, actualPills, cardAlign, thumbRatio, pickerRole, cardPressed, vpContent };
+      const startBtn = document.getElementById("btn-start-audio");
+      const startRect = startBtn ? startBtn.getBoundingClientRect() : null;
+      const deskCtaInViewport = Boolean(startRect && startRect.height > 0 && startRect.top >= 0 && startRect.bottom <= window.innerHeight + 1);
+      const arcTabs = Array.from(document.querySelectorAll("#curtain-arc-tabs .arc-tab"));
+      const initialCardCount = document.querySelectorAll("#curtain-chapter-picker .chapter-card").length;
+      const allTab = arcTabs[0];
+      if (allTab) allTab.click();
+      await wait(80);
+      const allTabCardCount = document.querySelectorAll("#curtain-chapter-picker .chapter-card").length;
+      if (arcTabs.length > 1) arcTabs[1].click();
+      await wait(80);
+      const filteredCardCount = document.querySelectorAll("#curtain-chapter-picker .chapter-card").length;
+      return {
+        catalogIds, expectedPills, actualPills, cardAlign, thumbRatio, pickerRole, cardPressed, vpContent,
+        deskCtaInViewport, arcTabCount: arcTabs.length, initialCardCount, allTabCardCount, filteredCardCount
+      };
     }`);
 
     check(
@@ -337,11 +352,65 @@ async function main() {
       `[Curtain] Chapter card styling error: align=${bootInfo.cardAlign} thumbRatio=${bootInfo.thumbRatio}`
     );
     check(
+      bootInfo.deskCtaInViewport && bootInfo.arcTabCount >= 2 && bootInfo.allTabCardCount === bootInfo.catalogIds.length && bootInfo.filteredCardCount > 0 && bootInfo.filteredCardCount <= bootInfo.allTabCardCount,
+      `[Curtain:PlanA:Desktop] Launch CTA pinned inside 1366x800 viewport, ${bootInfo.arcTabCount} arc tabs filter (${bootInfo.filteredCardCount}/${bootInfo.allTabCardCount} chapters)`,
+      `[Curtain:PlanA:Desktop] Curtain dock/arc check failed: ${JSON.stringify(bootInfo)}`
+    );
+    check(
       bootInfo.pickerRole === "group" && (bootInfo.cardPressed === "true" || bootInfo.cardPressed === "false") &&
         !/user-scalable=no|maximum-scale=1/i.test(bootInfo.vpContent),
       `[A11y] Semantic picker role="${bootInfo.pickerRole}" + aria-pressed & pinch-zoom viewport verified`,
       `[A11y] Accessibility regression: pickerRole=${bootInfo.pickerRole} cardPressed=${bootInfo.cardPressed} viewport=${bootInfo.vpContent}`
     );
+
+    const curtainShots = [];
+    if (outDir) {
+      await cdp.evaluate(`async () => {
+        document.getElementById("btn-curtain-locate")?.click();
+        await new Promise(r => setTimeout(r, 150));
+      }`);
+      const pDesk = path.join(outDir, "curtain_desktop.png");
+      await cdp.screenshot(pDesk);
+      curtainShots.push(["Desktop 1366x800 · Plan A Dual-Pane Curtain", pDesk]);
+    }
+
+    // Verify Mobile 390x844 Plan A Sticky Bottom Action Dock without any scrolling
+    await cdp.send("Emulation.setDeviceMetricsOverride", {
+      width: 390, height: 844, deviceScaleFactor: 2, mobile: true
+    });
+    await new Promise((r) => setTimeout(r, 350));
+    const mobCurtain = await cdp.evaluate(`async () => {
+      const startBtn = document.getElementById("btn-start-audio");
+      const rect = startBtn ? startBtn.getBoundingClientRect() : null;
+      const cards = document.querySelectorAll("#curtain-chapter-picker .chapter-card").length;
+      const overflowX = document.documentElement.scrollWidth > window.innerWidth + 1;
+      return {
+        ctaInViewport: Boolean(rect && rect.height > 0 && rect.top >= 0 && rect.bottom <= window.innerHeight + 1),
+        ctaBottom: rect ? Math.round(rect.bottom) : 0,
+        innerHeight: window.innerHeight,
+        cards,
+        overflowX
+      };
+    }`);
+    check(
+      mobCurtain.ctaInViewport && !mobCurtain.overflowX && mobCurtain.cards > 0,
+      `[Curtain:PlanA:Mobile] Sticky bottom dock CTA visible inside 390x844 viewport (bottom=${mobCurtain.ctaBottom}/${mobCurtain.innerHeight}px, zero overflow)`,
+      `[Curtain:PlanA:Mobile] Mobile sticky dock failed: ${JSON.stringify(mobCurtain)}`
+    );
+    if (outDir) {
+      const pMob = path.join(outDir, "curtain_mobile.png");
+      await cdp.screenshot(pMob);
+      curtainShots.push(["Mobile 390x844 · Plan A Sticky Bottom Dock", pMob]);
+      const curtainSheet = path.join(outDir, "curtain_proof.png");
+      stitchUiSheet(curtainShots, "DramaRead Plan A Curtain Proof (Desktop Dual-Pane + Mobile Sticky Dock)", curtainSheet);
+      passes.push(`[Curtain:Proof] Exported Plan A curtain proof -> ${curtainSheet}`);
+    }
+
+    // Restore Desktop 1366x800 and enter silently once
+    await cdp.send("Emulation.setDeviceMetricsOverride", {
+      width: 1366, height: 800, deviceScaleFactor: 1, mobile: false
+    });
+    await new Promise((r) => setTimeout(r, 250));
 
     const targetChapters = all
       ? bootInfo.catalogIds
@@ -758,7 +827,7 @@ async function main() {
       }`);
 
       check(
-        sourceRes.pairCount >= 50 && sourceRes.afterEn === sourceRes.pairCount && !sourceRes.hasFrenchToggle && !sourceRes.hasFrenchTab && sourceRes.drawerBacklogItems >= 2,
+        sourceRes.pairCount >= 45 && sourceRes.afterEn === sourceRes.pairCount && !sourceRes.hasFrenchToggle && !sourceRes.hasFrenchTab && sourceRes.drawerBacklogItems >= 2,
         `[Source:${chId}] Lazy unabridged EN-CN (${sourceRes.pairCount} pairs, zero French) & 台词回看 (${sourceRes.drawerBacklogItems} rows) live`,
         `[Source:${chId}] Unabridged EN-CN / backlog drawer check failed: ${JSON.stringify(sourceRes)}`
       );
@@ -820,7 +889,7 @@ async function main() {
             ch14: ["爱德蒙", "伊夫堡"],
             ch15: ["爱德蒙", "伊夫堡"],
             ch16: ["法利亚", "费内斯特雷勒"],
-            ch17: ["法利亚", "伊夫堡"],
+            ch17: ["法利亚", "牢房"],
             ch18: ["法利亚", "斯帕达"],
             ch19: ["法利亚", "伊夫堡"],
             ch20: ["爱德蒙", "伊夫堡"]

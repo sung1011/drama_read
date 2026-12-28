@@ -20,8 +20,8 @@ window.DRAMA_CHAPTERS.push({
     { name: "法利亚神父", meta: "27号意大利学者", src: "./assets/ch14/faria_neutral.webp", border: "#b89658" },
     { name: "路易十八", meta: "波旁复辟国王", src: "./assets/ch10/louis18_neutral.webp", border: "#3e64a8" }
   ],
-  nextChapterId: null,
-  nextChapterPreview: "第十七章《神父的牢房》即将推出：爱德蒙随法利亚神父钻过五十英尺地下暗道踏入27号牢房，那座藏着奇工异艺的石室还将为青年揭开怎样的惊世真相？",
+  nextChapterId: "ch17",
+  nextChapterPreview: "第十七章《神父的牢房》已上线：爱德蒙随法利亚神父钻过五十英尺地下暗道踏入27号牢房，那座藏着奇工异艺的石室还将为青年揭开怎样的惊世真相？",
   endingTitle: "第十六章终 · 暗道问道",
   endingQuote: "“凡是前人做得到的事，后人同样做得到。”",
   deduceSummary: "法利亚身手、良知与狱中奇艺彻底点燃爱德蒙灵魂",

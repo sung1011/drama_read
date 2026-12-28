@@ -15,7 +15,7 @@
   <link rel="icon" href="./favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="32x32" href="./assets/icons/favicon-32.png" />
   <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png" />
-  <link rel="stylesheet" href="./css/styles.css?v=2.20.0" />
+  <link rel="stylesheet" href="./css/styles.css?v=2.21.0" />
 </head>
 <body>
   <div id="app" class="theater-shell">
@@ -26,52 +26,87 @@
       <div class="curtain-scrim"></div>
 
       <div class="curtain-card">
-        <div class="curtain-brand-row">
-          <img src="./assets/icons/icon-192.png" alt="剧读 DramaRead 图标" class="curtain-app-icon" />
-          <div class="curtain-brand-text">
-            <div class="curtain-brand-name font-serif-cn">剧读 · DramaRead</div>
-            <div class="curtain-brand-sub">不必啃字，剧读原著 · 1846 英文公版全译无损版</div>
+        <!-- Fixed Top Header Bar -->
+        <div class="curtain-topbar">
+          <div class="curtain-brand-row">
+            <img src="./assets/icons/icon-192.png" alt="剧读 DramaRead 图标" class="curtain-app-icon" />
+            <div class="curtain-brand-text">
+              <div class="curtain-brand-line">
+                <span class="curtain-brand-name font-serif-cn">剧读 · DramaRead</span>
+                <h1 class="curtain-title font-serif-cn">基督山伯爵</h1>
+              </div>
+              <div class="curtain-brand-sub">不必啃字，剧读原著 · 1846 英文公版全译无损版</div>
+            </div>
+          </div>
+          <div class="curtain-topbar-right">
+            <!-- Full-Book Cumulative Reading Progress Strip (auto-shown when reader has progress) -->
+            <div id="curtain-book-progress" class="curtain-book-progress hidden" aria-label="全书累计阅读成长"></div>
+            <button id="btn-curtain-install" class="btn btn-install hidden" type="button">
+              ⬇ 安装桌面应用
+            </button>
           </div>
         </div>
 
-        <h1 class="curtain-title font-serif-cn">基督山伯爵</h1>
-        <p id="curtain-chapter-title" class="curtain-chapter font-serif-cn">第一卷 第一章：马赛——抵港</p>
+        <!-- Viewport-Locked Split Body: Scrollable Catalog + Always-Visible Preview & Action Dock -->
+        <div class="curtain-body">
+          <div class="curtain-catalog-pane">
+            <div class="curtain-arc-bar">
+              <div id="curtain-arc-tabs" class="curtain-arc-tabs" role="tablist" aria-label="按篇卷筛选章节"></div>
+              <button id="btn-curtain-locate" class="btn-curtain-locate" type="button" title="定位到上次阅读的章节">
+                🎯 定位进度
+              </button>
+            </div>
+            <!-- Dynamic Multi-Chapter Selector (Independent Scroll Container) -->
+            <div id="curtain-chapter-picker" class="chapter-picker" role="group" aria-label="选择章节"></div>
+          </div>
 
-        <!-- Full-Book Cumulative Reading Progress Strip (auto-shown when reader has progress) -->
-        <div id="curtain-book-progress" class="curtain-book-progress hidden" aria-label="全书累计阅读成长"></div>
+          <!-- Desktop Right Preview Panel / Mobile Sticky Bottom Action Dock -->
+          <aside class="curtain-stage-pane" aria-label="当前选中章节与开演控制台">
+            <div class="curtain-preview-wrap">
+              <div class="curtain-preview-frame">
+                <img id="curtain-preview-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="选中章节封面预览" class="curtain-preview-img" decoding="async" />
+                <div class="curtain-preview-overlay">
+                  <span id="curtain-preview-badge" class="curtain-preview-badge">有声精配 · 原著无删节</span>
+                </div>
+              </div>
+              <div class="curtain-selected-meta">
+                <p id="curtain-chapter-title" class="curtain-chapter font-serif-cn">第一卷 第一章：马赛——抵港</p>
+                <p id="curtain-chapter-sub" class="curtain-chapter-sub"></p>
+                <!-- Cast Lineup Strip (updates dynamically for selected chapter) -->
+                <div id="curtain-cast-strip" class="cast-preview-strip"></div>
+              </div>
+            </div>
 
-        <!-- Dynamic Multi-Chapter Selector -->
-        <div id="curtain-chapter-picker" class="chapter-picker" role="group" aria-label="选择章节"></div>
-
-        <!-- Cast Lineup Strip (updates dynamically for selected chapter) -->
-        <div id="curtain-cast-strip" class="cast-preview-strip"></div>
-
-        <div class="curtain-actions">
-          <button id="btn-resume-saved" class="btn btn-primary hidden" type="button">
-            ▶ 继续上次进度
-          </button>
-          <button id="btn-resume-silent" class="btn btn-secondary hidden" type="button">
-            静音继续进度
-          </button>
-          <button id="btn-restart-chapter" class="btn btn-ghost hidden" type="button">
-            ↺ 从头重温本章
-          </button>
-          <button id="btn-start-audio" class="btn btn-primary" type="button">
-            ▶ 开启半自动追番（含配音与声景）
-          </button>
-          <button id="btn-start-silent" class="btn btn-secondary" type="button">
-            静音追番进入
-          </button>
-          <button id="btn-curtain-install" class="btn btn-install hidden" type="button">
-            ⬇ 安装桌面应用
-          </button>
+            <div class="curtain-dock">
+              <div class="curtain-actions">
+                <button id="btn-resume-saved" class="btn btn-primary btn-curtain-main hidden" type="button">
+                  ▶ 继续上次进度
+                </button>
+                <button id="btn-start-audio" class="btn btn-primary btn-curtain-main" type="button">
+                  ▶ 开启半自动追番（含配音与声景）
+                </button>
+                <div class="curtain-actions-sub">
+                  <button id="btn-resume-silent" class="btn btn-secondary hidden" type="button">
+                    静音继续进度
+                  </button>
+                  <button id="btn-restart-chapter" class="btn btn-ghost hidden" type="button">
+                    ↺ 从头重温本章
+                  </button>
+                  <button id="btn-start-silent" class="btn btn-secondary" type="button">
+                    静音追番进入
+                  </button>
+                </div>
+              </div>
+            </div>
+          </aside>
         </div>
 
-        <p class="curtain-hint">
-          提示：点击字幕中任何<span class="entity-link entity-char">金色人名</span>或<span class="entity-link entity-lore">蓝色地标</span>，立即暂停并弹出零剧透简介 · 空格暂停/续播 · 左右方向键切换
-        </p>
-
-        <div id="curtain-roadmap" class="season-roadmap" aria-label="章节进度路线图"></div>
+        <div class="curtain-footer">
+          <p class="curtain-hint">
+            提示：点击字幕中任何<span class="entity-link entity-char">金色人名</span>或<span class="entity-link entity-lore">蓝色地标</span>，立即暂停并弹出零剧透简介 · 空格暂停/续播 · 左右方向键切换
+          </p>
+          <div id="curtain-roadmap" class="season-roadmap" aria-label="章节进度路线图"></div>
+        </div>
       </div>
     </div>
 
@@ -492,7 +527,7 @@
 
   </div>
 
-  <script src="./js/catalog.js?v=2.20.0"></script>
-  <script src="./js/app.js?v=2.20.0"></script>
+  <script src="./js/catalog.js?v=2.21.0"></script>
+  <script src="./js/app.js?v=2.21.0"></script>
 </body>
 </html>
