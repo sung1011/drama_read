@@ -15,6 +15,37 @@
   const CHAPTER_CACHE_PREFIX = "dramaread-ch-";
   const $ = (id) => document.getElementById(id);
 
+  // Unified 1.45px Bespoke Archival SVG Icons (Zero System Emojis in UI Chrome)
+  const UI_ICONS = {
+    play: `<svg class="ui-ic ui-ic-sm ui-ic-fill" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6,4 20,12 6,20"/></svg>`,
+    playTiny: `<svg class="ui-ic ui-ic-fill" style="width:10px;height:10px;" viewBox="0 0 24 24" aria-hidden="true"><polygon points="7,4 20,12 7,20"/></svg>`,
+    pause: `<svg class="ui-ic ui-ic-sm ui-ic-fill" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>`,
+    replay: `<svg class="ui-ic ui-ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><polyline points="3 3 3 8 8 8"/></svg>`,
+    soundOn: `<svg class="ui-ic ui-ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>`,
+    soundOff: `<svg class="ui-ic ui-ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>`,
+    dossier: `<svg class="ui-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>`,
+    settings: `<svg class="ui-ic" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><circle cx="9" cy="7" r="2" fill="currentColor"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="15" cy="17" r="2" fill="currentColor"/></svg>`,
+    voice: `<svg class="ui-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><line x1="12" y1="17" x2="12" y2="22"/></svg>`,
+    source: `<svg class="ui-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5a2 2 0 0 1 2-2h6a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H4a2 2 0 0 1-2-2V5z"/><path d="M22 5a2 2 0 0 0-2-2h-6a3 3 0 0 0-3 3v14a2 2 0 0 1 2-2h7a2 2 0 0 0 2-2V5z"/></svg>`,
+    search: `<svg class="ui-ic ui-ic-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>`,
+    download: `<svg class="ui-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>`,
+    eye: `<svg class="ui-ic ui-ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>`,
+    star: `<svg class="ui-ic ui-ic-fill" style="width:9px;height:9px;" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0l2.1 5.9L16 8l-5.9 2.1L8 16l-2.1-5.9L0 8l5.9-2.1z"/></svg>`,
+    diamond: `<svg class="ui-ic ui-ic-fill" style="width:8px;height:8px;" viewBox="0 0 16 16" aria-hidden="true"><polygon points="8,1 15,8 8,15 1,8"/></svg>`,
+    check: `<svg class="ui-ic ui-ic-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>`,
+    pin: `<svg class="ui-ic ui-ic-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg>`,
+    clock: `<svg class="ui-ic ui-ic-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>`,
+    alert: `<svg class="ui-ic ui-ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>`
+  };
+
+  function toRoman(num) {
+    const map = [[100,"C"],[90,"XC"],[50,"L"],[40,"XL"],[10,"X"],[9,"IX"],[5,"V"],[4,"IV"],[1,"I"]];
+    let n = Math.max(1, Math.floor(Number(num) || 1));
+    let out = "";
+    for (const [v, s] of map) { while (n >= v) { out += s; n -= v; } }
+    return out;
+  }
+
   // Active chapter reference (loaded lazily on demand)
   let CH = CHAPTER_MAP[CATALOG[0]?.id] || null;
   let selectedCurtainId = CATALOG[0]?.id || "ch01";
@@ -319,7 +350,8 @@
     return text.split(entityRegex).map(part => {
       const hit = aliasLookup[part];
       if (!hit) return escapeHtml(part);
-      const cls = hit.kind === "char" ? "entity-link entity-char" : "entity-link entity-lore";
+      const nowrap = hit.kind === "char" && part.length <= 5 ? " entity-nowrap" : "";
+      const cls = hit.kind === "char" ? `entity-link entity-char${nowrap}` : "entity-link entity-lore";
       return `<span class="${cls}" data-entity-id="${hit.id}" title="点击暂停并查看「${CH.ENTITIES[hit.id].name}」简介">${escapeHtml(part)}</span>`;
     }).join("");
   }
@@ -1279,7 +1311,12 @@
         tab.role = "tab";
         tab.className = `arc-tab ${isActive ? "active" : ""}`;
         tab.setAttribute("aria-selected", isActive ? "true" : "false");
-        tab.textContent = g.label;
+        const m = g.label.match(/^(.+?)\s*\(([^)]+)\)$/);
+        if (m) {
+          tab.innerHTML = `${escapeHtml(m[1])}<span class="arc-tab-count font-mono">${escapeHtml(m[2])}</span>`;
+        } else {
+          tab.textContent = g.label;
+        }
         tab.onclick = () => {
           selectedCurtainArc = g.id;
           // If current selected chapter isn't inside this arc, smoothly preview its first chapter
@@ -1296,46 +1333,92 @@
     const visibleChapters = activeGroup ? activeGroup.items : CATALOG;
 
     const picker = $("curtain-chapter-picker");
-    picker.innerHTML = "";
+    const visibleKey = visibleChapters.map(c => c.id).join(",");
+    const canReuse = picker.dataset.visibleKey === visibleKey && picker.children.length === visibleChapters.length;
     let selectedCardEl = null;
 
-    visibleChapters.forEach(c => {
-      const saved = loadProgress(c.id);
-      const pct = saved ? Math.round(((saved.coveredFacts || []).length / c.factCount) * 100) : 0;
-      const estMin = Math.max(4, Math.round((c.scriptLength || 45) * 0.12));
-      const isSelected = c.id === selectedCurtainId;
-      const card = document.createElement("button");
-      card.type = "button";
-      card.className = `chapter-card ${isSelected ? "selected" : ""}`;
-      card.dataset.chapterId = c.id;
-      card.setAttribute("aria-pressed", isSelected ? "true" : "false");
-      const quickBadge = isSelected
-        ? `<span class="chapter-card-play" aria-hidden="true">${pct > 0 ? "▶ 继续" : "▶ 进入"}</span>`
-        : "";
-      card.innerHTML = `
-        <img src="${c.cover}" alt="${c.title}" class="chapter-card-thumb" loading="${isSelected ? "eager" : "lazy"}" decoding="async" />
-        <div class="chapter-card-info">
-          <div class="chapter-card-title font-serif-cn">${c.shortLabel}：${c.title}</div>
-          <div class="chapter-card-meta">约 ${estMin} 分钟 · ${pct > 0 ? `已探索 ${pct}%` : "原著无删节"}</div>
-        </div>
-        ${quickBadge}
-      `;
-      card.onclick = () => {
-        if (selectedCurtainId === c.id) {
-          // Second click on already-selected card (or clicking its ▶ badge) jumps straight into theater
-          launchSelectedCurtainChapter(true);
-          return;
+    if (canReuse) {
+      Array.from(picker.children).forEach((card, idx) => {
+        const c = visibleChapters[idx];
+        const saved = loadProgress(c.id);
+        const pct = saved ? Math.round(((saved.coveredFacts || []).length / c.factCount) * 100) : 0;
+        const estMin = Math.max(4, Math.round((c.scriptLength || 45) * 0.12));
+        const isSelected = c.id === selectedCurtainId;
+        card.classList.toggle("selected", isSelected);
+        card.setAttribute("aria-pressed", isSelected ? "true" : "false");
+        const metaEl = card.querySelector(".chapter-card-meta");
+        if (metaEl) {
+          const statusHtml = pct >= 100
+            ? `<span class="meta-done">已读完</span>`
+            : pct > 0
+              ? `<span class="meta-wip">已探索 ${pct}%</span>`
+              : `<span>${c.factCount} 伏笔</span>`;
+          metaEl.innerHTML = `${statusHtml}<span>·</span><span>约 ${estMin} 分钟</span>`;
         }
-        selectedCurtainId = c.id;
-        renderCurtainPicker({ pulseDock: true });
-      };
-      card.ondblclick = () => {
-        selectedCurtainId = c.id;
-        launchSelectedCurtainChapter(true);
-      };
-      if (isSelected) selectedCardEl = card;
-      picker.appendChild(card);
-    });
+        let badge = card.querySelector(".chapter-card-play");
+        if (isSelected && !badge) {
+          badge = document.createElement("span");
+          badge.className = "chapter-card-play";
+          badge.setAttribute("aria-hidden", "true");
+          badge.innerHTML = UI_ICONS.playTiny;
+          card.appendChild(badge);
+        } else if (!isSelected && badge) {
+          badge.remove();
+        }
+        if (isSelected) selectedCardEl = card;
+      });
+    } else {
+      picker.innerHTML = "";
+      picker.dataset.visibleKey = visibleKey;
+      visibleChapters.forEach((c, cIdx) => {
+        const saved = loadProgress(c.id);
+        const pct = saved ? Math.round(((saved.coveredFacts || []).length / c.factCount) * 100) : 0;
+        const estMin = Math.max(4, Math.round((c.scriptLength || 45) * 0.12));
+        const isSelected = c.id === selectedCurtainId;
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = `chapter-card ${isSelected ? "selected" : ""}`;
+        card.dataset.chapterId = c.id;
+        card.setAttribute("aria-pressed", isSelected ? "true" : "false");
+        const numCode = `CH.${String(c.number).padStart(2, "0")}`;
+        const hookText = c.arcEvolution?.arcTag || c.roadmapBadge || "典藏有声精配";
+        const statusHtml = pct >= 100
+          ? `<span class="meta-done">已读完</span>`
+          : pct > 0
+            ? `<span class="meta-wip">已探索 ${pct}%</span>`
+            : `<span>${c.factCount} 伏笔</span>`;
+        const quickBadge = isSelected
+          ? `<span class="chapter-card-play" aria-hidden="true">${UI_ICONS.playTiny}</span>`
+          : "";
+        const eager = cIdx < 8 || isSelected;
+        card.innerHTML = `
+          <img src="${c.cover}" alt="${escapeHtml(c.title)}" class="chapter-card-thumb" loading="${eager ? "eager" : "lazy"}" decoding="${eager ? "sync" : "async"}" />
+          <div class="chapter-card-info">
+            <div class="chapter-card-top">
+              <span class="chapter-card-num font-mono">${numCode}</span>
+              <span class="chapter-card-title font-serif-cn">${escapeHtml(c.title)}</span>
+            </div>
+            <div class="chapter-card-hook">${escapeHtml(hookText)}</div>
+            <div class="chapter-card-meta font-mono">${statusHtml}<span>·</span><span>约 ${estMin} 分钟</span></div>
+          </div>
+          ${quickBadge}
+        `;
+        card.onclick = () => {
+          if (selectedCurtainId === c.id) {
+            launchSelectedCurtainChapter(true);
+            return;
+          }
+          selectedCurtainId = c.id;
+          renderCurtainPicker({ pulseDock: true });
+        };
+        card.ondblclick = () => {
+          selectedCurtainId = c.id;
+          launchSelectedCurtainChapter(true);
+        };
+        if (isSelected) selectedCardEl = card;
+        picker.appendChild(card);
+      });
+    }
 
     if (scrollIntoView && selectedCardEl) {
       requestAnimationFrame(() => {
@@ -1347,6 +1430,8 @@
 
     const cur = CATALOG_MAP[selectedCurtainId] || CATALOG[0];
     if (!cur) return;
+
+    const estMin = Math.max(4, Math.round((cur.scriptLength || 45) * 0.12));
 
     const bgEl = $("curtain-bg");
     if (bgEl && bgEl.dataset.currentSrc !== cur.cover) {
@@ -1362,28 +1447,58 @@
       previewImg.src = cur.cover;
     }
 
+    const dockThumb = $("curtain-dock-thumb");
+    if (dockThumb && dockThumb.dataset.currentSrc !== cur.cover) {
+      dockThumb.dataset.currentSrc = cur.cover;
+      dockThumb.alt = cur.title;
+      dockThumb.src = cur.cover;
+    }
+
     const previewBadge = $("curtain-preview-badge");
     if (previewBadge) {
       previewBadge.textContent = cur.roadmapBadge || "有声精配 · 原著无删节";
     }
 
-    $("curtain-chapter-title").textContent = cur.fullTitle;
+    const romanEl = $("curtain-roman");
+    if (romanEl) {
+      romanEl.textContent = `TOME I · CHAPITRE ${toRoman(cur.number)}`;
+    }
+
+    $("curtain-chapter-title").textContent = cur.title;
 
     const subEl = $("curtain-chapter-sub");
     if (subEl) {
-      const estMin = Math.max(4, Math.round((cur.scriptLength || 45) * 0.12));
       const arcTag = cur.arcEvolution?.arcTag ? `${cur.arcEvolution.arcTag} · ` : "";
-      subEl.textContent = `${arcTag}全章 ${cur.factCount} 处原著细节无损收录 · 约 ${estMin} 分钟`;
+      subEl.textContent = `${arcTag}全章 ${cur.factCount} 处原著细节无损收录 · 中英全文对照`;
     }
 
+    const factsMetaEl = $("curtain-facts-meta");
+    if (factsMetaEl) {
+      factsMetaEl.textContent = `${cur.factCount} 伏笔 · ${estMin} min`;
+    }
+
+    const mobTitleEl = $("curtain-mobile-title");
+    if (mobTitleEl) mobTitleEl.textContent = `${cur.shortLabel} · ${cur.title}`;
+    const mobSubEl = $("curtain-mobile-sub");
+    if (mobSubEl) mobSubEl.textContent = `约 ${estMin} 分钟 · ${cur.factCount} 处原著伏笔无损收录`;
+
     const strip = $("curtain-cast-strip");
-    strip.innerHTML = cur.castPreview.map(p => `
-      <div class="cast-preview-item">
-        <img src="${p.src}" alt="${p.name}" decoding="async" style="border:2px solid ${p.border};" />
-        <span class="cast-preview-name">${p.name}</span>
-        <span class="cast-preview-meta">${p.meta}</span>
-      </div>
-    `).join("");
+    if (strip) {
+      strip.innerHTML = (cur.castPreview || []).slice(0, 3).map(p => `
+        <div class="cast-preview-item">
+          <img src="${p.src}" alt="${escapeHtml(p.name)}" decoding="async" />
+          <span class="cast-preview-name">${escapeHtml(p.name)}</span>
+          <span class="cast-preview-meta">${escapeHtml(p.meta || "")}</span>
+        </div>
+      `).join("");
+    }
+
+    const mobCast = $("curtain-mobile-cast");
+    if (mobCast) {
+      mobCast.innerHTML = (cur.castPreview || []).slice(0, 4).map(p =>
+        `<img src="${p.src}" alt="${escapeHtml(p.name)}" decoding="async" />`
+      ).join("");
+    }
 
     const saved = loadProgress(cur.id);
     const hasSaved = Boolean(saved && (saved.idx > 0 || (saved.coveredFacts && saved.coveredFacts.length > 0)));
@@ -1403,7 +1518,7 @@
       const loaded = CHAPTER_MAP[cur.id];
       const actNum = loaded?.SCRIPT?.[saved.idx]?.act || saved.act || saved.maxUnlockedAct || 1;
       const totalLen = loaded?.SCRIPT?.length || cur.scriptLength;
-      resumeBtn.textContent = `▶ 继续${cur.shortLabel}（第${actNum}幕 · ${saved.idx + 1}/${totalLen}）`;
+      resumeBtn.innerHTML = `${UI_ICONS.play}<span>继续${escapeHtml(cur.shortLabel)} · 第${actNum}幕 (${saved.idx + 1}/${totalLen})</span>`;
       resumeBtn.classList.remove("hidden");
       resumeBtn.onclick = async () => {
         const ok = await loadChapter(cur.id, true);
@@ -1417,16 +1532,16 @@
         };
       }
       if (restartBtn) {
-        restartBtn.textContent = `↺ 重温${cur.shortLabel}`;
+        restartBtn.innerHTML = `${UI_ICONS.replay}<span>重温</span>`;
         restartBtn.classList.remove("hidden");
         restartBtn.dataset.armed = "0";
         restartBtn.onclick = async () => {
           if (restartBtn.dataset.armed !== "1") {
             restartBtn.dataset.armed = "1";
-            restartBtn.textContent = `⚠ 再点确认重温${cur.shortLabel}`;
+            restartBtn.innerHTML = `${UI_ICONS.alert}<span>确认重温</span>`;
             restartBtn._armTimer = setTimeout(() => {
               restartBtn.dataset.armed = "0";
-              restartBtn.textContent = `↺ 重温${cur.shortLabel}`;
+              restartBtn.innerHTML = `${UI_ICONS.replay}<span>重温</span>`;
               restartBtn._armTimer = null;
             }, 4000);
             return;
@@ -1444,7 +1559,7 @@
       if (resumeSilentBtn) resumeSilentBtn.classList.add("hidden");
       if (restartBtn) restartBtn.classList.add("hidden");
       if (startAudioBtn) {
-        startAudioBtn.textContent = `▶ 开启${cur.shortLabel}追番（含配音与声景）`;
+        startAudioBtn.innerHTML = `${UI_ICONS.play}<span>开启${escapeHtml(cur.shortLabel)}追番</span>`;
         startAudioBtn.classList.remove("hidden");
       }
       if (startSilentBtn) startSilentBtn.classList.remove("hidden");
@@ -1454,10 +1569,10 @@
 
     const roadmapEl = $("curtain-roadmap");
     if (roadmapEl) {
-      const summaryPill = `<span class="roadmap-pill live">第一卷 · 已上线 ${CATALOG.length} 章（全角色精配 · 中英无删节）</span>`;
+      const summaryPill = `<span class="roadmap-pill live">第一卷已上线 ${CATALOG.length} 章 · 全角色精配 · 中英无删节</span>`;
       const upcomingPills = (window.DRAMA_UPCOMING_CHAPTERS || []).map(u => {
         const badge = u.badge ? `（${escapeHtml(u.badge)}）` : "";
-        return `<span class="roadmap-pill">预告 · ${escapeHtml(u.shortLabel)}：${escapeHtml(u.title)}${badge}</span>`;
+        return `<span class="roadmap-pill">下章预告 · ${escapeHtml(u.shortLabel)} ${escapeHtml(u.title)}${badge}</span>`;
       });
       roadmapEl.innerHTML = [summaryPill, ...upcomingPills].join("");
     }
@@ -1682,6 +1797,21 @@
     if ($("btn-open-settings")) $("btn-open-settings").onclick = () => openDrawer("settings", "prefs");
     if ($("btn-folio-open-source")) $("btn-folio-open-source").onclick = () => openDrawer("source", "text");
     if ($("folio-ctx-excerpt")) $("folio-ctx-excerpt").onclick = () => openDrawer("source", "text");
+    const setFolioFootnoteTab = (tab) => {
+      const isSource = tab !== "backlog";
+      if ($("ft-tab-source")) {
+        $("ft-tab-source").classList.toggle("active", isSource);
+        $("ft-tab-source").setAttribute("aria-selected", isSource ? "true" : "false");
+      }
+      if ($("ft-tab-backlog")) {
+        $("ft-tab-backlog").classList.toggle("active", !isSource);
+        $("ft-tab-backlog").setAttribute("aria-selected", !isSource ? "true" : "false");
+      }
+      if ($("folio-context-card")) $("folio-context-card").classList.toggle("hidden", !isSource);
+      if ($("dialogue-backlog")) $("dialogue-backlog").classList.toggle("hidden", isSource);
+    };
+    if ($("ft-tab-source")) $("ft-tab-source").onclick = () => setFolioFootnoteTab("source");
+    if ($("ft-tab-backlog")) $("ft-tab-backlog").onclick = () => setFolioFootnoteTab("backlog");
     if ($("mob-tab-dossier"))   $("mob-tab-dossier").onclick   = () => openDrawer("dossier", "chars");
     if ($("mob-tab-ask"))       $("mob-tab-ask").onclick       = () => openDrawer("ask", "qa");
     if ($("mob-tab-source"))    $("mob-tab-source").onclick    = () => openDrawer("source", "text");
@@ -1870,33 +2000,41 @@
   }
 
   function updateAudioButton() {
-    $("btn-audio-toggle").textContent = SoundEngine.enabled ? `🔊 ${SoundEngine.getAmbientLabel()}` : "🔇 已静音";
+    const toggleBtn = $("btn-audio-toggle");
+    if (toggleBtn) {
+      toggleBtn.innerHTML = SoundEngine.enabled
+        ? `${UI_ICONS.soundOn}<span>${escapeHtml(SoundEngine.getAmbientLabel())}</span>`
+        : `${UI_ICONS.soundOff}<span>已静音</span>`;
+    }
     if ($("btn-audio-mobile")) {
-      $("btn-audio-mobile").textContent = SoundEngine.enabled ? "🔊" : "🔇";
+      $("btn-audio-mobile").innerHTML = SoundEngine.enabled ? UI_ICONS.soundOn : UI_ICONS.soundOff;
     }
   }
 
   function updateAutoplayButton() {
+    const iconEl = $("autoplay-icon");
+    const labelEl = $("autoplay-label");
+    if (!iconEl || !labelEl) return;
     if (State.autoPlay) {
       if (State.activePopoverEntity) {
-        $("autoplay-icon").textContent = "📌";
-        $("autoplay-label").textContent = "词条暂停";
+        iconEl.innerHTML = UI_ICONS.pin;
+        labelEl.textContent = "词条暂停";
       } else if (State.activeCallback) {
-        $("autoplay-icon").textContent = "✦";
-        $("autoplay-label").textContent = "伏笔暂停";
+        iconEl.innerHTML = UI_ICONS.star;
+        labelEl.textContent = "伏笔暂停";
       } else if (State.subtextOpen) {
-        $("autoplay-icon").textContent = "👁";
-        $("autoplay-label").textContent = "潜台词暂停";
+        iconEl.innerHTML = UI_ICONS.eye;
+        labelEl.textContent = "潜台词暂停";
       } else if (State.pausedByOverlay) {
-        $("autoplay-icon").textContent = "⏳";
-        $("autoplay-label").textContent = "等待交互";
+        iconEl.innerHTML = UI_ICONS.clock;
+        labelEl.textContent = "等待交互";
       } else {
-        $("autoplay-icon").textContent = "⏸";
-        $("autoplay-label").textContent = "追番中";
+        iconEl.innerHTML = UI_ICONS.pause;
+        labelEl.textContent = "追番中";
       }
     } else {
-      $("autoplay-icon").textContent = "▶";
-      $("autoplay-label").textContent = "已暂停";
+      iconEl.innerHTML = UI_ICONS.play;
+      labelEl.textContent = "已暂停";
     }
   }
 
@@ -2313,11 +2451,11 @@
     veil.className = "spot-veil";
     if (targets.length === 1) {
       const t = targets[0];
-      const rx = Math.max(Math.round(t.w * 0.95), 16);
-      const ry = Math.max(Math.round(t.h * 0.95), 20);
-      veil.style.background = `radial-gradient(ellipse ${rx}% ${ry}% at ${t.x}% ${t.y}%, transparent 0%, transparent 56%, rgba(8, 12, 18, 0.32) 100%)`;
+      const rx = Math.max(Math.round(t.w * 0.92), 18);
+      const ry = Math.max(Math.round(t.h * 0.92), 22);
+      veil.style.background = `radial-gradient(ellipse ${rx}% ${ry}% at ${t.x}% ${t.y}%, rgba(255, 230, 170, 0.12) 0%, rgba(255, 220, 152, 0.04) 44%, rgba(9, 7, 6, 0.34) 76%, rgba(9, 7, 6, 0.50) 100%)`;
     } else {
-      veil.style.background = "radial-gradient(ellipse at center, rgba(8, 12, 18, 0.04) 28%, rgba(8, 12, 18, 0.22) 100%)";
+      veil.style.background = "radial-gradient(ellipse at center, rgba(12, 9, 8, 0.04) 28%, rgba(9, 7, 6, 0.28) 100%)";
     }
     layer.appendChild(veil);
 
@@ -2337,12 +2475,16 @@
       el.style.width = `${t.w}%`;
       el.style.height = `${t.h}%`;
 
-      const icon = t.kind === "char" ? "✦" : "◈";
+      const icon = t.kind === "char" ? UI_ICONS.star : UI_ICONS.diamond;
       el.innerHTML = `
         <div class="spot-glow"></div>
-        <div class="spot-ring"></div>
-        <div class="spot-wave"></div>
-        <div class="spot-tag"><span>${icon}</span><span>${escapeHtml(t.label)}</span></div>
+        <div class="spot-corners" aria-hidden="true">
+          <span class="spot-corner tl"></span>
+          <span class="spot-corner tr"></span>
+          <span class="spot-corner bl"></span>
+          <span class="spot-corner br"></span>
+        </div>
+        <div class="spot-tag">${icon}<span>${escapeHtml(t.label)}</span></div>
       `;
       layer.appendChild(el);
     }
@@ -2420,6 +2562,7 @@
 
   function renderDialogueBacklog(currentIndex) {
     const listEl = $("dialogue-backlog-list");
+    const countEl = $("ft-backlog-count");
     if (!listEl || !CH) return;
     const recent = [];
     for (let i = currentIndex - 1; i >= 0 && recent.length < 3; i--) {
@@ -2427,6 +2570,7 @@
       if (!b || !b.text) continue;
       recent.push({ idx: i, node: b });
     }
+    if (countEl) countEl.textContent = `(${recent.length})`;
     listEl.innerHTML = "";
     if (!recent.length) {
       listEl.innerHTML = `<div class="backlog-empty">追番推进后，这里会保留近 3 拍台词流；分神时点击任意前文即可回跳重听。</div>`;
@@ -2446,7 +2590,7 @@
       btn.innerHTML = `
         <span class="backlog-sp font-serif-cn">${escapeHtml(shortName)}</span>
         <span class="backlog-txt">${escapeHtml(node.text)}</span>
-        <span class="backlog-replay">↺</span>
+        <span class="backlog-replay" aria-hidden="true">${UI_ICONS.replay}</span>
       `;
       btn.onclick = () => goToNode(idx, true);
       listEl.appendChild(btn);
@@ -2497,7 +2641,7 @@
 
     if (hasSubtext) {
       $("subtext-btn-label").textContent = node.subtext.label || "掀开面具 · 查看原著潜台词";
-      $("subtext-panel-title").textContent = `👁 ${node.subtext.title || node.subtext.label || "原著潜台词透视"}`;
+      $("subtext-panel-title").textContent = node.subtext.title || node.subtext.label || "原著潜台词透视";
       $("subtext-panel-body").textContent = node.subtext.text;
       subBtn.classList.remove("hidden");
     } else {
@@ -2507,10 +2651,10 @@
     if (hasCallback) {
       const cb = node.callback;
       const fromText = cb.fromLabel ? `${cb.fromLabel} · ` : "";
-      $("callback-btn-label").textContent = `伏笔回收：${fromText}${cb.title}`;
+      $("callback-btn-label").textContent = `伏笔回收 · ${fromText}${cb.title}`;
       cbBtn.classList.remove("hidden");
-      if (!fromBack) {
-        showFactToast(`跨章伏笔回收 · ${cb.fromLabel || "前文呼应"}`, cb.title);
+      if (!fromBack && window.innerWidth > 820) {
+        showFactToast(`跨章伏笔回收 · ${cb.fromLabel || "前文呼应"}`, cb.title, true);
       }
     } else {
       cbBtn.classList.add("hidden");
@@ -2589,6 +2733,11 @@
     const img = $("stage-img");
     const camClass = node.cam || "cam-wide";
     const targetSrc = CH.ASSETS[node.stage] || "";
+    const ambImg = $("theater-ambient-bg");
+    if (ambImg && targetSrc && ambImg.dataset.ambSrc !== targetSrc) {
+      ambImg.dataset.ambSrc = targetSrc;
+      ambImg.src = targetSrc;
+    }
     const stageKey = `${CH.id}:${node.stage}`;
     const isAlreadyShown =
       lastStageKey === stageKey &&
@@ -2721,18 +2870,20 @@
     $("dlg-role").textContent = prof.role;
     $("dlg-tone").textContent = tone || "";
     $("dlg-tone").classList.toggle("hidden", !tone);
-    $("dlg-voice-tag").textContent = `🎙 ${prof.tier}`;
+    $("dlg-voice-tag").textContent = prof.tier || "";
     $("dlg-beat-idx").textContent = counterLabel;
+
+    const accent = getSpeakerAccentColor(speakerKey);
+    const swatchEl = $("dlg-speaker-swatch");
+    if (swatchEl) {
+      swatchEl.style.background = accent;
+      swatchEl.style.boxShadow = `0 0 8px ${accent}88`;
+    }
 
     const portraitBtn = $("dlg-portrait-btn");
     portraitBtn.className = `portrait-btn ${prof.ring || "ring-narrator"}`;
-    if (prof.ringColor) {
-      portraitBtn.style.borderColor = prof.ringColor;
-      portraitBtn.style.boxShadow = `0 0 0 1px ${prof.ringColor}59, 0 4px 14px rgba(0,0,0,0.45)`;
-    } else {
-      portraitBtn.style.borderColor = "";
-      portraitBtn.style.boxShadow = "";
-    }
+    portraitBtn.style.borderColor = "";
+    portraitBtn.style.boxShadow = "";
 
     const pImg = $("dlg-portrait");
     const crest = $("dlg-narrator-crest");
@@ -2814,7 +2965,7 @@
       pin.className = `hotspot-pin ${visited ? "visited" : "unvisited"}`;
       pin.style.left = h.x + "%";
       pin.style.top  = h.y + "%";
-      pin.innerHTML = `<span>${visited ? "✓" : "🔍"}</span><span>${h.title.split("·")[0].trim()}</span>`;
+      pin.innerHTML = `<span>${visited ? UI_ICONS.check : UI_ICONS.search}</span><span>${h.title.split("·")[0].trim()}</span>`;
       pin.onclick = (e) => {
         e.stopPropagation();
         State.visitedHotspots.add(h.id);
@@ -2825,7 +2976,7 @@
         saveProgress();
         updateCounter();
         pin.className = "hotspot-pin visited";
-        pin.innerHTML = `<span>✓</span><span>${h.title.split("·")[0].trim()}</span>`;
+        pin.innerHTML = `<span>${UI_ICONS.check}</span><span>${h.title.split("·")[0].trim()}</span>`;
         SoundEngine.playChime("brass");
 
         const cardEl = $("hotspot-card");
@@ -2835,7 +2986,7 @@
         $("hc-title").textContent = h.title;
         $("hc-body").textContent = h.body;
         $("hc-quote").textContent = h.quote;
-        $("hc-fact-badge").textContent = "✓ 已收录原著细节";
+        $("hc-fact-badge").textContent = "已收录原著细节";
         cardEl.classList.remove("hidden");
         if (SoundEngine.enabled) SoundEngine.speak(h.body, "narrator", State.speed);
       };
@@ -2863,7 +3014,8 @@
     const markMap = Object.fromEntries(marks.map(m => [m.id, m]));
     let activeMarkId = null;
 
-    $("doc-eyebrow").textContent = doc.eyebrow || "✉️ 证物亲检";
+    const cleanEyebrow = (doc.eyebrow || "证物亲检").replace(/^[\u2709\uFE0F\uD83D\uDCDC\uD83D\uDD0D\uD83D\uDD0E\u2726\s]+/u, "");
+    $("doc-eyebrow").textContent = `ARCHIVAL EVIDENCE · ${cleanEyebrow}`;
     $("doc-title").textContent = doc.title || "";
     $("doc-subtitle").textContent = doc.subtitle || "";
     $("doc-envelope").textContent = doc.envelope || "";
@@ -2896,14 +3048,14 @@
     const inspectBox = $("doc-inspect-box");
     const progressEl = $("doc-progress");
     const continueBtn = $("doc-continue");
-    continueBtn.textContent = doc.doneButtonLabel || doc.closeLabel || "折好密信 · 继续剧情 ▶";
+    continueBtn.textContent = doc.doneButtonLabel || doc.closeLabel || "折好密信 · 继续剧情";
 
     const updateProgress = () => {
       const doneCount = marks.filter(m => State.visitedDocMarks.has(m.id)).length;
       progressEl.textContent = `已检视 ${doneCount} / ${marks.length}`;
       progressEl.classList.toggle("complete", marks.length > 0 && doneCount >= marks.length);
       $("doc-foot-hint").textContent = doneCount >= marks.length
-        ? "✓ 全部致命破绽已拆解收录，可继续推进剧情"
+        ? "全部致命破绽已拆解收录，可继续推进剧情"
         : "每条破绽都将同步记入原著无损覆盖率与卷宗线索";
     };
 
@@ -2925,13 +3077,13 @@
         el.classList.toggle("inspected", isVisited);
         el.classList.toggle("active", mid === activeMarkId);
         const badge = el.querySelector(".doc-mark-badge");
-        if (badge) badge.textContent = isVisited ? "✓" : "🔎";
+        if (badge) badge.innerHTML = isVisited ? UI_ICONS.check : UI_ICONS.search;
       });
 
       if (SoundEngine.enabled) SoundEngine.playChime("brass");
 
       const factTag = (mark.covers || []).length
-        ? `<div style="margin-top:6px;font-size:11px;color:#9eb5a8;" class="font-mono">已收录原子事实：${escapeHtml(mark.covers.join(", "))}</div>`
+        ? `<div style="margin-top:6px;font-size:11px;color:#92b5a2;" class="font-mono">已收录原著要点：${escapeHtml(mark.covers.join(", "))}</div>`
         : "";
       inspectBox.innerHTML = `
         <div class="doc-inspect-head">
@@ -2958,7 +3110,7 @@
           btn.type = "button";
           btn.className = `doc-mark${isVisited ? " inspected" : ""}`;
           btn.setAttribute("data-mark-id", seg.markId);
-          btn.innerHTML = `<span class="doc-mark-badge">${isVisited ? "✓" : "🔎"}</span>${escapeHtml(seg.text || "")}`;
+          btn.innerHTML = `<span class="doc-mark-badge">${isVisited ? UI_ICONS.check : UI_ICONS.search}</span>${escapeHtml(seg.text || "")}`;
           btn.onclick = (e) => {
             e.stopPropagation();
             selectMark(seg.markId, btn);
@@ -2969,7 +3121,7 @@
       bodyEl.appendChild(p);
     });
 
-    inspectBox.innerHTML = `<div class="doc-inspect-empty">👆 点击信纸上带暗红虚线的高亮语句，逐条拆解这封信中的致命机关。</div>`;
+    inspectBox.innerHTML = `<div class="doc-inspect-empty">点击信纸上带绛红批注线的关键语句，逐条拆解文书中的致命机关。</div>`;
     updateProgress();
 
     continueBtn.onclick = () => {
@@ -3163,6 +3315,8 @@
     const mobTrack = $("mobile-act-track");
     if (mobTrack) mobTrack.innerHTML = "";
     const curAct = CH.SCRIPT[State.idx]?.act || 1;
+    const labelEl = $("act-pips-label");
+    if (labelEl) labelEl.textContent = `ACT ${curAct} / ${CH.ACTS.length}`;
     CH.ACTS.forEach(a => {
       const unlocked = a.id <= State.maxUnlockedAct;
       const isCur = a.id === curAct;
@@ -3175,6 +3329,7 @@
       btn.type = "button";
       btn.className = `act-pip ${isCur ? "current" : unlocked ? "unlocked" : "locked"}`;
       btn.textContent = a.label;
+      btn.setAttribute("aria-label", `${a.label}：${a.title}`);
       btn.title = `${a.label}：${a.title}`;
       if (unlocked) btn.onclick = jumpToAct;
       wrap.appendChild(btn);
@@ -3194,14 +3349,20 @@
     const count = State.coveredFacts.size;
     const total = CH.FACT_MANIFEST.length;
     const pct = Math.round((count / total) * 100);
-    $("hdr-coverage").innerHTML = `${pct}%<span class="hdr-label-desktop"> (${count}/${total})</span>`;
+    $("hdr-coverage").innerHTML = `${pct}%`;
+    const ring = $("hdr-coverage-ring");
+    if (ring) {
+      const circumference = 56.55;
+      ring.style.strokeDashoffset = String((circumference * (1 - pct / 100)).toFixed(2));
+    }
   }
 
   let toastTimeout = null;
-  function showFactToast(title, body) {
+  function showFactToast(title, body, isCallback = false) {
     $("fact-toast-title").textContent = "✦ " + title;
     $("fact-toast-body").textContent = body;
     const el = $("fact-toast");
+    el.classList.toggle("is-callback-toast", Boolean(isCallback));
     el.style.opacity = "1";
     if (toastTimeout) clearTimeout(toastTimeout);
     toastTimeout = setTimeout(() => { el.style.opacity = "0"; }, 3400);
@@ -3249,7 +3410,7 @@
     };
 
     if (State.activeDrawer === "dossier") {
-      $("drawer-icon").textContent = "🗂";
+      $("drawer-icon").innerHTML = UI_ICONS.dossier;
       $("drawer-title").textContent = `${CH.shortLabel}卷宗、关系墙与全书总览`;
       makeTab("chars", "人物档案");
       makeTab("graph", "关系网图谱");
@@ -3260,7 +3421,7 @@
       else if (State.drawerSubTab === "overview") renderDossierBookOverview(bodyEl);
       else renderDossierNotes(bodyEl);
     } else if (State.activeDrawer === "settings") {
-      $("drawer-icon").textContent = "⚙";
+      $("drawer-icon").innerHTML = UI_ICONS.settings;
       $("drawer-title").textContent = "剧读设置中心";
       makeTab("prefs", "偏好设置");
       makeTab("voice", "声优选角");
@@ -3269,12 +3430,12 @@
       else if (State.drawerSubTab === "storage") renderSettingsStorage(bodyEl);
       else renderSettingsPrefs(bodyEl);
     } else if (State.activeDrawer === "voice") {
-      $("drawer-icon").textContent = "🎙";
+      $("drawer-icon").innerHTML = UI_ICONS.voice;
       $("drawer-title").textContent = `分角色声优选角台（${CH.shortLabel}阵容）`;
       makeTab("cast", "1对1固定声优绑定");
       renderVoiceDrawer(bodyEl);
     } else if (State.activeDrawer === "source") {
-      $("drawer-icon").textContent = "📖";
+      $("drawer-icon").innerHTML = UI_ICONS.source;
       $("drawer-title").textContent = `${CH.shortLabel}无删节原著、台词回看与保真审计`;
       makeTab("text", "中英双语全文");
       makeTab("backlog", "台词回看");
@@ -3283,12 +3444,12 @@
       else if (State.drawerSubTab === "backlog") renderBacklogDrawer(bodyEl);
       else renderAuditTable(bodyEl);
     } else if (State.activeDrawer === "ask") {
-      $("drawer-icon").textContent = "🔍";
+      $("drawer-icon").innerHTML = UI_ICONS.search;
       $("drawer-title").textContent = `离线零剧透检索（锚定${CH.shortLabel}）`;
       makeTab("qa", "查人物 · 查情节 · 查时代背景");
       renderAskDrawer(bodyEl);
     } else if (State.activeDrawer === "pwa") {
-      $("drawer-icon").textContent = "⬇";
+      $("drawer-icon").innerHTML = UI_ICONS.download;
       $("drawer-title").textContent = "安装剧读桌面应用 (PWA)";
       makeTab("guide", "桌面与移动端安装指引");
       renderPWAGuideDrawer(bodyEl);
@@ -3811,7 +3972,7 @@
         const cx = x + w / 2;
         const ty = y + Math.round(h * 0.7);
         const strokeOpacity = p.strokeOpacity != null ? ` stroke-opacity="${p.strokeOpacity}"` : "";
-        return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${Math.round(h / 2)}" fill="${p.fill || '#0f151d'}" stroke="${p.stroke || '#5c6670'}"${strokeOpacity}/>`
+        return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${Math.round(h / 2)}" fill="${p.fill || '#13100e'}" stroke="${p.stroke || '#5c6670'}"${strokeOpacity}/>`
           + `<text x="${cx}" y="${ty}" text-anchor="middle" fill="${p.textColor || '#9e9482'}" font-size="${p.fontSize || 10.5}">${escapeHtml(p.label)}</text>`;
       }).join("\n          ");
 
@@ -3838,7 +3999,7 @@
 
     container.innerHTML = `
       <p style="margin:0;color:#b8ae9c;">告别欧洲长人名脸盲症——随${CH.shortLabel}剧情实时点亮的人物立场与暗流关系网：</p>
-      <div class="d-card" style="background:#0f151d;padding:12px;">${svgHtml}</div>
+      <div class="d-card" style="background:#13100e;padding:12px;">${svgHtml}</div>
       <div class="d-card">
         <div style="color:#ebd08c;font-weight:700;margin-bottom:8px;">本章已收录关键伏笔线索（${State.unlockedClues.size} 条）</div>
         ${State.unlockedClues.size === 0
@@ -4731,14 +4892,22 @@
       el.classList.add("hidden");
       return;
     }
+    const dashOffset = (56.55 * (1 - m.pct / 100)).toFixed(2);
     el.classList.remove("hidden");
     el.innerHTML = `
       <div class="curtain-book-stats">
-        <span class="curtain-book-pill">📚 全卷吸收 <strong>${m.pct}%</strong> (${m.coveredFacts}/${m.totalFacts})</span>
-        <span class="curtain-book-pill">🧩 暗流推理 <strong>${m.solvedDeductions}/${CATALOG.length}</strong></span>
-        ${m.totalSeconds > 0 ? `<span class="curtain-book-pill">⏱ 累计剧读 <strong>${formatReadingDuration(m.totalSeconds)}</strong></span>` : ""}
+        <span class="curtain-book-pill">
+          <svg class="coverage-ring-svg" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" fill="none" stroke="rgba(246,236,214,0.14)" stroke-width="2.4"/>
+            <circle cx="12" cy="12" r="9" fill="none" stroke="#ebd29b" stroke-width="2.4" stroke-dasharray="56.55" stroke-dashoffset="${dashOffset}" stroke-linecap="round"/>
+          </svg>
+          已阅 <strong class="font-mono">${m.startedChapters}/${CATALOG.length}</strong> 章
+        </span>
+        <span class="curtain-book-sep" aria-hidden="true"></span>
+        <span class="curtain-book-pill">收录伏笔 <strong class="font-mono">${m.coveredFacts}</strong></span>
+        ${m.totalSeconds > 0 ? `<span class="curtain-book-sep" aria-hidden="true"></span><span class="curtain-book-pill"><strong class="font-mono">${formatReadingDuration(m.totalSeconds)}</strong></span>` : ""}
       </div>
-      <button id="btn-curtain-book-overview" type="button" class="curtain-book-btn">全书卷宗总览 →</button>
+      <button id="btn-curtain-book-overview" type="button" class="curtain-book-btn">全书总览 →</button>
     `;
     const btn = el.querySelector("#btn-curtain-book-overview");
     if (btn) {

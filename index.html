@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>剧读 DramaRead — 《基督山伯爵》互动剧场</title>
+  <title>剧读 DramaRead — 《基督山伯爵》典藏有声剧场</title>
   <meta name="description" content="剧读 (DramaRead)：不必啃字，剧读原著。3:4 精装有声互动剧场，含离线多角色情感配音、场景声景与 1846 英文公版中英无删节全文对照。" />
-  <meta name="theme-color" content="#0d1218" />
+  <meta name="theme-color" content="#0c0a09" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -15,85 +15,113 @@
   <link rel="icon" href="./favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="32x32" href="./assets/icons/favicon-32.png" />
   <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png" />
-  <link rel="stylesheet" href="./css/styles.css?v=2.24.0" />
+  <link rel="stylesheet" href="./css/styles.css?v=3.0.0" />
 </head>
 <body>
   <div id="app" class="theater-shell">
+    <!-- Warm Ambient Artwork Bleed behind Theater -->
+    <img id="theater-ambient-bg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" class="theater-ambient-bg" aria-hidden="true" />
+    <div class="theater-ambient-vignette" aria-hidden="true"></div>
 
-    <!-- ==================== OPENING PREMIERE CURTAIN ==================== -->
+    <!-- ==================== OPENING PREMIERE CURTAIN (Édition de Luxe) ==================== -->
     <div id="curtain-screen" class="curtain-screen">
       <img id="curtain-bg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="剧读场景背景" class="curtain-bg" fetchpriority="high" />
       <div class="curtain-scrim"></div>
 
       <div class="curtain-card">
-        <!-- Fixed Top Header Bar -->
+        <!-- Slim Editorial Top Bar -->
         <div class="curtain-topbar">
           <div class="curtain-brand-row">
             <img src="./assets/icons/icon-192.png" alt="剧读 DramaRead 图标" class="curtain-app-icon" />
             <div class="curtain-brand-text">
-              <div class="curtain-brand-line">
-                <span class="curtain-brand-name font-serif-cn">剧读 · DramaRead</span>
-                <h1 class="curtain-title font-serif-cn">基督山伯爵</h1>
+              <div class="curtain-kicker-row">
+                <span class="curtain-brand-name">DramaRead · 典藏有声剧场</span>
+                <span class="curtain-brand-sub">Alexandre Dumas · 1846 公版全译无删节</span>
               </div>
-              <div class="curtain-brand-sub">不必啃字，剧读原著 · 1846 英文公版全译无损版</div>
+              <h1 class="curtain-title font-serif-cn">基督山伯爵</h1>
             </div>
           </div>
           <div class="curtain-topbar-right">
             <!-- Full-Book Cumulative Reading Progress Strip (auto-shown when reader has progress) -->
             <div id="curtain-book-progress" class="curtain-book-progress hidden" aria-label="全书累计阅读成长"></div>
             <button id="btn-curtain-install" class="btn btn-install hidden" type="button">
-              ⬇ 安装桌面应用
+              <svg class="ui-ic ui-ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+              <span>安装桌面应用</span>
             </button>
           </div>
         </div>
 
-        <!-- Viewport-Locked Split Body: Scrollable Catalog + Always-Visible Preview & Action Dock -->
+        <!-- Asymmetric Split Body: Editorial Chapter Index + Art-First Criterion Poster Stage -->
         <div class="curtain-body">
           <div class="curtain-catalog-pane">
             <div class="curtain-arc-bar">
               <div id="curtain-arc-tabs" class="curtain-arc-tabs" role="tablist" aria-label="按篇卷筛选章节"></div>
               <button id="btn-curtain-locate" class="btn-curtain-locate" type="button" title="定位到上次阅读的章节">
-                🎯 定位进度
+                <svg class="ui-ic ui-ic-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><polygon points="15.5,8.5 13.2,13.2 8.5,15.5 10.8,10.8" fill="currentColor" stroke="none"/></svg>
+                <span class="locate-label-desktop">定位进度</span>
               </button>
             </div>
             <!-- Dynamic Multi-Chapter Selector (Independent Scroll Container) -->
             <div id="curtain-chapter-picker" class="chapter-picker" role="group" aria-label="选择章节"></div>
           </div>
 
-          <!-- Desktop Right Preview Panel / Mobile Sticky Bottom Action Dock -->
+          <!-- Desktop Right Poster Stage / Mobile Compact Sticky Bottom Dock -->
           <aside class="curtain-stage-pane" aria-label="当前选中章节与开演控制台">
             <div class="curtain-preview-wrap">
+              <!-- Desktop Full-Bleed Art-First Poster Card -->
               <div class="curtain-preview-frame">
                 <img id="curtain-preview-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="选中章节封面预览" class="curtain-preview-img" decoding="async" />
-                <div class="curtain-preview-overlay">
+                <div class="curtain-preview-scrim" aria-hidden="true"></div>
+                <div class="curtain-preview-top">
                   <span id="curtain-preview-badge" class="curtain-preview-badge">有声精配 · 原著无删节</span>
                 </div>
+                <div class="curtain-poster-caption">
+                  <div id="curtain-roman" class="curtain-roman font-mono">TOME I · CHAPITRE I</div>
+                  <p id="curtain-chapter-title" class="curtain-chapter font-serif-cn">第一卷 第一章：马赛——抵港</p>
+                  <p id="curtain-chapter-sub" class="curtain-chapter-sub"></p>
+                  <div class="curtain-poster-cast-row">
+                    <div id="curtain-cast-strip" class="cast-preview-strip"></div>
+                    <span id="curtain-facts-meta" class="curtain-facts-meta font-mono"></span>
+                  </div>
+                </div>
               </div>
-              <div class="curtain-selected-meta">
-                <p id="curtain-chapter-title" class="curtain-chapter font-serif-cn">第一卷 第一章：马赛——抵港</p>
-                <p id="curtain-chapter-sub" class="curtain-chapter-sub"></p>
-                <!-- Cast Lineup Strip (updates dynamically for selected chapter) -->
-                <div id="curtain-cast-strip" class="cast-preview-strip"></div>
+
+              <!-- Mobile Compact Dock Header Strip (Visible only on <= 959px) -->
+              <div class="curtain-mobile-meta">
+                <div class="curtain-mobile-ch">
+                  <img id="curtain-dock-thumb" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" class="curtain-dock-thumb" decoding="async" />
+                  <div class="curtain-mobile-titles">
+                    <p id="curtain-mobile-title" class="curtain-mobile-title font-serif-cn">第一章 · 马赛——抵港</p>
+                    <p id="curtain-mobile-sub" class="curtain-mobile-sub"></p>
+                  </div>
+                </div>
+                <div id="curtain-mobile-cast" class="curtain-mobile-cast"></div>
               </div>
             </div>
 
+            <!-- Single-Row Sculpted Action Dock (100% Save-Protection Preserved) -->
             <div class="curtain-dock">
               <div class="curtain-actions">
                 <button id="btn-resume-saved" class="btn btn-primary btn-curtain-main hidden" type="button">
-                  ▶ 继续上次进度
+                  <svg class="ui-ic ui-ic-sm ui-ic-fill" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6,4 20,12 6,20"/></svg>
+                  <span>继续上次进度</span>
                 </button>
                 <button id="btn-start-audio" class="btn btn-primary btn-curtain-main" type="button">
-                  ▶ 开启半自动追番（含配音与声景）
+                  <svg class="ui-ic ui-ic-sm ui-ic-fill" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6,4 20,12 6,20"/></svg>
+                  <span>开启第一章追番</span>
                 </button>
                 <div class="curtain-actions-sub">
-                  <button id="btn-resume-silent" class="btn btn-secondary hidden" type="button">
-                    静音继续进度
+                  <button id="btn-resume-silent" class="btn btn-secondary btn-curtain-side hidden" type="button" title="静音继续上次进度">
+                    <svg class="ui-ic ui-ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>
+                    <span>静音</span>
                   </button>
-                  <button id="btn-restart-chapter" class="btn btn-ghost hidden" type="button">
-                    ↺ 从头重温本章
+                  <button id="btn-restart-chapter" class="btn btn-ghost btn-curtain-side hidden" type="button" title="从头重温本章（需二次确认）">
+                    <svg class="ui-ic ui-ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><polyline points="3 3 3 8 8 8"/></svg>
+                    <span>重温</span>
                   </button>
-                  <button id="btn-start-silent" class="btn btn-secondary" type="button">
-                    静音追番进入
+                  <button id="btn-start-silent" class="btn btn-secondary btn-curtain-side" type="button" title="静音追番进入">
+                    <svg class="ui-ic ui-ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>
+                    <span>静音</span>
                   </button>
                 </div>
               </div>
@@ -102,15 +130,17 @@
         </div>
 
         <div class="curtain-footer">
-          <p class="curtain-hint">
-            提示：点击字幕中任何<span class="entity-link entity-char">金色人名</span>或<span class="entity-link entity-lore">蓝色地标</span>，立即暂停并弹出零剧透简介 · 空格暂停/续播 · 左右方向键切换
-          </p>
           <div id="curtain-roadmap" class="season-roadmap" aria-label="章节进度路线图"></div>
+          <p class="curtain-hint">
+            <span class="kbd-chip"><kbd class="font-mono">Space</kbd> 暂停/续播</span>
+            <span class="kbd-chip"><kbd class="font-mono">← →</kbd> 切拍</span>
+            <span>点<span class="entity-link entity-char">金色人名</span>/<span class="entity-link entity-lore">蓝色地标</span>查零剧透词条</span>
+          </p>
         </div>
       </div>
     </div>
 
-    <!-- ==================== TOP CINEMA HEADER ==================== -->
+    <!-- ==================== MINIMAL TOP CINEMA HEADER ==================== -->
     <header class="cinema-header">
       <div class="header-inner">
         <div class="header-left">
@@ -118,38 +148,56 @@
             <img src="./assets/icons/favicon-32.png" alt="剧读图标" />
             <span class="font-serif-cn">剧读</span>
           </button>
-          <select id="hdr-chapter-select" class="hdr-chapter-select" aria-label="切换章节"></select>
+          <span class="hdr-sep" aria-hidden="true"></span>
+          <div class="hdr-chapter-wrap">
+            <select id="hdr-chapter-select" class="hdr-chapter-select font-serif-cn" aria-label="切换章节"></select>
+            <svg class="hdr-select-caret ui-ic ui-ic-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+          <span class="hdr-sep hdr-sep-loc" aria-hidden="true"></span>
           <span id="hdr-location" class="hdr-loc">1815.2.24 · 马赛旧港</span>
           <span id="hdr-pov" class="pov-badge">全知海港</span>
         </div>
 
-        <nav id="act-pips" class="act-pips" aria-label="章节幕次导航"></nav>
+        <div class="act-pips-wrap">
+          <nav id="act-pips" class="act-pips" aria-label="章节幕次导航"></nav>
+          <span id="act-pips-label" class="act-pips-label font-mono">ACT 1 / 5</span>
+        </div>
 
         <div class="header-right">
           <button id="btn-open-audit" class="btn-coverage" type="button" title="查看原著无损覆盖率与审计表">
-            <span class="hdr-label-desktop" style="color:#b8ae9c;">吸收</span>
+            <svg class="coverage-ring-svg" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" fill="none" stroke="rgba(246,236,214,0.14)" stroke-width="2.5"/>
+              <circle id="hdr-coverage-ring" cx="12" cy="12" r="9" fill="none" stroke="#ebd29b" stroke-width="2.5" stroke-dasharray="56.55" stroke-dashoffset="56.55" stroke-linecap="round"/>
+            </svg>
+            <span class="hdr-label-desktop coverage-prefix">吸收</span>
             <span id="hdr-coverage" class="font-mono">0%</span>
           </button>
 
-          <button id="btn-audio-mobile" class="btn-audio-mobile" type="button" title="开关语音与声景" aria-label="开关语音与声景">🔊</button>
+          <button id="btn-audio-mobile" class="btn-audio-mobile" type="button" title="开关语音与声景" aria-label="开关语音与声景">
+            <svg class="ui-ic ui-ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>
+          </button>
 
           <div class="dossier-btn-wrap hdr-tool-desktop">
-            <button id="btn-open-dossier" class="btn btn-ghost" type="button">
-              <span>🗂</span><span class="hdr-label-desktop">卷宗关系墙</span>
+            <button id="btn-open-dossier" class="btn btn-tool" type="button">
+              <svg class="ui-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              <span class="hdr-label-desktop">卷宗</span>
             </button>
             <span id="dossier-dot" class="notify-dot hidden"></span>
           </div>
 
-          <button id="btn-open-ask" class="btn btn-ghost hdr-tool-desktop" type="button">
-            <span>🔍</span><span class="hdr-label-desktop">检索</span>
+          <button id="btn-open-ask" class="btn btn-tool hdr-tool-desktop" type="button">
+            <svg class="ui-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
+            <span class="hdr-label-desktop">检索</span>
           </button>
 
-          <button id="btn-open-source" class="btn btn-ghost hdr-tool-desktop" type="button">
-            <span>📖</span><span class="hdr-label-desktop">原文</span>
+          <button id="btn-open-source" class="btn btn-tool hdr-tool-desktop" type="button">
+            <svg class="ui-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5a2 2 0 0 1 2-2h6a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H4a2 2 0 0 1-2-2V5z"/><path d="M22 5a2 2 0 0 0-2-2h-6a3 3 0 0 0-3 3v14a2 2 0 0 1 2-2h7a2 2 0 0 0 2-2V5z"/></svg>
+            <span class="hdr-label-desktop">原文</span>
           </button>
 
-          <button id="btn-open-settings" class="btn btn-ghost hdr-tool-desktop" type="button" title="播放偏好、声优选角、进度初始化与离线缓存管理">
-            <span>⚙</span><span class="hdr-label-desktop">设置</span>
+          <button id="btn-open-settings" class="btn btn-tool hdr-tool-desktop" type="button" title="播放偏好、声优选角、进度初始化与离线缓存管理">
+            <svg class="ui-ic" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><circle cx="9" cy="7" r="2" fill="#13100e"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="15" cy="17" r="2" fill="#13100e"/></svg>
+            <span class="hdr-label-desktop">设置</span>
           </button>
         </div>
       </div>
@@ -157,13 +205,13 @@
       <div id="mobile-act-track" class="mobile-act-track" aria-hidden="true"></div>
     </header>
 
-    <!-- ==================== MAIN 16:9 / PORTRAIT CINEMA STAGE ==================== -->
+    <!-- ==================== MAIN 3:4 HARDCOVER FOLIO STAGE ==================== -->
     <main class="theater-main">
       <div id="stage-frame" class="stage-frame">
         <div id="stage-pan-viewport" class="stage-pan-viewport">
           <div id="stage-pan-canvas" class="stage-pan-canvas">
             <img id="stage-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="场景插画" class="cam-wide" decoding="async" />
-            <!-- Unified Brass Spotlight Pulse Layer (camera- and pixel-locked to 16:9 artwork) -->
+            <!-- Chiaroscuro Spotlight & Hairline Viewfinder Layer (pixel-locked to 3:4 artwork) -->
             <div id="spotlight-rig" class="spotlight-rig cam-wide" aria-hidden="true">
               <div id="spotlight-layer" class="spotlight-layer"></div>
             </div>
@@ -171,11 +219,12 @@
             <div id="hotspot-layer" class="hotspot-layer hidden"></div>
           </div>
         </div>
-        <div class="stage-vignette"></div>
+        <div class="stage-vignette" aria-hidden="true"></div>
+        <div class="stage-mat" aria-hidden="true"></div>
 
-        <!-- Act Banner -->
+        <!-- Editorial Top-Left Act Eyebrow -->
         <div id="act-banner" class="act-banner">
-          <div id="act-banner-sub" class="act-banner-sub">第1/6幕</div>
+          <div id="act-banner-sub" class="act-banner-sub font-mono">第1/6幕</div>
           <div id="act-banner-title" class="act-banner-title font-serif-cn">哀戚归港</div>
         </div>
 
@@ -184,7 +233,7 @@
           ✦ 命运回响 · 假如分支（即将收束回大仲马原著正史）
         </div>
 
-        <!-- Fact Unlock Toast -->
+        <!-- Fact Unlock Toast (Non-Colliding Bottom-Docked Whisper) -->
         <div id="fact-toast" class="fact-toast">
           <div id="fact-toast-title" class="fact-toast-title">已收录原著伏笔</div>
           <div id="fact-toast-body" class="fact-toast-body"></div>
@@ -195,10 +244,14 @@
 
         <!-- Inspect Prompt Bar -->
         <div id="inspect-bar" class="inspect-bar hidden">
-          <span style="color:#ebd08c;font-weight:700;">🔍 画面勘查</span>
-          <span id="inspect-progress" style="color:#d8ccb4;">点击画面闪烁金点探索原著细节</span>
-          <button id="btn-inspect-done" class="btn btn-primary" type="button" style="padding:4px 12px;font-size:12px;border-radius:999px;">
-            继续剧情 ▶
+          <span class="inspect-bar-kicker">
+            <svg class="ui-ic ui-ic-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
+            <span>画面勘查</span>
+          </span>
+          <span id="inspect-progress" class="inspect-bar-prog">点击画面标记探索原著细节</span>
+          <button id="btn-inspect-done" class="btn btn-primary btn-inspect-done" type="button">
+            <span>继续剧情</span>
+            <svg class="ui-ic ui-ic-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
           </button>
         </div>
 
@@ -209,13 +262,13 @@
               <div id="hc-tag" class="hc-tag">原著画面细节</div>
               <h3 id="hc-title" class="hc-title font-serif-cn"></h3>
             </div>
-            <button id="hc-close" type="button" style="background:none;border:none;color:#5e4d38;cursor:pointer;font-size:15px;" title="关闭卡片" aria-label="关闭画面细节卡片">✕</button>
+            <button id="hc-close" type="button" class="parchment-close-btn" title="关闭卡片" aria-label="关闭画面细节卡片">✕</button>
           </div>
           <p id="hc-body" class="hc-body"></p>
           <div id="hc-quote" class="hc-quote font-serif-cn"></div>
           <div class="hc-foot">
-            <span id="hc-fact-badge" class="font-mono" style="color:#78521b;"></span>
-            <button id="hc-next-btn" type="button" style="background:none;border:none;color:#7c2b2f;font-weight:700;cursor:pointer;">知道了</button>
+            <span id="hc-fact-badge" class="font-mono hc-fact-badge"></span>
+            <button id="hc-next-btn" type="button" class="hc-next-btn">知道了</button>
           </div>
         </div>
 
@@ -228,15 +281,16 @@
             <div id="io-clues" class="clue-chip-row hidden"></div>
             <div id="io-options" class="option-list"></div>
             <div id="io-feedback" class="feedback-box hidden"></div>
-            <div id="io-footer" class="hidden" style="margin-top:14px;display:flex;justify-content:flex-end;">
-              <button id="io-continue" class="btn btn-primary" type="button" style="padding:8px 16px;font-size:12.5px;">
-                继续剧情 ▶
+            <div id="io-footer" class="io-footer hidden">
+              <button id="io-continue" class="btn btn-primary" type="button">
+                <span>继续剧情</span>
+                <svg class="ui-ic ui-ic-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
               </button>
             </div>
           </div>
         </div>
 
-        <!-- Inline Entity Bio Popover (Bottom Sheet on Portrait) -->
+        <!-- Inline Entity Bio Popover (Archival Vellum Bookplate) -->
         <div id="entity-popover-wrap" class="entity-popover-wrap hidden">
           <div class="parchment-card entity-popover-card">
             <div class="sheet-handle" aria-hidden="true"></div>
@@ -245,15 +299,18 @@
               <div class="ep-body">
                 <div class="ep-header">
                   <div>
-                    <span id="ep-name" class="ep-name font-serif-cn"></span>
-                    <span id="ep-en" class="ep-en font-mono"></span>
+                    <div class="ep-kicker font-mono">DOSSIER · ARCHIVE CARD</div>
+                    <div class="ep-title-line">
+                      <span id="ep-name" class="ep-name font-serif-cn"></span>
+                      <span id="ep-en" class="ep-en"></span>
+                    </div>
                   </div>
-                  <button id="ep-close" type="button" style="background:none;border:none;color:#5a4631;font-weight:700;cursor:pointer;font-size:14px;" title="关闭并继续追番" aria-label="关闭人物简介并继续追番">✕</button>
+                  <button id="ep-close" type="button" class="parchment-close-btn" title="关闭并继续追番" aria-label="关闭人物简介并继续追番">✕</button>
                 </div>
                 <div class="ep-tags">
                   <span id="ep-tier" class="ep-tag-dark"></span>
                   <span id="ep-meta" class="ep-tag-warm"></span>
-                  <span id="ep-spoiler-lock" class="ep-tag-safe">🛡 零剧透快照</span>
+                  <span id="ep-spoiler-lock" class="ep-tag-safe">零剧透快照</span>
                 </div>
                 <p id="ep-bio" class="ep-bio"></p>
                 <div id="ep-relation" class="ep-rel"></div>
@@ -261,28 +318,28 @@
             </div>
             <div id="ep-emotions-wrap" class="ep-emotions-wrap hidden"></div>
             <div class="ep-footer">
-              <button id="ep-open-dossier" type="button" style="background:none;border:none;color:#784e18;font-weight:700;cursor:pointer;">
+              <button id="ep-open-dossier" type="button" class="ep-dossier-link">
                 查看人物情绪集与关系墙 →
               </button>
-              <button id="ep-resume" type="button" style="padding:7px 14px;border-radius:7px;border:none;background:#241b12;color:#f5e7c9;font-weight:600;cursor:pointer;">
-                关闭并继续追番 ▶
+              <button id="ep-resume" type="button" class="ep-resume-btn">
+                关闭并继续追番
               </button>
             </div>
           </div>
         </div>
 
-        <!-- DOCUMENT_INSPECT: 19th-Century Vintage Parchment Letter / Evidence Overlay -->
+        <!-- DOCUMENT_INSPECT: 19th-Century Archival Cotton-Rag Parchment Evidence Overlay -->
         <div id="document-overlay" class="stage-modal-wrap hidden" role="dialog" aria-modal="true" aria-labelledby="doc-title">
           <div class="stage-modal-card doc-modal-card">
             <div class="sheet-handle drawer-handle" aria-hidden="true"></div>
             <div class="doc-modal-head">
               <div>
-                <div id="doc-eyebrow" class="io-eyebrow" style="margin-bottom:4px;">✉️ 证物亲检</div>
+                <div id="doc-eyebrow" class="io-eyebrow doc-eyebrow-line">证物亲检</div>
                 <h2 id="doc-title" class="io-title font-serif-cn" style="margin:0;"></h2>
               </div>
               <span id="doc-progress" class="doc-progress-pill font-mono">已检视 0 / 3</span>
             </div>
-            <p id="doc-subtitle" class="io-desc" style="margin:6px 0 12px;"></p>
+            <p id="doc-subtitle" class="io-desc doc-subtitle-text"></p>
 
             <div class="doc-parchment">
               <div class="doc-fold-crease" aria-hidden="true"></div>
@@ -295,13 +352,13 @@
             </div>
 
             <div id="doc-inspect-box" class="doc-inspect-box">
-              <div class="doc-inspect-empty">👆 点击信纸上带金色下划线的高亮语句，逐条拆解这封信中的致命机关。</div>
+              <div class="doc-inspect-empty">点击信纸上带绛红批注线的关键语句，逐条拆解文书中的致命机关。</div>
             </div>
 
             <div class="doc-modal-foot">
               <span id="doc-foot-hint" class="doc-foot-hint">每条破绽都将同步记入原著无损覆盖率与卷宗线索</span>
-              <button id="doc-continue" class="btn btn-primary" type="button" style="padding:8px 16px;font-size:12.5px;">
-                折好密信 · 继续剧情 ▶
+              <button id="doc-continue" class="btn btn-primary" type="button">
+                折好密信 · 继续剧情
               </button>
             </div>
           </div>
@@ -320,68 +377,72 @@
             </div>
             <div class="cb-tags">
               <span id="cb-from" class="ep-tag-dark"></span>
-              <span class="ep-tag-safe">🛡 零剧透对照</span>
+              <span class="ep-tag-safe">零剧透对照</span>
             </div>
             <blockquote id="cb-quote" class="cb-quote font-serif-cn"></blockquote>
             <p id="cb-note" class="cb-note"></p>
             <div class="ep-footer">
               <span class="cb-foot-hint">原著前后草蛇灰线已自动串联</span>
-              <button id="cb-resume" type="button" style="padding:7px 14px;border-radius:7px;border:none;background:#241b12;color:#f5e7c9;font-weight:600;cursor:pointer;">
-                合上回响卡 · 继续追番 ▶
+              <button id="cb-resume" type="button" class="ep-resume-btn">
+                合上回响卡 · 继续追番
               </button>
             </div>
           </div>
         </div>
 
-        <!-- Chapter Complete Curtain (Dynamic per Chapter!) -->
+        <!-- Chapter Complete Curtain (Dynamic per Chapter) -->
         <div id="ending-overlay" class="stage-modal-wrap hidden">
-          <div class="stage-modal-card" style="max-width:660px;">
-            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+          <div class="stage-modal-card ending-modal-card">
+            <div class="ending-head-row">
               <span id="end-eyebrow" class="io-eyebrow" style="margin:0;">剧读 DramaRead · 第一卷 第一章 完</span>
-              <span id="end-coverage-badge" class="font-mono" style="padding:3px 10px;border-radius:999px;font-size:12px;background:rgba(74,154,118,0.2);border:1px solid rgba(127,212,173,0.45);color:#7fd4ad;">
+              <span id="end-coverage-badge" class="ending-cov-badge font-mono">
                 原著信息吸收度 100%
               </span>
             </div>
-            <h2 id="end-title" class="io-title font-serif-cn" style="font-size:24px;">马赛——抵港 · 暗流已起</h2>
+            <h2 id="end-title" class="io-title font-serif-cn ending-title">马赛——抵港 · 暗流已起</h2>
             <p id="end-copy" class="io-desc"></p>
             <div id="end-stats" class="ending-stats"></div>
-            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.1);">
-              <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <button id="end-btn-share" class="btn btn-brass-soft" type="button" style="padding:7px 14px;font-size:12px;">
-                  🖼 生成精装分享卡
+            <div class="ending-foot-row">
+              <div class="ending-foot-left">
+                <button id="end-btn-share" class="btn btn-brass-soft" type="button">
+                  <svg class="ui-ic ui-ic-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                  <span>生成精装海报</span>
                 </button>
-                <button id="end-btn-audit" class="btn btn-secondary" type="button" style="padding:7px 14px;font-size:12px;">
+                <button id="end-btn-audit" class="btn btn-secondary" type="button">
                   查看保真审计表
                 </button>
-                <button id="end-btn-dossier" class="btn btn-ghost" type="button" style="padding:7px 14px;">
+                <button id="end-btn-dossier" class="btn btn-ghost" type="button">
                   卷宗与全书总览
                 </button>
-                <button id="end-btn-replay" class="btn btn-ghost" type="button" style="padding:7px 14px;">
-                  ↺ 重温本章
+                <button id="end-btn-replay" class="btn btn-ghost" type="button">
+                  <svg class="ui-ic ui-ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><polyline points="3 3 3 8 8 8"/></svg>
+                  <span>重温本章</span>
                 </button>
               </div>
-              <button id="end-btn-next-ch" class="btn btn-primary hidden" type="button" style="padding:8px 16px;font-size:12.5px;">
-                ▶ 进入下一章
+              <button id="end-btn-next-ch" class="btn btn-primary hidden" type="button">
+                <span>进入下一章</span>
+                <svg class="ui-ic ui-ic-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
               </button>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- ==================== RIGHT FOLIO READING DESK / PORTRAIT DIALOGUE DECK ==================== -->
+      <!-- ==================== RIGHT UNBOXED HARDCOVER FOLIO READING DESK ==================== -->
       <section class="dialogue-deck" aria-label="对话与播控台">
         <div class="autoplay-track">
           <div id="autoplay-bar"></div>
         </div>
 
         <div class="deck-inner">
+          <!-- Zone A: Editorial Speaker Masthead -->
           <div class="deck-speaker-head">
             <button id="dlg-portrait-btn" class="portrait-btn ring-narrator" type="button" title="点击查看当前说话人物简介" aria-label="查看当前说话人物简介">
               <img id="dlg-portrait" alt="角色情绪头像" class="hidden" />
               <div id="dlg-narrator-crest" class="narrator-crest">
-                <svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
-                  <circle cx="24" cy="24" r="17" stroke-opacity="0.45"/>
-                  <circle cx="24" cy="24" r="12" stroke-dasharray="2 3" stroke-opacity="0.5"/>
+                <svg viewBox="0 0 48 48" width="38" height="38" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true">
+                  <circle cx="24" cy="24" r="17" stroke-opacity="0.42"/>
+                  <circle cx="24" cy="24" r="12" stroke-dasharray="2 3" stroke-opacity="0.48"/>
                   <polygon points="24,6 27.5,21 24,24 20.5,21" fill="currentColor" fill-opacity="0.85"/>
                   <polygon points="24,42 27.5,27 24,24 20.5,27" stroke="currentColor" fill="none"/>
                   <polygon points="6,24 21,20.5 24,24 21,27.5" stroke="currentColor" fill="none"/>
@@ -389,114 +450,146 @@
                   <circle cx="24" cy="24" r="2.2" fill="#f4ecdc"/>
                 </svg>
               </div>
-              <span id="dlg-emotion-badge" class="emotion-badge hidden"></span>
             </button>
 
             <div class="dlg-meta-wrap">
               <div class="dlg-meta-row">
+                <span id="dlg-speaker-swatch" class="dlg-speaker-swatch" aria-hidden="true"></span>
                 <span id="dlg-speaker" class="dlg-speaker font-serif-cn">全知旁白</span>
-                <span id="dlg-role" class="dlg-role"></span>
+                <span id="dlg-emotion-badge" class="emotion-badge hidden"></span>
                 <span id="dlg-beat-idx" class="dlg-counter font-mono">1 / 50</span>
+              </div>
+              <div class="dlg-role-row">
+                <span id="dlg-role" class="dlg-role"></span>
+                <span id="dlg-voice-tag" class="dlg-voice"></span>
               </div>
               <div class="dlg-meta-badges">
                 <span id="dlg-tone" class="dlg-tone hidden"></span>
-                <span id="dlg-voice-tag" class="dlg-voice"></span>
               </div>
             </div>
           </div>
 
-          <div id="dlg-click-area" class="dlg-column" title="点击空白推进下一拍 · 点击带下划线人名查看简介">
-            <div id="dlg-text" class="dlg-text">准备就绪，即将启幕……</div>
-          </div>
-
-          <!-- Optional Beat Interactive Extras: Subtext Flip & Cross-Chapter Callback -->
-          <div id="beat-extras" class="beat-extras hidden">
-            <div class="beat-extras-pills">
-              <button id="btn-subtext-toggle" class="beat-extra-btn subtext-btn hidden" type="button" aria-expanded="false">
-                <span>👁</span><span id="subtext-btn-label">掀开面具 · 查看原著潜台词</span>
-              </button>
-              <button id="btn-callback-open" class="beat-extra-btn callback-btn hidden" type="button">
-                <span>✦</span><span id="callback-btn-label">伏笔回收</span>
-              </button>
+          <!-- Zone B: Borderless Open Literary Dialogue Stage -->
+          <div class="dlg-stage-zone">
+            <div id="dlg-click-area" class="dlg-column" title="点击空白推进下一拍 · 点击带下划线人名查看简介">
+              <div id="dlg-text" class="dlg-text">准备就绪，即将启幕……</div>
             </div>
-            <div id="subtext-panel" class="subtext-panel hidden">
-              <div class="subtext-panel-head">
-                <span id="subtext-panel-title" class="subtext-panel-title">👁 潜台词透视</span>
-                <button id="btn-subtext-close" type="button" class="subtext-close-btn">收起 ✕</button>
+
+            <!-- Optional Beat Interactive Extras: Subtext Flip & Cross-Chapter Callback -->
+            <div id="beat-extras" class="beat-extras hidden">
+              <div class="beat-extras-pills">
+                <button id="btn-subtext-toggle" class="beat-extra-btn subtext-btn hidden" type="button" aria-expanded="false">
+                  <svg class="ui-ic ui-ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+                  <span id="subtext-btn-label">掀开面具 · 查看原著潜台词</span>
+                </button>
+                <button id="btn-callback-open" class="beat-extra-btn callback-btn hidden" type="button">
+                  <svg class="ui-ic ui-ic-sm ui-ic-fill" style="width:10px;height:10px;" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0l2.1 5.9L16 8l-5.9 2.1L8 16l-2.1-5.9L0 8l5.9-2.1z"/></svg>
+                  <span id="callback-btn-label">伏笔回收</span>
+                </button>
               </div>
-              <p id="subtext-panel-body" class="subtext-panel-body font-serif-cn"></p>
+              <div id="subtext-panel" class="subtext-panel hidden">
+                <div class="subtext-panel-head">
+                  <span id="subtext-panel-title" class="subtext-panel-title">潜台词透视</span>
+                  <button id="btn-subtext-close" type="button" class="subtext-close-btn">收起 ✕</button>
+                </div>
+                <p id="subtext-panel-body" class="subtext-panel-body font-serif-cn"></p>
+              </div>
             </div>
           </div>
 
+          <!-- Zone C: Sculpted Unboxed Playback Rail -->
           <div class="deck-controls">
             <div class="deck-ctrl-row deck-ctrl-primary">
-              <button id="btn-prev" class="btn btn-ghost" type="button" title="上一拍 (←)" aria-label="上一拍">◀</button>
-              <button id="btn-replay-beat" class="btn btn-ghost btn-quick-replay" type="button" title="重听本句 (R)" aria-label="重听本句">↻<span class="replay-label-desktop"> 重听</span></button>
-              <button id="btn-autoplay" class="btn btn-brass-soft" type="button" style="min-width:92px;" title="切换半自动追番 (空格)">
-                <span id="autoplay-icon">⏸</span>
-                <span id="autoplay-label">追番中</span>
+              <button id="btn-prev" class="btn btn-icon-disc" type="button" title="上一拍 (←)" aria-label="上一拍">
+                <svg class="ui-ic" viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
               </button>
-              <button id="btn-next" class="btn btn-primary" type="button" style="padding:6px 14px;font-size:12.5px;" title="下一拍 (→)">
-                下一拍 ▶
+              <button id="btn-replay-beat" class="btn btn-icon-disc btn-quick-replay" type="button" title="重听本句 (R)" aria-label="重听本句">
+                <svg class="ui-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><polyline points="3 3 3 8 8 8"/></svg>
               </button>
-              <button id="btn-speed-cycle" class="btn btn-ghost btn-speed-pill font-mono" type="button" title="快捷切换朗读倍速" aria-label="切换朗读倍速">1.0x</button>
+              <button id="btn-speed-cycle" class="btn btn-speed-pill font-mono" type="button" title="快捷切换朗读倍速" aria-label="切换朗读倍速">1.0x</button>
+              <button id="btn-audio-toggle" class="btn btn-sound-pill" type="button" title="开关语音与场景声景">
+                <svg class="ui-ic ui-ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>
+                <span>海港波涛</span>
+              </button>
             </div>
             <div class="deck-ctrl-row deck-ctrl-secondary">
-              <button id="btn-audio-toggle" class="btn btn-ghost" type="button" style="padding:5px 11px;" title="开关语音与场景声景">
-                🔊 海港波涛
+              <button id="btn-autoplay" class="btn btn-brass-soft" type="button" title="切换半自动追番 (空格)">
+                <span id="autoplay-icon" class="autoplay-icon">
+                  <svg class="ui-ic ui-ic-sm ui-ic-fill" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+                </span>
+                <span id="autoplay-label">追番中</span>
+              </button>
+              <button id="btn-next" class="btn btn-primary btn-next-beat" type="button" title="下一拍 (→)">
+                <span>下一拍</span>
+                <svg class="ui-ic ui-ic-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
               </button>
             </div>
           </div>
 
-          <!-- Desktop-Only Fading Dialogue Backlog (Click any prior beat to jump/replay) -->
-          <div id="dialogue-backlog" class="dialogue-backlog" aria-label="近拍台词回看流">
-            <div class="backlog-head">
-              <span class="backlog-title">📜 台词回看</span>
-              <span class="backlog-sub">点击任意前文即可回跳重听</span>
+          <!-- Zone D: Unified 2-Tab Hardcover Folio Footnote (Desktop Only) -->
+          <div class="folio-footnote" aria-label="本幕原著对照与台词回看">
+            <div class="folio-footnote-bar">
+              <div class="folio-footnote-tabs" role="tablist">
+                <button id="ft-tab-source" class="folio-ft-tab active" type="button" role="tab" aria-selected="true">本幕原著对照</button>
+                <button id="ft-tab-backlog" class="folio-ft-tab" type="button" role="tab" aria-selected="false">台词回看 <span id="ft-backlog-count" class="font-mono ft-count">(0)</span></button>
+              </div>
+              <button id="btn-folio-open-source" type="button" class="folio-ctx-more">
+                <span>展开中英全文</span>
+                <svg class="ui-ic ui-ic-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+              </button>
             </div>
-            <div id="dialogue-backlog-list" class="backlog-list"></div>
-          </div>
 
-          <!-- Desktop-Only Live Hardcover Folio Context Card -->
-          <div id="folio-context-card" class="folio-context-card" aria-label="本幕原著对照与人物速览">
-            <div class="folio-ctx-head">
-              <span class="folio-ctx-title">📖 本幕原著对照与人物速览</span>
-              <button id="btn-folio-open-source" type="button" class="folio-ctx-more">展开全文 →</button>
+            <!-- Tab 1: Live Hardcover Folio Context Card -->
+            <div id="folio-context-card" class="folio-context-card" role="tabpanel">
+              <p id="folio-ctx-excerpt" class="folio-ctx-excerpt font-serif-cn" title="点击查看完整原著对照"></p>
+              <div id="folio-ctx-cast" class="folio-ctx-cast"></div>
             </div>
-            <p id="folio-ctx-excerpt" class="folio-ctx-excerpt font-serif-cn" title="点击查看完整原著对照"></p>
-            <div id="folio-ctx-cast" class="folio-ctx-cast"></div>
+
+            <!-- Tab 2: Fading Dialogue Backlog (Always populated in DOM; toggled cleanly via .hidden) -->
+            <div id="dialogue-backlog" class="dialogue-backlog hidden" role="tabpanel" aria-label="近拍台词回看流">
+              <div id="dialogue-backlog-list" class="backlog-list"></div>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- ==================== PORTRAIT BOTTOM 4-TAB DOCK ==================== -->
+      <!-- ==================== PORTRAIT BOTTOM 4-TAB DOCK (Bespoke 1.45px SVG) ==================== -->
       <nav id="mobile-tabbar" class="mobile-tabbar" aria-label="移动端工具栏">
         <button id="mob-tab-dossier" class="mob-tab-btn" type="button">
-          <span class="mob-tab-icon">🗂<span id="mob-dossier-dot" class="notify-dot hidden"></span></span>
+          <span class="mob-tab-icon">
+            <svg class="ui-ic ui-ic-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            <span id="mob-dossier-dot" class="notify-dot hidden"></span>
+          </span>
           <span class="mob-tab-label">卷宗</span>
         </button>
         <button id="mob-tab-ask" class="mob-tab-btn" type="button">
-          <span class="mob-tab-icon">🔍</span>
+          <span class="mob-tab-icon">
+            <svg class="ui-ic ui-ic-lg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
+          </span>
           <span class="mob-tab-label">检索</span>
         </button>
         <button id="mob-tab-source" class="mob-tab-btn" type="button">
-          <span class="mob-tab-icon">📖</span>
+          <span class="mob-tab-icon">
+            <svg class="ui-ic ui-ic-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5a2 2 0 0 1 2-2h6a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H4a2 2 0 0 1-2-2V5z"/><path d="M22 5a2 2 0 0 0-2-2h-6a3 3 0 0 0-3 3v14a2 2 0 0 1 2-2h7a2 2 0 0 0 2-2V5z"/></svg>
+          </span>
           <span class="mob-tab-label">原文</span>
         </button>
         <button id="mob-tab-settings" class="mob-tab-btn" type="button">
-          <span class="mob-tab-icon">⚙</span>
+          <span class="mob-tab-icon">
+            <svg class="ui-ic ui-ic-lg" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><circle cx="9" cy="7" r="2" fill="#0b0908"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="15" cy="17" r="2" fill="#0b0908"/></svg>
+          </span>
           <span class="mob-tab-label">设置</span>
         </button>
       </nav>
     </main>
 
-      <!-- ==================== SLIDE-OVER / BOTTOM-SHEET DRAWER SYSTEM ==================== -->
+    <!-- ==================== SLIDE-OVER / BOTTOM-SHEET DRAWER SYSTEM ==================== -->
     <div id="drawer-backdrop" class="drawer-backdrop hidden"></div>
     <aside id="drawer-panel" class="drawer-panel" aria-label="卷宗与工具抽屉">
       <div class="sheet-handle drawer-handle" aria-hidden="true"></div>
       <div class="drawer-header">
         <h2 class="drawer-header-title font-serif-cn">
-          <span id="drawer-icon">🗂</span>
+          <span id="drawer-icon" class="drawer-icon"></span>
           <span id="drawer-title">卷宗与人物关系墙</span>
         </h2>
         <button id="drawer-close" class="btn btn-ghost" type="button" aria-label="关闭抽屉并返回剧场">返回剧场 ✕</button>
@@ -509,7 +602,10 @@
     <div id="share-poster-modal" class="share-poster-modal hidden" role="dialog" aria-modal="true" aria-labelledby="share-poster-title">
       <div class="share-poster-dialog">
         <div class="share-poster-head">
-          <h2 id="share-poster-title" class="font-serif-cn" style="margin:0;font-size:16px;color:#ebd08c;">🖼 本章精装阅读海报</h2>
+          <h2 id="share-poster-title" class="font-serif-cn share-poster-title">
+            <svg class="ui-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            <span>本章精装阅读海报</span>
+          </h2>
           <button id="share-poster-close" class="btn btn-ghost" type="button" aria-label="关闭分享海报">✕ 关闭</button>
         </div>
         <div class="share-poster-preview-wrap">
@@ -518,16 +614,25 @@
         </div>
         <div id="share-poster-status" class="share-poster-status">高清竖版 9:16 精装海报 · 适合朋友圈 / 小红书分享</div>
         <div class="share-poster-actions">
-          <button id="btn-poster-download" class="btn btn-primary" type="button">⬇ 保存高清海报</button>
-          <button id="btn-poster-share" class="btn btn-brass-soft hidden" type="button">📤 系统分享</button>
-          <button id="btn-poster-copy" class="btn btn-secondary" type="button">📋 复制分享文案</button>
+          <button id="btn-poster-download" class="btn btn-primary" type="button">
+            <svg class="ui-ic ui-ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+            <span>保存高清海报</span>
+          </button>
+          <button id="btn-poster-share" class="btn btn-brass-soft hidden" type="button">
+            <svg class="ui-ic ui-ic-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg>
+            <span>系统分享</span>
+          </button>
+          <button id="btn-poster-copy" class="btn btn-secondary" type="button">
+            <svg class="ui-ic ui-ic-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span>复制分享文案</span>
+          </button>
         </div>
       </div>
     </div>
 
   </div>
 
-  <script src="./js/catalog.js?v=2.24.0"></script>
-  <script src="./js/app.js?v=2.24.0"></script>
+  <script src="./js/catalog.js?v=3.0.0"></script>
+  <script src="./js/app.js?v=3.0.0"></script>
 </body>
 </html>
