@@ -328,6 +328,12 @@ window.DRAMA_CHAPTERS.push({
       location: "1815.2.24 · 老唐泰斯的小屋", pov: "视角：爱德蒙",
       speaker: "edmond", emotion: "neutral", tone: "扶稳父亲，难掩兴奋报喜",
       text: "勒克莱尔船长去世了……承蒙莫雷尔先生厚爱，我二十岁就能当船长、年薪一百路易加分红！",
+      callback: {
+        fromLabel: "第一章 · 第五幕《法老号甲板》",
+        title: "莫雷尔的船长许诺",
+        quote: "“卸货整备要三个月，你尽管放假！但三个月后必须归队——法老号不能没有它的船长！”",
+        note: "爱德蒙刚在码头领下这份天大喜讯，便一刻不停跑回梅扬林荫道四楼报喜，却还不知道父亲这三月正忍饥挨饿。"
+      },
       covers: ["F02_03"], sourceIdx: 0, unlockNote: "note_100louis"
     },
     {
@@ -405,6 +411,56 @@ window.DRAMA_CHAPTERS.push({
       covers: ["F02_05"], sourceIdx: 1
     },
     {
+      id: "c2_12b", act: 2, type: "DOCUMENT_INSPECT", stage: "bg_meilhan_room", cam: "cam-if",
+      location: "1815.2.24 · 梅扬林荫道四楼旧木桌", pov: "证物亲检",
+      speaker: "narrator", emotion: "neutral", tone: "检视老唐泰斯的家计账条",
+      text: "旧木桌上压着老唐泰斯的收支字条。点击三处墨迹，看清这三个月清贫背后的苦心与债影。",
+      covers: ["F02_04", "F02_05"], sourceIdx: 1,
+      document: {
+        eyebrow: "梅扬旧居 · 家计收支实录",
+        title: "老唐泰斯三个月家计与还债字据",
+        subtitle: "1814年冬至1815年2月 · 点击三处标记，核对二百法郎去向与卡德鲁斯逼债真相",
+        envelope: "ALLÉES DE MEILHAN · 4E ÉTAGE · 1815",
+        dateLine: "1814年11月 — 1815年2月 · 马赛梅扬林荫道",
+        salutation: "爱德蒙临行留用家计简账：",
+        waxSeal: "账",
+        handwritingStyle: "classic",
+        doneButtonLabel: "收起旧账条 · 继续剧情",
+        paragraphs: [
+          ["十一月末法老号启航士麦那前，爱德蒙将", { markId: "m02_left", text: "整整二百法郎留置抽屉作三个月家用" }, "，本足敷老人冬日饮食与葡萄酒开销。"],
+          ["十二月初，楼下裁缝邻居登门催讨旧欠，称若不立时清偿便径赴船东莫雷尔处追讨。老人护子名声心切，当即", { markId: "m02_debt", text: "如数交付卡德鲁斯一百四十法郎债款" }, "，换回一张两清收条。"],
+          ["余下三个月漫长寒冬，老人独自守着四楼小屋，", { markId: "m02_sixty", text: "仅凭剩余六十法郎硬撑度日，橱柜滴酒无存" }, "，犹每日照料窗台旱金莲以待儿归。"]
+        ],
+        enExcerpt: "“But,” cried Dantès, “it was a hundred and forty francs I owed Caderousse.” — “So that you have lived for three months on sixty francs,” muttered Edmond.",
+        marks: [
+          {
+            id: "m02_left",
+            label: "启航留下的二百法郎",
+            tag: "孝心本账",
+            body: "十九岁大副省吃俭用，把三个月生活费足额留给独居老父，原以为足够老人安稳过冬、不必受一丝委屈。",
+            quote: "“怎么会连一滴酒都没了？！三个月前出海时，我明明留给您整整两百法郎啊！”",
+            covers: ["F02_04"]
+          },
+          {
+            id: "m02_debt",
+            label: "卡德鲁斯拿东家相逼的140法郎",
+            tag: "小人嘴脸 · 债影",
+            body: "卡德鲁斯挑准爱德蒙出海不在，以“告到船东莫雷尔那儿去”相胁，一举拿走老人七成活命钱——彻底暴露他嘴甜心狠的市侩本性。",
+            quote: "“他来提醒了我，还说要是我不替你还，他就去找莫雷尔先生讨要；所以你看，我便把钱还清了。”",
+            covers: ["F02_05"]
+          },
+          {
+            id: "m02_sixty",
+            label: "六十法郎熬过九十天寒冬",
+            tag: "清贫风骨",
+            body: "折合每日不足十四苏（约三分之二法郎），老人瘦得脸颊深陷却不肯向街坊开口，宁可饿晕也不愿给刚要当船长的儿子丢脸。",
+            quote: "“这么说，您整整三个月就靠六十法郎过活，”爱德蒙低声呢喃道。",
+            covers: ["F02_04", "F02_05"]
+          }
+        ]
+      }
+    },
+    {
       id: "c2_13", act: 2, type: "BEAT", stage: "cg_coins_table", cam: "cam-ship",
       location: "1815.2.24 · 老唐泰斯的小屋", pov: "视角：爱德蒙",
       speaker: "edmond", emotion: "tears", tone: "掏空口袋，金币银币哗啦倾洒桌面",
@@ -432,6 +488,10 @@ window.DRAMA_CHAPTERS.push({
       location: "1815.2.24 · 老唐泰斯小屋门口", pov: "视角：爱德蒙",
       speaker: "caderousse", emotion: "neutral", tone: "抓着棕色呢料，操浓重马赛口音咧嘴大笑",
       text: "嘿！爱德蒙你小子回来啦！瞧这精神头——老邻居专门上来跟你握握手！",
+      subtext: {
+        label: "掀开老邻居面具",
+        text: "他刚在港口撞见唐格拉尔、听闻爱德蒙要升船长，急着上楼打探虚实，嘴上热络如亲友，心底早已酸意翻涌。"
+      },
       covers: ["F02_07"], sourceIdx: 2, unlockRel: "rel_caderousse_envy"
     },
     {
@@ -439,6 +499,10 @@ window.DRAMA_CHAPTERS.push({
       location: "1815.2.24 · 老唐泰斯的小屋", pov: "视角：爱德蒙",
       speaker: "caderousse", emotion: "sneer", tone: "听爱德蒙冷淡客套，立刻拿旧债敲打",
       text: "客气啥！幸亏我啥也不缺，倒是有时候别人用得着我——不过债已还清，咱俩两清了！",
+      subtext: {
+        label: "听出话里带刺",
+        text: "一句“有时候别人用得着我”明着施恩提醒旧债，实则替自己逼走老父一百四十法郎的心虚找台阶下。"
+      },
       covers: ["F02_08"], sourceIdx: 2
     },
     {
@@ -601,6 +665,10 @@ window.DRAMA_CHAPTERS.push({
       location: "1815.2.24 · 拉雷泽尔沃酒馆", pov: "暗流视角：密谋",
       speaker: "danglars", emotion: "neutral", tone: "不动声色，精准煽风点火",
       text: "见着爱德蒙了？听说莫雷尔许了他船长位子，他现在一定高兴坏了吧？",
+      subtext: {
+        label: "掀开账房算盘",
+        text: "唐格拉尔故意提“船长位子”和“高兴坏了”，精准挑拨爱妒嫉又贪杯的卡德鲁斯，好借他的嘴摸清爱德蒙身边所有的软肋。"
+      },
       covers: ["F02_13", "F02_14"], sourceIdx: 4
     },
     {
@@ -768,6 +836,7 @@ window.DRAMA_CHAPTERS.push({
     "c2_10": "./assets/ch02/audio/c2_10.m4a",
     "c2_11": "./assets/ch02/audio/c2_11.m4a",
     "c2_12": "./assets/ch02/audio/c2_12.m4a",
+    "c2_12b": "./assets/ch02/audio/c2_12b.m4a",
     "c2_13": "./assets/ch02/audio/c2_13.m4a",
     "c2_14": "./assets/ch02/audio/c2_14.m4a",
     "c2_15": "./assets/ch02/audio/c2_15.m4a",

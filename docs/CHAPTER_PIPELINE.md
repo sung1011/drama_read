@@ -65,13 +65,15 @@
 1. **单拍字数与纯声口双铁律（`≤ 48` 字 + 纯第一人称）**：
    - **单拍字数硬门禁（`≤ 48` 字）**：主线台词与旁白（`SCRIPT[].text`）必须保持明快戏剧口语节拍，**严格控制在 `≤ 48` 字/拍**（由 `scripts/verify_chapter.mjs` `MAX_BEAT_CHARS = 48` 自动强制验收，长句须按戏剧停顿拆拍并分别配音），确保桌面与手机竖屏单眼可读、绝不撑破对话槽。
    - **纯第一人称声口铁律**：凡 `speaker !== "narrator"` 的角色拍，正文**严禁混入第三人称旁白描写或其他角色的直接引语**（内心独白可标 `（暗忖）` / `（低语）`），动作转场与他角发言必须独立拆拍，确保神经拟真配音与角色情绪头像 100% 不串戏。
-2. **每章标准交互配比（`v2.7.0` 六类无损互动）**：
+2. **每章标准交互配比（`v4.0.0` 九类无损典藏互动）**：
    - **画面勘查（`INSPECT`）**：1–2 处，每处 3–4 个实景细节热点（`hotspots`，`title` 建议用 `短标签 · 副标题` 避免画边裁切），承载环境描写与隐性伏笔。
-   - **✉️ 仿真书信 / 证物亲检（`DOCUMENT_INSPECT`，`v2.7.0` 新增）**：遇原著关键信件、密报、拘捕令或契约时启用，展开 19 世纪羊皮纸仿真信纸（支持折痕、火漆封缄、`handwritingStyle: "left-slanted"` 倒斜伪迹与 1846 英文原著摘录），让读者直接点击信纸内 2–3 处高亮破绽条款（`document.marks`）同步收录原子事实与线索。
-   - **👁 潜台词翻面（`node.subtext`，`v2.7.0` 新增）**：在笑面虎/双面人角色的关键 `BEAT` 挂载可选 `subtext: { label, text }`，台词下方出现「掀开面具」胶囊，点击展开原著真实心理算计并自动暂停追番，零破坏兼容既有章节。
-   - **✦ 跨章伏笔回收卡（`node.callback`，`v2.7.0` 新增）**：在回收前章草蛇灰线的 `BEAT` 挂载可选 `callback: { fromLabel, title, quote, note }`，触发非阻塞金色回收胶囊与羊皮纸对照弹卡（必须严守当幕防剧透边界并核准原章幕次）。
-   - **命运回响（`ECHO_CHOICE`）**：1–2 处，提供 1 个原著正史选项（`isCanon: true`）与 1–2 个「假如」短分支（`echoBeats` 演完自动收束回正史，题干与选项绝不可提前引用后续拍尚未发生的台词）。
-   - **章末洞察推理（`DEDUCE`）**：1 处，串联本章收集的 3 条暗线，答对后按 `deduceUnlockRel` 自动点亮本章 `RELATION_GRAPH` 暗红阴谋线并进入结幕吸收报告。
+   - **仿真书信 / 证物亲检（`DOCUMENT_INSPECT`）**：全书 20/20 章标配，展开 19 世纪棉纸仿真信纸（支持折痕、3D 火漆封缄、`handwritingStyle: "left-slanted"` 倒斜伪迹与 1846 英文原著摘录），点击信纸内 2–3 处高亮破绽条款（`document.marks`）同步收录原子事实与线索，并归档至卷宗「20 件历史证物藏书柜」。
+   - **潜台词翻面（`node.subtext`）**：在笑面虎/双面人角色的关键 `BEAT` 挂载可选 `subtext: { label, text }`，台词下方出现「掀开面具」胶囊，点击展开原著真实心理算计并自动暂停追番，零破坏兼容既有章节。
+   - **跨章伏笔回收卡（`node.callback`）**：在回收前章草蛇灰线的 `BEAT` 挂载可选 `callback: { fromLabel, title, quote, note }`，触发非阻塞金色回收胶囊与羊皮纸对照弹卡（必须严守当幕防剧透边界并核准原章幕次）。
+   - **同刻异地怀表切镜条（`node.timeCut`，`v4.0.0` 新增）**：在跨视角同刻并行的开场拍（如 Ch.06 / Ch.09）挂载 `timeCut: { label, note }`，以黄铜怀表切镜条强化双线倒计时张力（移动端须 `grid-column: 1 / -1` 单行省略防挤压 `3:4` 舞台）。
+   - **触觉高潮微仪式（`node.ritual`，`v4.0.0` 新增）**：在全书标志性高潮拍（每卷精选 4–6 处）挂载 `ritual: { id, kind, eyebrow, title, desc, ... }`，支持 4 种零音频漂移可复用机制——`heat_reveal`（烛火炙烤隐墨显影）、`rhythm_knock`（敲击石墙声波监听）、`hold_burn`（长按壁炉焚信）与 `swipe_cut`（滑动小刀割开缝线）；所有仪式必须严守当幕零剧透、配有程序化物理音效与右下角无障碍一键完成按钮。
+   - **命运回响（`ECHO_CHOICE`）**：1–2 处，提供 1 个原著正史选项（`isCanon: true`）与 1–2 个「假如」短分支（`echoBeats` 演完自动收束回正史，题干与选项绝不可提前引用后续拍尚未发生的台词），选择倾向自动记入「Ex Libris 剧读宿命手账」四维性格雷达（赤诚/城府/铁血/仁悯）。
+   - **三模态章末洞察推理（`DEDUCE`，`v4.0.0` 升级）**：1 处，保留规范 `options` 兼容的同时支持 `mode: "choice"`（经典三选一）、`mode: "link"`（SVG 暗红连线侦探板，需 3–4 组 `linkPairs` + `suspectOrder` + 已在 `ASSETS` 登记的 `avatarKey`）与 `mode: "contradict"`（原著笔录对质，3–4 条 `clauses` 且严格仅有 1 条 `isContradiction: true`），答对后按 `deduceUnlockRel` 点亮本章 `RELATION_GRAPH` 暗红阴谋线并进入结幕吸收报告。
 3. **内联实体词条与离线零剧透检索（`ENTITIES` / `QA_PRESETS`）**：所有人名与关键地标/典故必须录入 `aliases`（按长词优先自动超链）、准确的 `meta`（含年龄/身份/地标属性供本地知识库精确检索）与按幕推进的 `bioByAct: [{ minAct, ... }]`，严禁超前剧透（注意引擎在当前幕次 `< bioByAct[0].minAct` 时会回退首条，早期幕次出现的词条必须有低 `minAct` 快照）；撰写 3–5 条 `QA_PRESETS` 供「🔍 检索」抽屉与离线知识库联合检索。
 4. **读者友好文学文案规范**：面向读者的章节卡、角色 `tier`/`castPreview[].meta`、结幕文案与热点提示一律使用自然文学表述，**禁止暴露 `Tier 1/2/3`、`4套情绪`、`锁脸`、`原子事实: FXX`、原始字节体积等内部工程黑话**（技术审计指标仅保留在「覆盖率审计」与「进度与缓存」抽屉内）。
 
@@ -97,7 +99,7 @@
    - **10% 标尺网格读数**：生成 `3:4` 场景图后，先运行 `python3 scripts/grid_preview.py --grid <img_path> --out <scratch/grid.png>` 叠加 10%/5% 坐标刻度尺，让 VLM 直接照尺读出精确百分比坐标 `(x, y, w, h)`（误差压至 `±1%`），填入 `STAGE_ANCHORS[stageKey].chars` / `.props` 与 `INSPECT` `hotspots`。
    - **锚点回画验收拼图**：写入 `data-chXX.js` 后，运行 `python3 scripts/grid_preview.py --anchors --chapter chXX --out <scratch/anchors_proof>` 自动把金框（角色）、青框（景物）与红点（勘查热点）回画到 `3:4` 场景图上并拼成整章验收表，**不开浏览器即可一键肉眼核准全部落位**（预览图统一输出到临时目录，严禁提交进 Git）。
 
-### Stage 4 · 离线神经拟真配音与 4 场景声景编排规范
+### Stage 4 · 离线神经拟真配音与 8 套影院声景编排规范
 1. **跨章固定声线表（双层兜底）**：
    - 在 `SPEAKERS` 中登记本章所有发言人，跨章老角色严格沿用 [`docs/STORY_BIBLE.json`](./STORY_BIBLE.json) 的 `defaultPitch`、`defaultRate`、`ring`、`gender` 与神经拟真声线配置（`neuralVoice`、`neuralRate`、`neuralPitch`）；新角色可直接填写 `ringColor` 与 `sampleLine`，无需改 `css/styles.css` 或 `js/app.js`。
 2. **主路径 · 离线神经拟真情感配音（[`scripts/synthesize_voices.py`](../scripts/synthesize_voices.py)）**：
@@ -106,13 +108,13 @@
      python3 scripts/synthesize_voices.py --chapter chXX --format m4a --bitrate 24k --sync
      ```
    - 默认编码为 **24kbps 单声道 24kHz AAC (`.m4a +faststart`)**（100% 兼容 iOS Safari / 微信 / Android / 桌面全端；亦支持 `--format opus` 或 `--import-dir` 导入外录人声），预算硬门禁：**单句 `≤ 95 KB`、单章 `≤ 2200 KB`**；`--sync` 自动写入 `data-chXX.js` 的 `AUDIO_CLIPS` 与 `catalog.js` 的 `audioAssets`（按章懒加载进独立 SW 桶）。
-3. **场景自适应声景（`AMBIENT_SCENE_MAP`）**：
-   - 在 [`js/app.js`](../js/app.js) 的 `AMBIENT_SCENE_MAP` 中将本章每个新 `stage` 映射至对应程序化声景（`harbor` 海港波涛 / `attic` 阁楼静室含柔和钟摆 / `tavern` 酒馆喧嚣 / `catalan` 山坡海风，或按剧情新增庭审/地牢声景），切场时自动平滑淡入淡出。
+3. **8 套影院级场景声景（`AMBIENT_SCENE_MAP` 强制 100% 显式映射）**：
+   - 在 [`js/app.js`](../js/app.js) 的 `AMBIENT_SCENE_MAP` 中**必须**为本章每个新 `stage` 显式映射至对应程序化声景（`harbor` 海港波涛 / `attic` 阁楼钟摆 / `tavern` 酒馆喧嚣 / `catalan` 山坡海风 / `dungeon_drip` 地牢水滴回响 / `palace_hearth` 宫廷壁炉噼啪 / `study_quill` 司法书房时钟 / `storm_cliff` 暴风悬崖海浪），`verify_chapter.mjs` Gate 7e 强制检查全库舞台 0 遗漏，切场时自动平滑淡入淡出。
 4. **兜底路径 · 零静默自动降级与偏好持久化**：
    - `SoundEngine` 内置下 2 拍零延迟预加载；当弱网/离线未缓存、浏览器解码异常或用户在「声优设置」切换为系统语音时，自动无缝降级回 Web Speech API（旁白锁定 `Google 普通话（中国大陆）` `pitch = 1.0`），并将用户选角 `userOverrides`、音源模式与中英开关持久化至 `localStorage`。
 
 ### Stage 5 · 独立无损保真审计（机审 + 独立子 Agent 智审）
-1. **确定性机审（0 误差）**：先执行 `node scripts/verify_chapter.mjs`，由程序精确核验 100% 原子事实覆盖（含 `DOCUMENT_INSPECT` `document.marks`）、单拍字数 `≤ 48` 字硬门禁、资源（含 `.m4a` 音轨与 `data/source-chXX.json` 无删节中英段落）零缺失零孤儿、`pov`/`hotspots`/`document` Schema 完整、追光命中率 `≥ 90%`、跨章声线防漂移、`RELATION_GRAPH` 节点边完整性及 `STORY_BIBLE.json` 同步。
+1. **确定性机审（0 误差）**：先执行 `node scripts/verify_chapter.mjs`，由程序精确核验 100% 原子事实覆盖（含 `DOCUMENT_INSPECT` `document.marks` 与 `ritual.covers`）、单拍字数 `≤ 48` 字硬门禁、资源（含 `.m4a` 音轨与 `data/source-chXX.json` 无删节中英段落）零缺失零孤儿、`pov`/`hotspots`/`document`/`ritual`/`timeCut`/`deduce (link & contradict)` Schema 完整、全库 `AMBIENT_SCENE_MAP` 100% 映射、追光命中率 `≥ 90%`、跨章声线防漂移、`RELATION_GRAPH` 节点边完整性及 `STORY_BIBLE.json` 同步。
 2. **导出精简审计包（去噪 + 启发式剧透扫描）**：
    ```bash
    node scripts/export_audit_pack.mjs chXX --out <scratch/chXX_audit_pack.md>
@@ -122,7 +124,7 @@
 4. **打回机制**：机审或独立子 Agent 审计发现任何 Blocking Issue，立即退回 Stage 2/3 修复（若改动对白须重跑 `synthesize_voices.py --chapter chXX --sync`）并复审，直到五维全部 PASS。
 
 ### Stage 6 · 零硬编码工程装配、实机验收与部署上线
-自 `v2.2` 起，引擎已全面数据驱动化（`v2.8.0` 原生支持 `DOCUMENT_INSPECT`、`SUBTEXT_REVEAL`、`CALLBACK_TOAST`、离线零剧透全库检索、台词回看、全书成长总览与 Canvas 9:16 分享海报及按需中英全文懒加载；`v3.0.0` 升级为「典藏精装沙龙 · Édition de Luxe」视觉系统，含暖黑曜石画廊材质、环境光晕溢色、定制 `1.45px` 细线 SVG 图标、明暗追光 + 1px 博物馆取景角标、无框精装书案与双标签伴读脚注、棉纸藏书票弹卡与暖底关系图谱）。**新增常规章节时，无需修改 `index.html`、`css/styles.css` 或 `sw.js`**（仅在需要为新舞台映射声景时在 `js/app.js` 的 `AMBIENT_SCENE_MAP` 追加映射），只需完成以下数据登记：
+自 `v2.2` 起，引擎已全面数据驱动化（`v3.0.0` 升级「典藏精装沙龙 · Édition de Luxe」视觉体系；`v4.0.0` 升级触觉高潮微仪式 `RITUAL`、三模态章末推理 `choice`/`link`/`contradict`、8 套影院声景、Ex Libris 宿命手账与 20 件证物藏书柜、1815–1829 地中海古海图「航海图」标签页及同刻异地怀表切镜条 `timeCut`）。**新增常规章节时，无需修改 `index.html`、`css/styles.css` 或 `sw.js`**（仅需在 `js/app.js` 的 `AMBIENT_SCENE_MAP` 注册新舞台声景，并在有新历史证物或新地理坐标时同步追加 `RELIC_ARCHIVE_MANIFEST` / `ATLAS_PLACES`），其余全部数据登记：
 1. **编写章节数据与无删节中英全文**：
    - `js/data-chXX.js`：按标准 Schema 挂载到 `window.DRAMA_CHAPTERS.push({ ... })`，包含 `FACT_MANIFEST`, `ENTITIES`, `EMOTION_LABELS`, `SPEAKERS`（支持 `ringColor` / `sampleLine`）, `STAGE_ANCHORS`, `ACTS`, `SCRIPT`（全拍 `≤ 48` 字，支持 `BEAT`+`subtext`/`callback`、`INSPECT`、`DOCUMENT_INSPECT`、`ECHO_CHOICE`、`DEDUCE` 内含 `deduce.unlockRel`）, `HISTORICAL_NOTES`, `SOURCE_SECTIONS`（`cn` + `en` 离线回退）, `QA_PRESETS`, `AUDIO_CLIPS`（由 `synthesize_voices.py --sync` 自动写入）, `endingTitle`, `endingQuote`, `deduceSummary`, `endingPlate`, `deduceUnlockRel`, `RELATION_GRAPH`（`{ viewBox, nodes, edges }`）。
    - `data/source-chXX.json`：按需懒加载的 100% 无删节逐段中英全文（`.github/workflows/deploy.yml` 已自动打包 `data/`，`sw.js` 自动归入对应章节缓存桶）。
@@ -182,4 +184,6 @@
 | **v2.23.0** | 2026-12-28 | **第十九章《第三次发作》交付 + `smirk` 情绪韵律与复合称谓防劫持守则**：① 交付 2 位伊夫堡新角 4 张独人锁脸头像（现任典狱长 `governor2` 2 态 / 狱医 `doctor` 2 态，并在 `synthesize_voices.py` 新增 `smirk` 情绪韵律）与 3 幅 `3:4` 锁脸母画（手绘基督山岛火山岩草图 / 临终赐福永诀高潮 CG / 火盆烧红铁条验尸），同步 `SHELL_VERSION = 2.23.0`、`AMBIENT_SCENE_MAP` 与 `SPEAKER_COLOR_FALLBACK`；② 交付 **第十九章《第三次发作》**（20/20 原子事实、79 段 1846 英文逐字无删节中英对照 `data/source-ch19.json`、46 拍 `≤ 48` 字纯第一人称对白、**100.0%（44/44）追光命中率**、48 条离线神经精配音轨共 1322.9 KB、基督山岛草图与海滨外廊 4 热点 `INSPECT` + 伊夫堡 27 号法定红铁验尸与夜葬纪要 `DOCUMENT_INSPECT` + 3 处潜台词 + 3 处逐字核验跨章伏笔回收 + 1 处命运回响 + 章末推理，经 Stage 5 独立子 Agent 两轮审验 **5/5 PASS**，81 项机审与 27 项双端 UI 回归全绿）；③ 固化两项高阶防剧透守则：涉及后幕角色/配角复名称谓（如 `"随军神父"` vs `faria` 的 `"神父"`）必须以长词优先注册独立别名防止劫持主角色档案；未到原著明示年份/岁数章节（如 1829 年/33 岁直至第 21 章才由水手告知）严禁在角色 `meta` 或 `HISTORICAL_NOTES.tag` 提前硬写绝对年份。 |
 | **v2.24.0** | 2026-12-28 | **第二十章《伊夫堡的墓地》交付 + 20 章全卷里程碑与全界面零剧透固化**：① 交付 2 位伊夫堡夜葬新角 4 张独人锁脸头像（`gravedigger1` 2 态 / `gravedigger2` 2 态）与 3 幅 `3:4` 锁脸母画（27 号裹尸床畔惊天决断 / 午夜石坪勒绳重铁 / 悬崖抛海大海坟场高潮 CG），同步 `SHELL_VERSION = 2.24.0`、`AMBIENT_SCENE_MAP` 与 `SPEAKER_COLOR_FALLBACK`；② 交付 **第二十章《伊夫堡的墓地》**（18/18 原子事实、48 段 1846 英文逐字无删节中英对照 `data/source-ch20.json`、34 拍 `≤ 47` 字纯第一人称对白、**100.0%（32/32）追光命中率**、39 条离线神经精配音轨共 927.0 KB、27 号替尸缝袋 4 热点 `INSPECT` + 19 世纪典狱署官样公文体夜葬抛海规程 `DOCUMENT_INSPECT` + 2 处潜台词 + 4 处逐字核验跨章伏笔回收 + 2 处命运回响 + 章末推理，经 Stage 5 独立子 Agent 两轮审验 **5/5 PASS**）；③ 达成前二十章（第一卷伊夫堡地牢篇终结）全卷里程碑（**398 条原子事实、2148 段无删节中英全文、62 幅 `3:4` 母画、78 张独人头像、1323 条精配音轨**，85 项自动化门禁与全 20 章双端 `verify_ui.mjs --all` 回归 100% 全绿），固化「首拍全界面防剧透清单」（首映幕布 `roadmapBadge`/`arcTag`、未解锁 `HISTORICAL_NOTES.title`、`STAGE_ANCHORS` 追光标签、`SPEAKERS` 声优卡 `role`/`sampleLine`/`voiceNote`、以及官样公文 `DOCUMENT_INSPECT` 不混入旁白警句或杂役闲谈），同步更新持久化项目技能 `drama-read-chapter-pipeline` 至 `v2.24.0`。 |
 | **v3.0.0** | 2026-12-29 | **「典藏精装沙龙 · Édition de Luxe」全量 UI 布局与精工重构**：① 视觉体系重构（`index.html`/`css/styles.css`/`js/app.js`/`sw.js` `SHELL_VERSION = 3.0.0`）：弃用冷蓝科技底色与塑料渐变，升级暖黑曜石画廊肌理（`#0c0a09`/`#171311` + SVG `fractalNoise` 亚麻纸纹）、拉丝古铜缎面主按钮、克制铜绿/威尼斯绛红语义色及全站 `1.45px` 定制细线 SVG 图标（`UI_ICONS`，彻底清零 UI 控件 Emoji）；② 剧场与书案重构：引入随当前舞台画作柔焦漫射的 `#theater-ambient-bg` 环境溢色层、48px 极简影院顶栏（5 段幕次轴 + 圆形 SVG 吸收率进度环）、桌面无框精装书案（左细引号线 + 角色圆点色标 + 内联情绪标签 + 双标签「本幕原著对照 / 近拍回看」伴读脚注），并将追光升级为柔和明暗遮罩 + `1px` 博物馆取景角标（`is-inspecting` 勘查态自动隐退左上幕标杜绝遮挡）；③ 首映幕布与弹窗精工：桌面右侧改为全出血画册海报展示窗（无剧透 `arcTag` 副标题 + 罗马章序 + 精雕单行操作坞），移动端升级精简吸底预览坞，`renderCurtainPicker` 采用同视图就地 DOM 复用 + 首屏 `eager/sync` 解码根除章节目录切换缩略图闪烁；棉纸藏书票人物弹窗、`DOCUMENT_INSPECT` 钢笔边注条款与 3D 绛红火漆印、暖底 `#13100e` 关系图谱，固化「`.theater-main` 禁设 `z-index` 防锁死固定弹窗层叠上下文」与「移动端隐藏 `.is-callback-toast` 防与底部胶囊重复」两条前端工程铁律；全 20 章 `verify_chapter.mjs`（**85/85**）、`optimize_assets.py --check` 与 `verify_ui.mjs --all`（**265/265**）及双端像素级视觉走查 100% 通过，同步更新 `drama-read-chapter-pipeline` 至 `v3.0.0`。 |
+| **v4.0.0** | 2026-12-29 | **全书 20 章「典藏互动玩法大升级」（P0 + P1 + P2 全量落地）**：① **P0 声景、前 3 章平权与宿命手账**：将声景引擎由 4 套扩展至 **8 套影院级程序化声景**（新增 `dungeon_drip` 地牢水滴 / `palace_hearth` 宫廷壁炉 / `study_quill` 书房时钟 / `storm_cliff` 悬崖风暴，覆盖全书 62/62 舞台并纳入 `verify_chapter.mjs` Gate 7e 强制审计）；为 Ch.01–Ch.03 补齐 3 份历史证物 `DOCUMENT_INSPECT`、9 处 `SUBTEXT_REVEAL`、3 处 `CALLBACK_TOAST` 与 3 条增量神经配音（全书 20/20 证物平权，1326 条 `.m4a` 音轨合计 32639.2 KB）；在卷宗「全书总览」新增基于 38 处 `ECHO_CHOICE` 的 **Ex Libris 剧读宿命手账**（四维性格雷达 + 防剧透人物共鸣条）与 **20 件历史证物藏书柜**；② **P1 触觉高潮微仪式与三模态推理引擎**：零音频漂移实装 4 处标志性高潮 `RITUAL`（Ch.07 `hold_burn` 壁炉焚信 / Ch.15 `rhythm_knock` 西墙三叩 / Ch.18 `heat_reveal` 圣诞炉烬隐墨显影 / Ch.20 `swipe_cut` 小刀割麻袋，均配程序化物理音效与右下角一键无障碍完成）；升级三模态 `DEDUCE` 引擎，实装 4 章 SVG 暗红连线侦探板 `DEDUCE_LINK`（Ch.04 / 05 / 11 / 17）与 5 章原著笔录对质 `DEDUCE_CONTRADICT`（Ch.07 / 10 / 12 / 14 / 19）；③ **P2 古海图与同刻异地怀表切镜**：卷宗新增第 5 标签页 **「航海图」**（1815–1829 地中海与巴黎铜版蚀刻风古图，8 处零剧透迷雾航标支持一键跳章），并在 Ch.06 / Ch.09 开场拍接入 `timeCut` 同刻异地怀表条；同步递增 `SHELL_VERSION = 4.0.0`、`DRAMA_CATALOG_VERSION = 27` 与 17 章 `rev`；固化「棉纸表面严守 `--sepia-ink/--sepia-soft/--sepia-muted` 定义变量」与「移动端 `.dlg-stage-zone` 子元素必设 `grid-column: 1 / -1` 防挤压 3:4 舞台」两条工程铁律；全 20 章 `verify_chapter.mjs`（**86/86**）、`optimize_assets.py --check` 与 `verify_ui.mjs --all`（**291/291**）及实机复核截图 100% 通过，同步更新 `drama-read-chapter-pipeline` 至 `v4.0.0`。 |
+
 

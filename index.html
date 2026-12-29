@@ -15,7 +15,7 @@
   <link rel="icon" href="./favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="32x32" href="./assets/icons/favicon-32.png" />
   <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png" />
-  <link rel="stylesheet" href="./css/styles.css?v=3.0.0" />
+  <link rel="stylesheet" href="./css/styles.css?v=4.0.0" />
 </head>
 <body>
   <div id="app" class="theater-shell">
@@ -279,6 +279,7 @@
             <h2 id="io-title" class="io-title font-serif-cn"></h2>
             <p id="io-desc" class="io-desc"></p>
             <div id="io-clues" class="clue-chip-row hidden"></div>
+            <div id="io-board" class="io-board hidden"></div>
             <div id="io-options" class="option-list"></div>
             <div id="io-feedback" class="feedback-box hidden"></div>
             <div id="io-footer" class="io-footer hidden">
@@ -360,6 +361,29 @@
               <button id="doc-continue" class="btn btn-primary" type="button">
                 折好密信 · 继续剧情
               </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- RITUAL: v4.0 Tactile Climax Micro-Interaction Overlay -->
+        <div id="ritual-overlay" class="stage-modal-wrap hidden" role="dialog" aria-modal="true" aria-labelledby="ritual-title">
+          <div id="ritual-card" class="stage-modal-card ritual-modal-card">
+            <div class="sheet-handle drawer-handle" aria-hidden="true"></div>
+            <div class="doc-modal-head">
+              <div>
+                <div id="ritual-eyebrow" class="io-eyebrow doc-eyebrow-line">TACTILE RITUAL</div>
+                <h2 id="ritual-title" class="io-title font-serif-cn" style="margin:0;"></h2>
+              </div>
+              <span id="ritual-progress-pill" class="doc-progress-pill font-mono">0%</span>
+            </div>
+            <p id="ritual-desc" class="io-desc doc-subtitle-text"></p>
+            <div id="ritual-stage" class="ritual-stage"></div>
+            <div class="doc-modal-foot ritual-modal-foot">
+              <span id="ritual-hint" class="doc-foot-hint"></span>
+              <div class="ritual-foot-actions">
+                <button id="ritual-skip" class="btn btn-secondary" type="button">一键完成 →</button>
+                <button id="ritual-done" class="btn btn-primary hidden" type="button">继续剧情 →</button>
+              </div>
             </div>
           </div>
         </div>
@@ -471,6 +495,13 @@
 
           <!-- Zone B: Borderless Open Literary Dialogue Stage -->
           <div class="dlg-stage-zone">
+            <div id="timecut-strip" class="timecut-strip hidden" aria-live="polite">
+              <span class="timecut-icon" aria-hidden="true">
+                <svg class="ui-ic ui-ic-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+              </span>
+              <span id="timecut-label" class="timecut-label font-mono"></span>
+              <span id="timecut-note" class="timecut-note"></span>
+            </div>
             <div id="dlg-click-area" class="dlg-column" title="点击空白推进下一拍 · 点击带下划线人名查看简介">
               <div id="dlg-text" class="dlg-text">准备就绪，即将启幕……</div>
             </div>
@@ -632,7 +663,7 @@
 
   </div>
 
-  <script src="./js/catalog.js?v=3.0.0"></script>
-  <script src="./js/app.js?v=3.0.0"></script>
+  <script src="./js/catalog.js?v=4.0.0"></script>
+  <script src="./js/app.js?v=4.0.0"></script>
 </body>
 </html>

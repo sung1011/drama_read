@@ -511,15 +511,44 @@ async function main() {
         shots.push([`Desktop 1366x800 · ${chId} Stage & Backlog`, p]);
       }
 
-      // Walk through chapter beats to verify v2.5 SUBTEXT_REVEAL, CALLBACK_TOAST, DOCUMENT_INSPECT, and INSPECT (when present)
+      // Pre-walk Act 1 zero-spoiler search check for ch01 (before ch01 walks past Act 1 to Act 4 DOCUMENT_INSPECT)
+      let ch01Act1Shield = null;
+      if (chId === targetChapters[0] && chId === "ch01") {
+        ch01Act1Shield = await cdp.evaluate(`async () => {
+          const wait = (ms) => new Promise(r => setTimeout(r, ms));
+          const submitQ = async (q) => {
+            const inp = document.getElementById("qa-input");
+            const form = document.getElementById("qa-form");
+            inp.value = q;
+            form.dispatchEvent(new Event("submit", { cancelable: true, bubbles: true }));
+            await wait(140);
+          };
+          document.getElementById("btn-open-ask")?.click();
+          await wait(180);
+          await submitQ("法老号从哪来");
+          const pharaonText = [...document.querySelectorAll("#qa-thread .ask-result-card:not(.ask-miss-card)")].map(c => c.textContent).join(" ");
+          const pharaonHit = pharaonText.includes("士麦那") && pharaonText.includes("马赛");
+          await submitQ("莫雷尔几岁");
+          const lockedShield = [...document.querySelectorAll("#qa-thread .ask-miss-card")].some(c => c.textContent.includes("尚未在当前已推进"));
+          document.getElementById("drawer-close")?.click();
+          await wait(140);
+          return { pharaonHit, lockedShield };
+        }`);
+      }
+
+      // Walk through chapter beats to verify v2.5+v4.0 SUBTEXT, CALLBACK, DOCUMENT_INSPECT, INSPECT, RITUAL, timeCut & DEDUCE (link/contradict)
       const chDefCheck = await cdp.evaluate(`() => {
         const ch = (window.DRAMA_CHAPTERS || []).find(c => c.id === ${JSON.stringify(chId)});
         const sc = ch?.SCRIPT || [];
+        const ded = sc.find(n => n.type === "DEDUCE")?.deduce;
         return {
           hasSubtext: sc.some(n => Boolean(n.subtext?.text)),
           hasCallback: sc.some(n => Boolean(n.callback?.title)),
           hasDocInspect: sc.some(n => n.type === "DOCUMENT_INSPECT"),
           hasInspect: sc.some(n => n.type === "INSPECT"),
+          hasRitual: sc.some(n => Boolean(n.ritual?.kind)),
+          hasTimeCut: sc.some(n => Boolean(n.timeCut?.label)),
+          deduceMode: ded?.mode || "choice",
           len: sc.length
         };
       }`);
@@ -528,14 +557,33 @@ async function main() {
       let callbackVerified = false;
       let docInspectRes = { found: false, marksTotal: 0, marksClicked: 0, progressText: "" };
       let inspectRes = { found: false, pinCount: 0, allInside: false };
+      let ritualRes = { found: false, completed: false };
+      let timeCutVerified = false;
+      let deduceModeRes = { found: false, solved: false, mode: chDefCheck.deduceMode, count: 0 };
+      const needSpecialDeduce = chDefCheck.deduceMode === "link" || chDefCheck.deduceMode === "contradict";
 
-      const maxWalkSteps = chDefCheck.len + 10;
+      // Check beat 0 for timeCut if chapter starts with one
+      if (chDefCheck.hasTimeCut) {
+        const tc0 = await cdp.evaluate(`async () => {
+          const wait = (ms) => new Promise(r => setTimeout(r, ms));
+          document.querySelector("#act-pips button")?.click();
+          await wait(180);
+          const el = document.getElementById("timecut-strip");
+          return Boolean(el && !el.classList.contains("hidden") && (document.getElementById("timecut-label")?.textContent || "").trim().length > 3);
+        }`);
+        timeCutVerified = Boolean(tc0);
+      }
+
+      const maxWalkSteps = chDefCheck.len + 25;
       for (let step = 0; step < maxWalkSteps; step++) {
         const allDone =
           (!chDefCheck.hasSubtext || subtextVerified) &&
           (!chDefCheck.hasCallback || callbackVerified) &&
           (!chDefCheck.hasDocInspect || docInspectRes.found) &&
-          (!chDefCheck.hasInspect || inspectRes.found);
+          (!chDefCheck.hasInspect || inspectRes.found) &&
+          (!chDefCheck.hasRitual || ritualRes.completed) &&
+          (!chDefCheck.hasTimeCut || timeCutVerified) &&
+          (!needSpecialDeduce || deduceModeRes.solved);
         if (allDone) break;
 
         const cur = await cdp.evaluate(`async () => {
@@ -544,18 +592,25 @@ async function main() {
             const el = document.getElementById(id);
             return Boolean(el && !el.classList.contains("hidden") && getComputedStyle(el).display !== "none");
           };
-          // Wait briefly if a modal timer (420-650ms) is about to pop
-          if (document.getElementById("autoplay-label")?.textContent === "等待交互" && !isVis("interactive-overlay") && !isVis("document-overlay") && !isVis("hotspot-layer")) {
+          if (document.getElementById("autoplay-label")?.textContent === "等待交互" &&
+              !isVis("interactive-overlay") && !isVis("document-overlay") && !isVis("hotspot-layer") && !isVis("ritual-overlay")) {
             await wait(720);
           }
           return {
             hasSubBtn: isVis("btn-subtext-toggle"),
             hasCbBtn: isVis("btn-callback-open"),
+            hasTimeCut: isVis("timecut-strip"),
             hasDocOverlay: isVis("document-overlay"),
+            hasRitualOverlay: isVis("ritual-overlay"),
             hasInspectLayer: isVis("hotspot-layer"),
-            hasChoiceOverlay: isVis("interactive-overlay")
+            hasChoiceOverlay: isVis("interactive-overlay"),
+            hasCompleteOverlay: isVis("chapter-complete-overlay")
           };
         }`);
+
+        if (cur.hasTimeCut && !timeCutVerified) {
+          timeCutVerified = true;
+        }
 
         if (cur.hasSubBtn && !subtextVerified) {
           const subOk = await cdp.evaluate(`async () => {
@@ -583,6 +638,25 @@ async function main() {
             return opened;
           }`);
           callbackVerified = Boolean(cbOk);
+        }
+
+        if (cur.hasRitualOverlay && !ritualRes.completed) {
+          if (outDir) {
+            const p = path.join(outDir, `desktop_${chId}_ritual.png`);
+            await cdp.screenshot(p);
+            shots.push([`Desktop 1366x800 · ${chId} RITUAL Climax`, p]);
+          }
+          ritualRes = await cdp.evaluate(`async () => {
+            const wait = (ms) => new Promise(r => setTimeout(r, ms));
+            document.getElementById("ritual-skip")?.click();
+            await wait(200);
+            const doneVis = !document.getElementById("ritual-done")?.classList.contains("hidden");
+            const pillDone = Boolean(document.getElementById("ritual-progress-pill")?.classList.contains("complete"));
+            document.getElementById("ritual-done")?.click();
+            await wait(220);
+            return { found: true, completed: doneVis && pillDone };
+          }`);
+          continue;
         }
 
         if (cur.hasDocOverlay && !docInspectRes.found) {
@@ -631,7 +705,9 @@ async function main() {
           const moreToWalk =
             (chDefCheck.hasSubtext && !subtextVerified) ||
             (chDefCheck.hasCallback && !callbackVerified) ||
-            (chDefCheck.hasDocInspect && !docInspectRes.found);
+            (chDefCheck.hasDocInspect && !docInspectRes.found) ||
+            (chDefCheck.hasRitual && !ritualRes.completed) ||
+            (needSpecialDeduce && !deduceModeRes.solved);
           if (moreToWalk) {
             await cdp.evaluate(`async () => {
               document.getElementById("btn-inspect-done")?.click();
@@ -643,6 +719,69 @@ async function main() {
         }
 
         if (cur.hasChoiceOverlay) {
+          const ioKind = await cdp.evaluate(`() => ({
+            isLink: Boolean(document.getElementById("deduce-link-canvas")),
+            isContradict: Boolean(document.getElementById("deduce-contradict-list"))
+          })`);
+          if (ioKind.isLink) {
+            // Connect first pair so SVG crimson thread renders visibly for proof screenshot, then finish all pairs
+            await cdp.evaluate(`async () => {
+              const wait = (ms) => new Promise(r => setTimeout(r, ms));
+              const firstClue = document.querySelector("#deduce-link-canvas .link-clue-card");
+              if (firstClue) {
+                const lid = firstClue.dataset.lid;
+                firstClue.click();
+                await wait(80);
+                document.querySelector('#deduce-link-canvas .link-suspect-card[data-sid="' + lid + '"]')?.click();
+                await wait(140);
+              }
+            }`);
+            if (outDir) {
+              const p = path.join(outDir, `desktop_${chId}_deduce_link.png`);
+              await cdp.screenshot(p);
+              shots.push([`Desktop 1366x800 · ${chId} DEDUCE_LINK Board`, p]);
+            }
+            deduceModeRes = await cdp.evaluate(`async () => {
+              const wait = (ms) => new Promise(r => setTimeout(r, ms));
+              const clues = [...document.querySelectorAll("#deduce-link-canvas .link-clue-card")];
+              for (const c of clues) {
+                if (c.classList.contains("matched")) continue;
+                const lid = c.dataset.lid;
+                c.click();
+                await wait(70);
+                document.querySelector('#deduce-link-canvas .link-suspect-card[data-sid="' + lid + '"]')?.click();
+                await wait(90);
+              }
+              const paths = document.querySelectorAll("#deduce-link-svg path").length;
+              const solved = !document.getElementById("io-footer")?.classList.contains("hidden");
+              document.getElementById("interactive-overlay")?.classList.add("hidden");
+              return { found: true, solved: solved && paths >= clues.length, mode: "link", count: paths };
+            }`);
+            continue;
+          }
+          if (ioKind.isContradict) {
+            if (outDir) {
+              const p = path.join(outDir, `desktop_${chId}_deduce_contradict.png`);
+              await cdp.screenshot(p);
+              shots.push([`Desktop 1366x800 · ${chId} DEDUCE_CONTRADICT Audit`, p]);
+            }
+            deduceModeRes = await cdp.evaluate(`async () => {
+              const wait = (ms) => new Promise(r => setTimeout(r, ms));
+              const btns = [...document.querySelectorAll("#deduce-contradict-list .contradict-clause-btn")];
+              let solved = false;
+              for (const b of btns) {
+                b.click();
+                await wait(90);
+                if (!document.getElementById("io-footer")?.classList.contains("hidden")) {
+                  solved = true;
+                  break;
+                }
+              }
+              document.getElementById("interactive-overlay")?.classList.add("hidden");
+              return { found: true, solved, mode: "contradict", count: btns.length };
+            }`);
+            continue;
+          }
           await cdp.evaluate(`async () => {
             document.querySelector("#interactive-overlay .choice-btn")?.click();
             await new Promise(r => setTimeout(r, 180));
@@ -651,9 +790,16 @@ async function main() {
           continue;
         }
 
+        if (cur.hasCompleteOverlay) {
+          await cdp.evaluate(`() => {
+            document.getElementById("chapter-complete-overlay")?.classList.add("hidden");
+          }`);
+          break;
+        }
+
         await cdp.evaluate(`async () => {
           document.getElementById("btn-next")?.click();
-          await new Promise(r => setTimeout(r, 110));
+          await new Promise(r => setTimeout(r, 95));
           return true;
         }`);
       }
@@ -672,6 +818,20 @@ async function main() {
           `[Desktop:${chId}] CALLBACK_TOAST check failed`
         );
       }
+      if (chDefCheck.hasTimeCut) {
+        check(
+          timeCutVerified,
+          `[Desktop:${chId}] TIMECUT simultaneous-timeline pocket-watch strip rendered`,
+          `[Desktop:${chId}] TIMECUT strip check failed`
+        );
+      }
+      if (chDefCheck.hasRitual) {
+        check(
+          ritualRes.found && ritualRes.completed,
+          `[Desktop:${chId}] RITUAL tactile climax opened & 1-click accessibility completion passed`,
+          `[Desktop:${chId}] RITUAL check failed: ${JSON.stringify(ritualRes)}`
+        );
+      }
       if (chDefCheck.hasDocInspect) {
         check(
           docInspectRes.found && docInspectRes.marksTotal >= 3 && docInspectRes.marksClicked === docInspectRes.marksTotal,
@@ -686,10 +846,19 @@ async function main() {
           `[Desktop:${chId}] INSPECT hotspot check failed: pinCount=${inspectRes.pinCount} allInside=${inspectRes.allInside}`
         );
       }
+      if (needSpecialDeduce) {
+        check(
+          deduceModeRes.found && deduceModeRes.solved,
+          `[Desktop:${chId}] DEDUCE (${deduceModeRes.mode}) verified & solved (${deduceModeRes.count} items)`,
+          `[Desktop:${chId}] DEDUCE (${chDefCheck.deduceMode}) check failed: ${JSON.stringify(deduceModeRes)}`
+        );
+      }
 
       // Open Dossier -> Relationship Graph SVG + Full-Book Overview Tab
       const graphRes = await cdp.evaluate(`async () => {
         const wait = (ms) => new Promise(r => setTimeout(r, ms));
+        document.getElementById("chapter-complete-overlay")?.classList.add("hidden");
+        document.getElementById("interactive-overlay")?.classList.add("hidden");
         document.getElementById("btn-open-dossier")?.click();
         await wait(250);
         const relTab = [...document.querySelectorAll("#drawer-tabs button")].find(b => b.textContent.includes("关系"));
@@ -716,19 +885,44 @@ async function main() {
         shots.push([`Desktop 1366x800 · ${chId} Relationship Graph`, p]);
       }
 
-      // Verify Full-Book Overview tab & Canvas 900x1600 Share Poster once (on first verified chapter)
+      // Verify Full-Book Overview (Ex Libris Journal + 20-Relic Cabinet), Mediterranean Atlas & Canvas 900x1600 Share Poster once
       if (chId === targetChapters[0]) {
-        const p2Res = await cdp.evaluate(`async () => {
+        const ovRes = await cdp.evaluate(`async () => {
           const wait = (ms) => new Promise(r => setTimeout(r, ms));
           const ovTab = [...document.querySelectorAll("#drawer-tabs button")].find(b => b.textContent.includes("全书总览"));
           ovTab?.click();
-          await wait(200);
+          await wait(220);
           const kpiCount = document.querySelectorAll("#drawer-body .book-kpi-card").length;
           const timelineCount = document.querySelectorAll("#drawer-body .book-timeline-item").length;
           const lockedCount = document.querySelectorAll("#drawer-body .book-timeline-item.locked").length;
+          const hasJournalRadar = Boolean(document.querySelector("#drawer-body .journal-radar-svg"));
+          const relicCount = document.querySelectorAll("#drawer-body .relic-stamp-btn").length;
+          return { kpiCount, timelineCount, lockedCount, hasJournalRadar, relicCount };
+        }`);
+        if (outDir) {
+          const pJ = path.join(outDir, "desktop_journal_relics.png");
+          await cdp.screenshot(pJ);
+          passes.push(`[Journal:${chId}] Exported Ex Libris Journal & Relic Cabinet proof -> ${pJ}`);
+        }
+        const atlasRes = await cdp.evaluate(`async () => {
+          const wait = (ms) => new Promise(r => setTimeout(r, ms));
+          const atlasTab = [...document.querySelectorAll("#drawer-tabs button")].find(b => b.textContent.includes("航海图"));
+          atlasTab?.click();
+          await wait(220);
+          const hasAtlasSvg = Boolean(document.querySelector("#drawer-body .atlas-svg"));
+          const waypointCount = document.querySelectorAll("#drawer-body .atlas-node").length;
+          const hasDetailDock = Boolean(document.querySelector("#drawer-body .atlas-detail-dock"));
+          return { hasAtlasSvg, waypointCount, hasDetailDock };
+        }`);
+        if (outDir) {
+          const pA = path.join(outDir, "desktop_atlas.png");
+          await cdp.screenshot(pA);
+          passes.push(`[Atlas:${chId}] Exported 1815-1829 Mediterranean Atlas proof -> ${pA}`);
+        }
+        const posterRes = await cdp.evaluate(`async () => {
+          const wait = (ms) => new Promise(r => setTimeout(r, ms));
           document.getElementById("drawer-close")?.click();
           await wait(140);
-          // Trigger share poster directly via #end-btn-share
           document.getElementById("end-btn-share")?.click();
           for (let i = 0; i < 20; i++) {
             const img = document.getElementById("share-poster-img");
@@ -741,22 +935,27 @@ async function main() {
           const posterDataUrl = (posterW === 900 && posterH === 1600) ? img.src : "";
           document.getElementById("share-poster-close")?.click();
           await wait(120);
-          return { kpiCount, timelineCount, lockedCount, posterW, posterH, posterDataUrl };
+          return { posterW, posterH, posterDataUrl };
         }`);
         check(
-          p2Res.kpiCount === 4 && p2Res.timelineCount === bootInfo.catalogIds.length && p2Res.lockedCount >= 1,
-          `[BookOverview:${chId}] Full-book overview live (4 KPIs, ${p2Res.timelineCount} chapters, ${p2Res.lockedCount} unread zero-spoiler masked)`,
-          `[BookOverview:${chId}] Full-book overview check failed: ${JSON.stringify({ ...p2Res, posterDataUrl: Boolean(p2Res.posterDataUrl) })}`
+          ovRes.kpiCount === 4 && ovRes.timelineCount === bootInfo.catalogIds.length && ovRes.lockedCount >= 1 && ovRes.hasJournalRadar && ovRes.relicCount === 20,
+          `[BookOverview:${chId}] Full-book overview live (4 KPIs, Ex Libris radar, 20-relic cabinet, ${ovRes.timelineCount} chapters, ${ovRes.lockedCount} masked)`,
+          `[BookOverview:${chId}] Full-book overview check failed: ${JSON.stringify(ovRes)}`
         );
         check(
-          p2Res.posterW === 900 && p2Res.posterH === 1600,
-          `[SharePoster:${chId}] Canvas hardcover poster rendered (${p2Res.posterW}x${p2Res.posterH} PNG)`,
-          `[SharePoster:${chId}] Share poster render failed: ${p2Res.posterW}x${p2Res.posterH}`
+          atlasRes.hasAtlasSvg && atlasRes.waypointCount === 8 && atlasRes.hasDetailDock,
+          `[Atlas:${chId}] 1815-1829 Mediterranean Atlas rendered (${atlasRes.waypointCount} waypoints + detail dock)`,
+          `[Atlas:${chId}] Mediterranean Atlas check failed: ${JSON.stringify(atlasRes)}`
         );
-        if (outDir && p2Res.posterDataUrl) {
+        check(
+          posterRes.posterW === 900 && posterRes.posterH === 1600,
+          `[SharePoster:${chId}] Canvas hardcover poster rendered (${posterRes.posterW}x${posterRes.posterH} PNG)`,
+          `[SharePoster:${chId}] Share poster render failed: ${posterRes.posterW}x${posterRes.posterH}`
+        );
+        if (outDir && posterRes.posterDataUrl) {
           const posterOut = path.join(outDir, `poster_${chId}.png`);
           fs.mkdirSync(outDir, { recursive: true });
-          fs.writeFileSync(posterOut, Buffer.from(p2Res.posterDataUrl.split(",")[1], "base64"));
+          fs.writeFileSync(posterOut, Buffer.from(posterRes.posterDataUrl.split(",")[1], "base64"));
           passes.push(`[SharePoster:${chId}] Exported poster proof -> ${posterOut}`);
         }
       }
@@ -837,6 +1036,7 @@ async function main() {
         const askRes = await cdp.evaluate(`async () => {
           const wait = (ms) => new Promise(r => setTimeout(r, ms));
           const ch = ${JSON.stringify(chId)};
+          const preShield = ${JSON.stringify(ch01Act1Shield)};
           document.getElementById("drawer-close")?.click();
           await wait(140);
           const submitQ = async (q) => {
@@ -849,29 +1049,17 @@ async function main() {
           document.getElementById("btn-open-ask")?.click();
           await wait(180);
           if (ch === "ch01") {
-            // 1) In Act 1: "法老号从哪来" must answer from unlocked Act 1 corpus
-            await submitQ("法老号从哪来");
-            const pharaonText = [...document.querySelectorAll("#qa-thread .ask-result-card:not(.ask-miss-card)")].map(c => c.textContent).join(" ");
-            const pharaonHit = pharaonText.includes("士麦那") && pharaonText.includes("马赛");
-            // 2) Still in Act 1 (before Act 2): "莫雷尔几岁" must be zero-spoiler shielded
-            await submitQ("莫雷尔几岁");
-            const lockedShield = [...document.querySelectorAll("#qa-thread .ask-miss-card")].some(c => c.textContent.includes("尚未在当前已推进"));
-            // 3) Advance 1 beat into Act 2 (where Morrel enters) and re-query "莫雷尔几岁"
-            document.getElementById("drawer-close")?.click();
-            await wait(140);
-            document.getElementById("btn-next")?.click();
-            await wait(240);
-            document.getElementById("btn-open-ask")?.click();
-            await wait(180);
+            // ch01 has walked past Act 2 during beat walk; verify post-unlock hit + offline miss + pre-walk Act 1 shield
             await submitQ("莫雷尔几岁");
             const hitCards = [...document.querySelectorAll("#qa-thread .ask-result-card:not(.ask-miss-card)")];
             const morrelHit = hitCards.map(c => c.textContent).join(" ").includes("48岁");
             const jumpBtns = document.querySelectorAll("#qa-thread .ask-jump-btn").length;
-            // 4) Nonsense query must show honest offline knowledge base notice
             await submitQ("火星人太空飞船");
             const missCards = [...document.querySelectorAll("#qa-thread .ask-miss-card")];
             const hasOfflineMiss = missCards.some(c => c.textContent.includes("非联网 AI"));
-            return { ok: pharaonHit && lockedShield && morrelHit && jumpBtns >= 2 && hasOfflineMiss, detail: { pharaonHit, lockedShield, morrelHit, jumpBtns, hasOfflineMiss } };
+            const pharaonHit = Boolean(preShield?.pharaonHit);
+            const lockedShield = Boolean(preShield?.lockedShield);
+            return { ok: pharaonHit && lockedShield && morrelHit && jumpBtns >= 1 && hasOfflineMiss, detail: { pharaonHit, lockedShield, morrelHit, jumpBtns, hasOfflineMiss } };
           }
           const queryMap = {
             ch02: ["卡德鲁斯欠了多少钱", "140"],

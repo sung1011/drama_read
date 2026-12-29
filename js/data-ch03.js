@@ -606,6 +606,12 @@ window.DRAMA_CHAPTERS.push({
       location: "1815.2.24 · 拉雷泽尔沃花棚", pov: "暗流视角：花棚",
       speaker: "caderousse", emotion: "neutral", tone: "在葡萄叶花棚下大嗓门挥手拦人",
       text: "喂！加泰罗尼亚小子！费尔南！跑这么急干嘛？难道连和老朋友喝一杯拉马尔格酒的工夫都没有啦？",
+      callback: {
+        fromLabel: "第二章 · 第五幕《拉雷泽尔沃酒馆》",
+        title: "初春梧桐树下的设局守候",
+        quote: "“走！去拉雷泽尔沃酒馆喝杯拉马尔格酒，我请客！守在路上看他脸色，就全清楚了！”",
+        note: "上一章唐格拉尔特意请客把卡德鲁斯按在这座花棚里守株待兔，果然等来了失魂落魄狂奔而过的费尔南。"
+      },
       covers: ["F03_12"], sourceIdx: 3, unlockChars: ["caderousse", "danglars"]
     },
     {
@@ -613,6 +619,10 @@ window.DRAMA_CHAPTERS.push({
       location: "1815.2.24 · 拉雷泽尔沃花棚", pov: "暗流视角：花棚",
       speaker: "danglars", emotion: "neutral", tone: "桌下用膝盖暗暗顶了卡德鲁斯一下",
       text: "尤其是朋友桌前还摆着几乎满满一瓶好酒的时候。……他一脸落魄样，莫非唐泰斯真大获全胜了？",
+      subtext: {
+        label: "读懂桌下暗肘",
+        text: "唐格拉尔自己滴酒未沾，却拿满瓶红酒留人、用膝盖暗顶卡德鲁斯，盘算着先借醉汉的嘴撬出费尔南的怒火。"
+      },
       covers: ["F03_12"], sourceIdx: 3
     },
     {
@@ -655,6 +665,10 @@ window.DRAMA_CHAPTERS.push({
       location: "1815.2.24 · 拉雷泽尔沃花棚", pov: "暗流视角：花棚",
       speaker: "danglars", emotion: "blush", tone: "杯中酒几乎未动，却被卡德鲁斯一句“像当船长一样板上钉钉”刺得一震",
       text: "（冷压心惊，假意叹息）可怜的兄弟，定是没料到他骤然归来。",
+      subtext: {
+        label: "掀开笑里藏刀",
+        text: "卡德鲁斯脱口点破他的嫉恨令他暗惊，唐格拉尔立刻借敬酒转移视线，顺手往费尔南伤口上再撒一把滚烫的盐。"
+      },
       covers: ["F03_13"], sourceIdx: 3
     },
     {
@@ -700,6 +714,56 @@ window.DRAMA_CHAPTERS.push({
       speaker: "danglars", emotion: "fawn", tone: "佯装拦住冲山丘乱喊的卡德鲁斯，实则句句如投镖刺牛",
       text: "闭嘴吧卡德鲁斯，别打搅人家小情人恩爱！你瞧瞧费尔南先生，跟他学学——人家多“理智”呀。",
       covers: ["F03_15"], sourceIdx: 3
+    },
+    {
+      id: "c3_30b", act: 4, type: "DOCUMENT_INSPECT", stage: "bg_arbor_conspiracy", cam: "cam-fort",
+      location: "1815.2.24 · 加泰罗尼亚村与花棚档案", pov: "证物亲检",
+      speaker: "narrator", emotion: "neutral", tone: "核验加泰罗尼亚婚俗与征兵记事",
+      text: "花棚酒桌暗流涌动。请亲检马赛海港关于加泰罗尼亚村与费尔南的三处档案摘录。",
+      covers: ["F03_04", "F03_05", "F03_10"], sourceIdx: 3,
+      document: {
+        eyebrow: "马赛教区与港署见闻 · 1815",
+        title: "加泰罗尼亚移民村婚俗与征兵手记",
+        subtitle: "1815年2月马赛南郊教区备查——点击三处批注，看清费尔南执念与克制背后的全部隐情",
+        envelope: "LES CATALANS · MARSEILLES · 1815",
+        dateLine: "1815年2月 · 马赛圣尼古拉堡南郊",
+        salutation: "马赛南郊加泰罗尼亚渔村人口与婚俗备录：",
+        waxSeal: "俗",
+        handwritingStyle: "classic",
+        doneButtonLabel: "合上村志备录 · 继续剧情",
+        paragraphs: [
+          ["加泰罗尼亚移民百年聚居于圣尼古拉堡后孤村，至今沿用故土衣饰与方言。村中虽多行表亲联姻，然教区明载此乃", { markId: "m03_custom", text: "相沿成习之乡俗而非具约束力之法律" }, "，女子仍有择偶自由。"],
+          ["本村渔民费尔南·蒙代戈年二十一岁，", { markId: "m03_conscript", text: "已于帝国末年抽中征兵签，仅因暂罢战事获准留乡" }, "，平日以捕鱼为业，寡言而性烈。"],
+          ["若涉情仇争执，加泰罗尼亚汉子素以刚烈闻名；然此番其表妹梅塞苔丝", { markId: "m03_vow", text: "当众立下登莫尔日翁角投礁殉情之重誓" }, "，竟令血性青年进退失据、杀念受缚。"]
+        ],
+        enExcerpt: "“You mistake, Fernand; it is not a law, but merely a custom, and, I pray of you, do not cite this custom in your favor. You are a soldier, and if you remain at the Catalans it is because there is no war.”",
+        marks: [
+          {
+            id: "m03_custom",
+            label: "“只是习俗，不是法律”",
+            tag: "孤女清骨 · 立场",
+            body: "费尔南把族内通婚当成逼婚筹码，却被十七岁的梅塞苔丝一语击碎——她既不虚情吊着表哥，也不肯向守旧偏见妥协半寸。",
+            quote: "“你错了，费尔南；那不是法律，只不过是一种习俗，而且我求你，别拿这种习俗来替你自己说话。”",
+            covers: ["F03_04"]
+          },
+          {
+            id: "m03_conscript",
+            label: "已中征兵签的滞乡渔夫",
+            tag: "身份困境 · 伏笔",
+            body: "费尔南并非无忧无虑的渔民，他随时可能因战事重燃被征入伍；这种身不由己的焦灼，放大了他对前程似锦的爱德蒙的嫉火。",
+            quote: "“你是个已中签的兵，你如今还能留在加泰罗尼亚村，只是因为眼下没有打仗。”",
+            covers: ["F03_05"]
+          },
+          {
+            id: "m03_vow",
+            label: "莫尔日翁角跳崖殉情铁誓",
+            tag: "致命枷锁 · 动刀不能",
+            body: "费尔南不是不敢拼命，而是不敢赌梅塞苔丝真的跳崖——正是这副锁死他短刀的铁链，逼出了花棚里最阴暗的“借刀杀人”念头。",
+            quote: "“费尔南你听好：爱德蒙若遭不测，我必登上莫尔日翁角，一头撞死在礁石上！”",
+            covers: ["F03_10"]
+          }
+        ]
+      }
     },
     {
       id: "c3_31", act: 4, type: "ECHO_CHOICE", stage: "bg_arbor_conspiracy", cam: "cam-if",
@@ -793,6 +857,10 @@ window.DRAMA_CHAPTERS.push({
       location: "1815.2.24 · 拉雷泽尔沃花棚", pov: "暗流视角：密谋",
       speaker: "danglars", emotion: "fawn", tone: "见费尔南喉间窒塞一字吐不出，立刻微笑下套",
       text: "今天订约，明后天订婚……天哪，船长阁下，您可真够心急的！法老号至少三个月内都不会再出海呀。",
+      subtext: {
+        label: "识破微笑下套",
+        text: "故意夸大“心急”与三个月停泊期，就是为了诱导毫无城府的爱德蒙亲口吐露急着成婚背后的行程秘密。"
+      },
       covers: ["F03_18", "F03_19"], sourceIdx: 4
     },
     {
@@ -814,6 +882,12 @@ window.DRAMA_CHAPTERS.push({
       location: "1815.2.24 · 拉雷泽尔沃花棚", pov: "暗流视角：密谋",
       speaker: "danglars", emotion: "venom", tone: "嘴上温和应诺，心底骤然电光石火闪出致命毒计",
       text: "（暗忖）去巴黎——八成是去送厄尔巴岛大元帅交给他的那封密信！这封信给了我绝妙主意！",
+      callback: {
+        fromLabel: "第一章 · 第四幕《半开舱门》",
+        title: "厄尔巴岛包裹与失踪的密信",
+        quote: "“我路过半开的船长室门碰巧瞥见的……许是我看错了！请千万别向唐泰斯提起这事。”",
+        note: "第一章唐格拉尔在甲板上窃见的“厄尔巴岛包裹与信”，此刻与爱德蒙随口说出的“赶赴巴黎”瞬间严丝合缝地拼成杀局！"
+      },
       covers: ["F03_20"], sourceIdx: 4, unlockRel: "rel_paris_trap"
     },
     {
@@ -991,6 +1065,7 @@ window.DRAMA_CHAPTERS.push({
     "c3_28b": "./assets/ch03/audio/c3_28b.m4a",
     "c3_29": "./assets/ch03/audio/c3_29.m4a",
     "c3_30": "./assets/ch03/audio/c3_30.m4a",
+    "c3_30b": "./assets/ch03/audio/c3_30b.m4a",
     "c3_31": "./assets/ch03/audio/c3_31.m4a",
     "c3_31__e1_0": "./assets/ch03/audio/c3_31__e1_0.m4a",
     "c3_31__e1_1": "./assets/ch03/audio/c3_31__e1_1.m4a",

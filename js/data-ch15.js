@@ -491,7 +491,20 @@ window.DRAMA_CHAPTERS.push({
       location: "34号牢房 · 撬石连敲三下，魔术般戛然而止", pov: "全知伊夫堡",
       speaker: "narrator", emotion: "neutral", tone: "第一击刚落，墙那头顿时鸦雀无声",
       text: "他撬下墙角石块，朝传声处连敲三下——第一下刚落，墙内响声竟仿佛施了魔法般戛然而止！",
-      covers: ["F15_10"], sourceIdx: 2
+      covers: ["F15_10"], sourceIdx: 2,
+      ritual: {
+        id: "ch15_wall_knock",
+        kind: "rhythm_knock",
+        targetKnocks: 3,
+        eyebrow: "TACTILE RITUAL · 34号西墙叩击",
+        title: "撬石轻叩西墙，试探壁后神秘刮擦声",
+        desc: "在绝食求死的边缘，34号西墙后传来有节奏的铁器刮石声。点击下方石壁圆盘连叩三下，试探墙后究竟是工匠还是同牢囚徒：",
+        hint: "连续轻叩石墙 3 次倾听回音，或点击右下角无障碍一键完成",
+        skipLabel: "一键叩墙 →",
+        doneLabel: "确认是囚犯 · 继续剧情 →",
+        successNote: "第一叩落壁，刮擦声骤然死寂——若是奉命修缮的工匠绝不会如此警觉，墙那头定是一位渴求自由的同牢人！",
+        covers: ["F15_10"]
+      }
     },
     {
       id: "c15_24", act: 3, type: "BEAT", stage: "bg_starvation_cell", cam: "cam-wide",

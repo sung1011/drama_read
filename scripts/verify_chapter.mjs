@@ -262,6 +262,7 @@ for (const ch of chapters) {
     (n.hotspots || []).forEach((h, hi) => collectCovers(h.covers, `SCRIPT[${idx}].hotspots[${hi}]`));
     (n.document?.marks || []).forEach((m, mi) => collectCovers(m.covers, `SCRIPT[${idx}].document.marks[${mi}]`));
     (n.choice?.options || []).forEach((o, oi) => collectCovers(o.covers, `SCRIPT[${idx}].choice.options[${oi}]`));
+    if (n.ritual?.covers) collectCovers(n.ritual.covers, `SCRIPT[${idx}].ritual`);
   }
   const missingFacts = [...factIds].filter((fid) => !covered.has(fid));
   if (missingFacts.length) {
@@ -317,6 +318,22 @@ for (const ch of chapters) {
       if (n.text.length > beatTextMax) beatTextMax = n.text.length;
       if (n.text.length > MAX_BEAT_CHARS) {
         fail(`[Pacing] ${id}.SCRIPT[${idx}] exceeds ${MAX_BEAT_CHARS} chars (${n.text.length}): "${n.text.slice(0, 32)}..."`);
+      }
+    }
+    if (n.ritual) {
+      const r = n.ritual;
+      const validKinds = new Set(["heat_reveal", "rhythm_knock", "hold_burn", "swipe_cut"]);
+      if (!r.id || !validKinds.has(r.kind) || !r.title || !r.desc) {
+        fail(`[Ritual] ${id}.SCRIPT[${idx}] invalid ritual { id, kind, title, desc }`);
+      } else if (r.kind === "heat_reveal" && (!Array.isArray(r.leftLines) || !r.leftLines.length || !Array.isArray(r.secretLines) || !r.secretLines.length)) {
+        fail(`[Ritual] ${id}.SCRIPT[${idx}] heat_reveal requires non-empty leftLines and secretLines`);
+      } else if (r.kind === "rhythm_knock" && !(Number(r.targetKnocks) >= 2)) {
+        fail(`[Ritual] ${id}.SCRIPT[${idx}] rhythm_knock requires targetKnocks >= 2`);
+      }
+    }
+    if (n.timeCut) {
+      if (!n.timeCut.label || !n.timeCut.note) {
+        fail(`[TimeCut] ${id}.SCRIPT[${idx}] timeCut requires non-empty label and note`);
       }
     }
     if (n.type === "INSPECT") {
@@ -380,6 +397,43 @@ for (const ch of chapters) {
           for (const [oi, o] of d.options.entries()) {
             if (typeof o.correct !== "boolean" || !o.label || !o.feedback) {
               fail(`[Deduce] ${id}.SCRIPT[${idx}].deduce.options[${oi}] missing canonical { label, correct, feedback }`);
+            }
+          }
+          if (d.mode === "link") {
+            if (!Array.isArray(d.linkPairs) || d.linkPairs.length < 3) {
+              fail(`[Deduce] ${id}.SCRIPT[${idx}] DEDUCE mode="link" requires >= 3 linkPairs`);
+            } else {
+              const seenIds = new Set();
+              for (const [pi, p] of d.linkPairs.entries()) {
+                if (!p.id || seenIds.has(p.id) || !p.clueTitle || !p.suspectName) {
+                  fail(`[Deduce] ${id}.SCRIPT[${idx}].deduce.linkPairs[${pi}] invalid or duplicate id/clueTitle/suspectName`);
+                }
+                seenIds.add(p.id);
+                if (p.avatarKey && (!ch.ASSETS || !ch.ASSETS[p.avatarKey])) {
+                  fail(`[Deduce] ${id}.SCRIPT[${idx}].deduce.linkPairs[${pi}] references missing ASSETS.${p.avatarKey}`);
+                }
+              }
+              if (Array.isArray(d.suspectOrder)) {
+                const sorted = [...d.suspectOrder].sort((a, b) => a - b);
+                const expected = d.linkPairs.map((_, i) => i);
+                if (JSON.stringify(sorted) !== JSON.stringify(expected)) {
+                  fail(`[Deduce] ${id}.SCRIPT[${idx}] suspectOrder must be a valid permutation of [0..${d.linkPairs.length - 1}]`);
+                }
+              }
+            }
+          } else if (d.mode === "contradict") {
+            if (!Array.isArray(d.clauses) || d.clauses.length < 3) {
+              fail(`[Deduce] ${id}.SCRIPT[${idx}] DEDUCE mode="contradict" requires >= 3 clauses`);
+            } else {
+              const hits = d.clauses.filter((cl) => cl.isContradiction === true);
+              if (hits.length !== 1) {
+                fail(`[Deduce] ${id}.SCRIPT[${idx}] DEDUCE mode="contradict" must have exactly 1 isContradiction: true clause (found ${hits.length})`);
+              }
+              for (const [ci, cl] of d.clauses.entries()) {
+                if (!cl.speakerLabel || !cl.text || !cl.feedback) {
+                  fail(`[Deduce] ${id}.SCRIPT[${idx}].deduce.clauses[${ci}] missing speakerLabel/text/feedback`);
+                }
+              }
             }
           }
         }
@@ -540,6 +594,30 @@ if (fs.existsSync(assetsRoot)) {
     fail(`[Orphan] Found ${orphanFiles.length} unreferenced media asset(s): ${orphanFiles.join(", ")}`);
   } else {
     pass(`[Assets] All ${referencedAssets.size} referenced media assets exist with 0 orphan files`);
+  }
+}
+
+/* ---------- Gate 7e: Soundscape AMBIENT_SCENE_MAP Coverage ---------- */
+const appSource = fs.readFileSync(path.join(ROOT, "js", "app.js"), "utf8");
+const ambientBlock = appSource.match(/const\s+AMBIENT_SCENE_MAP\s*=\s*\{([\s\S]*?)\};/);
+if (!ambientBlock) {
+  fail("[Soundscape] Could not find AMBIENT_SCENE_MAP in js/app.js");
+} else {
+  const mappedStages = new Set([...ambientBlock[1].matchAll(/([a-zA-Z0-9_]+)\s*:/g)].map((m) => m[1]));
+  const allStages = new Set();
+  const unmappedStages = [];
+  for (const ch of chapters) {
+    for (const n of ch.SCRIPT || []) {
+      if (n.stage && !allStages.has(n.stage)) {
+        allStages.add(n.stage);
+        if (!mappedStages.has(n.stage)) unmappedStages.push(`${ch.id}:${n.stage}`);
+      }
+    }
+  }
+  if (unmappedStages.length) {
+    fail(`[Soundscape] Unmapped stage(s) in AMBIENT_SCENE_MAP: ${unmappedStages.join(", ")}`);
+  } else {
+    pass(`[Soundscape] All ${allStages.size} unique chapter stages explicitly mapped in AMBIENT_SCENE_MAP`);
   }
 }
 

@@ -1099,11 +1099,46 @@ window.DRAMA_CHAPTERS.push({
       text: "（低语）好了，好了，我看这事如今已经顺利发动起来，接下来只需听凭它自行运转便是！",
       covers: ["F04_20"], sourceIdx: 4,
       deduce: {
+        mode: "link",
         unlockRel: "rel_letter_launched",
         eyebrow: "章末洞察推理 · 还原完美嫁祸链",
-        title: "唐格拉尔为何宁可“揉团扔掉信”又“绕道圣维克托门”？",
-        desc: "整合你在第四章目睹的全部心理操纵与地理算计，看穿这场滴水不漏的借刀杀局：",
+        title: "红线连结：还原唐格拉尔的借刀杀局",
+        desc: "点选左侧证物卡片，再点击右侧对应人物，用红线锁定第四章花棚密谋中三人各自扮演的致命角色：",
         clues: ["左手倒斜体匿名信", "揉团掷入花棚角落", "弃新岸码头绕行圣维克托门"],
+        suspectOrder: [1, 2, 0],
+        linkPairs: [
+          {
+            id: "p_danglars",
+            tag: "左手伪笔",
+            clueTitle: "左手倒斜体匿信＋绕道圣维克托门",
+            clueDesc: "假意开玩笑把信揉团抛在角落，又避开新岸码头彻底洗清自己",
+            suspectName: "唐格拉尔",
+            suspectRole: "法老号会计 · 幕后执棋者",
+            avatarKey: "danglars_venom",
+            wrongHint: "谁最懂商船动向、故意用左手反写匿信，还算准了绕道避嫌？"
+          },
+          {
+            id: "p_fernand",
+            tag: "嫉妒执刀",
+            clueTitle: "趁乱拾起纸团奔入马赛投信",
+            clueDesc: "被婚约醋意冲昏头脑，亲自跨过最后一环把匿名信送进官府",
+            suspectName: "费尔南",
+            suspectRole: "加泰罗尼亚渔夫 · 扣动扳机者",
+            avatarKey: "fernand_dark",
+            wrongHint: "谁因梅塞苔丝的婚约几近疯魔，成了唯一亲手投信的执刀人？"
+          },
+          {
+            id: "p_caderousse",
+            tag: "醉酒沉默",
+            clueTitle: "嘴上劝阻却酩酊大醉沦为目击人",
+            clueDesc: "当场作证“只是玩笑揉信”，事后怯懦噤声不敢揭发",
+            suspectName: "卡德鲁斯",
+            suspectRole: "梅扬道裁缝 · 醉酒旁观者",
+            avatarKey: "caderousse_greedy",
+            wrongHint: "谁在酒桌上一边替爱德蒙说好话、一边喝得烂醉成了唐格拉尔的人证？"
+          }
+        ],
+        successFeedback: "完全正确！唐格拉尔自始至终没亲自投送、没留笔迹、还有卡德鲁斯作证他“不过开了个玩笑就把信揉了”——他把嫉妒的费尔南变成唯一扣动扳机的执刀人，自己全身而退。",
         options: [
           {
             correct: false,

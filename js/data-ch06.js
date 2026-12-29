@@ -363,6 +363,10 @@ window.DRAMA_CHAPTERS.push({
     {
       id: "c6_01", act: 1, type: "BEAT", stage: "bg_puget_banquet", cam: "cam-wide",
       location: "1815.2.25 正午 · 大林荫道街皮热府邸", pov: "全知马赛",
+      timeCut: {
+        label: "1815.2.25 正午 · 同刻异地",
+        note: "当拉雷泽尔沃正举杯筹办水手婚宴，大林荫道街皮热府邸正举行贵族订婚盛筵"
+      },
       speaker: "narrator", emotion: "neutral", tone: "同日同城，云泥对照",
       text: "就在唐泰斯举行订婚宴的同一时辰，大林荫道街美杜莎喷泉对面的皮热府邸也正大摆喜宴。",
       covers: ["F06_01"], sourceIdx: 0,

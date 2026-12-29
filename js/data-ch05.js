@@ -1268,11 +1268,46 @@ window.DRAMA_CHAPTERS.push({
       text: "（暗忖）代理船长已到手，只要蠢裁缝闭嘴便是永久船长——他落入司法女神掌心，自会料理！",
       covers: ["F05_22"], sourceIdx: 5,
       deduce: {
+        mode: "link",
         unlockRel: "rel_danglars_captain",
         eyebrow: "章末洞察推理 · 拆解趁乱篡位链",
-        title: "订婚宴骤变后短短几小时，唐格拉尔凭哪三步完成了从会计到代理船长的跃升？",
-        desc: "串联拉雷泽尔沃残席与马赛旧港码头的全部交锋，还原唐格拉尔如何一边洗白自己、一边稳拿帅印：",
+        title: "红线连结：半日之内法老号如何易主？",
+        desc: "点选左侧事件卡片，再点击右侧对应人物，用红线还原订婚宴骤变后短短几小时内的权力易手链：",
         clues: ["海关咖啡烟草烟雾弹", "借波利卡尔叔叔向船东表忠", "顺势请缨暂代法老号船长"],
+        suspectOrder: [2, 0, 1],
+        linkPairs: [
+          {
+            id: "p_commissary",
+            tag: "依法拘捕",
+            clueTitle: "率四名士兵破席宣读拘捕令",
+            clueDesc: "冷面执行司法命令带走爱德蒙，绝不透露密报内情，骤然撕出权力真空",
+            suspectName: "警务专员",
+            suspectRole: "马赛司法执令官",
+            avatarKey: "commissary_stern",
+            wrongHint: "是谁带队踏入拉雷泽尔沃二楼大厅、依法押走新郎？"
+          },
+          {
+            id: "p_danglars",
+            tag: "烟雾篡位",
+            clueTitle: "海关违禁品烟雾弹＋三个月暂代请缨",
+            clueDesc: "先在残席威吓卡德鲁斯封口，再到码头顺势请缨接过法老号帅印",
+            suspectName: "唐格拉尔",
+            suspectRole: "新任代理船长",
+            avatarKey: "danglars_fawn",
+            wrongHint: "是谁在残席上编出咖啡烟草走私托词，又在码头顺手拿下了代理船长？"
+          },
+          {
+            id: "p_morrel",
+            tag: "政治顾忌",
+            clueTitle: "忌惮波利卡尔叔叔往事与商号声誉",
+            clueDesc: "唯恐牵涉厄尔巴岛风波连累商行，反倒对“忠心遮掩”的会计深信不疑",
+            suspectName: "莫雷尔",
+            suspectRole: "法老号船东",
+            avatarKey: "morrel_anxious",
+            wrongHint: "谁因忌惮家族的波拿巴旧嫌、急于稳定船队，亲手把帅印暂托给了唐格拉尔？"
+          }
+        ],
+        successFeedback: "完全正确！从拉雷泽尔沃的烟雾弹与封口威吓，到旧港码头的贴耳表忠与“暂代卸货”，唐格拉尔没留丝毫把柄，不到半天便把爱德蒙的船长之位稳稳攥进自己掌心。",
         options: [
           {
             correct: false,

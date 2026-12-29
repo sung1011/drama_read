@@ -307,7 +307,20 @@ window.DRAMA_CHAPTERS.push({
         quote: "“这把小刀连同这把大些的刀，都是我用一只旧铁烛台打磨出来的。”",
         note: "当年在27号地牢炉石下令人惊叹的手工小刀，此刻成了爱德蒙割开麻袋、以死求生的关键利刃！"
       },
-      covers: ["F20_04", "F20_05"], sourceIdx: 1
+      covers: ["F20_04", "F20_05"], sourceIdx: 1,
+      ritual: {
+        id: "ch20_shroud_cut",
+        kind: "swipe_cut",
+        eyebrow: "TACTILE RITUAL · 27号粗麻袋惊天掉包",
+        title: "以神父小刀割开裹尸麻袋缝线",
+        desc: "既生破釜沉舟之念，便再无半分反悔余地！向右拖动下方滑杆，用当年法利亚以旧铁烛台亲手打磨的小刀，亲手划开27号粗帆布裹尸袋缝线：",
+        fabricLabel: "27 号粗帆布裹尸袋缝线 · 向右拖动神父小刀割开",
+        hint: "将底部铜钮滑至最右割开缝线，或点击右下角无障碍一键完成",
+        skipLabel: "一键割开麻袋 →",
+        doneLabel: "背师入34号 · 继续剧情 →",
+        successNote: "粗帆布缝线应刃裂开！爱德蒙毫不犹豫背起恩师遗体穿过暗道，以死求生的惊天越狱正式启幕！",
+        covers: ["F20_04", "F20_05"]
+      }
     },
     {
       id: "c20_07", act: 2, type: "BEAT", stage: "bg_shroud_resolve", cam: "cam-wide",

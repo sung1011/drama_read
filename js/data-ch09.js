@@ -335,6 +335,10 @@ window.DRAMA_CHAPTERS.push({
     {
       id: "c9_01", act: 1, type: "BEAT", stage: "bg_saint_meran_library", cam: "cam-wide",
       location: "1815.2.25 夜 · 大林荫道广场圣梅朗府", pov: "全知马赛",
+      timeCut: {
+        label: "1815.2.25 深夜 · 同刻异地",
+        note: "当夜航渡船将爱德蒙押向伊夫堡黑岩之时，维尔福正重返灯光璀璨的圣梅朗府"
+      },
       speaker: "narrator", emotion: "neutral", tone: "满座宾客正喝咖啡，一进门惊呼四起",
       text: "维尔福赶回大林荫道广场圣梅朗府，客厅宾客正喝咖啡，勒内焦急等候，众人齐呼“砍头官、布鲁图斯”！",
       covers: ["F09_01"], sourceIdx: 0

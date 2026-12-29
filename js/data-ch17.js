@@ -938,14 +938,59 @@ window.DRAMA_CHAPTERS.push({
       text: "爱德蒙彻悟奇冤、脱胎换骨，又在恩师瘫痪之际立下圣血誓言。请串联三条线索，锁定本章命运转折：",
       covers: ["F17_08", "F17_12", "F17_15", "F17_22"], sourceIdx: 5,
       deduce: {
-        eyebrow: "🧩 幕末洞察推理 · 第十七章终",
-        title: "灵魂重塑与圣血重誓：为何迎来明晨终极托付？",
-        desc: "在第十七章《神父的牢房》中，法利亚神父如何重塑爱德蒙的人生轨迹，又为何在章末定下“明晨托付天大要事”？",
+        mode: "link",
+        eyebrow: "幕末洞察推理 · 第十七章终",
+        title: "红线连结：法利亚炉石破案 · 四凶真相板",
+        desc: "法利亚神父凭左手试笔与父子同姓，替爱德蒙撕开了长达数年的奇冤黑幕。点选左侧证物卡片，再点击右侧对应真凶，用红线锁定四名共谋者：",
         clues: [
           "左手试笔与父子同姓破译四凶真相",
           "两年问道与十五月坑道脱胎换骨",
           "僵直瘫痪之际立圣血誓言不离不弃"
         ],
+        suspectOrder: [3, 0, 2, 1],
+        linkPairs: [
+          {
+            id: "p_danglars",
+            tag: "左手伪笔",
+            clueTitle: "左手反写匿名告密信，伪造左倾笔迹",
+            clueDesc: "唯有同船会计熟知厄尔巴岛停泊与船长任命，嫉妒心起执笔起草诬告",
+            suspectName: "唐格拉尔",
+            suspectRole: "法老号会计 · 谋划执笔",
+            avatarKey: "danglars_neutral",
+            wrongHint: "法利亚指出，是谁写惯了右斜花体账簿，才特意用左手反写匿名信？"
+          },
+          {
+            id: "p_fernand",
+            tag: "嫉妒投信",
+            clueTitle: "情敌恨意焚心，亲手把匿名信送交官府",
+            clueDesc: "谁在爱德蒙缺席婚宴后获利最大？对梅塞苔丝痴缠不休的同村渔夫",
+            suspectName: "费尔南",
+            suspectRole: "加泰罗尼亚渔夫 · 投信执刀",
+            avatarKey: "fernand_neutral",
+            wrongHint: "爱德蒙若从马赛消失，谁能顺理成章逼近梅塞苔丝？"
+          },
+          {
+            id: "p_caderousse",
+            tag: "沉默共犯",
+            clueTitle: "酒馆目睹密谋全过程，却怯懦噤声不发",
+            clueDesc: "虽未执笔也未投信，却因懦弱与自私把无辜邻居推进深渊",
+            suspectName: "卡德鲁斯",
+            suspectRole: "梅扬道裁缝 · 沉默旁观",
+            avatarKey: "caderousse_neutral",
+            wrongHint: "谁曾在拉雷泽尔沃花棚同桌共饮，明知阴谋却一声不吭？"
+          },
+          {
+            id: "p_villefort",
+            tag: "父子同姓",
+            clueTitle: "密信收信人诺瓦蒂埃竟是代理检察官亲父",
+            clueDesc: "为保官运与贵族婚约亲手焚信灭口，把唯一活口终身封锁于伊夫堡",
+            suspectName: "德·维尔福",
+            suspectRole: "代理国王检察官 · 终局灭口",
+            avatarKey: "villefort_neutral",
+            wrongHint: "谁听见“巴黎雄鸡街十三号诺瓦蒂埃”后脸色剧变、亲手把密信投入壁炉？"
+          }
+        ],
+        successFeedback: "完全洞悉！四条暗红连线锁死全部真凶——无辜水手已脱胎换骨为洞悉人心的智勇之士；而在恩师僵直瘫痪之际立下的那句“指基督圣血永不相弃”重誓，也正式开启了明晨震撼命运的终极重托！",
         options: [
           {
             label: "法利亚仅教爱德蒙如何挖地道与制绳梯，见自己瘫痪才仓促编出明日要事好留住帮手",

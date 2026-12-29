@@ -4,7 +4,7 @@
    voice casting, and priority multi-bucket Service Worker caching.
    ========================================================================== */
 
-window.DRAMA_CATALOG_VERSION = 25;
+window.DRAMA_CATALOG_VERSION = 27;
 
 window.DRAMA_UPCOMING_CHAPTERS = [
   { shortLabel: "第二十一章", title: "蒂布朗岛", badge: "即将推出" }
@@ -122,7 +122,7 @@ window.DRAMA_CATALOG = [
   {
     id: "ch01",
     number: 1,
-    rev: 9,
+    rev: 10,
     scriptUrl: "./js/data-ch01.js",
     sourceUrl: "./data/source-ch01.json",
     shortLabel: "第一章",
@@ -132,7 +132,7 @@ window.DRAMA_CATALOG = [
     cover: "./assets/ch01/bg_harbor.webp",
     sizeLabel: "1.8MB",
     factCount: 20,
-    scriptLength: 50,
+    scriptLength: 51,
     nextChapterId: "ch02",
     arcEvolution: {
       arcTag: "抵港 · 暗种",
@@ -192,6 +192,7 @@ window.DRAMA_CATALOG = [
       "./assets/ch01/audio/n31.m4a",
       "./assets/ch01/audio/n32.m4a",
       "./assets/ch01/audio/n33.m4a",
+      "./assets/ch01/audio/n33b.m4a",
       "./assets/ch01/audio/n34.m4a",
       "./assets/ch01/audio/n35.m4a",
       "./assets/ch01/audio/n36.m4a",
@@ -215,7 +216,7 @@ window.DRAMA_CATALOG = [
   {
     id: "ch02",
     number: 2,
-    rev: 9,
+    rev: 10,
     scriptUrl: "./js/data-ch02.js",
     sourceUrl: "./data/source-ch02.json",
     shortLabel: "第二章",
@@ -225,7 +226,7 @@ window.DRAMA_CATALOG = [
     cover: "./assets/ch02/bg_reserve_tavern.webp",
     sizeLabel: "1.4MB",
     factCount: 18,
-    scriptLength: 39,
+    scriptLength: 40,
     nextChapterId: "ch03",
     arcEvolution: {
       arcTag: "寒楼 · 结盟",
@@ -263,6 +264,7 @@ window.DRAMA_CATALOG = [
       "./assets/ch02/audio/c2_10.m4a",
       "./assets/ch02/audio/c2_11.m4a",
       "./assets/ch02/audio/c2_12.m4a",
+      "./assets/ch02/audio/c2_12b.m4a",
       "./assets/ch02/audio/c2_13.m4a",
       "./assets/ch02/audio/c2_14.m4a",
       "./assets/ch02/audio/c2_15.m4a",
@@ -299,7 +301,7 @@ window.DRAMA_CATALOG = [
   {
     id: "ch03",
     number: 3,
-    rev: 8,
+    rev: 9,
     scriptUrl: "./js/data-ch03.js",
     sourceUrl: "./data/source-ch03.json",
     shortLabel: "第三章",
@@ -309,7 +311,7 @@ window.DRAMA_CATALOG = [
     cover: "./assets/ch03/bg_catalan_cottage.webp",
     sizeLabel: "2.0MB",
     factCount: 20,
-    scriptLength: 64,
+    scriptLength: 65,
     nextChapterId: "ch04",
     arcEvolution: {
       arcTag: "孤村 · 落子",
@@ -387,6 +389,7 @@ window.DRAMA_CATALOG = [
       "./assets/ch03/audio/c3_28b.m4a",
       "./assets/ch03/audio/c3_29.m4a",
       "./assets/ch03/audio/c3_30.m4a",
+      "./assets/ch03/audio/c3_30b.m4a",
       "./assets/ch03/audio/c3_31.m4a",
       "./assets/ch03/audio/c3_31__e1_0.m4a",
       "./assets/ch03/audio/c3_31__e1_1.m4a",
@@ -412,7 +415,7 @@ window.DRAMA_CATALOG = [
   {
     id: "ch04",
     number: 4,
-    rev: 2,
+    rev: 3,
     scriptUrl: "./js/data-ch04.js",
     sourceUrl: "./data/source-ch04.json",
     shortLabel: "第四章",
@@ -545,7 +548,7 @@ window.DRAMA_CATALOG = [
   {
     id: "ch05",
     number: 5,
-    rev: 3,
+    rev: 4,
     scriptUrl: "./js/data-ch05.js",
     sourceUrl: "./data/source-ch05.json",
     shortLabel: "第五章",
@@ -688,7 +691,7 @@ window.DRAMA_CATALOG = [
   {
     id: "ch06",
     number: 6,
-    rev: 3,
+    rev: 4,
     scriptUrl: "./js/data-ch06.js",
     sourceUrl: "./data/source-ch06.json",
     shortLabel: "第六章",
@@ -808,7 +811,7 @@ window.DRAMA_CATALOG = [
   {
     id: "ch07",
     number: 7,
-    rev: 2,
+    rev: 3,
     scriptUrl: "./js/data-ch07.js",
     sourceUrl: "./data/source-ch07.json",
     shortLabel: "第七章",
@@ -1043,7 +1046,7 @@ window.DRAMA_CATALOG = [
   {
     id: "ch09",
     number: 9,
-    rev: 2,
+    rev: 3,
     scriptUrl: "./js/data-ch09.js",
     sourceUrl: "./data/source-ch09.json",
     shortLabel: "第九章",
@@ -1138,7 +1141,7 @@ window.DRAMA_CATALOG = [
   {
     id: "ch10",
     number: 10,
-    rev: 2,
+    rev: 3,
     scriptUrl: "./js/data-ch10.js",
     sourceUrl: "./data/source-ch10.json",
     shortLabel: "第十章",
@@ -1251,7 +1254,7 @@ window.DRAMA_CATALOG = [
   {
     id: "ch11",
     number: 11,
-    rev: 2,
+    rev: 3,
     scriptUrl: "./js/data-ch11.js",
     sourceUrl: "./data/source-ch11.json",
     shortLabel: "第十一章",
@@ -1374,7 +1377,7 @@ window.DRAMA_CATALOG = [
   {
     id: "ch12",
     number: 12,
-    rev: 2,
+    rev: 3,
     scriptUrl: "./js/data-ch12.js",
     sourceUrl: "./data/source-ch12.json",
     shortLabel: "第十二章",
@@ -1585,7 +1588,7 @@ window.DRAMA_CATALOG = [
   {
     id: "ch14",
     number: 14,
-    rev: 3,
+    rev: 4,
     scriptUrl: "./js/data-ch14.js",
     sourceUrl: "./data/source-ch14.json",
     shortLabel: "第十四章",
@@ -1698,7 +1701,7 @@ window.DRAMA_CATALOG = [
   {
     id: "ch15",
     number: 15,
-    rev: 3,
+    rev: 4,
     scriptUrl: "./js/data-ch15.js",
     sourceUrl: "./data/source-ch15.json",
     shortLabel: "第十五章",
@@ -1912,7 +1915,7 @@ window.DRAMA_CATALOG = [
   {
     id: "ch17",
     number: 17,
-    rev: 3,
+    rev: 4,
     scriptUrl: "./js/data-ch17.js",
     sourceUrl: "./data/source-ch17.json",
     shortLabel: "第十七章",
@@ -2021,7 +2024,7 @@ window.DRAMA_CATALOG = [
   {
     id: "ch18",
     number: 18,
-    rev: 2,
+    rev: 3,
     scriptUrl: "./js/data-ch18.js",
     sourceUrl: "./data/source-ch18.json",
     shortLabel: "第十八章",
@@ -2119,7 +2122,7 @@ window.DRAMA_CATALOG = [
   {
     id: "ch19",
     number: 19,
-    rev: 2,
+    rev: 3,
     scriptUrl: "./js/data-ch19.js",
     sourceUrl: "./data/source-ch19.json",
     shortLabel: "第十九章",
@@ -2213,7 +2216,7 @@ window.DRAMA_CATALOG = [
   {
     id: "ch20",
     number: 20,
-    rev: 1,
+    rev: 2,
     scriptUrl: "./js/data-ch20.js",
     sourceUrl: "./data/source-ch20.json",
     shortLabel: "第二十章",

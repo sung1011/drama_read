@@ -944,7 +944,21 @@ window.DRAMA_CHAPTERS.push({
         text: "爱德蒙以为仁慈的法官在帮自己销毁罪证；其实维尔福毁掉的是能将他亲父诺瓦蒂埃送上断头台、顺带埋葬自己官运与婚约的唯一物证！"
       },
       covers: ["F07_18"], sourceIdx: 5,
-      unlockRel: "rel_noirtier_bolt"
+      unlockRel: "rel_noirtier_bolt",
+      ritual: {
+        id: "ch07_burn_letter",
+        kind: "hold_burn",
+        eyebrow: "TACTILE RITUAL · 亲历壁炉焚信",
+        title: "将厄尔巴岛密信投入烈焰",
+        desc: "维尔福盯着收信人“巴黎雄鸡街十三号诺瓦蒂埃先生”心胆俱裂。长按下方火印，亲眼看这封致命密信在壁炉铁栅内化为焦灰：",
+        letterHeader: "A MONSIEUR NOIRTIER · RUE COQ-HÉRON, 13, PARIS",
+        letterBody: "厄尔巴岛贝特朗元帅托付之绝密来函——全马赛唯一知晓收信人地址的青年，正站在壁炉三步之外。",
+        hint: "长按“长按焚信”直至信纸化灰，或点击右下角无障碍一键完成",
+        skipLabel: "一键焚毁 →",
+        doneLabel: "目睹化灰 · 继续剧情 →",
+        successNote: "焦黑纸灰卷入烟囱——在爱德蒙眼中这是法官的慈悲，在维尔福心中这是埋葬活口的序幕。",
+        covers: ["F07_18"]
+      }
     },
     {
       id: "c7_62", act: 6, type: "BEAT", stage: "cg_noirtier_letter_fire", cam: "cam-wide",
@@ -1016,11 +1030,40 @@ window.DRAMA_CHAPTERS.push({
       text: "确认人犯已被押走之后，这位代理国王检察官整了整衣领，匆匆奔回未婚妻圣梅朗小姐的府邸。",
       covers: ["F07_20"], sourceIdx: 5,
       deduce: {
+        mode: "contradict",
         unlockRel: "rel_fortune_scheme",
-        eyebrow: "章末洞察推理 · 透视壁炉灰烬",
-        title: "维尔福已明知爱德蒙完全无辜，为何还要烧毁密信、骗他起誓否认，并附耳密令警探带人离去？",
-        desc: "串联审讯室里从“准予放行”到“投信入火”的惊天逆转，揭开维尔福冷酷算计的真相：",
+        eyebrow: "章末洞察推理 · 审讯笔录对质",
+        title: "原著对质：指出壁炉焚信前后最虚伪矛盾的一句",
+        desc: "下面摘录了第七章预审室的四句原著对话。请点选其中最自相矛盾、彻底暴露维尔福冷酷算计的一句：",
         clues: ["密信收信人竟是维尔福生父诺瓦蒂埃", "爱德蒙是马赛唯一知晓收信人者", "密信足以瞬间摧毁维尔福仕途与婚约"],
+        transcriptHeader: "1815.2.25 傍晚 · 代理国王检察官预审实录（点击最虚伪自相矛盾的一句）",
+        clauses: [
+          {
+            speakerLabel: "爱德蒙·唐泰斯 · 供述经过",
+            text: "“大元帅问完死讯，托我带一封信给巴黎某人。我返港办妥婚约，原定一小时后完婚、明晨便赴巴黎！”",
+            isContradiction: false,
+            feedback: "这是爱德蒙坦荡无隐的实情供述，连维尔福起初听完都判定他清白无辜。"
+          },
+          {
+            speakerLabel: "爱德蒙·唐泰斯 · 交付物证",
+            text: "“那封信您已经有了——它连同别的信被搜走，就在您桌角那个文件包里！写给巴黎雄鸡街诺瓦蒂埃先生的。”",
+            isContradiction: false,
+            feedback: "爱德蒙毫无心机地主动指明物证去向与收信地址，句句属实、毫无隐瞒。"
+          },
+          {
+            speakerLabel: "德·维尔福 · 投信入壁炉",
+            text: "“指控你最致命的罪证便是这封信——你瞧，我亲手毁掉它了！若另有旁人提审，绝不可吐露此信半个字！”",
+            isContradiction: true,
+            feedback: "一针见血！维尔福口口声声称烧信是为了替爱德蒙销毁“致命罪证”，转头却附耳密令警探秘密押走，并在门合后冷笑宣称要凭这封险些毁了自己的密信“反手挣来泼天富贵”——他毁掉的是牵连自己亲父诺瓦蒂埃的唯一死穴，顺手把清白活口推进深渊！"
+          },
+          {
+            speakerLabel: "爱德蒙·唐泰斯 · 临别起誓",
+            text: "“您尽管放心，我保证矢口否认！这就是我身上仅有的那封信——我发誓！”",
+            isContradiction: false,
+            feedback: "爱德蒙彻底信以为真，把伪善法官当成了救命恩人——虽令人扼腕，却毫无虚伪。"
+          }
+        ],
+        successFeedback: "完全正确！爱德蒙最致命的“罪行”并非通敌，而是他无意间念出了“巴黎雄鸡街十三号诺瓦蒂埃先生”这行地址——为了抹去自己的死穴并独吞密信情报的泼天功劳，维尔福毫不犹豫把清白青年推入了深渊。",
         options: [
           {
             correct: false,

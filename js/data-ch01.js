@@ -511,6 +511,10 @@ window.DRAMA_CHAPTERS.push({
       location: "1815.2.24 · 法老号甲板", pov: "暗流视角：唐格拉尔",
       speaker: "danglars", emotion: "venom", tone: "斜睨爱德蒙，闪过一道寒光",
       text: "是啊，年少轻狂嘛。老船长刚死便擅自掌权，还在厄尔巴岛白白耽搁了一天半！",
+      subtext: {
+        label: "掀开账房面具",
+        text: "他明知接管指挥是大副本分，却故意把“擅自掌权”与波旁王朝最忌讳的“厄尔巴岛”捆在一起，先在船东心里埋下疑根。"
+      },
       covers: ["F01_11"], sourceIdx: 2, unlockClue: "厄尔巴岛停靠一天半", unlockRel: "rel_danglars_envy"
     },
     {
@@ -627,6 +631,10 @@ window.DRAMA_CHAPTERS.push({
       location: "1815.2.24 · 法老号甲板", pov: "暗流视角：唐格拉尔",
       speaker: "danglars", emotion: "fawn", tone: "爱德蒙刚转身，幽灵般凑近试探",
       text: "原来停靠费拉约港是老船长遗命？那对了……勒克莱尔船长没托他转交您一封信吗？",
+      subtext: {
+        label: "窥探他为何骤然提“信”",
+        text: "爱德蒙方才只字未提“信件”，唐格拉尔故意抛出这句试探，就是想核实船东莫雷尔是否知道包裹之外还藏着一封密信。"
+      },
       covers: ["F01_15"], sourceIdx: 3
     },
     {
@@ -641,7 +649,61 @@ window.DRAMA_CHAPTERS.push({
       location: "1815.2.24 · 法老号甲板", pov: "暗流视角：唐格拉尔",
       speaker: "danglars", emotion: "blush", tone: "被当场戳破偷窥，狼狈涨红了脸！",
       text: "我路过半开的船长室门碰巧瞥见的……许是我看错了！请千万别向唐泰斯提起这事。",
+      subtext: {
+        label: "识破仓促掩饰",
+        text: "一句“许是我看错了”看似退让，却已把“半开舱门、包裹与密信”的怀疑钉进了莫雷尔脑海，同时又堵住了爱德蒙得知自己遭窥视的路。"
+      },
       covers: ["F01_15"], sourceIdx: 3, unlockClue: "半开舱门窥见的密信"
+    },
+    {
+      id: "n33b", act: 4, type: "DOCUMENT_INSPECT", stage: "bg_deck", cam: "cam-cabin",
+      location: "1815.2.24 · 法老号海关呈报桌", pov: "证物亲检",
+      speaker: "narrator", emotion: "neutral", tone: "检视航海日志与海关呈报单",
+      text: "海关检疫官登船核验。请亲检法老号抵港日志中的三处关键记录，看清祸根如何埋下。",
+      covers: ["F01_09", "F01_11", "F01_15"], sourceIdx: 3,
+      document: {
+        eyebrow: "商船档卷 · 法老号抵港呈报",
+        title: "法老号航海日志与海关检疫摘录",
+        subtitle: "1815年2月24日马赛旧港入港登账——点击三处朱批条款，核验商行利润、厄尔巴停靠与舱室交接",
+        envelope: "MORREL & FILS · MARSEILLES · 1815.02.24",
+        dateLine: "1815年2月24日 · 马赛圣约翰堡旧港",
+        salutation: "呈莫雷尔父子商行船东暨港口检疫署：",
+        waxSeal: "港",
+        handwritingStyle: "formal-serif",
+        doneButtonLabel: "合上航海日志 · 继续剧情",
+        paragraphs: [
+          ["三桅帆船“法老号”自士麦那返航，途经的里雅斯特与那不勒斯。老船长勒克莱尔病逝后，大副爱德蒙·唐泰斯接掌指挥，", { markId: "m01_cargo", text: "全船货物完好无损，估值利润逾两万五千法郎" }, "。"],
+          ["航程异动登账：离那不勒斯后，船只未因船体破损，却奉亡故船长临终遗命", { markId: "m01_elba", text: "绕航厄尔巴岛费拉约港停靠一日半" }, "，由大副独自登岸移交封印包裹。"],
+          ["随船会计唐格拉尔口头附记：船长弥留之际曾见", { markId: "m01_door", text: "半掩船长室门内除包裹外似另有一封书信交托" }, "，然船东处并未收到此函。"]
+        ],
+        enExcerpt: "“As to taking command of the vessel, that was his duty as captain’s mate; as to losing a day and a half off the Island of Elba, he was wrong, unless the vessel needed repairs.”",
+        marks: [
+          {
+            id: "m01_cargo",
+            label: "完好货单与两万五千法郎利润",
+            tag: "破绽对照 · 功绩",
+            body: "法老号此番满载平安返港，爱德蒙担保单趟利润绝不止两万五千法郎；这正是莫雷尔力排众议、当场起意提拔他为正式船长的底气。",
+            quote: "“全都完好无损，莫雷尔先生，请相信我的话；我劝您，这趟航行的利润要是有人出价两万五千法郎，您都千万别卖。”",
+            covers: ["F01_09"]
+          },
+          {
+            id: "m01_elba",
+            label: "厄尔巴岛一日半的政治雷区",
+            tag: "致命伏笔 · 1815",
+            body: "1815年2月波旁王朝初复辟，厄尔巴岛正是被流放的拿破仑居所。爱德蒙出于水手对船长遗命的赤诚服从独自登岸，却浑然不知这一日半足以招来灭顶之灾。",
+            quote: "“我也不知道原因，先生；那是为了履行勒克莱尔船长的临终遗命，他弥留之际交给我一个包裹，嘱咐我转交贝特朗大元帅。”",
+            covers: ["F01_11", "F01_13"]
+          },
+          {
+            id: "m01_door",
+            label: "半开舱门窥见的神秘书信",
+            tag: "暗流隐患 · 偷窥",
+            body: "爱德蒙与莫雷尔皆未提过书信，唯独唐格拉尔在半开舱门外偷窥到了“包裹与信”。这条不翼而飞的线索，正牢牢攥在嫉妒成狂的会计手里。",
+            quote: "“我路过半开的船长室门碰巧瞥见的……许是我看错了！请千万别向唐泰斯提起这事。”",
+            covers: ["F01_15"]
+          }
+        ]
+      }
     },
 
     /* ---------- ACT 5 ---------- */
@@ -930,6 +992,7 @@ window.DRAMA_CHAPTERS.push({
     "n31": "./assets/ch01/audio/n31.m4a",
     "n32": "./assets/ch01/audio/n32.m4a",
     "n33": "./assets/ch01/audio/n33.m4a",
+    "n33b": "./assets/ch01/audio/n33b.m4a",
     "n34": "./assets/ch01/audio/n34.m4a",
     "n35": "./assets/ch01/audio/n35.m4a",
     "n36": "./assets/ch01/audio/n36.m4a",

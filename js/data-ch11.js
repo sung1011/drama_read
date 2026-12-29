@@ -1021,11 +1021,56 @@ window.DRAMA_CHAPTERS.push({
       text: "男仆热尔曼满脸藏不住的惊愕退出了房间。套房大门缓缓阖上，波旁新贵与波拿巴党父亲正面相对！",
       covers: ["F11_20"], sourceIdx: 4,
       deduce: {
+        mode: "link",
         unlockRel: "rel_father_enters",
         eyebrow: "章末洞察推理 · 透视维尔福两度变色的致命链条",
-        title: "维尔福在杜伊勒里宫明明刚靠胡安湾预警深获圣宠，为何接连反手救下当德雷，又在听闻圣雅克街案与旅馆门铃时两度面无人色？",
-        desc: "串联御前警报、雄鸡街拐角线索与马德里旅馆推门而入的身影，拼齐这一章的生死暗线：",
+        title: "红线连结：胡安湾惊雷与旅馆推门的四方棋局",
+        desc: "点选左侧关键事件卡片，再点击右侧对应人物，用红线拼齐第十一章里交缠在一起的四重生死暗线：",
         clues: ["反手救当德雷", "雄鸡街黑眉蓝衣人", "胡安湾臂板电报"],
+        suspectOrder: [2, 3, 0, 1],
+        linkPairs: [
+          {
+            id: "p_louis18",
+            tag: "胡安湾电报",
+            clueTitle: "惊闻登陆戛纳急颁荣誉军团军官勋章",
+            clueDesc: "面对失控政局急需能臣，把先知般呈警的年轻检察官引为心腹",
+            suspectName: "路易十八",
+            suspectRole: "法兰西复辟国王",
+            avatarKey: "louis18_serious",
+            wrongHint: "是谁在读完胡安湾臂板电报后，当场亲授荣誉军团军官十字勋章？"
+          },
+          {
+            id: "p_dandre",
+            tag: "反手保位",
+            clueTitle: "惨白失魂却意外被维尔福出言救下",
+            clueDesc: "维尔福怕他绝望垮台前提审马赛牢房里的唐泰斯，故意反手替他开脱",
+            suspectName: "当德雷",
+            suspectRole: "王国警务大臣",
+            avatarKey: "dandre_panic",
+            wrongHint: "是谁拿着惊雷急报踉跄折返门廊、险被撤职却被维尔福反手相救？"
+          },
+          {
+            id: "p_villefort",
+            tag: "御前假誓",
+            clueTitle: "吻下御赐勋章并发誓绝不探望生父",
+            clueDesc: "刚在国王面前大表忠心、又因听见雄鸡街三字两度面无人色",
+            suspectName: "德·维尔福",
+            suspectRole: "马赛代理国王检察官",
+            avatarKey: "villefort_stern",
+            wrongHint: "是谁在杜伊勒里宫一面领勋表忠，一面心惊肉跳怕牵连马赛旧案？"
+          },
+          {
+            id: "p_noirtier",
+            tag: "雄鸡街凶嫌",
+            clueTitle: "圣雅克街案通缉体貌＋径直推开旅馆房门",
+            clueDesc: "黑发黑眉蓝礼服踪迹指向雄鸡街，此刻竟不请自来闯入儿子套房",
+            suspectName: "诺瓦蒂埃",
+            suspectRole: "前帝国参议员 · 维尔福生父",
+            avatarKey: "noirtier_stern",
+            wrongHint: "警方在雄鸡街拐角跟丢的黑眉蓝衣人、此刻正推门而入的究竟是谁？"
+          }
+        ],
+        successFeedback: "完全正确！大仲马用精密草蛇灰线把两条致命危机死死绞在一起：前脚维尔福才在国王面前发誓“不打算见父亲”并吻下御赐军官勋章，后脚全城通缉的亲父诺瓦蒂埃已径直推开了他的旅馆房门！",
         options: [
           {
             correct: false,

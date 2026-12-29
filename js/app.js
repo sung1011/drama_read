@@ -35,7 +35,11 @@
     check: `<svg class="ui-ic ui-ic-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>`,
     pin: `<svg class="ui-ic ui-ic-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg>`,
     clock: `<svg class="ui-ic ui-ic-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>`,
-    alert: `<svg class="ui-ic ui-ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>`
+    alert: `<svg class="ui-ic ui-ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>`,
+    flame: `<svg class="ui-ic ui-ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c2.8 4 6 6.8 6 11.2a6 6 0 1 1-12 0C6 9.4 9.2 6 12 2z"/><path d="M12 12c1.2 1.8 2.4 3 2.4 4.8a2.4 2.4 0 1 1-4.8 0c0-1.8 1.2-3 2.4-4.8z"/></svg>`,
+    compass: `<svg class="ui-ic ui-ic-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="15.5,8.5 13.4,13.4 8.5,15.5 10.6,10.6"/></svg>`,
+    link: `<svg class="ui-ic ui-ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1 0l2.8-2.8a5 5 0 0 0-7.1-7.1L11.2 4.7"/><path d="M14 11a5 5 0 0 0-7.1 0l-2.8 2.8a5 5 0 0 0 7.1 7.1l1.6-1.6"/></svg>`,
+    relic: `<svg class="ui-ic ui-ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12l2 4v14H4V7l2-4z"/><line x1="8" y1="11" x2="16" y2="11"/><line x1="8" y1="15" x2="13" y2="15"/></svg>`
   };
 
   function toRoman(num) {
@@ -430,7 +434,7 @@
     openDrawer("settings", "prefs");
   }
 
-  /* ---------- Voice Casting & 4-Scene Procedural Soundscape Engine ---------- */
+  /* ---------- Voice Casting & 8-Scene Procedural Cinematic Soundscape Engine ---------- */
   const AMBIENT_SCENE_MAP = {
     bg_harbor: "harbor",
     bg_deck: "harbor",
@@ -450,57 +454,61 @@
     bg_balcony_grief: "catalan",
     bg_port_bargain: "harbor",
     bg_puget_banquet: "tavern",
-    bg_salon_politics: "attic",
-    cg_villefort_letter: "attic",
+    bg_salon_politics: "palace_hearth",
+    cg_villefort_letter: "palace_hearth",
     bg_street_morrel_plea: "harbor",
-    bg_villefort_study: "attic",
-    cg_noirtier_letter_fire: "attic",
-    bg_night_boat_dif: "harbor",
-    cg_boat_carbine: "harbor",
-    bg_dif_cell_dungeon: "attic",
-    bg_saint_meran_library: "attic",
+    bg_villefort_study: "study_quill",
+    cg_noirtier_letter_fire: "study_quill",
+    bg_night_boat_dif: "storm_cliff",
+    cg_boat_carbine: "storm_cliff",
+    bg_dif_cell_dungeon: "dungeon_drip",
+    bg_saint_meran_library: "palace_hearth",
     cg_mercedes_doorway: "harbor",
     bg_catalans_dawn_vigil: "catalan",
-    bg_tuileries_closet: "attic",
-    bg_royal_audience: "attic",
-    cg_dandre_collapse: "attic",
-    bg_tuileries_crisis: "attic",
-    cg_legion_cross: "attic",
-    bg_hotel_madrid_door: "attic",
-    bg_madrid_confrontation: "attic",
-    cg_noirtier_disguise: "attic",
-    bg_rue_tournon_escape: "attic",
-    bg_villefort_petition: "attic",
+    bg_tuileries_closet: "palace_hearth",
+    bg_royal_audience: "palace_hearth",
+    cg_dandre_collapse: "palace_hearth",
+    bg_tuileries_crisis: "palace_hearth",
+    cg_legion_cross: "palace_hearth",
+    bg_hotel_madrid_door: "study_quill",
+    bg_madrid_confrontation: "study_quill",
+    cg_noirtier_disguise: "study_quill",
+    bg_rue_tournon_escape: "study_quill",
+    bg_villefort_petition: "study_quill",
     bg_cape_pharo_farewell: "catalan",
     cg_old_dantes_passing: "attic",
-    bg_dungeon_inspection: "attic",
-    bg_faria_cell_geometry: "attic",
-    cg_register_nothing_done: "attic",
-    bg_starvation_cell: "attic",
-    bg_tunnel_digging: "attic",
-    cg_faria_breakthrough: "attic",
-    bg_cell_window_scout: "attic",
-    bg_cross_tunnel_debate: "attic",
-    cg_scholar_revelation: "attic",
-    bg_faria_chamber_wonders: "attic",
-    bg_conspiracy_deduction: "attic",
-    cg_catalepsy_vigil: "attic",
-    bg_burnt_parchment_morning: "attic",
+    bg_dungeon_inspection: "dungeon_drip",
+    bg_faria_cell_geometry: "dungeon_drip",
+    cg_register_nothing_done: "dungeon_drip",
+    bg_starvation_cell: "dungeon_drip",
+    bg_tunnel_digging: "dungeon_drip",
+    cg_faria_breakthrough: "dungeon_drip",
+    bg_cell_window_scout: "dungeon_drip",
+    bg_cross_tunnel_debate: "dungeon_drip",
+    cg_scholar_revelation: "dungeon_drip",
+    bg_faria_chamber_wonders: "dungeon_drip",
+    bg_conspiracy_deduction: "dungeon_drip",
+    cg_catalepsy_vigil: "dungeon_drip",
+    bg_burnt_parchment_morning: "dungeon_drip",
     bg_borgia_vineyard_feast: "tavern",
-    cg_spada_will_reunited: "attic",
-    bg_monte_cristo_map: "attic",
-    cg_faria_last_blessing: "attic",
-    bg_hot_iron_inspection: "attic",
-    bg_shroud_resolve: "attic",
-    bg_midnight_bier_cannonball: "harbor",
-    cg_sea_cemetery_plunge: "harbor"
+    cg_spada_will_reunited: "dungeon_drip",
+    bg_monte_cristo_map: "dungeon_drip",
+    cg_faria_last_blessing: "dungeon_drip",
+    bg_hot_iron_inspection: "dungeon_drip",
+    bg_shroud_resolve: "dungeon_drip",
+    bg_midnight_bier_cannonball: "storm_cliff",
+    cg_sea_cemetery_plunge: "storm_cliff"
   };
 
   const AMBIENT_PRESETS = {
-    harbor:  { label: "海港波涛", freq: 320, q: 0.7,  lfoRate: 0.13, lfoDepth: 0.020, gain: 0.046, tick: false },
-    attic:   { label: "阁楼静室", freq: 175, q: 0.5,  lfoRate: 0.06, lfoDepth: 0.006, gain: 0.018, tick: true  },
-    tavern:  { label: "酒馆喧嚣", freq: 470, q: 1.05, lfoRate: 0.24, lfoDepth: 0.015, gain: 0.036, tick: false },
-    catalan: { label: "山坡海风", freq: 410, q: 1.3,  lfoRate: 0.18, lfoDepth: 0.022, gain: 0.038, tick: false }
+    harbor:        { label: "马赛旧港", freq: 320, q: 0.72, lfoRate: 0.13, lfoDepth: 0.020, gain: 0.046, detail: null },
+    attic:         { label: "梅扬旧居", freq: 175, q: 0.50, lfoRate: 0.06, lfoDepth: 0.006, gain: 0.018, detail: "clock" },
+    tavern:        { label: "酒馆喧嚣", freq: 470, q: 1.05, lfoRate: 0.24, lfoDepth: 0.015, gain: 0.036, detail: null },
+    catalan:       { label: "山坡海风", freq: 410, q: 1.30, lfoRate: 0.18, lfoDepth: 0.022, gain: 0.038, detail: null },
+    dungeon_drip:  { label: "伊夫堡地牢", freq: 145, q: 1.45, lfoRate: 0.07, lfoDepth: 0.012, gain: 0.034, detail: "drip" },
+    palace_hearth: { label: "王宫壁炉", freq: 245, q: 0.80, lfoRate: 0.10, lfoDepth: 0.011, gain: 0.026, detail: "hearth" },
+    study_quill:   { label: "雨夜书房", freq: 365, q: 0.65, lfoRate: 0.15, lfoDepth: 0.014, gain: 0.030, detail: "rain" },
+    storm_cliff:   { label: "悬崖狂涛", freq: 580, q: 1.55, lfoRate: 0.28, lfoDepth: 0.032, gain: 0.052, detail: null }
   };
 
   const SoundEngine = {
@@ -651,27 +659,75 @@
       return this.zhVoices.find(v => v.voiceURI === uri) || this.zhVoices[0] || null;
     },
 
-    startAtticTick() {
+    startAmbientDetail(detailKind) {
       this.stopAtticTick();
-      if (!this.enabled || !this.ctx) return;
-      let odd = false;
+      if (!this.enabled || !this.ctx || !detailKind) return;
+      let step = 0;
+      const intervalMs = detailKind === "drip" ? 2900 : detailKind === "hearth" ? 1350 : detailKind === "rain" ? 1850 : 1150;
       this.ambientTickTimer = setInterval(() => {
-        if (!this.enabled || !this.ctx || this.currentAmbientScene !== "attic") return;
+        const curPreset = AMBIENT_PRESETS[this.currentAmbientScene];
+        if (!this.enabled || !this.ctx || !curPreset || curPreset.detail !== detailKind) return;
         try {
           const now = this.ctx.currentTime;
-          const osc = this.ctx.createOscillator();
-          const gain = this.ctx.createGain();
-          osc.type = "triangle";
-          osc.frequency.setValueAtTime(odd ? 780 : 920, now);
-          gain.gain.setValueAtTime(0.0085, now);
-          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.045);
-          osc.connect(gain);
-          gain.connect(this.ctx.destination);
-          osc.start(now);
-          osc.stop(now + 0.05);
-          odd = !odd;
+          if (detailKind === "clock") {
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(step % 2 === 0 ? 780 : 920, now);
+            gain.gain.setValueAtTime(0.0085, now);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.045);
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.05);
+          } else if (detailKind === "drip") {
+            // Damp Château d'If cavern water droplet with subtle stone echo
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = "sine";
+            const baseF = 1180 + (step % 3) * 190;
+            osc.frequency.setValueAtTime(baseF, now);
+            osc.frequency.exponentialRampToValueAtTime(baseF * 1.48, now + 0.075);
+            gain.gain.setValueAtTime(0.011, now);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.14);
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.15);
+          } else if (detailKind === "hearth") {
+            // Dignified Tuileries mantle tick + gentle warm ember pop
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = step % 3 === 0 ? "sine" : "triangle";
+            osc.frequency.setValueAtTime(step % 2 === 0 ? 520 : 610, now);
+            gain.gain.setValueAtTime(0.0065, now);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.055);
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.06);
+          } else if (detailKind === "rain") {
+            // Soft raindrop tap against judicial study windowpane
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(680 + (step % 4) * 110, now);
+            osc.frequency.exponentialRampToValueAtTime(340, now + 0.04);
+            gain.gain.setValueAtTime(0.0055, now);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.05);
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.055);
+          }
+          step++;
         } catch (e) {}
-      }, 1150);
+      }, intervalMs);
+    },
+
+    startAtticTick() {
+      const preset = AMBIENT_PRESETS[this.currentAmbientScene];
+      this.startAmbientDetail(preset?.detail || null);
     },
 
     stopAtticTick() {
@@ -691,7 +747,7 @@
       if (this.ambientLfoGain) this.ambientLfoGain.gain.setTargetAtTime(preset.lfoDepth, now, 0.55);
       if (this.enabled) {
         this.ambientGain.gain.setTargetAtTime(preset.gain, now, 0.45);
-        if (preset.tick) this.startAtticTick();
+        if (preset.detail) this.startAmbientDetail(preset.detail);
         else this.stopAtticTick();
       }
     },
@@ -764,7 +820,7 @@
         this.ambientLfo = lfo;
         this.ambientLfoGain = lfoGain;
         this.ambientGain = master;
-        if (preset.tick) this.startAtticTick();
+        if (preset.detail) this.startAmbientDetail(preset.detail);
       } catch (e) {}
     },
 
@@ -808,6 +864,50 @@
         gain.connect(this.ctx.destination);
         osc.start(now);
         osc.stop(now + 1.0);
+      } catch (e) {}
+    },
+
+    playRitualSfx(kind = "knock") {
+      try {
+        if (!this.ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          this.ctx = new AC();
+        }
+        if (this.ctx.state === "suspended") this.ctx.resume();
+        const now = this.ctx.currentTime;
+        if (kind === "knock" || kind === "echo_knock") {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = "triangle";
+          const startF = kind === "echo_knock" ? 195 : 132;
+          osc.frequency.setValueAtTime(startF, now);
+          osc.frequency.exponentialRampToValueAtTime(44, now + 0.13);
+          gain.gain.setValueAtTime(kind === "echo_knock" ? 0.09 : 0.16, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+          osc.connect(gain).connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.17);
+        } else if (kind === "fire" || kind === "burn" || kind === "slice") {
+          const dur = kind === "burn" ? 0.28 : 0.14;
+          const len = Math.floor(this.ctx.sampleRate * dur);
+          const buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+          const d = buf.getChannelData(0);
+          for (let i = 0; i < len; i++) {
+            d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.45));
+          }
+          const src = this.ctx.createBufferSource();
+          src.buffer = buf;
+          const filter = this.ctx.createBiquadFilter();
+          filter.type = kind === "slice" ? "highpass" : "bandpass";
+          filter.frequency.value = kind === "slice" ? 1900 : 880;
+          const gain = this.ctx.createGain();
+          gain.gain.value = kind === "burn" ? 0.12 : 0.075;
+          src.connect(filter).connect(gain).connect(this.ctx.destination);
+          src.start(now);
+        } else {
+          this.playChime("brass");
+        }
       } catch (e) {}
     },
 
@@ -1065,6 +1165,7 @@
     coveredFacts: new Set(),
     visitedHotspots: new Set(),
     visitedDocMarks: new Set(),
+    completedRituals: new Set(),
     unlockedChars: new Set(),
     unlockedClues: new Set(),
     unlockedNotes: new Set(),
@@ -1114,6 +1215,7 @@
         coveredFacts: [...State.coveredFacts],
         visitedHotspots: [...State.visitedHotspots],
         visitedDocMarks: [...State.visitedDocMarks],
+        completedRituals: [...State.completedRituals],
         unlockedChars: [...State.unlockedChars],
         unlockedClues: [...State.unlockedClues],
         unlockedNotes: [...State.unlockedNotes],
@@ -1201,6 +1303,7 @@
       State.coveredFacts = new Set(saved.coveredFacts || []);
       State.visitedHotspots = new Set(saved.visitedHotspots || []);
       State.visitedDocMarks = new Set(saved.visitedDocMarks || []);
+      State.completedRituals = new Set(saved.completedRituals || []);
       State.unlockedChars = new Set(saved.unlockedChars || CH.defaultUnlockedChars);
       State.unlockedClues = new Set(saved.unlockedClues || []);
       State.unlockedNotes = new Set(saved.unlockedNotes || CH.defaultUnlockedNotes);
@@ -1213,6 +1316,7 @@
       State.coveredFacts = new Set();
       State.visitedHotspots = new Set();
       State.visitedDocMarks = new Set();
+      State.completedRituals = new Set();
       State.unlockedChars = new Set(CH.defaultUnlockedChars);
       State.unlockedClues = new Set();
       State.unlockedNotes = new Set(CH.defaultUnlockedNotes);
@@ -2694,6 +2798,7 @@
     SoundEngine.stopSpeech();
     hideInspectUI();
     hideDocumentInspect();
+    hideRitualOverlay();
     if (State.activePopoverEntity) closeEntityPopover(true);
     if (State.activeCallback) closeCallbackPopover(true);
     $("interactive-overlay").classList.add("hidden");
@@ -2713,6 +2818,17 @@
     if (node.act > State.maxUnlockedAct) State.maxUnlockedAct = node.act;
     renderActPips();
     renderDialogueBacklog(index);
+
+    const tcStrip = $("timecut-strip");
+    if (tcStrip) {
+      if (node.timeCut && node.timeCut.label) {
+        $("timecut-label").textContent = node.timeCut.label;
+        $("timecut-note").textContent = node.timeCut.note || "";
+        tcStrip.classList.remove("hidden");
+      } else {
+        tcStrip.classList.add("hidden");
+      }
+    }
 
     $("hdr-location").textContent = node.location || "";
     const povEl = $("hdr-pov");
@@ -2825,12 +2941,22 @@
     preloadUpcomingAudio(index);
 
     if (node.type === "BEAT") {
-      State.pausedByOverlay = false;
-      updateAutoplayButton();
-      if (State.autoPlay) {
-        scheduleAutoAdvance(node.text, node.speaker, clipUrl);
-      } else if (SoundEngine.enabled) {
-        SoundEngine.speak(node.text, node.speaker, State.speed, null, false, clipUrl);
+      if (node.ritual && !fromBack && !State.completedRituals.has(node.ritual.id || node.id)) {
+        State.pausedByOverlay = true;
+        updateAutoplayButton();
+        if (SoundEngine.enabled) SoundEngine.speak(node.text, node.speaker, State.speed, null, false, clipUrl);
+        State.overlayTimer = setTimeout(() => {
+          State.overlayTimer = null;
+          if (CH.SCRIPT[State.idx] === node) renderRitualOverlay(node);
+        }, 420);
+      } else {
+        State.pausedByOverlay = false;
+        updateAutoplayButton();
+        if (State.autoPlay) {
+          scheduleAutoAdvance(node.text, node.speaker, clipUrl);
+        } else if (SoundEngine.enabled) {
+          SoundEngine.speak(node.text, node.speaker, State.speed, null, false, clipUrl);
+        }
       }
     } else if (node.type === "INSPECT") {
       State.pausedByOverlay = true;
@@ -3140,6 +3266,8 @@
 
   function renderEchoChoice(node) {
     const c = node.choice;
+    if ($("interactive-card")) $("interactive-card").classList.remove("is-wide-board");
+    if ($("io-board")) { $("io-board").innerHTML = ""; $("io-board").classList.add("hidden"); }
     $("io-eyebrow").textContent = c.eyebrow || "✦ 命运回响 · 假如分支";
     $("io-title").textContent = c.title || "";
     $("io-desc").textContent = c.desc || "";
@@ -3148,6 +3276,7 @@
     $("io-footer").classList.add("hidden");
 
     const wrap = $("io-options");
+    wrap.classList.remove("hidden");
     wrap.innerHTML = "";
     c.options.forEach((opt, optIdx) => {
       const btn = document.createElement("button");
@@ -3161,6 +3290,7 @@
       btn.onclick = () => {
         $("interactive-overlay").classList.add("hidden");
         if (opt.covers) opt.covers.forEach(f => State.coveredFacts.add(f));
+        recordEchoChoice(CH.id, node, opt, optIdx);
         updateCoverageUI();
         saveProgress();
         if (opt.isCanon) {
@@ -3211,27 +3341,526 @@
     $("echo-banner").classList.add("hidden");
   }
 
+  /* ---------- v4.0 RITUAL Tactile Climax Micro-Interaction Engine ---------- */
+  let ritualCleanup = null;
+
+  function hideRitualOverlay() {
+    if (typeof ritualCleanup === "function") {
+      try { ritualCleanup(); } catch (e) {}
+      ritualCleanup = null;
+    }
+    if ($("ritual-overlay")) $("ritual-overlay").classList.add("hidden");
+  }
+
+  function renderRitualOverlay(node) {
+    const r = node?.ritual;
+    const overlay = $("ritual-overlay");
+    if (!r || !overlay) return;
+    hideRitualOverlay();
+
+    const ritualId = r.id || `${CH.id}_${node.id}`;
+    $("ritual-eyebrow").textContent = r.eyebrow || "TACTILE RITUAL · 亲历名场面";
+    $("ritual-title").textContent = r.title || "";
+    $("ritual-desc").textContent = r.desc || "";
+    const progPill = $("ritual-progress-pill");
+    const hintEl = $("ritual-hint");
+    const skipBtn = $("ritual-skip");
+    const doneBtn = $("ritual-done");
+    const stageEl = $("ritual-stage");
+
+    stageEl.innerHTML = "";
+    progPill.classList.remove("complete");
+    doneBtn.classList.add("hidden");
+    skipBtn.classList.remove("hidden");
+    skipBtn.textContent = r.skipLabel || "一键完成 →";
+    doneBtn.textContent = r.doneLabel || "继续剧情 →";
+    hintEl.textContent = r.hint || "单手即可完成仪式，或点击右下角无障碍一键完成";
+
+    let completed = false;
+    const finishRitual = (doneMsg) => {
+      if (completed) return;
+      completed = true;
+      State.completedRituals.add(ritualId);
+      if (r.covers) r.covers.forEach(f => State.coveredFacts.add(f));
+      if (r.unlockClue) { State.unlockedClues.add(r.unlockClue); setDossierDot(true); }
+      updateCoverageUI();
+      saveProgress();
+      progPill.textContent = "已完成";
+      progPill.classList.add("complete");
+      hintEl.textContent = doneMsg || r.successNote || "名场面仪式已完成，可继续推进剧情";
+      skipBtn.classList.add("hidden");
+      doneBtn.classList.remove("hidden");
+      SoundEngine.playChime("brass");
+    };
+
+    const proceedNext = () => {
+      hideRitualOverlay();
+      State.pausedByOverlay = false;
+      goToNode(State.idx + 1);
+    };
+    doneBtn.onclick = proceedNext;
+
+    if (r.kind === "heat_reveal") {
+      const leftLines = r.leftLines || [];
+      const secretLines = r.secretLines || [];
+      const revealed = new Set();
+      progPill.textContent = "0% 显影";
+      stageEl.innerHTML = `
+        <div class="ritual-parchment" id="rt-parchment">
+          <div class="ritual-char-edge" aria-hidden="true"></div>
+          <div class="ritual-parchment-head font-serif-cn">
+            <span>${escapeHtml(r.paperMeta || "1498年4月25日 · 斯帕达半焚残笺")}</span>
+            <span id="rt-heat-tag">移动烛火炙烤右侧空白处</span>
+          </div>
+          <div class="ritual-ink-grid font-serif-cn">
+            <div class="ritual-ink-left">${leftLines.map(l => `<div>${escapeHtml(l)}</div>`).join("")}</div>
+            <div class="ritual-ink-right" id="rt-secret-col">${secretLines.map((l, i) => `<div class="ritual-secret-line" data-rline="${i}">${escapeHtml(l)}</div>`).join("")}</div>
+          </div>
+          <div class="ritual-candle-glow" id="rt-candle-glow" style="left:72%;top:48%;"></div>
+          <div class="ritual-candle-flame" id="rt-candle-flame" style="left:72%;top:48%;" aria-hidden="true"></div>
+        </div>
+        <div class="ritual-meter-track"><div id="rt-meter-fill" class="ritual-meter-fill" style="width:0%;"></div></div>
+      `;
+      const paper = $("rt-parchment");
+      const glow = $("rt-candle-glow");
+      const flame = $("rt-candle-flame");
+      const fill = $("rt-meter-fill");
+      const lineEls = [...stageEl.querySelectorAll(".ritual-secret-line")];
+      let lastSfxTs = 0;
+
+      const updateHeat = () => {
+        const pct = secretLines.length ? Math.round((revealed.size / secretLines.length) * 100) : 100;
+        fill.style.width = `${pct}%`;
+        progPill.textContent = `${pct}% 显影`;
+        if (revealed.size >= secretLines.length) {
+          if ($("rt-heat-tag")) $("rt-heat-tag").textContent = "✦ 1498 隐墨全文已唤醒";
+          finishRitual(r.successNote);
+        }
+      };
+
+      const onMove = (e) => {
+        if (completed) return;
+        const rect = paper.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        glow.style.left = `${x}px`; glow.style.top = `${y}px`;
+        flame.style.left = `${x}px`; flame.style.top = `${y}px`;
+        let newlyHit = false;
+        lineEls.forEach((el, idx) => {
+          const lr = el.getBoundingClientRect();
+          const dist = Math.hypot(x - (lr.left + lr.width * 0.45 - rect.left), y - (lr.top + lr.height * 0.5 - rect.top));
+          if (dist < 82 && !revealed.has(idx)) {
+            el.classList.remove("warming");
+            el.classList.add("revealed");
+            revealed.add(idx);
+            newlyHit = true;
+          } else if (dist < 126 && !revealed.has(idx)) {
+            el.classList.add("warming");
+          }
+        });
+        if (newlyHit) {
+          const now = Date.now();
+          if (now - lastSfxTs > 240) { lastSfxTs = now; SoundEngine.playRitualSfx("fire"); }
+          updateHeat();
+        }
+      };
+      paper.addEventListener("pointermove", onMove);
+      paper.addEventListener("pointerdown", onMove);
+      skipBtn.onclick = () => {
+        lineEls.forEach((el, i) => { el.classList.remove("warming"); el.classList.add("revealed"); revealed.add(i); });
+        SoundEngine.playRitualSfx("fire");
+        updateHeat();
+      };
+      ritualCleanup = () => {
+        paper.removeEventListener("pointermove", onMove);
+        paper.removeEventListener("pointerdown", onMove);
+      };
+    } else if (r.kind === "rhythm_knock") {
+      const targetKnocks = r.targetKnocks || 3;
+      let knocks = 0;
+      progPill.textContent = `0 / ${targetKnocks} 叩`;
+      stageEl.innerHTML = `
+        <div class="ritual-knock-arena">
+          <div class="ritual-acoustic-box">
+            <div class="ritual-acoustic-top">
+              <span class="font-serif-cn" style="color:#ebd29b;">壁后声波监听 · 34 号牢房西墙</span>
+              <span id="rt-knock-status" class="font-mono" style="color:#e3954b;">● 铁器刮擦持续中</span>
+            </div>
+            <div class="ritual-wave-bars" id="rt-wave-bars"></div>
+            <div class="ritual-knock-slots">
+              <div class="ritual-kslot" id="rt-ks-1"><strong>第一叩</strong>铁器刮擦骤停</div>
+              <div class="ritual-kslot" id="rt-ks-2"><strong>第二叩</strong>死寂确认囚徒</div>
+              <div class="ritual-kslot" id="rt-ks-3"><strong>第三叩</strong>唤醒 27 号回音</div>
+            </div>
+          </div>
+          <button type="button" id="rt-knock-btn" class="ritual-knock-btn">
+            <span class="ritual-knock-ring"></span>
+            <span class="font-serif-cn" style="font-size:15px;font-weight:700;">轻叩石墙</span>
+            <span id="rt-knock-sub" class="font-mono" style="font-size:11px;opacity:0.8;">0 / ${targetKnocks}</span>
+          </button>
+        </div>
+      `;
+      const waveEl = $("rt-wave-bars");
+      const bars = [];
+      for (let i = 0; i < 32; i++) {
+        const b = document.createElement("div");
+        b.className = "ritual-wbar";
+        b.style.height = `${14 + ((i * 19) % 28)}px`;
+        waveEl.appendChild(b);
+        bars.push(b);
+      }
+      const updateKnockUI = () => {
+        progPill.textContent = `${knocks} / ${targetKnocks} 叩`;
+        if ($("rt-knock-sub")) $("rt-knock-sub").textContent = `${knocks} / ${targetKnocks}`;
+        [1, 2, 3].forEach(i => $("rt-ks-" + i)?.classList.toggle("struck", knocks >= i));
+        const st = $("rt-knock-status");
+        if (knocks === 0) {
+          st.textContent = "● 铁器刮擦持续中"; st.style.color = "#e3954b";
+        } else if (knocks < targetKnocks) {
+          st.textContent = "● 第 1 叩后刮擦骤停 · 悬念静默"; st.style.color = "#7cb497";
+          bars.forEach((b, i) => {
+            if (i < 15) { b.style.height = `${14 + ((i * 17) % 26)}px`; b.style.opacity = "0.82"; b.style.background = "#d4984c"; }
+            else if (i === 15) { b.style.height = "40px"; b.style.opacity = "1"; b.style.background = "#ebd29b"; }
+            else { b.style.height = "3px"; b.style.opacity = "0.28"; b.style.background = "#7cb497"; }
+          });
+        } else {
+          st.textContent = "✦ 壁后传回轻叩 · 确认是同牢囚徒"; st.style.color = "#ebd29b";
+          bars.forEach((b, i) => {
+            const peak = (i === 8 || i === 16 || i === 24) ? 40 : (Math.abs(i - 8) === 1 || Math.abs(i - 16) === 1 || Math.abs(i - 24) === 1) ? 22 : 4;
+            b.style.height = `${peak}px`; b.style.opacity = peak > 10 ? "1" : "0.24"; b.style.background = "#ebd29b";
+          });
+          finishRitual(r.successNote);
+        }
+      };
+      const doKnock = () => {
+        if (completed) return;
+        knocks = Math.min(targetKnocks, knocks + 1);
+        SoundEngine.playRitualSfx("knock");
+        const kBtn = $("rt-knock-btn");
+        if (kBtn) { kBtn.classList.remove("pulse"); void kBtn.offsetWidth; kBtn.classList.add("pulse"); }
+        updateKnockUI();
+        if (knocks >= targetKnocks) {
+          setTimeout(() => SoundEngine.playRitualSfx("echo_knock"), 240);
+          setTimeout(() => SoundEngine.playRitualSfx("echo_knock"), 440);
+        }
+      };
+      $("rt-knock-btn").onclick = doKnock;
+      skipBtn.onclick = () => { knocks = targetKnocks; SoundEngine.playRitualSfx("echo_knock"); updateKnockUI(); };
+    } else if (r.kind === "hold_burn") {
+      let progress = 0;
+      let holdTimer = null;
+      progPill.textContent = "0% 焚毁";
+      stageEl.innerHTML = `
+        <div class="ritual-burn-arena">
+          <div class="ritual-burn-letter font-serif-cn" id="rt-burn-letter">
+            <div class="ritual-burn-to font-mono">${escapeHtml(r.letterHeader || "A MONSIEUR NOIRTIER · RUE COQ-HÉRON, PARIS")}</div>
+            <div class="ritual-burn-text">${escapeHtml(r.letterBody || "致巴黎诺瓦蒂埃先生的厄尔巴岛绝密信函——唯一能令维尔福身败名裂的物证。")}</div>
+            <div class="ritual-ash-veil" id="rt-ash-veil" style="height:0%;"></div>
+          </div>
+          <button type="button" id="rt-burn-btn" class="ritual-hold-btn">
+            <svg class="ritual-hold-svg" viewBox="0 0 88 88" aria-hidden="true">
+              <circle cx="44" cy="44" r="38" fill="none" stroke="rgba(214,181,117,0.22)" stroke-width="4"/>
+              <circle id="rt-burn-ring" cx="44" cy="44" r="38" fill="none" stroke="#e3954b" stroke-width="4" stroke-dasharray="238.76" stroke-dashoffset="238.76" stroke-linecap="round"/>
+            </svg>
+            <span class="ritual-hold-inner">${UI_ICONS.flame}<strong class="font-serif-cn">长按焚信</strong></span>
+          </button>
+        </div>
+      `;
+      const ash = $("rt-ash-veil");
+      const ring = $("rt-burn-ring");
+      const burnBtn = $("rt-burn-btn");
+      const applyBurn = () => {
+        const pct = Math.min(100, Math.round(progress));
+        ash.style.height = `${pct}%`;
+        ring.style.strokeDashoffset = String((238.76 * (1 - pct / 100)).toFixed(2));
+        progPill.textContent = `${pct}% 焚毁`;
+        if (pct >= 100) {
+          if (holdTimer) { clearInterval(holdTimer); holdTimer = null; }
+          finishRitual(r.successNote);
+        }
+      };
+      const startHold = (e) => {
+        if (completed) return;
+        e.preventDefault();
+        SoundEngine.playRitualSfx("burn");
+        if (holdTimer) clearInterval(holdTimer);
+        holdTimer = setInterval(() => {
+          progress += 8;
+          applyBurn();
+        }, 65);
+      };
+      const stopHold = () => {
+        if (holdTimer) { clearInterval(holdTimer); holdTimer = null; }
+      };
+      burnBtn.addEventListener("pointerdown", startHold);
+      window.addEventListener("pointerup", stopHold);
+      window.addEventListener("pointercancel", stopHold);
+      skipBtn.onclick = () => { progress = 100; SoundEngine.playRitualSfx("burn"); applyBurn(); };
+      ritualCleanup = () => {
+        stopHold();
+        window.removeEventListener("pointerup", stopHold);
+        window.removeEventListener("pointercancel", stopHold);
+      };
+    } else {
+      // swipe_cut (Ch.20 Shroud canvas seam cut)
+      progPill.textContent = "0% 割开";
+      stageEl.innerHTML = `
+        <div class="ritual-cut-arena">
+          <div class="ritual-canvas-fabric">
+            <div class="ritual-seam-line"></div>
+            <div id="rt-seam-split" class="ritual-seam-split" style="width:0%;"></div>
+            <div class="ritual-fabric-label font-serif-cn">${escapeHtml(r.fabricLabel || "27 号粗帆布裹尸袋缝线 · 拖动神父小刀划开")}</div>
+          </div>
+          <div class="ritual-slider-wrap">
+            <input id="rt-cut-range" class="ritual-cut-range" type="range" min="0" max="100" value="0" aria-label="拖动划开麻袋缝线" />
+          </div>
+        </div>
+      `;
+      const range = $("rt-cut-range");
+      const split = $("rt-seam-split");
+      let lastTick = 0;
+      const onSlide = () => {
+        if (completed) return;
+        const v = Number(range.value || 0);
+        split.style.width = `${v}%`;
+        progPill.textContent = `${v}% 割开`;
+        if (v - lastTick >= 24) { lastTick = v; SoundEngine.playRitualSfx("slice"); }
+        if (v >= 92) {
+          range.value = "100";
+          split.style.width = "100%";
+          finishRitual(r.successNote);
+        }
+      };
+      range.addEventListener("input", onSlide);
+      skipBtn.onclick = () => { range.value = "100"; SoundEngine.playRitualSfx("slice"); onSlide(); };
+    }
+
+    overlay.classList.remove("hidden");
+  }
+
+  /* ---------- v4.0 3-Mode Deduction Engine (choice | link | contradict) ---------- */
+  function completeDeduceSuccess(d, feedbackHtml) {
+    SoundEngine.playChime("brass");
+    State.deductionSolved = true;
+    const relKey = d.unlockRel || CH.deduceUnlockRel;
+    if (relKey) State.unlockedRels.add(relKey);
+    setDossierDot(true);
+    saveProgress();
+    const fb = $("io-feedback");
+    fb.classList.remove("hidden");
+    fb.className = "feedback-box ok";
+    fb.innerHTML = `<strong style="color:#7cb497;display:block;margin-bottom:4px;">✓ 洞察精准！已点亮本章关系墙暗红阴谋线</strong>${feedbackHtml}`;
+    $("io-footer").classList.remove("hidden");
+    $("io-continue").textContent = `合上${CH.shortLabel}幕布 · 查看吸收报告 ▶`;
+    $("io-continue").onclick = () => {
+      $("interactive-overlay").classList.add("hidden");
+      showChapterComplete();
+    };
+  }
+
   function renderDeduceModal(node) {
     const d = node.deduce;
-    $("io-eyebrow").textContent = d.eyebrow || "🧩 幕末洞察推理";
+    const mode = d.mode || "choice";
+    const cardEl = $("interactive-card");
+    const boardEl = $("io-board");
+    const wrap = $("io-options");
+
+    if (cardEl) cardEl.classList.toggle("is-wide-board", mode === "link" || mode === "contradict");
+    const cleanEyebrow = (d.eyebrow || "幕末洞察推理").replace(/^[\uD83E\uDDE9\u2726\s]+/u, "");
+    $("io-eyebrow").textContent = mode === "link"
+      ? `CONSPIRACY LINK · ${cleanEyebrow}`
+      : mode === "contradict"
+        ? `CONTRADICTION AUDIT · ${cleanEyebrow}`
+        : `DEDUCTION · ${cleanEyebrow}`;
     $("io-title").textContent = d.title || "串联暗线 · 锁定本章真相";
     $("io-desc").textContent = d.desc || d.prompt || "";
 
     const cluesEl = $("io-clues");
     cluesEl.innerHTML = "";
-    d.clues.forEach(cl => {
+    (d.clues || []).forEach(cl => {
       const tag = document.createElement("span");
       tag.className = "clue-chip";
       tag.textContent = cl;
       cluesEl.appendChild(tag);
     });
-    cluesEl.classList.remove("hidden");
+    cluesEl.classList.toggle("hidden", mode !== "choice");
     $("io-feedback").classList.add("hidden");
     $("io-footer").classList.add("hidden");
-
-    const wrap = $("io-options");
     wrap.innerHTML = "";
-    d.options.forEach(opt => {
+    boardEl.innerHTML = "";
+    boardEl.classList.add("hidden");
+
+    if (mode === "link" && Array.isArray(d.linkPairs) && d.linkPairs.length >= 3) {
+      wrap.classList.add("hidden");
+      boardEl.classList.remove("hidden");
+      const pairs = d.linkPairs;
+      const rightOrder = Array.isArray(d.suspectOrder) && d.suspectOrder.length === pairs.length
+        ? d.suspectOrder.map(i => pairs[i])
+        : [...pairs.slice(1), pairs[0]];
+
+      const matched = new Map();
+      let selectedId = pairs[0].id;
+
+      boardEl.innerHTML = `
+        <div class="link-board-canvas" id="deduce-link-canvas">
+          <svg class="link-board-svg" id="deduce-link-svg" aria-hidden="true"></svg>
+          <div class="link-board-col" id="deduce-clue-col">
+            ${pairs.map((p, idx) => `
+              <button type="button" class="link-clue-card" data-lid="${escapeHtml(p.id)}">
+                <span class="link-card-kicker font-mono">CLUE 0${idx + 1} · ${escapeHtml(p.tag || "")}</span>
+                <span class="link-card-title font-serif-cn">${escapeHtml(p.clueTitle)}</span>
+                <span class="link-card-sub">${escapeHtml(p.clueDesc || "")}</span>
+                <span class="link-pin-dot" aria-hidden="true"></span>
+              </button>
+            `).join("")}
+          </div>
+          <div class="link-board-col" id="deduce-suspect-col">
+            ${rightOrder.map(p => {
+              const avSrc = p.avatarKey && CH.ASSETS[p.avatarKey] ? CH.ASSETS[p.avatarKey] : (p.avatarSrc || "");
+              return `
+                <button type="button" class="link-suspect-card" data-sid="${escapeHtml(p.id)}">
+                  <span class="link-pin-dot" aria-hidden="true"></span>
+                  ${avSrc ? `<img class="link-suspect-avatar" src="${escapeHtml(avSrc)}" alt="${escapeHtml(p.suspectName)}" />` : ""}
+                  <div class="link-suspect-meta">
+                    <span class="link-suspect-name font-serif-cn">${escapeHtml(p.suspectName)}</span>
+                    <span class="link-suspect-role">${escapeHtml(p.suspectRole || "")}</span>
+                  </div>
+                </button>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `;
+
+      const canvas = $("deduce-link-canvas");
+      const svg = $("deduce-link-svg");
+      const drawLines = () => {
+        if (!canvas || !svg || canvas.offsetWidth < 10) return;
+        const cr = canvas.getBoundingClientRect();
+        svg.setAttribute("viewBox", `0 0 ${cr.width} ${cr.height}`);
+        svg.innerHTML = "";
+        matched.forEach((sid, lid) => {
+          const cDot = canvas.querySelector(`.link-clue-card[data-lid="${lid}"] .link-pin-dot`);
+          const sDot = canvas.querySelector(`.link-suspect-card[data-sid="${sid}"] .link-pin-dot`);
+          if (!cDot || !sDot) return;
+          const a = cDot.getBoundingClientRect();
+          const b = sDot.getBoundingClientRect();
+          if (Math.abs(a.left - b.left) < 20) return;
+          const x1 = a.left + a.width / 2 - cr.left;
+          const y1 = a.top + a.height / 2 - cr.top;
+          const x2 = b.left + b.width / 2 - cr.left;
+          const y2 = b.top + b.height / 2 - cr.top;
+          const mx = (x1 + x2) / 2;
+          const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+          path.setAttribute("d", `M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}`);
+          path.setAttribute("fill", "none");
+          path.setAttribute("stroke", "#c85258");
+          path.setAttribute("stroke-width", "2.3");
+          path.setAttribute("stroke-linecap", "round");
+          svg.appendChild(path);
+        });
+      };
+
+      const syncBoard = () => {
+        canvas.querySelectorAll(".link-clue-card").forEach(el => {
+          const id = el.dataset.lid;
+          el.classList.toggle("matched", matched.has(id));
+          el.classList.toggle("selected", selectedId === id && !matched.has(id));
+        });
+        canvas.querySelectorAll(".link-suspect-card").forEach(el => {
+          const id = el.dataset.sid;
+          el.classList.toggle("matched", [...matched.values()].includes(id));
+        });
+        requestAnimationFrame(drawLines);
+      };
+
+      canvas.querySelectorAll(".link-clue-card").forEach(el => {
+        el.onclick = () => {
+          if (matched.has(el.dataset.lid)) return;
+          selectedId = el.dataset.lid;
+          syncBoard();
+        };
+      });
+      canvas.querySelectorAll(".link-suspect-card").forEach(el => {
+        el.onclick = () => {
+          const sid = el.dataset.sid;
+          if (!selectedId || [...matched.values()].includes(sid)) return;
+          const fb = $("io-feedback");
+          if (sid === selectedId) {
+            matched.set(selectedId, sid);
+            SoundEngine.playRitualSfx("thread");
+            const nextUnmatched = pairs.find(p => !matched.has(p.id));
+            selectedId = nextUnmatched ? nextUnmatched.id : null;
+            syncBoard();
+            if (matched.size >= pairs.length) {
+              const canonOpt = (d.options || []).find(o => o.correct || o.ok);
+              completeDeduceSuccess(d, escapeHtml(d.successFeedback || canonOpt?.feedback || "所有阴谋链条已严丝合缝锁定！"));
+            } else {
+              fb.classList.remove("hidden");
+              fb.className = "feedback-box ok";
+              fb.innerHTML = `<strong style="color:#7cb497;">✓ 红线已锁定（${matched.size}/${pairs.length}）</strong> 请继续配对下一条证物。`;
+            }
+          } else {
+            SoundEngine.playChime("ominous");
+            const curPair = pairs.find(p => p.id === selectedId);
+            fb.classList.remove("hidden");
+            fb.className = "feedback-box warn";
+            fb.innerHTML = `<strong style="color:#f39ea2;display:block;margin-bottom:3px;">暂未对应</strong>${escapeHtml(curPair?.wrongHint || "再结合本章证物细节，看看究竟是谁主导了这一环。")}`;
+          }
+        };
+      });
+
+      $("interactive-overlay").classList.remove("hidden");
+      requestAnimationFrame(syncBoard);
+      return;
+    }
+
+    if (mode === "contradict" && Array.isArray(d.clauses) && d.clauses.length >= 3) {
+      wrap.classList.add("hidden");
+      boardEl.classList.remove("hidden");
+      boardEl.innerHTML = `
+        <div class="contradict-sheet">
+          <div class="contradict-sheet-head font-mono">${escapeHtml(d.transcriptHeader || "原著笔录实录 · 点击最自相矛盾的一句")}</div>
+          <div class="contradict-list" id="deduce-contradict-list">
+            ${d.clauses.map((cl, idx) => `
+              <button type="button" class="contradict-clause-btn" data-cidx="${idx}">
+                <div class="contradict-clause-meta">
+                  <span>${escapeHtml(cl.speakerLabel || "")}</span>
+                  <span>原著实录</span>
+                </div>
+                <div class="contradict-clause-text font-serif-cn">${escapeHtml(cl.text || "")}</div>
+              </button>
+            `).join("")}
+          </div>
+        </div>
+      `;
+      boardEl.querySelectorAll(".contradict-clause-btn").forEach(btn => {
+        btn.onclick = () => {
+          const idx = Number(btn.dataset.cidx);
+          const cl = d.clauses[idx];
+          if (!cl) return;
+          boardEl.querySelectorAll(".contradict-clause-btn").forEach(b => b.classList.remove("is-picked", "is-hit"));
+          btn.classList.add("is-picked");
+          if (cl.isContradiction) {
+            btn.classList.add("is-hit");
+            const canonOpt = (d.options || []).find(o => o.correct || o.ok);
+            completeDeduceSuccess(d, escapeHtml(cl.feedback || d.successFeedback || canonOpt?.feedback || ""));
+          } else {
+            SoundEngine.playChime("ominous");
+            const fb = $("io-feedback");
+            fb.classList.remove("hidden");
+            fb.className = "feedback-box warn";
+            fb.innerHTML = `<strong style="color:#f39ea2;display:block;margin-bottom:4px;">再细品前后辞令</strong>${escapeHtml(cl.feedback || "这句尚合乎表面情理，请留意另一句与角色真实行径最尖锐冲突的台词。")}`;
+          }
+        };
+      });
+      $("interactive-overlay").classList.remove("hidden");
+      return;
+    }
+
+    // Default classic DEDUCE_CHOICE
+    wrap.classList.remove("hidden");
+    (d.options || []).forEach(opt => {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "choice-btn";
@@ -3240,22 +3869,7 @@
         const fb = $("io-feedback");
         fb.classList.remove("hidden");
         if (opt.correct || opt.ok) {
-          SoundEngine.playChime("brass");
-          State.deductionSolved = true;
-          const relKey = d.unlockRel || CH.deduceUnlockRel;
-          if (relKey) {
-            State.unlockedRels.add(relKey);
-          }
-          setDossierDot(true);
-          saveProgress();
-          fb.className = "feedback-box ok";
-          fb.innerHTML = `<strong style="color:#7fd4ad;display:block;margin-bottom:4px;">✓ 洞察精准！已点亮本章关系墙暗红阴谋线</strong>${opt.feedback}`;
-          $("io-footer").classList.remove("hidden");
-          $("io-continue").textContent = `合上${CH.shortLabel}幕布 · 查看吸收报告 ▶`;
-          $("io-continue").onclick = () => {
-            $("interactive-overlay").classList.add("hidden");
-            showChapterComplete();
-          };
+          completeDeduceSuccess(d, opt.feedback);
         } else {
           SoundEngine.playChime("ominous");
           fb.className = "feedback-box warn";
@@ -3411,13 +4025,15 @@
 
     if (State.activeDrawer === "dossier") {
       $("drawer-icon").innerHTML = UI_ICONS.dossier;
-      $("drawer-title").textContent = `${CH.shortLabel}卷宗、关系墙与全书总览`;
+      $("drawer-title").textContent = `${CH.shortLabel}卷宗、航海图与全书总览`;
       makeTab("chars", "人物档案");
       makeTab("graph", "关系网图谱");
       makeTab("notes", "时代注释");
+      makeTab("atlas", "航海图");
       makeTab("overview", "全书总览");
       if (State.drawerSubTab === "chars") renderDossierChars(bodyEl);
       else if (State.drawerSubTab === "graph") renderDossierGraph(bodyEl);
+      else if (State.drawerSubTab === "atlas") renderDossierAtlas(bodyEl);
       else if (State.drawerSubTab === "overview") renderDossierBookOverview(bodyEl);
       else renderDossierNotes(bodyEl);
     } else if (State.activeDrawer === "settings") {
@@ -3654,6 +4270,7 @@
         SoundEngine.ensureCastForAllChapters();
         BookStats.totalSeconds = 0;
         BookStats.byChapter = {};
+        BookStats.echoChoices = {};
         State.autoPlay = true;
         State.speed = 1.0;
         State.showEnSource = false;
@@ -4781,14 +5398,105 @@
     renderThread();
   }
 
-  /* ---------- Full-Book Growth Tracker & Reading Timer ---------- */
+  /* ---------- Full-Book Growth Tracker, Temperament Journal & Relic Cabinet ---------- */
   const BOOK_STATS_KEY = "dramaread_book_stats_v1";
   const BookStats = {
     totalSeconds: 0,
-    byChapter: {}
+    byChapter: {},
+    echoChoices: {}
   };
   let readingTimerLastTs = 0;
   let readingTimerInterval = null;
+
+  const RELIC_ARCHIVE_MANIFEST = [
+    { ch: "ch01", short: "航海日志", title: "法老号航海日志与船长遗命封记" },
+    { ch: "ch02", short: "梅扬账单", title: "梅扬旧居十四苏与欠账字据" },
+    { ch: "ch03", short: "加泰婚约", title: "加泰罗尼亚海湾婚约与船长委任帖" },
+    { ch: "ch04", short: "左手诬信", title: "左手倒斜笔迹匿名诬告信" },
+    { ch: "ch05", short: "王室拘令", title: "马赛警务专员王室拘捕令" },
+    { ch: "ch06", short: "检察急件", title: "圣梅朗府检察署秘书急件" },
+    { ch: "ch07", short: "厄尔巴信", title: "费拉约港密信封套与焚信灰" },
+    { ch: "ch08", short: "伊夫签条", title: "伊夫堡极密收押签条" },
+    { ch: "ch09", short: "抛售密函", title: "侯爵公债抛售函与御前便笺" },
+    { ch: "ch10", short: "警务旧报", title: "二月二十日警务部常例密报" },
+    { ch: "ch11", short: "南方急电", title: "胡安湾臂板急电与圣雅克案摘" },
+    { ch: "ch12", short: "查缉密令", title: "巴黎警务部搜捕诺瓦蒂埃密令" },
+    { ch: "ch13", short: "副署请愿", title: "1815年百日王朝副署请愿书" },
+    { ch: "ch14", short: "大名册批", title: "1816年伊夫堡名册“无从置议”" },
+    { ch: "ch15", short: "地道手记", title: "27号地道十五英尺角度勘误手记" },
+    { ch: "ch16", short: "暗道地形", title: "伊夫堡四壁与铁凿地形复核录" },
+    { ch: "ch17", short: "冤案草条", title: "法老号四凶因果核验草条" },
+    { ch: "ch18", short: "斯帕达嘱", title: "1498年切萨雷·斯帕达隐墨遗嘱" },
+    { ch: "ch19", short: "红铁验尸", title: "伊夫堡27号法定红铁验尸纪要" },
+    { ch: "ch20", short: "抛海规程", title: "伊夫堡夜葬抛海班次规程签条" }
+  ];
+
+  function resolveChoiceTraits(chapterId, node, opt, optIdx) {
+    if (opt && opt.traits && typeof opt.traits === "object") return opt.traits;
+    const txt = `${opt?.label || ""} ${opt?.sub || ""} ${node?.choice?.title || ""}`;
+    const t = { candor: 0, cunning: 0, mercy: 0, vengeance: 0 };
+    if (/坦白|实话|忠诚|诚实|遵命|直说|坚守|信守|宽恕|救|求情|祈祷|坦荡|相告|正史/.test(txt)) t.candor += 2;
+    if (/隐瞒|周旋|伪装|试探|冷静|暗中|缄默|留一手|审慎|推演|算计|布局|先查|按兵|装死|佯/.test(txt)) t.cunning += 2;
+    if (/饶|原谅|怜悯|陪|照料|告别|放手|不杀|护|劝|托付|守候|宽慰|忍让/.test(txt)) t.mercy += 2;
+    if (/复仇|反击|质问|揭发|暴起|搏命|挥刀|誓|雪恨|追责|拼|冲|质询|破釜|毁/.test(txt)) t.vengeance += 2;
+    if (t.candor + t.cunning + t.mercy + t.vengeance === 0) {
+      if (opt?.isCanon) { t.candor += 1; t.cunning += 1; }
+      else if (optIdx % 2 === 0) { t.vengeance += 2; }
+      else { t.cunning += 1; t.mercy += 1; }
+    }
+    return t;
+  }
+
+  function recordEchoChoice(chapterId, node, opt, optIdx) {
+    if (!chapterId || !node) return;
+    const key = `${chapterId}:${node.id || State.idx}`;
+    BookStats.echoChoices[key] = {
+      ch: chapterId,
+      optIdx: Number(optIdx) || 0,
+      isCanon: Boolean(opt?.isCanon),
+      traits: resolveChoiceTraits(chapterId, node, opt, optIdx),
+      ts: Date.now()
+    };
+    saveBookStats();
+  }
+
+  function computeTemperamentProfile() {
+    const entries = Object.values(BookStats.echoChoices || {});
+    const raw = { candor: 3, cunning: 3, mercy: 3, vengeance: 2 };
+    let canonHits = 0;
+    entries.forEach(e => {
+      if (e.isCanon) canonHits++;
+      const tr = e.traits || {};
+      raw.candor += Number(tr.candor || 0);
+      raw.cunning += Number(tr.cunning || 0);
+      raw.mercy += Number(tr.mercy || 0);
+      raw.vengeance += Number(tr.vengeance || 0);
+    });
+    const maxVal = Math.max(6, raw.candor, raw.cunning, raw.mercy, raw.vengeance);
+    const norm = (v) => Math.min(98, Math.max(22, Math.round((v / maxVal) * 90)));
+    const axes = {
+      candor: norm(raw.candor),
+      cunning: norm(raw.cunning),
+      mercy: norm(raw.mercy),
+      vengeance: norm(raw.vengeance)
+    };
+    let archetype = { title: "初航水手 · 命运待启", desc: "随着各章命运回响抉择累积，您的读剧人格罗盘将逐步显影。" };
+    if (entries.length > 0) {
+      if (axes.cunning >= axes.candor && axes.vengeance >= axes.mercy) {
+        archetype = { title: "冷火孤舟 · 基督山雏形", desc: "冷静蛰伏、步步推演，在绝境里磨砺出洞悉人心的锐度。" };
+      } else if (axes.candor >= axes.cunning && axes.mercy >= axes.vengeance) {
+        archetype = { title: "赤诚海员 · 初心未改", desc: "纵使阴谋环伺，仍以义气与良善守住人性底色。" };
+      } else if (axes.cunning >= axes.vengeance && axes.mercy >= 50) {
+        archetype = { title: "明察智者 · 法利亚门徒", desc: "擅以逻辑抽丝剥茧，却始终守住不伤无辜的道德戒律。" };
+      } else {
+        archetype = { title: "烈焰誓者 · 破局而行", desc: "直面不公绝不退缩，宁以孤勇撼动命运棋盘。" };
+      }
+    }
+    const fariaAff = Math.min(96, Math.round(axes.cunning * 0.55 + axes.mercy * 0.45));
+    const edmondAff = Math.min(96, Math.round(axes.candor * 0.48 + axes.vengeance * 0.52));
+    const villefortAff = Math.min(92, Math.max(14, Math.round(axes.cunning * 0.62 + (100 - axes.mercy) * 0.38 - 18)));
+    return { count: entries.length, canonHits, axes, archetype, fariaAff, edmondAff, villefortAff };
+  }
 
   function loadBookStats() {
     try {
@@ -4797,6 +5505,7 @@
       const d = JSON.parse(raw);
       if (typeof d.totalSeconds === "number" && d.totalSeconds >= 0) BookStats.totalSeconds = Math.floor(d.totalSeconds);
       if (d.byChapter && typeof d.byChapter === "object") BookStats.byChapter = { ...d.byChapter };
+      if (d.echoChoices && typeof d.echoChoices === "object") BookStats.echoChoices = { ...d.echoChoices };
     } catch (e) {}
   }
 
@@ -4804,7 +5513,8 @@
     try {
       localStorage.setItem(BOOK_STATS_KEY, JSON.stringify({
         totalSeconds: Math.floor(BookStats.totalSeconds),
-        byChapter: BookStats.byChapter
+        byChapter: BookStats.byChapter,
+        echoChoices: BookStats.echoChoices
       }));
     } catch (e) {}
   }
@@ -4860,6 +5570,7 @@
       const solved = isCur ? Boolean(State.deductionSolved) : Boolean(saved?.deductionSolved);
       const started = cov > 0 || solved || (isCur ? State.maxReachedIdx > 0 : Boolean(saved && saved.idx > 0));
       const completed = solved || pct >= 90;
+      const docCount = isCur ? State.visitedDocMarks.size : (saved?.visitedDocMarks?.length || 0);
       const seconds = BookStats.byChapter[meta.id] || 0;
 
       totalFacts += tot;
@@ -4868,7 +5579,7 @@
       if (completed) completedChapters++;
       if (solved) solvedDeductions++;
 
-      return { meta, covered: cov, total: tot, pct, solved, started, completed, seconds, isCur };
+      return { meta, covered: cov, total: tot, pct, solved, started, completed, docCount, seconds, isCur };
     });
 
     const pct = totalFacts ? Math.round((coveredFacts / totalFacts) * 100) : 0;
@@ -4924,23 +5635,25 @@
   function renderDossierBookOverview(container) {
     flushReadingTimer();
     const m = getBookOverviewMetrics();
+    const temp = computeTemperamentProfile();
+    const chMap = Object.fromEntries(m.chapters.map(it => [it.meta.id, it]));
 
     const hero = document.createElement("div");
     hero.className = "d-card highlight";
     hero.innerHTML = `
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-        <span class="font-serif-cn" style="font-size:15px;font-weight:700;color:#f5ede0;">📚 《基督山伯爵》全书卷宗总览</span>
-        <span class="font-mono" style="font-weight:700;color:#7fd4ad;">${m.pct}% (${m.coveredFacts}/${m.totalFacts})</span>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+        <span class="font-serif-cn" style="font-size:15px;font-weight:700;color:#f5ede0;">《基督山伯爵》全书卷宗总览</span>
+        <span class="font-mono" style="font-weight:700;color:#7cb497;">${m.pct}% (${m.coveredFacts}/${m.totalFacts})</span>
       </div>
       <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:${m.pct}%;"></div></div>
       <div class="book-kpi-grid">
         <div class="book-kpi-card">
           <div class="book-kpi-label">全卷无损要点吸收</div>
-          <div class="book-kpi-val font-mono" style="color:#7fd4ad;">${m.coveredFacts} / ${m.totalFacts}</div>
+          <div class="book-kpi-val font-mono" style="color:#7cb497;">${m.coveredFacts} / ${m.totalFacts}</div>
         </div>
         <div class="book-kpi-card">
           <div class="book-kpi-label">累计沉浸剧读时长</div>
-          <div class="book-kpi-val font-mono" style="color:#ebd08c;">${formatReadingDuration(m.totalSeconds)}</div>
+          <div class="book-kpi-val font-mono" style="color:#ebd29b;">${formatReadingDuration(m.totalSeconds)}</div>
         </div>
         <div class="book-kpi-card">
           <div class="book-kpi-label">已破获暗流推理</div>
@@ -4954,11 +5667,118 @@
     `;
     container.appendChild(hero);
 
+    // Ex Libris Reader Temperament Journal Card (38 ECHO_CHOICE Ledger)
+    const r = (val) => Math.round((val / 100) * 66);
+    const pts = `0,-${r(temp.axes.candor)} ${r(temp.axes.cunning)},0 0,${r(temp.axes.vengeance)} -${r(temp.axes.mercy)},0`;
+    const journalCard = document.createElement("div");
+    journalCard.className = "d-card journal-exlibris-card";
+    journalCard.innerHTML = `
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+        <div>
+          <div class="font-mono" style="font-size:10px;letter-spacing:0.12em;color:#cfa962;">EX LIBRIS · 剧读宿命手账</div>
+          <div class="font-serif-cn" style="font-size:16px;font-weight:700;color:#f6efe2;margin-top:2px;">${escapeHtml(temp.archetype.title)}</div>
+          <div style="font-size:11.5px;color:#9c8f7b;margin-top:2px;">${escapeHtml(temp.archetype.desc)}</div>
+        </div>
+        <span class="font-mono" style="font-size:11px;padding:3px 9px;border-radius:999px;border:1px solid rgba(214,181,117,0.28);color:#ebd29b;">已记 ${temp.count} 次抉择</span>
+      </div>
+      <div class="journal-radar-wrap">
+        <svg viewBox="0 0 320 198" class="journal-radar-svg" aria-label="读者四维文学人格雷达图">
+          <g transform="translate(160,99)">
+            <polygon points="0,-66 66,0 0,66 -66,0" fill="none" stroke="rgba(214,181,117,0.18)" stroke-width="1"/>
+            <polygon points="0,-44 44,0 0,44 -44,0" fill="none" stroke="rgba(214,181,117,0.13)" stroke-width="1"/>
+            <polygon points="0,-22 22,0 0,22 -22,0" fill="none" stroke="rgba(214,181,117,0.09)" stroke-width="1"/>
+            <line x1="0" y1="-66" x2="0" y2="66" stroke="rgba(214,181,117,0.15)"/>
+            <line x1="-66" y1="0" x2="66" y2="0" stroke="rgba(214,181,117,0.15)"/>
+            <polygon points="${pts}" fill="rgba(207,169,98,0.24)" stroke="#ebd29b" stroke-width="1.8"/>
+            <circle cx="0" cy="-${r(temp.axes.candor)}" r="3.2" fill="#ebd29b"/>
+            <circle cx="${r(temp.axes.cunning)}" cy="0" r="3.2" fill="#ebd29b"/>
+            <circle cx="0" cy="${r(temp.axes.vengeance)}" r="3.2" fill="#d96b6f"/>
+            <circle cx="-${r(temp.axes.mercy)}" cy="0" r="3.2" fill="#7cb497"/>
+            <text x="0" y="-76" fill="#f6efe2" font-size="11.5" text-anchor="middle">赤诚 ${temp.axes.candor}%</text>
+            <text x="76" y="4" fill="#ebd29b" font-size="11.5" text-anchor="start">城府 ${temp.axes.cunning}%</text>
+            <text x="0" y="86" fill="#d96b6f" font-size="11.5" text-anchor="middle">铁血 ${temp.axes.vengeance}%</text>
+            <text x="-76" y="4" fill="#7cb497" font-size="11.5" text-anchor="end">仁悯 ${temp.axes.mercy}%</text>
+          </g>
+        </svg>
+      </div>
+      <div class="journal-affinity-list">
+        ${(() => {
+          const maxNum = m.chapters.reduce((mx, it) => ((it.started || it.solved || it.isCur) ? Math.max(mx, it.meta.number || 0) : mx), CH?.number || 1);
+          const fariaOpen = maxNum >= 14;
+          const villefortOpen = maxNum >= 6;
+          return `
+            <div class="journal-aff-row">
+              ${fariaOpen ? `<img src="./assets/ch14/faria_neutral.webp" alt="法利亚" loading="lazy" />` : `<span class="journal-aff-crest" aria-hidden="true">${UI_ICONS.compass}</span>`}
+              <span class="journal-aff-name">${fariaOpen ? "法利亚神父" : "隐秘智者·待启"}</span>
+              <div class="journal-aff-track"><div class="journal-aff-fill" style="width:${temp.fariaAff}%;"></div></div>
+              <span class="font-mono journal-aff-val">${temp.fariaAff}%</span>
+            </div>
+            <div class="journal-aff-row">
+              <img src="./assets/ch01/edmond_neutral.webp" alt="爱德蒙" loading="lazy" />
+              <span class="journal-aff-name">爱德蒙·唐泰斯</span>
+              <div class="journal-aff-track"><div class="journal-aff-fill" style="width:${temp.edmondAff}%;"></div></div>
+              <span class="font-mono journal-aff-val">${temp.edmondAff}%</span>
+            </div>
+            <div class="journal-aff-row">
+              ${villefortOpen ? `<img src="./assets/ch06/villefort_neutral.webp" alt="维尔福" loading="lazy" />` : `<span class="journal-aff-crest" aria-hidden="true">${UI_ICONS.flame}</span>`}
+              <span class="journal-aff-name">${villefortOpen ? "维尔福" : "权力棋手·待启"}</span>
+              <div class="journal-aff-track"><div class="journal-aff-fill is-crimson" style="width:${temp.villefortAff}%;"></div></div>
+              <span class="font-mono journal-aff-val">${temp.villefortAff}%</span>
+            </div>
+          `;
+        })()}
+      </div>
+    `;
+    container.appendChild(journalCard);
+
+    // 20-Document Archival Relic Cabinet (Zero-Spoiler: only reveals title for started/visited chapters)
+    let unlockedRelics = 0;
+    const relicItemsHtml = RELIC_ARCHIVE_MANIFEST.map(rel => {
+      const info = chMap[rel.ch];
+      const isUnlocked = Boolean(info && (info.docCount > 0 || info.solved || info.pct >= 70));
+      if (isUnlocked) unlockedRelics++;
+      const chNum = rel.ch.replace("ch", "");
+      return `
+        <button type="button" class="relic-stamp-btn ${isUnlocked ? "unlocked" : "locked"}" data-relic-ch="${rel.ch}" title="${isUnlocked ? escapeHtml(rel.title) : `阅读第${Number(chNum)}章解锁历史证物`}">
+          <span class="relic-stamp-num font-mono">${chNum}</span>
+          <span class="relic-stamp-name font-serif-cn">${isUnlocked ? escapeHtml(rel.short) : "未启封"}</span>
+        </button>
+      `;
+    }).join("");
+
+    const relicCard = document.createElement("div");
+    relicCard.className = "d-card relic-cabinet-card";
+    relicCard.innerHTML = `
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+        <span class="font-serif-cn" style="font-size:13.5px;font-weight:700;color:#ebd29b;display:inline-flex;align-items:center;gap:6px;">${UI_ICONS.relic} 历史证物藏书柜（防剧透）</span>
+        <span class="font-mono" style="font-size:11px;color:#9c8f7b;">已启封 ${unlockedRelics} / ${RELIC_ARCHIVE_MANIFEST.length}</span>
+      </div>
+      <div class="relic-cabinet-grid">${relicItemsHtml}</div>
+      <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11.5px;color:#9c8f7b;">
+        <span>点击已启封证物可速览，或切至古海图俯瞰地中海航迹</span>
+        <button type="button" id="btn-overview-open-atlas" class="ask-jump-btn">打开 1815 古海图 →</button>
+      </div>
+    `;
+    relicCard.querySelectorAll(".relic-stamp-btn.unlocked").forEach(btn => {
+      btn.onclick = () => {
+        const rel = RELIC_ARCHIVE_MANIFEST.find(r => r.ch === btn.dataset.relicCh);
+        if (rel) showFactToast(`历史证物 · ${rel.ch.toUpperCase()}`, rel.title);
+      };
+    });
+    const atlasBtn = relicCard.querySelector("#btn-overview-open-atlas");
+    if (atlasBtn) {
+      atlasBtn.onclick = () => {
+        State.drawerSubTab = "atlas";
+        renderDrawer();
+      };
+    }
+    container.appendChild(relicCard);
+
     // Chapter-by-Chapter Journey & Cross-Chapter Evolution Timeline (Strictly Zero-Spoiler)
     const evoTitle = document.createElement("div");
     evoTitle.className = "font-serif-cn";
-    evoTitle.style.cssText = "font-size:13.5px;font-weight:700;color:#ebd08c;margin:4px 2px 0;";
-    evoTitle.textContent = "🧭 卷次成长档案与人物关系演化（零剧透）";
+    evoTitle.style.cssText = "font-size:13.5px;font-weight:700;color:#ebd29b;margin:4px 2px 0;display:flex;align-items:center;gap:6px;";
+    evoTitle.innerHTML = `${UI_ICONS.compass}<span>卷次成长档案与人物关系演化（零剧透）</span>`;
     container.appendChild(evoTitle);
 
     const list = document.createElement("div");
@@ -4987,7 +5807,7 @@
                <div><strong style="color:#ebd08c;">暗流节点：</strong>${escapeHtml(evo.conspiracyMilestone || c.title)}</div>
                <div><strong style="color:#b8ae9c;">人物演化：</strong>${escapeHtml(evo.castEvolution || "")}</div>
              </div>`
-          : `<div style="font-size:12px;color:#8e8678;">🔒 启幕本章节后自动解锁跨章人物关系与暗流演化脉络（严格零剧透）。</div>`}
+          : `<div style="font-size:12px;color:#8e8678;">◇ 启幕本章节后自动解锁跨章人物关系与暗流演化脉络（严格零剧透）。</div>`}
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;padding-top:7px;border-top:1px solid rgba(255,255,255,0.07);font-size:11px;color:#9e9482;">
           <span>要点 ${item.covered}/${item.total}${item.seconds > 0 ? ` · 用时 ${formatReadingDuration(item.seconds)}` : ""}</span>
           ${item.isCur
@@ -5006,6 +5826,163 @@
       }
       list.appendChild(card);
     });
+  }
+
+  /* ---------- P2: 1815-1829 Mediterranean Voyage Archival Atlas (Zero-Spoiler Fog) ---------- */
+  const ATLAS_PLACES = [
+    {
+      id: "smyrna", name: "士麦那港", sub: "CH.01 起航港", x: 540, y: 274, anchor: "end", lx: 534, ly: 296,
+      color: "#9e7f48", unlockChs: ["ch01"], jumpCh: "ch01", img: "./assets/ch01/bg_harbor.webp",
+      badge: "法老号起航港",
+      desc: "法老号满载货箱自爱琴海东岸士麦那启航，途经的里雅斯特与那不勒斯返回马赛旧港，拉开了整部《基督山伯爵》的命运序幕。"
+    },
+    {
+      id: "elba", name: "厄尔巴岛 · 费拉约港", sub: "CH.01 & 07", x: 382, y: 174, anchor: "middle", lx: 382, ly: 146,
+      color: "#cfa962", unlockChs: ["ch01", "ch07"], jumpCh: "ch01", img: "./assets/ch01/cg_elba.webp",
+      badge: "1815.02 · 命运源点",
+      desc: "遵循勒克莱尔船长临终遗命的一次靠岸，十九岁的爱德蒙在此晋见贝特朗大元帅并偶遇流放中的拿破仑，带回一封改变所有人命运的密信。"
+    },
+    {
+      id: "marseille", name: "马赛旧港 · 加泰罗尼亚村", sub: "CH.01–07, 09, 13", x: 204, y: 132, anchor: "start", lx: 224, ly: 124,
+      color: "#ebd29b", unlockChs: ["ch01"], jumpCh: "ch01", img: "./assets/ch01/bg_harbor.webp",
+      badge: "第一卷核心舞台",
+      desc: "圣约翰堡旧港、梅扬林荫道四楼、加泰罗尼亚枯叶色小屋、拉雷泽尔沃酒馆订婚宴与司法书房——爱德蒙的爱情、荣耀与冤狱皆于此交锋。"
+    },
+    {
+      id: "paris", name: "巴黎 · 杜伊勒里宫", sub: "CH.10–12 · 1815.03", x: 152, y: 52, anchor: "start", lx: 170, ly: 49,
+      color: "#d96b6f", unlockChs: ["ch10", "ch11", "ch12"], jumpCh: "ch10", img: "./assets/ch10/bg_tuileries_closet.webp",
+      badge: "百日王朝暗潮",
+      desc: "1815年3月初，维尔福携南方惊雷直入路易十八御前密室；胡安湾臂板急电震动王庭，诺瓦蒂埃在马德里旅馆剃须易容瞒过密探。"
+    },
+    {
+      id: "dif", name: "伊夫堡地牢 · 34与27号", sub: "CH.08, 14–20", x: 188, y: 178, anchor: "end", lx: 168, ly: 175,
+      color: "#ebd29b", unlockChs: ["ch08", "ch14", "ch15", "ch16", "ch17", "ch18", "ch19", "ch20"], jumpCh: "ch14", img: "./assets/ch20/cg_sea_cemetery_plunge.webp",
+      badge: "伊夫堡篇 · 7 章",
+      desc: "孤悬马赛外海的黑岩死狱。爱德蒙在此历尽绝望，却因 27 号法利亚神父凿偏十五英尺的地道而重获新生，彻悟冤案真相并纵身跃入冰海。"
+    },
+    {
+      id: "rome", name: "罗马 · 斯帕达旧宅", sub: "CH.18 · 1498 溯源", x: 432, y: 192, anchor: "start", lx: 448, ly: 190,
+      color: "#7cb497", unlockChs: ["ch18"], jumpCh: "ch18", img: "./assets/ch18/bg_burnt_parchment_morning.webp",
+      badge: "1498 毒宴与隐墨",
+      desc: "法利亚神父在罗马斯帕达公爵书斋借炉烬意外烤出 1498 年切萨雷·斯帕达枢机的隐墨遗嘱，揭开尘封三百年的二百万埃居秘藏。"
+    },
+    {
+      id: "montecristo", name: "✦ 基督山岛", sub: "CH.01 / CH.18–19", x: 362, y: 228, anchor: "middle", lx: 362, ly: 254,
+      color: "#7cb497", unlockChs: ["ch18", "ch19"], jumpCh: "ch19", img: "./assets/ch19/bg_monte_cristo_map.webp",
+      badge: "手绘草图坐标",
+      desc: "爱德蒙在第一章曾随口提及的荒凉圆锥孤岛，在第十八、十九章竟化作法利亚神父临终托付的绝密藏宝坐标。"
+    },
+    {
+      id: "tiboulen", name: "蒂布朗岛（Ch.21 迷雾）", sub: "即将推出", x: 144, y: 224, anchor: "end", lx: 128, ly: 242,
+      color: "#6d6254", unlockChs: [], jumpCh: null, img: "./assets/ch20/cg_sea_cemetery_plunge.webp",
+      badge: "第二卷待启",
+      desc: "法利亚神父生前草图中指向的近海礁岛。待第二十一章上线并启幕后，古海图迷雾将自动散去并点亮新航迹。"
+    }
+  ];
+
+  function renderDossierAtlas(container) {
+    const m = getBookOverviewMetrics();
+    const startedSet = new Set(m.chapters.filter(it => it.started || it.solved).map(it => it.meta.id));
+    if (CH && CH.id) startedSet.add(CH.id);
+
+    const isUnlockedPlace = (pl) => pl.unlockChs.length > 0 && pl.unlockChs.some(cid => startedSet.has(cid));
+    const unlockedCount = ATLAS_PLACES.filter(isUnlockedPlace).length;
+
+    let selectedId = ATLAS_PLACES.find(pl => pl.unlockChs.includes(CH?.id))?.id
+      || ATLAS_PLACES.find(isUnlockedPlace)?.id
+      || "marseille";
+
+    const card = document.createElement("div");
+    card.className = "d-card atlas-card";
+
+    const renderAtlas = () => {
+      const active = ATLAS_PLACES.find(p => p.id === selectedId) || ATLAS_PLACES[2];
+      const activeUnlocked = isUnlockedPlace(active);
+
+      const nodesSvg = ATLAS_PLACES.map(pl => {
+        const open = isUnlockedPlace(pl);
+        const sel = pl.id === selectedId;
+        const fill = open ? pl.color : "#5a5146";
+        const label = open ? pl.name : `◇ ${pl.id === "tiboulen" ? "蒂布朗岛（Ch.21）" : "未探索水域"}`;
+        const sub = open ? pl.sub : "推进章节解锁";
+        return `
+          <g class="atlas-node atlas-node-g ${sel ? "is-selected" : ""} ${open ? "is-open" : "is-fog"}" data-atlas-id="${pl.id}">
+            ${sel ? `<circle cx="${pl.x}" cy="${pl.y}" r="16" fill="rgba(235,210,155,0.18)" stroke="#ebd29b" stroke-width="1" stroke-dasharray="3 2"/>` : ""}
+            <circle cx="${pl.x}" cy="${pl.y}" r="${open ? 10 : 7}" fill="${open ? "rgba(207,169,98,0.16)" : "rgba(246,239,226,0.05)"}"/>
+            <circle cx="${pl.x}" cy="${pl.y}" r="${open ? 5.2 : 3.6}" fill="${fill}" stroke="${sel ? "#f6efe2" : "#13100e"}" stroke-width="1.5"/>
+            <text x="${pl.lx}" y="${pl.ly}" fill="${open ? (sel ? "#ebd29b" : "#dfd4c1") : "#756a5c"}" font-size="10.5" font-weight="${sel ? "700" : "400"}" text-anchor="${pl.anchor}">${escapeHtml(label)}</text>
+            <text x="${pl.lx}" y="${pl.ly + 12}" fill="${open ? "#9c8f7b" : "#5e5448"}" font-size="8.8" text-anchor="${pl.anchor}" font-family="monospace">${escapeHtml(sub)}</text>
+          </g>
+        `;
+      }).join("");
+
+      card.innerHTML = `
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+          <div>
+            <div class="font-mono" style="font-size:10px;letter-spacing:0.12em;color:#cfa962;">CARTE DE LA MÉDITERRANÉE · 1815–1829</div>
+            <div class="font-serif-cn" style="font-size:14.5px;font-weight:700;color:#f6efe2;">地中海与巴黎复仇航迹古图</div>
+          </div>
+          <span class="font-mono" style="font-size:11px;color:#ebd29b;">已点亮 ${unlockedCount} / ${ATLAS_PLACES.length - 1}</span>
+        </div>
+        <div class="atlas-svg-box">
+          <svg viewBox="0 0 580 330" class="atlas-svg" role="img" aria-label="1815至1829地中海复仇航迹古图">
+            <g stroke="rgba(214,181,117,0.08)" stroke-width="1">
+              <line x1="0" y1="86" x2="580" y2="86" stroke-dasharray="3 5"/>
+              <line x1="0" y1="176" x2="580" y2="176" stroke-dasharray="3 5"/>
+              <line x1="0" y1="266" x2="580" y2="266" stroke-dasharray="3 5"/>
+              <line x1="145" y1="0" x2="145" y2="330" stroke-dasharray="3 5"/>
+              <line x1="320" y1="0" x2="320" y2="330" stroke-dasharray="3 5"/>
+              <line x1="480" y1="0" x2="480" y2="330" stroke-dasharray="3 5"/>
+            </g>
+            <path d="M16 14 L264 14 L282 78 L248 118 L204 134 L160 128 L120 148 L74 146 L36 184 L16 192 Z" fill="rgba(214,181,117,0.07)" stroke="rgba(214,181,117,0.26)" stroke-width="1.1"/>
+            <path d="M282 78 L345 86 L384 136 L436 196 L478 242 L454 268 L412 222 L370 182 L326 132 L282 106 Z" fill="rgba(214,181,117,0.06)" stroke="rgba(214,181,117,0.22)" stroke-width="1.1"/>
+            <path d="M306 168 L322 162 L328 192 L316 214 L302 204 Z" fill="rgba(214,181,117,0.08)" stroke="rgba(214,181,117,0.28)" stroke-width="1"/>
+            <g transform="translate(64,274)" opacity="0.56">
+              <circle r="24" stroke="#cfa962" stroke-width="0.8" stroke-dasharray="2 3" fill="none"/>
+              <path d="M0 -22 L4 -4 L22 0 L4 4 L0 22 L-4 4 L-22 0 L-4 -4 Z" fill="rgba(207,169,98,0.22)" stroke="#ebd29b" stroke-width="0.8"/>
+              <text x="0" y="-27" fill="#ebd29b" font-size="8.5" text-anchor="middle" font-family="serif">N</text>
+            </g>
+            <path d="M540 274 Q468 250 382 174 Q296 144 204 132" stroke="#cfa962" stroke-width="1.5" stroke-dasharray="4 4" fill="none" opacity="0.7"/>
+            <path d="M204 132 Q168 92 152 52" stroke="#b54a4f" stroke-width="1.5" stroke-dasharray="3 3" fill="none" opacity="${isUnlockedPlace(ATLAS_PLACES[3]) ? "0.85" : "0.2"}"/>
+            <path d="M204 132 L188 178" stroke="#ebd29b" stroke-width="1.8" fill="none" opacity="${isUnlockedPlace(ATLAS_PLACES[4]) ? "0.9" : "0.22"}"/>
+            <path d="M432 192 Q396 216 362 228" stroke="#7cb497" stroke-width="1.4" stroke-dasharray="3 3" fill="none" opacity="${isUnlockedPlace(ATLAS_PLACES[5]) ? "0.85" : "0.18"}"/>
+            <path d="M188 178 Q166 204 144 224" stroke="rgba(246,239,226,0.22)" stroke-width="1.2" stroke-dasharray="3 4" fill="none"/>
+            <text x="304" y="308" fill="rgba(214,181,117,0.18)" font-size="11.5" letter-spacing="6" text-anchor="middle" font-family="Georgia,serif" font-style="italic">MARE MEDITERRANEUM</text>
+            ${nodesSvg}
+          </svg>
+        </div>
+        <div class="atlas-detail-dock">
+          ${activeUnlocked ? `<img class="atlas-dock-thumb" src="${escapeHtml(active.img)}" alt="${escapeHtml(active.name)}" />` : `<div class="atlas-dock-fog" aria-hidden="true">${UI_ICONS.compass}</div>`}
+          <div class="atlas-dock-body">
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px;">
+              <strong class="font-serif-cn" style="font-size:14px;color:#ebd29b;">${escapeHtml(activeUnlocked ? active.name : "未探索航标（防剧透迷雾）")}</strong>
+              <span class="font-mono" style="font-size:10px;padding:1px 7px;border-radius:999px;border:1px solid rgba(214,181,117,0.25);color:#dfd4c1;">${escapeHtml(activeUnlocked ? active.badge : "推进解锁")}</span>
+            </div>
+            <p style="font-size:12px;color:#cfc2ae;line-height:1.58;margin:0;">${escapeHtml(activeUnlocked ? active.desc : "继续阅读后续章节即可吹散此海域迷雾，解锁关联坐标与历史证物。")}</p>
+            ${activeUnlocked && active.jumpCh ? `<div style="margin-top:8px;"><button type="button" id="btn-atlas-jump" class="ask-jump-btn">前往关联章节（${escapeHtml(CATALOG_MAP[active.jumpCh]?.shortLabel || active.jumpCh)}） →</button></div>` : ""}
+          </div>
+        </div>
+      `;
+
+      card.querySelectorAll(".atlas-node-g").forEach(g => {
+        g.onclick = () => {
+          selectedId = g.getAttribute("data-atlas-id");
+          renderAtlas();
+        };
+      });
+      const jBtn = card.querySelector("#btn-atlas-jump");
+      if (jBtn && active.jumpCh) {
+        jBtn.onclick = async () => {
+          saveProgress();
+          closeDrawer();
+          const ok = await loadChapter(active.jumpCh, true);
+          if (ok) goToNode(State.idx);
+        };
+      }
+    };
+
+    renderAtlas();
+    container.appendChild(card);
   }
 
   /* ---------- Canvas Hardcover Share Poster Generator (900x1600 9:16) ---------- */
