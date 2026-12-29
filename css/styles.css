@@ -2763,14 +2763,21 @@ button, input, select, a, [role="button"] {
 
 /* Unabridged Bilingual Source Reader */
 .source-meta-bar {
+  position: sticky;
+  top: -18px;
+  z-index: 6;
+  margin: -18px -22px 0;
+  padding: 12px 22px 10px;
+  background: rgba(20, 17, 15, 0.96);
+  backdrop-filter: blur(8px);
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 8px;
-  padding-bottom: 10px;
   border-bottom: 1px solid var(--border-subtle);
 }
+.source-meta-bar + div .d-card { scroll-margin-top: 64px; }
 .source-badge {
   display: inline-flex;
   align-items: center;
@@ -3671,6 +3678,7 @@ button, input, select, a, [role="button"] {
   .drawer-header { padding: 8px 16px 12px; }
   .drawer-tabs { padding: 8px 16px 0; }
   .drawer-body { padding: 14px 16px calc(18px + env(safe-area-inset-bottom)); }
+  .source-meta-bar { top: -14px; margin: -14px -16px 0; padding: 10px 16px 9px; }
 }
 
 /* ==========================================================================

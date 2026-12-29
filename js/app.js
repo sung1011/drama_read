@@ -1186,7 +1186,8 @@
     autoStartTs: 0,
     pausedByOverlay: false,
     deductionSolved: false,
-    showEnSource: false,
+    showEnSource: true,
+    showEnSourceExplicit: false,
     sourceTargetAct: null,
     stageObjPos: { x: 50, y: 42 },
     chatHistory: []
@@ -1706,6 +1707,7 @@
         autoPlay: State.autoPlay,
         speed: State.speed,
         showEnSource: State.showEnSource,
+        showEnSourceExplicit: State.showEnSourceExplicit,
         userOverrides: SoundEngine.userOverrides
       }));
     } catch (e) {}
@@ -1718,7 +1720,10 @@
       const p = JSON.parse(raw);
       if (typeof p.autoPlay === "boolean") State.autoPlay = p.autoPlay;
       if (typeof p.speed === "number" && State.speeds.includes(p.speed)) State.speed = p.speed;
-      if (typeof p.showEnSource === "boolean") State.showEnSource = p.showEnSource;
+      if (p.showEnSourceExplicit === true && typeof p.showEnSource === "boolean") {
+        State.showEnSource = p.showEnSource;
+        State.showEnSourceExplicit = true;
+      }
       if (p.userOverrides && typeof p.userOverrides === "object") {
         SoundEngine.userOverrides = { ...p.userOverrides };
       }
@@ -4273,7 +4278,8 @@
         BookStats.echoChoices = {};
         State.autoPlay = true;
         State.speed = 1.0;
-        State.showEnSource = false;
+        State.showEnSource = true;
+        State.showEnSourceExplicit = false;
         State.pausedByOverlay = false;
         State.started = false;
         updateSpeedButton();
@@ -4769,7 +4775,7 @@
 
     let fullSource = sourceDataCache.get(activeChapterId) || null;
 
-    const draw = () => {
+    const draw = (shouldScroll = false) => {
       list.innerHTML = "";
       const badgeEl = ctrl.querySelector("#source-edition-badge");
       if (fullSource && Array.isArray(fullSource.sections) && fullSource.sections.length) {
@@ -4794,7 +4800,7 @@
             <div class="source-para-list">${pairsHtml}</div>
           `;
           list.appendChild(box);
-          if (active) setTimeout(() => box.scrollIntoView({ behavior: "smooth", block: "nearest" }), 60);
+          if (shouldScroll && active) setTimeout(() => box.scrollIntoView({ behavior: "smooth", block: "nearest" }), 60);
         });
       } else {
         if (badgeEl) badgeEl.textContent = "1846 英文公版原著直译 · 离线摘录";
@@ -4811,26 +4817,27 @@
             ${State.showEnSource && sec.en ? `<div class="source-en">${formatEnSource(sec.en)}</div>` : ""}
           `;
           list.appendChild(box);
-          if (active) setTimeout(() => box.scrollIntoView({ behavior: "smooth", block: "nearest" }), 60);
+          if (shouldScroll && active) setTimeout(() => box.scrollIntoView({ behavior: "smooth", block: "nearest" }), 60);
         });
       }
     };
 
-    draw();
+    draw(true);
 
     if (!fullSource) {
       ensureChapterSource(activeChapterId).then(loaded => {
         if (!loaded || !CH || CH.id !== activeChapterId || !container.isConnected) return;
         fullSource = loaded;
-        draw();
+        draw(true);
       });
     }
 
     ctrl.querySelector("#toggle-en-btn").onclick = (e) => {
       State.showEnSource = !State.showEnSource;
+      State.showEnSourceExplicit = true;
       savePrefs();
       e.target.textContent = State.showEnSource ? "隐藏英文原著" : "显示英文原著对照";
-      draw();
+      draw(false);
     };
   }
 

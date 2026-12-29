@@ -1010,9 +1010,16 @@ async function main() {
         const pairCount = document.querySelectorAll("#drawer-body .source-para-pair").length;
         const toggleBtn = document.getElementById("toggle-en-btn");
         const beforeEn = document.querySelectorAll("#drawer-body .source-para-en").length;
-        if (toggleBtn && beforeEn === 0) {
+        const toggleRect = toggleBtn ? toggleBtn.getBoundingClientRect() : null;
+        const drawerRect = document.getElementById("drawer-body")?.getBoundingClientRect();
+        const toggleVisible = Boolean(toggleRect && drawerRect && toggleRect.top >= drawerRect.top - 4 && toggleRect.bottom <= drawerRect.bottom + 4);
+        let toggledOffEn = -1;
+        if (toggleBtn) {
           toggleBtn.click();
-          await wait(180);
+          await wait(140);
+          toggledOffEn = document.querySelectorAll("#drawer-body .source-para-en").length;
+          toggleBtn.click();
+          await wait(140);
         }
         const afterEn = document.querySelectorAll("#drawer-body .source-para-en").length;
         const badgeText = document.getElementById("source-edition-badge")?.textContent || "";
@@ -1022,12 +1029,12 @@ async function main() {
         backlogTab?.click();
         await wait(160);
         const drawerBacklogItems = document.querySelectorAll("#drawer-body .backlog-item").length;
-        return { pairCount, afterEn, badgeText, hasFrenchToggle, hasFrenchTab, drawerBacklogItems };
+        return { pairCount, beforeEn, toggledOffEn, afterEn, toggleVisible, badgeText, hasFrenchToggle, hasFrenchTab, drawerBacklogItems };
       }`);
 
       check(
-        sourceRes.pairCount >= 45 && sourceRes.afterEn === sourceRes.pairCount && !sourceRes.hasFrenchToggle && !sourceRes.hasFrenchTab && sourceRes.drawerBacklogItems >= 2,
-        `[Source:${chId}] Lazy unabridged EN-CN (${sourceRes.pairCount} pairs, zero French) & 台词回看 (${sourceRes.drawerBacklogItems} rows) live`,
+        sourceRes.pairCount >= 45 && sourceRes.beforeEn === sourceRes.pairCount && sourceRes.toggledOffEn === 0 && sourceRes.afterEn === sourceRes.pairCount && sourceRes.toggleVisible && !sourceRes.hasFrenchToggle && !sourceRes.hasFrenchTab && sourceRes.drawerBacklogItems >= 2,
+        `[Source:${chId}] Lazy unabridged EN-CN default-on (${sourceRes.beforeEn}/${sourceRes.pairCount} pairs, sticky toggle, zero French) & 台词回看 (${sourceRes.drawerBacklogItems} rows) live`,
         `[Source:${chId}] Unabridged EN-CN / backlog drawer check failed: ${JSON.stringify(sourceRes)}`
       );
 
