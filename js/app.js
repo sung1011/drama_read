@@ -497,7 +497,11 @@
     bg_hot_iron_inspection: "dungeon_drip",
     bg_shroud_resolve: "dungeon_drip",
     bg_midnight_bier_cannonball: "storm_cliff",
-    cg_sea_cemetery_plunge: "storm_cliff"
+    cg_sea_cemetery_plunge: "storm_cliff",
+    bg_tiboulen_swim: "storm_cliff",
+    bg_tiboulen_dawn: "storm_cliff",
+    bg_tartan_deck: "harbor",
+    cg_alarm_cannon_1829: "harbor"
   };
 
   const AMBIENT_PRESETS = {
@@ -2661,7 +2665,9 @@
     governor2: "#4f6d8c",
     doctor: "#6e7d63",
     gravedigger1: "#8a6d4b",
-    gravedigger2: "#6e7a64"
+    gravedigger2: "#6e7a64",
+    jacopo: "#d48a4c",
+    patron: "#5c8791"
   };
 
   function getSpeakerAccentColor(speakerKey) {
@@ -5435,7 +5441,8 @@
     { ch: "ch17", short: "冤案草条", title: "法老号四凶因果核验草条" },
     { ch: "ch18", short: "斯帕达嘱", title: "1498年切萨雷·斯帕达隐墨遗嘱" },
     { ch: "ch19", short: "红铁验尸", title: "伊夫堡27号法定红铁验尸纪要" },
-    { ch: "ch20", short: "抛海规程", title: "伊夫堡夜葬抛海班次规程签条" }
+    { ch: "ch20", short: "抛海规程", title: "伊夫堡夜葬抛海班次规程签条" },
+    { ch: "ch21", short: "晨航简录", title: "1829年2月28日热那亚小船晨航纪要" }
   ];
 
   function resolveChoiceTraits(chapterId, node, opt, optIdx) {
@@ -5880,10 +5887,10 @@
       desc: "爱德蒙在第一章曾随口提及的荒凉圆锥孤岛，在第十八、十九章竟化作法利亚神父临终托付的绝密藏宝坐标。"
     },
     {
-      id: "tiboulen", name: "蒂布朗岛（Ch.21 迷雾）", sub: "即将推出", x: 144, y: 224, anchor: "end", lx: 128, ly: 242,
-      color: "#6d6254", unlockChs: [], jumpCh: null, img: "./assets/ch20/cg_sea_cemetery_plunge.webp",
-      badge: "第二卷待启",
-      desc: "法利亚神父生前草图中指向的近海礁岛。待第二十一章上线并启幕后，古海图迷雾将自动散去并点亮新航迹。"
+      id: "tiboulen", name: "蒂布朗岛 · 外海脱险", sub: "CH.21 · 1829.02.28", x: 144, y: 224, anchor: "end", lx: 128, ly: 242,
+      color: "#cfa962", unlockChs: ["ch21"], jumpCh: "ch21", img: "./assets/ch21/bg_tiboulen_dawn.webp",
+      badge: "脱险登礁 · 1829",
+      desc: "距伊夫堡一里格的荒瘠花岗岩礁岛。爱德蒙水下斩绳摆脱铁弹、借普拉尼耶灯塔微光逆风游抵此岛，拂晓拾红帽抱残木截获热那亚小船，惊悉距被捕已整整十四年。"
     }
   ];
 
@@ -5894,6 +5901,7 @@
 
     const isUnlockedPlace = (pl) => pl.unlockChs.length > 0 && pl.unlockChs.some(cid => startedSet.has(cid));
     const unlockedCount = ATLAS_PLACES.filter(isUnlockedPlace).length;
+    const totalLivePlaces = ATLAS_PLACES.filter(p => p.unlockChs.length > 0).length;
 
     let selectedId = ATLAS_PLACES.find(pl => pl.unlockChs.includes(CH?.id))?.id
       || ATLAS_PLACES.find(isUnlockedPlace)?.id
@@ -5910,7 +5918,7 @@
         const open = isUnlockedPlace(pl);
         const sel = pl.id === selectedId;
         const fill = open ? pl.color : "#5a5146";
-        const label = open ? pl.name : `◇ ${pl.id === "tiboulen" ? "蒂布朗岛（Ch.21）" : "未探索水域"}`;
+        const label = open ? pl.name : `◇ 未探索水域`;
         const sub = open ? pl.sub : "推进章节解锁";
         return `
           <g class="atlas-node atlas-node-g ${sel ? "is-selected" : ""} ${open ? "is-open" : "is-fog"}" data-atlas-id="${pl.id}">
@@ -5929,7 +5937,7 @@
             <div class="font-mono" style="font-size:10px;letter-spacing:0.12em;color:#cfa962;">CARTE DE LA MÉDITERRANÉE · 1815–1829</div>
             <div class="font-serif-cn" style="font-size:14.5px;font-weight:700;color:#f6efe2;">地中海与巴黎复仇航迹古图</div>
           </div>
-          <span class="font-mono" style="font-size:11px;color:#ebd29b;">已点亮 ${unlockedCount} / ${ATLAS_PLACES.length - 1}</span>
+          <span class="font-mono" style="font-size:11px;color:#ebd29b;">已点亮 ${unlockedCount} / ${totalLivePlaces}</span>
         </div>
         <div class="atlas-svg-box">
           <svg viewBox="0 0 580 330" class="atlas-svg" role="img" aria-label="1815至1829地中海复仇航迹古图">
@@ -5953,7 +5961,7 @@
             <path d="M204 132 Q168 92 152 52" stroke="#b54a4f" stroke-width="1.5" stroke-dasharray="3 3" fill="none" opacity="${isUnlockedPlace(ATLAS_PLACES[3]) ? "0.85" : "0.2"}"/>
             <path d="M204 132 L188 178" stroke="#ebd29b" stroke-width="1.8" fill="none" opacity="${isUnlockedPlace(ATLAS_PLACES[4]) ? "0.9" : "0.22"}"/>
             <path d="M432 192 Q396 216 362 228" stroke="#7cb497" stroke-width="1.4" stroke-dasharray="3 3" fill="none" opacity="${isUnlockedPlace(ATLAS_PLACES[5]) ? "0.85" : "0.18"}"/>
-            <path d="M188 178 Q166 204 144 224" stroke="rgba(246,239,226,0.22)" stroke-width="1.2" stroke-dasharray="3 4" fill="none"/>
+            <path d="M188 178 Q166 204 144 224" stroke="#cfa962" stroke-width="1.6" stroke-dasharray="3 3" fill="none" opacity="${isUnlockedPlace(ATLAS_PLACES[7]) ? "0.88" : "0.22"}"/>
             <text x="304" y="308" fill="rgba(214,181,117,0.18)" font-size="11.5" letter-spacing="6" text-anchor="middle" font-family="Georgia,serif" font-style="italic">MARE MEDITERRANEUM</text>
             ${nodesSvg}
           </svg>

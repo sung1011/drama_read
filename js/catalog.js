@@ -4,16 +4,17 @@
    voice casting, and priority multi-bucket Service Worker caching.
    ========================================================================== */
 
-window.DRAMA_CATALOG_VERSION = 27;
+window.DRAMA_CATALOG_VERSION = 28;
 
 window.DRAMA_UPCOMING_CHAPTERS = [
-  { shortLabel: "第二十一章", title: "蒂布朗岛", badge: "即将推出" }
+  { shortLabel: "第二十二章", title: "走私贩", badge: "即将推出" }
 ];
 
 window.DRAMA_ARCS = [
   { id: "arc_marseille", label: "马赛阴谋", range: [1, 7] },
   { id: "arc_paris",     label: "暗潮巴黎", range: [8, 13] },
-  { id: "arc_chateau",   label: "伊夫堡",   range: [14, 20] }
+  { id: "arc_chateau",   label: "伊夫堡",   range: [14, 20] },
+  { id: "arc_sea",       label: "海岛风云", range: [21, 25] }
 ];
 
 window.DRAMA_SHARED_ASSETS = {
@@ -2216,7 +2217,7 @@ window.DRAMA_CATALOG = [
   {
     id: "ch20",
     number: 20,
-    rev: 2,
+    rev: 3,
     scriptUrl: "./js/data-ch20.js",
     sourceUrl: "./data/source-ch20.json",
     shortLabel: "第二十章",
@@ -2227,7 +2228,7 @@ window.DRAMA_CATALOG = [
     sizeLabel: "1.3MB",
     factCount: 18,
     scriptLength: 34,
-    nextChapterId: null,
+    nextChapterId: "ch21",
     arcEvolution: {
       arcTag: "空室 · 夜葬",
       conspiracyMilestone: "爱德蒙孤注一掷割袋替尸、自内缝入麻袋熬过七时晚饭大险；却在二十步石坪被粗绳勒上三十六磅铁炮弹，随“一！二！三！”呼喊抛入地中海狂涛——大海，便是伊夫堡的墓地",
@@ -2294,6 +2295,131 @@ window.DRAMA_CATALOG = [
       "./assets/ch20/audio/c20_31.m4a",
       "./assets/ch20/audio/c20_32.m4a",
       "./assets/ch20/audio/c20_33.m4a"
+    ]
+  },
+  {
+    id: "ch21",
+    number: 21,
+    rev: 1,
+    scriptUrl: "./js/data-ch21.js",
+    sourceUrl: "./data/source-ch21.json",
+    shortLabel: "第二十一章",
+    title: "蒂布朗岛",
+    fullTitle: "第一卷 第二十一章：蒂布朗岛",
+    roadmapBadge: "有声精配 · 深渊逃生",
+    cover: "./assets/ch21/bg_tiboulen_swim.webp",
+    sizeLabel: "2.3MB",
+    factCount: 20,
+    scriptLength: 75,
+    nextChapterId: null,
+    arcEvolution: {
+      arcTag: "破浪 · 重生",
+      conspiracyMilestone: "爱德蒙水下斩绳挣脱铁弹游抵蒂布朗岛，拂晓拾红帽抱残木截获热那亚小船；面对伊夫堡警炮白烟镇定饮酒，终闻重返人间的惊雷日期并重申复仇铁誓",
+      castEvolution: "爱德蒙以马耳他水手伪装与二十寻海技折服全船；坦荡水手雅各布揪发救命赠衣；热那亚老船长暗喜捡到奇才"
+    },
+    speakers: [
+      { key: "narrator", gender: "male" },
+      { key: "edmond", gender: "male" },
+      { key: "jacopo", gender: "male" },
+      { key: "patron", gender: "male" }
+    ],
+    castPreview: [
+      { name: "爱德蒙", meta: "破浪求生的34号逃囚", src: "./assets/ch01/edmond_neutral.webp", border: "#d95b5b" },
+      { name: "雅各布", meta: "热那亚小船坦荡水手", src: "./assets/ch21/jacopo_neutral.webp", border: "#d48a4c" },
+      { name: "热那亚老船长", meta: "热那亚小船领航舵主", src: "./assets/ch21/patron_neutral.webp", border: "#5c8791" }
+    ],
+    sharedGroups: ["edmond"],
+    chapterAssets: [
+      "./assets/ch21/bg_tiboulen_swim.webp",
+      "./assets/ch21/bg_tiboulen_dawn.webp",
+      "./assets/ch21/bg_tartan_deck.webp",
+      "./assets/ch21/cg_alarm_cannon_1829.webp",
+      "./assets/ch21/jacopo_neutral.webp",
+      "./assets/ch21/jacopo_joy.webp",
+      "./assets/ch21/jacopo_serious.webp",
+      "./assets/ch21/patron_neutral.webp",
+      "./assets/ch21/patron_suspicious.webp",
+      "./assets/ch21/patron_amused.webp"
+    ],
+    audioAssets: [
+      "./assets/ch21/audio/c21_01.m4a",
+      "./assets/ch21/audio/c21_01b.m4a",
+      "./assets/ch21/audio/c21_01c.m4a",
+      "./assets/ch21/audio/c21_02.m4a",
+      "./assets/ch21/audio/c21_03.m4a",
+      "./assets/ch21/audio/c21_04.m4a",
+      "./assets/ch21/audio/c21_05.m4a",
+      "./assets/ch21/audio/c21_06.m4a",
+      "./assets/ch21/audio/c21_07.m4a",
+      "./assets/ch21/audio/c21_08.m4a",
+      "./assets/ch21/audio/c21_09.m4a",
+      "./assets/ch21/audio/c21_10.m4a",
+      "./assets/ch21/audio/c21_11.m4a",
+      "./assets/ch21/audio/c21_12.m4a",
+      "./assets/ch21/audio/c21_13.m4a",
+      "./assets/ch21/audio/c21_14.m4a",
+      "./assets/ch21/audio/c21_15.m4a",
+      "./assets/ch21/audio/c21_16.m4a",
+      "./assets/ch21/audio/c21_17.m4a",
+      "./assets/ch21/audio/c21_18.m4a",
+      "./assets/ch21/audio/c21_19.m4a",
+      "./assets/ch21/audio/c21_21.m4a",
+      "./assets/ch21/audio/c21_21__e1_0.m4a",
+      "./assets/ch21/audio/c21_21__e1_1.m4a",
+      "./assets/ch21/audio/c21_22.m4a",
+      "./assets/ch21/audio/c21_23.m4a",
+      "./assets/ch21/audio/c21_24.m4a",
+      "./assets/ch21/audio/c21_25.m4a",
+      "./assets/ch21/audio/c21_26.m4a",
+      "./assets/ch21/audio/c21_27.m4a",
+      "./assets/ch21/audio/c21_28.m4a",
+      "./assets/ch21/audio/c21_29.m4a",
+      "./assets/ch21/audio/c21_30.m4a",
+      "./assets/ch21/audio/c21_31.m4a",
+      "./assets/ch21/audio/c21_31b.m4a",
+      "./assets/ch21/audio/c21_32.m4a",
+      "./assets/ch21/audio/c21_33.m4a",
+      "./assets/ch21/audio/c21_34.m4a",
+      "./assets/ch21/audio/c21_35.m4a",
+      "./assets/ch21/audio/c21_36.m4a",
+      "./assets/ch21/audio/c21_37.m4a",
+      "./assets/ch21/audio/c21_38.m4a",
+      "./assets/ch21/audio/c21_38b.m4a",
+      "./assets/ch21/audio/c21_38c.m4a",
+      "./assets/ch21/audio/c21_39.m4a",
+      "./assets/ch21/audio/c21_40.m4a",
+      "./assets/ch21/audio/c21_40b.m4a",
+      "./assets/ch21/audio/c21_40c.m4a",
+      "./assets/ch21/audio/c21_41.m4a",
+      "./assets/ch21/audio/c21_42.m4a",
+      "./assets/ch21/audio/c21_43.m4a",
+      "./assets/ch21/audio/c21_43b.m4a",
+      "./assets/ch21/audio/c21_44.m4a",
+      "./assets/ch21/audio/c21_45.m4a",
+      "./assets/ch21/audio/c21_46.m4a",
+      "./assets/ch21/audio/c21_47.m4a",
+      "./assets/ch21/audio/c21_48.m4a",
+      "./assets/ch21/audio/c21_48b.m4a",
+      "./assets/ch21/audio/c21_49.m4a",
+      "./assets/ch21/audio/c21_50.m4a",
+      "./assets/ch21/audio/c21_51.m4a",
+      "./assets/ch21/audio/c21_51__e1_0.m4a",
+      "./assets/ch21/audio/c21_51__e1_1.m4a",
+      "./assets/ch21/audio/c21_52.m4a",
+      "./assets/ch21/audio/c21_53.m4a",
+      "./assets/ch21/audio/c21_54.m4a",
+      "./assets/ch21/audio/c21_55.m4a",
+      "./assets/ch21/audio/c21_56.m4a",
+      "./assets/ch21/audio/c21_57.m4a",
+      "./assets/ch21/audio/c21_58.m4a",
+      "./assets/ch21/audio/c21_58b.m4a",
+      "./assets/ch21/audio/c21_58c.m4a",
+      "./assets/ch21/audio/c21_59.m4a",
+      "./assets/ch21/audio/c21_60.m4a",
+      "./assets/ch21/audio/c21_61.m4a",
+      "./assets/ch21/audio/c21_62.m4a",
+      "./assets/ch21/audio/c21_63.m4a",
+      "./assets/ch21/audio/c21_64.m4a"
     ]
   }
 ];

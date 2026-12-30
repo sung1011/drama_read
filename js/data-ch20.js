@@ -20,8 +20,8 @@ window.DRAMA_CHAPTERS.push({
     { name: "掘墓人甲", meta: "夜葬抬尸的要塞役夫", src: "./assets/ch20/gravedigger1_neutral.webp", border: "#8a6d4b" },
     { name: "掘墓人乙", meta: "夜葬抬尸的要塞同伴", src: "./assets/ch20/gravedigger2_neutral.webp", border: "#6e7a64" }
   ],
-  nextChapterId: null,
-  nextChapterPreview: "第二十一章《蒂布朗岛》即将推出：脚拴三十六磅铁炮弹直坠冰冷地中海深渊的爱德蒙，在生死一线间能否迎向意想不到的转机？",
+  nextChapterId: "ch21",
+  nextChapterPreview: "第二十一章《蒂布朗岛》已上线：深渊割袋断绳摆脱三十六磅铁弹，夜海破浪登礁、截获热那亚小船，惊闻十四载沧桑纪年！",
   endingTitle: "第二十章终 · 大海坟场",
   endingQuote: "“大海，便是伊夫堡的墓地。”",
   deduceSummary: "以死求生缝入麻袋，三十六磅铁弹揭晓伊夫堡大海坟场",
