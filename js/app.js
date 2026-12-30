@@ -520,7 +520,11 @@
     bg_pont_du_gard_exterior: "catalan",
     bg_inn_parlor_wine: "tavern",
     bg_stairs_carconte_diamond: "tavern",
-    cg_shadow_confessional_door: "tavern"
+    cg_shadow_confessional_door: "tavern",
+    bg_inn_confession_shadow: "tavern",
+    bg_paris_fortunes_echo: "palace_hearth",
+    cg_diamond_red_purse_exchange: "tavern",
+    cg_carconte_false_diamond: "catalan"
   };
 
   const AMBIENT_PRESETS = {
@@ -5471,7 +5475,8 @@
     { ch: "ch23", short: "荒岛手记", title: "《基督山岛勘查与留守物什手记》" },
     { ch: "ch24", short: "密洞清点", title: "《基督山密洞勘查与斯帕达财富清点录》" },
     { ch: "ch25", short: "三港密卷", title: "《里窝那—热那亚—马赛“神秘人”行踪密卷》" },
-    { ch: "ch26", short: "客栈探录", title: "《加尔桥客栈遗赠试探录》" }
+    { ch: "ch26", short: "客栈探录", title: "《加尔桥客栈遗赠试探录》" },
+    { ch: "ch27", short: "往事清算", title: "《加尔桥客栈往事清算卷》" }
   ];
 
   function resolveChoiceTraits(chapterId, node, opt, optIdx) {
@@ -5979,10 +5984,16 @@
     },
     {
       id: "pontdugard", name: "加尔桥客栈 · 罗讷河畔", sub: "CH.26 · 1829夏", x: 162, y: 112, anchor: "end", lx: 146, ly: 108,
-      color: "#d48a42", unlockChs: ["ch26"], jumpCh: "ch26", img: "./assets/ch26/bg_pont_du_gard_exterior.webp",
+      color: "#d48a42", unlockChs: ["ch26", "ch27"], jumpCh: "ch26", img: "./assets/ch26/bg_pont_du_gard_exterior.webp",
       badge: "罗讷河谷 · 正午造访",
       desc: "博凯尔至贝勒加德驿道旁被新运河扼杀生计的荒凉小客栈。正午烈日下，一位黑袍意大利神父骑匈牙利骏马驰至，直指梅扬林荫道四楼旧邻居卡德鲁斯。",
       stages: [
+        {
+          whenSolved: "ch27",
+          sub: "CH.26–27 · 第一卷终", jumpCh: "ch27", img: "./assets/ch27/cg_diamond_red_purse_exchange.webp",
+          badge: "第一卷终 · 红丝钱袋易钻",
+          desc: "卡德鲁斯吐露老唐泰斯九日绝食、法利亚推理印证、莫雷尔濒危与巴黎双凶豪邸门牌；意大利神父以五万法郎巨钻换回大橡木橱中莫雷尔褪色红丝钱袋策马远去，拉·卡尔孔特疑假钻骇得卡德鲁斯狂奔博凯尔集市，第一卷至此完整收官。"
+        },
         {
           whenSolved: "ch26",
           sub: "CH.26 · 1829夏", jumpCh: "ch26", img: "./assets/ch26/cg_shadow_confessional_door.webp",

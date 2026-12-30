@@ -1,11 +1,11 @@
 /* ==========================================================================
-   DramaRead Priority Multi-Bucket Service Worker (v4.6.0 — Ch.26 The Pont du Gard Inn)
+   DramaRead Priority Multi-Bucket Service Worker (v4.7.0 — Ch.27 The Story · Volume 1 Finale)
    - SHELL_CACHE   : App Shell only (~500KB); code updates never wipe chapters
    - SHARED_CACHE  : Recurring cross-chapter character portraits (synced dynamically)
    - CHAPTER_CACHE : Per-chapter isolated buckets (dramaread-ch-<id>-v<rev>)
    ========================================================================== */
 
-const SHELL_VERSION = "4.6.0";
+const SHELL_VERSION = "4.7.0";
 const SHELL_CACHE = `dramaread-shell-v${SHELL_VERSION}`;
 const SHARED_CACHE = "dramaread-shared-v1";
 const CHAPTER_CACHE_PREFIX = "dramaread-ch-";

@@ -4,10 +4,10 @@
    voice casting, and priority multi-bucket Service Worker caching.
    ========================================================================== */
 
-window.DRAMA_CATALOG_VERSION = 33;
+window.DRAMA_CATALOG_VERSION = 34;
 
 window.DRAMA_UPCOMING_CHAPTERS = [
-  { shortLabel: "第二十七章", title: "往事", badge: "即将推出" }
+  { shortLabel: "第二卷 · 第二十八章", title: "监狱名册", badge: "敬请期待" }
 ];
 
 window.DRAMA_ARCS = [
@@ -2772,7 +2772,7 @@ window.DRAMA_CATALOG = [
     sizeLabel: "1.8MB",
     factCount: 20,
     scriptLength: 53,
-    nextChapterId: null,
+    nextChapterId: "ch27",
     arcEvolution: {
       arcTag: "驿道 · 访旧",
       conspiracyMilestone: "正午烈日下，一位黑袍意大利神父策马造访罗讷河畔濒临破产的加尔桥客栈，直指梅扬林荫道四楼旧邻居卡德鲁斯",
@@ -2853,6 +2853,104 @@ window.DRAMA_CATALOG = [
       "./assets/ch26/audio/c26_49.m4a",
       "./assets/ch26/audio/c26_50.m4a",
       "./assets/ch26/audio/c26_51.m4a"
+    ]
+  },
+  {
+    id: "ch27",
+    number: 27,
+    rev: 1,
+    scriptUrl: "./js/data-ch27.js",
+    sourceUrl: "./data/source-ch27.json",
+    shortLabel: "第二十七章",
+    title: "往事",
+    fullTitle: "第一卷 第二十七章：往事",
+    roadmapBadge: "第一卷终章 · 恩仇清算",
+    cover: "./assets/ch27/bg_inn_confession_shadow.webp",
+    sizeLabel: "1.7MB",
+    factCount: 22,
+    scriptLength: 54,
+    nextChapterId: null,
+    arcEvolution: {
+      arcTag: "终章 · 往事",
+      conspiracyMilestone: "大门紧闩的加尔桥客栈内，卡德鲁斯向暗影中的意大利神父索下保密誓言，正式吐露十四年来马赛旧人的全部命运浮沉",
+      castEvolution: "《基督山伯爵》第一卷完整收官：昔日马赛旧案的全部恩人与仇敌皆在此刻落定坐标，开启宏大第二卷序幕"
+    },
+    speakers: [
+      { key: "narrator", gender: "male" },
+      { key: "abbe", gender: "male" },
+      { key: "caderousse", gender: "male" },
+      { key: "carconte", gender: "female" }
+    ],
+    castPreview: [
+      { name: "意大利神父", meta: "隐身暗影聆听往事的黑袍访客", src: "./assets/ch26/abbe_neutral.webp", border: "#8b9bb4" },
+      { name: "卡德鲁斯", meta: "反锁大门吐露十四年旧事的店东", src: "./assets/ch02/caderousse_neutral.webp", border: "#d48a42" },
+      { name: "拉·卡尔孔特", meta: "楼上隔板静听动静的病妻", src: "./assets/ch26/carconte_neutral.webp", border: "#9c7a6b" }
+    ],
+    sharedGroups: ["caderousse", "abbe", "carconte", "morrel", "danglars", "fernand", "mercedes"],
+    chapterAssets: [
+      "./assets/ch27/bg_inn_confession_shadow.webp",
+      "./assets/ch27/bg_paris_fortunes_echo.webp",
+      "./assets/ch27/cg_diamond_red_purse_exchange.webp",
+      "./assets/ch27/cg_carconte_false_diamond.webp"
+    ],
+    audioAssets: [
+      "./assets/ch27/audio/c27_01.m4a",
+      "./assets/ch27/audio/c27_02.m4a",
+      "./assets/ch27/audio/c27_03.m4a",
+      "./assets/ch27/audio/c27_04.m4a",
+      "./assets/ch27/audio/c27_05.m4a",
+      "./assets/ch27/audio/c27_06.m4a",
+      "./assets/ch27/audio/c27_07.m4a",
+      "./assets/ch27/audio/c27_08.m4a",
+      "./assets/ch27/audio/c27_09.m4a",
+      "./assets/ch27/audio/c27_10.m4a",
+      "./assets/ch27/audio/c27_11.m4a",
+      "./assets/ch27/audio/c27_12.m4a",
+      "./assets/ch27/audio/c27_13.m4a",
+      "./assets/ch27/audio/c27_14.m4a",
+      "./assets/ch27/audio/c27_14__e1_0.m4a",
+      "./assets/ch27/audio/c27_14__e1_1.m4a",
+      "./assets/ch27/audio/c27_15.m4a",
+      "./assets/ch27/audio/c27_15b.m4a",
+      "./assets/ch27/audio/c27_15c.m4a",
+      "./assets/ch27/audio/c27_15d.m4a",
+      "./assets/ch27/audio/c27_15e.m4a",
+      "./assets/ch27/audio/c27_16.m4a",
+      "./assets/ch27/audio/c27_17.m4a",
+      "./assets/ch27/audio/c27_18.m4a",
+      "./assets/ch27/audio/c27_19.m4a",
+      "./assets/ch27/audio/c27_20.m4a",
+      "./assets/ch27/audio/c27_21.m4a",
+      "./assets/ch27/audio/c27_22.m4a",
+      "./assets/ch27/audio/c27_23.m4a",
+      "./assets/ch27/audio/c27_24.m4a",
+      "./assets/ch27/audio/c27_25.m4a",
+      "./assets/ch27/audio/c27_26.m4a",
+      "./assets/ch27/audio/c27_27.m4a",
+      "./assets/ch27/audio/c27_28.m4a",
+      "./assets/ch27/audio/c27_29.m4a",
+      "./assets/ch27/audio/c27_29b.m4a",
+      "./assets/ch27/audio/c27_30.m4a",
+      "./assets/ch27/audio/c27_31.m4a",
+      "./assets/ch27/audio/c27_32.m4a",
+      "./assets/ch27/audio/c27_33.m4a",
+      "./assets/ch27/audio/c27_34.m4a",
+      "./assets/ch27/audio/c27_35.m4a",
+      "./assets/ch27/audio/c27_36.m4a",
+      "./assets/ch27/audio/c27_37.m4a",
+      "./assets/ch27/audio/c27_37__e1_0.m4a",
+      "./assets/ch27/audio/c27_37__e1_1.m4a",
+      "./assets/ch27/audio/c27_38.m4a",
+      "./assets/ch27/audio/c27_38b.m4a",
+      "./assets/ch27/audio/c27_39.m4a",
+      "./assets/ch27/audio/c27_40.m4a",
+      "./assets/ch27/audio/c27_41.m4a",
+      "./assets/ch27/audio/c27_43.m4a",
+      "./assets/ch27/audio/c27_44.m4a",
+      "./assets/ch27/audio/c27_45.m4a",
+      "./assets/ch27/audio/c27_46.m4a",
+      "./assets/ch27/audio/c27_47.m4a",
+      "./assets/ch27/audio/c27_48.m4a"
     ]
   }
 ];

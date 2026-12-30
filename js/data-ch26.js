@@ -20,7 +20,7 @@ window.DRAMA_CHAPTERS.push({
     { name: "卡德鲁斯", meta: "加尔桥客栈落魄店东", src: "./assets/ch02/caderousse_neutral.webp", border: "#d48a42" },
     { name: "拉·卡尔孔特", meta: "终日卧病二楼的客栈女主人", src: "./assets/ch26/carconte_neutral.webp", border: "#9c7a6b" }
   ],
-  nextChapterId: null,
+  nextChapterId: "ch27",
   nextChapterPreview: "第二十七章《往事》（第一卷大结局）即将推出：大门紧闩的昏暗厅堂内，卡德鲁斯将在暗影神父的冷冽注视下吐露十四年前陷害案与唐格拉尔、费尔南、梅塞苔丝、莫雷尔的惊人命运全貌！",
   endingTitle: "第二十六章终 · 暗影聆听",
   endingQuote: "“神父将座椅挪进深暗阴影里，光线毫无遮拦地投在讲述者脸上；他低头紧攥双手——于是，卡德鲁斯开始讲述往事。”",
