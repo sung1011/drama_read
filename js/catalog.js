@@ -4,10 +4,10 @@
    voice casting, and priority multi-bucket Service Worker caching.
    ========================================================================== */
 
-window.DRAMA_CATALOG_VERSION = 30;
+window.DRAMA_CATALOG_VERSION = 31;
 
 window.DRAMA_UPCOMING_CHAPTERS = [
-  { shortLabel: "第二十四章", title: "密洞", badge: "即将推出" }
+  { shortLabel: "第二十五章", title: "神秘人", badge: "即将推出" }
 ];
 
 window.DRAMA_ARCS = [
@@ -2521,7 +2521,7 @@ window.DRAMA_CATALOG = [
     sizeLabel: "1.7MB",
     factCount: 20,
     scriptLength: 44,
-    nextChapterId: null,
+    nextChapterId: "ch24",
     arcEvolution: {
       arcTag: "登岛 · 独留",
       conspiracyMilestone: "月夜登岛惊闻“一个岩洞也没有”，借猎羊寻见止步于六十步圆岩的桃金娘凿痕，演“断肋”苦肉计支走全船高呼“芝麻开门”",
@@ -2593,6 +2593,82 @@ window.DRAMA_CATALOG = [
       "./assets/ch23/audio/c23_41.m4a",
       "./assets/ch23/audio/c23_42.m4a",
       "./assets/ch23/audio/c23_43.m4a"
+    ]
+   },
+  {
+    id: "ch24",
+    number: 24,
+    rev: 1,
+    scriptUrl: "./js/data-ch24.js",
+    sourceUrl: "./data/source-ch24.json",
+    shortLabel: "第二十四章",
+    title: "密洞",
+    fullTitle: "第一卷 第二十四章：密洞",
+    roadmapBadge: "有声精配 · 密洞探秘",
+    cover: "./assets/ch24/bg_spada_mine_blast.webp",
+    sizeLabel: "1.6MB",
+    factCount: 20,
+    scriptLength: 36,
+    nextChapterId: null,
+    arcEvolution: {
+      arcTag: "孤岩 · 探洞",
+      conspiracyMilestone: "独留基督山荒岛后，爱德蒙循法利亚遗嘱踏上破解数吨圆岩与探寻斯帕达百年密洞的孤勇征途",
+      castEvolution: "爱德蒙凭十四载暗牢淬炼出的冷峻智勇，独自面对三百年秘藏背后的重重险关与心魔考验"
+    },
+    speakers: [
+      { key: "narrator", gender: "male" },
+      { key: "edmond", gender: "male" }
+    ],
+    castPreview: [
+      { name: "爱德蒙", meta: "独留孤岛的寻宝者", src: "./assets/ch01/edmond_neutral.webp", border: "#d95b5b" }
+    ],
+    sharedGroups: ["edmond"],
+    chapterAssets: [
+      "./assets/ch24/bg_spada_mine_blast.webp",
+      "./assets/ch24/bg_first_grotto_stucco.webp",
+      "./assets/ch24/bg_second_grotto_coffer.webp",
+      "./assets/ch24/cg_spada_treasure_open.webp"
+    ],
+    audioAssets: [
+      "./assets/ch24/audio/c24_01.m4a",
+      "./assets/ch24/audio/c24_02.m4a",
+      "./assets/ch24/audio/c24_03.m4a",
+      "./assets/ch24/audio/c24_04.m4a",
+      "./assets/ch24/audio/c24_05.m4a",
+      "./assets/ch24/audio/c24_06.m4a",
+      "./assets/ch24/audio/c24_07.m4a",
+      "./assets/ch24/audio/c24_08.m4a",
+      "./assets/ch24/audio/c24_09.m4a",
+      "./assets/ch24/audio/c24_10.m4a",
+      "./assets/ch24/audio/c24_11.m4a",
+      "./assets/ch24/audio/c24_12.m4a",
+      "./assets/ch24/audio/c24_13.m4a",
+      "./assets/ch24/audio/c24_14.m4a",
+      "./assets/ch24/audio/c24_14__e1_0.m4a",
+      "./assets/ch24/audio/c24_14__e1_1.m4a",
+      "./assets/ch24/audio/c24_15.m4a",
+      "./assets/ch24/audio/c24_16.m4a",
+      "./assets/ch24/audio/c24_17.m4a",
+      "./assets/ch24/audio/c24_18.m4a",
+      "./assets/ch24/audio/c24_19.m4a",
+      "./assets/ch24/audio/c24_20.m4a",
+      "./assets/ch24/audio/c24_21.m4a",
+      "./assets/ch24/audio/c24_22.m4a",
+      "./assets/ch24/audio/c24_23.m4a",
+      "./assets/ch24/audio/c24_24.m4a",
+      "./assets/ch24/audio/c24_24__e1_0.m4a",
+      "./assets/ch24/audio/c24_24__e1_1.m4a",
+      "./assets/ch24/audio/c24_25.m4a",
+      "./assets/ch24/audio/c24_26.m4a",
+      "./assets/ch24/audio/c24_28.m4a",
+      "./assets/ch24/audio/c24_29.m4a",
+      "./assets/ch24/audio/c24_30.m4a",
+      "./assets/ch24/audio/c24_31.m4a",
+      "./assets/ch24/audio/c24_32.m4a",
+      "./assets/ch24/audio/c24_33.m4a",
+      "./assets/ch24/audio/c24_34.m4a",
+      "./assets/ch24/audio/c24_35.m4a",
+      "./assets/ch24/audio/c24_36.m4a"
     ]
   }
 ];

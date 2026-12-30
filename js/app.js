@@ -508,7 +508,11 @@
     bg_mc_moonlight_shore: "storm_cliff",
     bg_mc_myrtle_marks: "catalan",
     bg_mc_feigned_fall: "harbor",
-    cg_mc_open_sesame: "catalan"
+    cg_mc_open_sesame: "catalan",
+    bg_spada_mine_blast: "catalan",
+    bg_first_grotto_stucco: "dungeon_drip",
+    bg_second_grotto_coffer: "dungeon_drip",
+    cg_spada_treasure_open: "dungeon_drip"
   };
 
   const AMBIENT_PRESETS = {
@@ -5453,7 +5457,8 @@
     { ch: "ch20", short: "抛海规程", title: "伊夫堡夜葬抛海班次规程签条" },
     { ch: "ch21", short: "晨航简录", title: "1829年2月28日热那亚小船晨航纪要" },
     { ch: "ch22", short: "走私账契", title: "《小阿米莉亚号》奥利奥街中立岛交割账契" },
-    { ch: "ch23", short: "荒岛手记", title: "《基督山岛勘查与留守物什手记》" }
+    { ch: "ch23", short: "荒岛手记", title: "《基督山岛勘查与留守物什手记》" },
+    { ch: "ch24", short: "密洞清点", title: "《基督山密洞勘查与斯帕达财富清点录》" }
   ];
 
   function resolveChoiceTraits(chapterId, node, opt, optIdx) {
@@ -5893,10 +5898,16 @@
     },
     {
       id: "montecristo", name: "✦ 基督山岛", sub: "CH.01 / 18–19", x: 362, y: 228, anchor: "middle", lx: 362, ly: 254,
-      color: "#7cb497", unlockChs: ["ch18", "ch19", "ch22", "ch23"], jumpCh: "ch19", img: "./assets/ch19/bg_monte_cristo_map.webp",
+      color: "#7cb497", unlockChs: ["ch18", "ch19", "ch22", "ch23", "ch24"], jumpCh: "ch19", img: "./assets/ch19/bg_monte_cristo_map.webp",
       badge: "法利亚秘藏坐标",
       desc: "爱德蒙在第一章曾随口提及的荒凉孤岛，在第十八、十九章成为法利亚临终托付的 1498 年斯帕达藏宝坐标。",
       stages: [
+        {
+          whenSolved: "ch24",
+          sub: "CH.01 / 18–19 / 22–24", jumpCh: "ch24", img: "./assets/ch24/cg_spada_treasure_open.webp",
+          badge: "双层密洞 · 斯帕达巨藏",
+          desc: "爱德蒙在第二十四章以硝石手帕炸碎圆岩垫楔石，连破第一洞彩绘灰泥暗门与第二洞深角土坑，亲手起出斯帕达银徽三格宝匣，坐拥千根金条、两万五千教皇金币与十双捧稀世珍宝！"
+        },
         {
           whenSolved: "ch23",
           sub: "CH.01 / 18–19 / 22–23", jumpCh: "ch23", img: "./assets/ch23/cg_mc_open_sesame.webp",

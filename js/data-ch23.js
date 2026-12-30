@@ -20,7 +20,7 @@ window.DRAMA_CHAPTERS.push({
     { name: "雅各布", meta: "肝胆相照的科西嘉水手", src: "./assets/ch21/jacopo_neutral.webp", border: "#d48a4c" },
     { name: "热那亚老船长", meta: "铁面重义的走私舵主", src: "./assets/ch21/patron_neutral.webp", border: "#5c8791" }
   ],
-  nextChapterId: null,
+  nextChapterId: "ch24",
   nextChapterPreview: "第二十四章《密洞》即将推出：《小阿米莉亚号》帆影远逝，孤立圆岩前的爱德蒙手握猎枪与十字镐，能否揭开斯帕达遗嘱所言的两道岩洞？",
   endingTitle: "第二十三章终 · 芝麻开门",
   endingQuote: "“现在，芝麻开门吧！”",
