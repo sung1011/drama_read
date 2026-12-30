@@ -501,7 +501,10 @@
     bg_tiboulen_swim: "storm_cliff",
     bg_tiboulen_dawn: "storm_cliff",
     bg_tartan_deck: "harbor",
-    cg_alarm_cannon_1829: "harbor"
+    cg_alarm_cannon_1829: "harbor",
+    bg_leghorn_barber: "harbor",
+    bg_monte_cristo_horizon: "harbor",
+    cg_via_dell_oglio_tavern: "tavern"
   };
 
   const AMBIENT_PRESETS = {
@@ -5442,7 +5445,8 @@
     { ch: "ch18", short: "斯帕达嘱", title: "1498年切萨雷·斯帕达隐墨遗嘱" },
     { ch: "ch19", short: "红铁验尸", title: "伊夫堡27号法定红铁验尸纪要" },
     { ch: "ch20", short: "抛海规程", title: "伊夫堡夜葬抛海班次规程签条" },
-    { ch: "ch21", short: "晨航简录", title: "1829年2月28日热那亚小船晨航纪要" }
+    { ch: "ch21", short: "晨航简录", title: "1829年2月28日热那亚小船晨航纪要" },
+    { ch: "ch22", short: "走私账契", title: "《小阿米莉亚号》奥利奥街中立岛交割账契" }
   ];
 
   function resolveChoiceTraits(chapterId, node, opt, optIdx) {
@@ -5881,16 +5885,22 @@
       desc: "法利亚神父在罗马斯帕达公爵书斋借炉烬意外烤出 1498 年切萨雷·斯帕达枢机的隐墨遗嘱，揭开尘封三百年的二百万埃居秘藏。"
     },
     {
-      id: "montecristo", name: "✦ 基督山岛", sub: "CH.01 / CH.18–19", x: 362, y: 228, anchor: "middle", lx: 362, ly: 254,
-      color: "#7cb497", unlockChs: ["ch18", "ch19"], jumpCh: "ch19", img: "./assets/ch19/bg_monte_cristo_map.webp",
-      badge: "手绘草图坐标",
-      desc: "爱德蒙在第一章曾随口提及的荒凉圆锥孤岛，在第十八、十九章竟化作法利亚神父临终托付的绝密藏宝坐标。"
+      id: "montecristo", name: "✦ 基督山岛", sub: "CH.01 / 18–19 / 22", x: 362, y: 228, anchor: "middle", lx: 362, ly: 254,
+      color: "#7cb497", unlockChs: ["ch18", "ch19", "ch22"], jumpCh: "ch22", img: "./assets/ch22/bg_monte_cristo_horizon.webp",
+      badge: "玫瑰孤峰 · 墨丘利之岛",
+      desc: "爱德蒙在第一章曾随口提及的荒凉孤岛，在第十八、十九章成为法利亚托付的藏宝坐标，第二十二章终借《小阿米莉亚号》走私转驳大买卖迎来正大光明的登岛契机。"
     },
     {
       id: "tiboulen", name: "蒂布朗岛 · 外海脱险", sub: "CH.21 · 1829.02.28", x: 144, y: 224, anchor: "end", lx: 128, ly: 242,
       color: "#cfa962", unlockChs: ["ch21"], jumpCh: "ch21", img: "./assets/ch21/bg_tiboulen_dawn.webp",
       badge: "脱险登礁 · 1829",
       desc: "距伊夫堡一里格的荒瘠花岗岩礁岛。爱德蒙水下斩绳摆脱铁弹、借普拉尼耶灯塔微光逆风游抵此岛，拂晓拾红帽抱残木截获热那亚小船，惊悉距被捕已整整十四年。"
+    },
+    {
+      id: "leghorn", name: "里窝那 · 圣费迪南街", sub: "CH.22 · 1829.03–05", x: 356, y: 112, anchor: "start", lx: 372, ly: 108,
+      color: "#5c8791", unlockChs: ["ch22"], jumpCh: "ch22", img: "./assets/ch22/bg_leghorn_barber.webp",
+      badge: "托斯卡纳自由港",
+      desc: "《小阿米莉亚号》的走私母港。爱德蒙在圣费迪南街理发馆剃须换颜连故我都难识，终在奥利奥街“海上交易所”借土耳其地毯大买卖敲定次夜起锚直奔基督山岛。"
     }
   ];
 
@@ -5962,6 +5972,7 @@
             <path d="M204 132 L188 178" stroke="#ebd29b" stroke-width="1.8" fill="none" opacity="${isUnlockedPlace(ATLAS_PLACES[4]) ? "0.9" : "0.22"}"/>
             <path d="M432 192 Q396 216 362 228" stroke="#7cb497" stroke-width="1.4" stroke-dasharray="3 3" fill="none" opacity="${isUnlockedPlace(ATLAS_PLACES[5]) ? "0.85" : "0.18"}"/>
             <path d="M188 178 Q166 204 144 224" stroke="#cfa962" stroke-width="1.6" stroke-dasharray="3 3" fill="none" opacity="${isUnlockedPlace(ATLAS_PLACES[7]) ? "0.88" : "0.22"}"/>
+            <path d="M144 224 Q256 170 356 112 Q358 172 362 228" stroke="#5c8791" stroke-width="1.5" stroke-dasharray="3 3" fill="none" opacity="${isUnlockedPlace(ATLAS_PLACES[8]) ? "0.88" : "0.16"}"/>
             <text x="304" y="308" fill="rgba(214,181,117,0.18)" font-size="11.5" letter-spacing="6" text-anchor="middle" font-family="Georgia,serif" font-style="italic">MARE MEDITERRANEUM</text>
             ${nodesSvg}
           </svg>

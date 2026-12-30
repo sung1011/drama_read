@@ -1,11 +1,11 @@
 /* ==========================================================================
-   DramaRead Priority Multi-Bucket Service Worker (v4.1.0 — Ch.21 Island of Tiboulen)
+   DramaRead Priority Multi-Bucket Service Worker (v4.2.0 — Ch.22 The Smugglers)
    - SHELL_CACHE   : App Shell only (~500KB); code updates never wipe chapters
    - SHARED_CACHE  : Recurring cross-chapter character portraits (synced dynamically)
    - CHAPTER_CACHE : Per-chapter isolated buckets (dramaread-ch-<id>-v<rev>)
    ========================================================================== */
 
-const SHELL_VERSION = "4.1.0";
+const SHELL_VERSION = "4.2.0";
 const SHELL_CACHE = `dramaread-shell-v${SHELL_VERSION}`;
 const SHARED_CACHE = "dramaread-shared-v1";
 const CHAPTER_CACHE_PREFIX = "dramaread-ch-";

@@ -4,10 +4,10 @@
    voice casting, and priority multi-bucket Service Worker caching.
    ========================================================================== */
 
-window.DRAMA_CATALOG_VERSION = 28;
+window.DRAMA_CATALOG_VERSION = 29;
 
 window.DRAMA_UPCOMING_CHAPTERS = [
-  { shortLabel: "第二十二章", title: "走私贩", badge: "即将推出" }
+  { shortLabel: "第二十三章", title: "基督山岛", badge: "即将推出" }
 ];
 
 window.DRAMA_ARCS = [
@@ -116,6 +116,16 @@ window.DRAMA_SHARED_ASSETS = {
     "./assets/ch14/faria_neutral.webp",
     "./assets/ch14/faria_intense.webp",
     "./assets/ch14/faria_contempt.webp"
+  ],
+  jacopo: [
+    "./assets/ch21/jacopo_neutral.webp",
+    "./assets/ch21/jacopo_joy.webp",
+    "./assets/ch21/jacopo_serious.webp"
+  ],
+  patron: [
+    "./assets/ch21/patron_neutral.webp",
+    "./assets/ch21/patron_suspicious.webp",
+    "./assets/ch21/patron_amused.webp"
   ]
 };
 
@@ -2300,7 +2310,7 @@ window.DRAMA_CATALOG = [
   {
     id: "ch21",
     number: 21,
-    rev: 1,
+    rev: 2,
     scriptUrl: "./js/data-ch21.js",
     sourceUrl: "./data/source-ch21.json",
     shortLabel: "第二十一章",
@@ -2308,10 +2318,10 @@ window.DRAMA_CATALOG = [
     fullTitle: "第一卷 第二十一章：蒂布朗岛",
     roadmapBadge: "有声精配 · 深渊逃生",
     cover: "./assets/ch21/bg_tiboulen_swim.webp",
-    sizeLabel: "2.3MB",
+    sizeLabel: "2.2MB",
     factCount: 20,
     scriptLength: 75,
-    nextChapterId: null,
+    nextChapterId: "ch22",
     arcEvolution: {
       arcTag: "破浪 · 重生",
       conspiracyMilestone: "爱德蒙水下斩绳挣脱铁弹游抵蒂布朗岛，拂晓拾红帽抱残木截获热那亚小船；面对伊夫堡警炮白烟镇定饮酒，终闻重返人间的惊雷日期并重申复仇铁誓",
@@ -2328,18 +2338,12 @@ window.DRAMA_CATALOG = [
       { name: "雅各布", meta: "热那亚小船坦荡水手", src: "./assets/ch21/jacopo_neutral.webp", border: "#d48a4c" },
       { name: "热那亚老船长", meta: "热那亚小船领航舵主", src: "./assets/ch21/patron_neutral.webp", border: "#5c8791" }
     ],
-    sharedGroups: ["edmond"],
+    sharedGroups: ["edmond", "jacopo", "patron"],
     chapterAssets: [
       "./assets/ch21/bg_tiboulen_swim.webp",
       "./assets/ch21/bg_tiboulen_dawn.webp",
       "./assets/ch21/bg_tartan_deck.webp",
-      "./assets/ch21/cg_alarm_cannon_1829.webp",
-      "./assets/ch21/jacopo_neutral.webp",
-      "./assets/ch21/jacopo_joy.webp",
-      "./assets/ch21/jacopo_serious.webp",
-      "./assets/ch21/patron_neutral.webp",
-      "./assets/ch21/patron_suspicious.webp",
-      "./assets/ch21/patron_amused.webp"
+      "./assets/ch21/cg_alarm_cannon_1829.webp"
     ],
     audioAssets: [
       "./assets/ch21/audio/c21_01.m4a",
@@ -2420,6 +2424,87 @@ window.DRAMA_CATALOG = [
       "./assets/ch21/audio/c21_62.m4a",
       "./assets/ch21/audio/c21_63.m4a",
       "./assets/ch21/audio/c21_64.m4a"
+    ]
+  },
+  {
+    id: "ch22",
+    number: 22,
+    rev: 1,
+    scriptUrl: "./js/data-ch22.js",
+    sourceUrl: "./data/source-ch22.json",
+    shortLabel: "第二十二章",
+    title: "走私贩",
+    fullTitle: "第一卷 第二十二章：走私贩",
+    roadmapBadge: "有声精配 · 换颜蓄势",
+    cover: "./assets/ch22/bg_leghorn_barber.webp",
+    sizeLabel: "1.4MB",
+    factCount: 20,
+    scriptLength: 38,
+    nextChapterId: null,
+    arcEvolution: {
+      arcTag: "换颜 · 候机",
+      conspiracyMilestone: "里窝那圣费迪南街剃须换颜连故我都难相认，随《小阿米莉亚号》历练两月半赢得雅各布生死义气，终借奥利奥街大买卖敲定次夜起锚直奔中立孤岛",
+      castEvolution: "爱德蒙心渐石化却唯对雅各布温厚授图；科西嘉水手雅各布拒酬护伤肝脑涂地；热那亚老船长亲提无人孤岛作转驳地"
+    },
+    speakers: [
+      { key: "narrator", gender: "male" },
+      { key: "edmond", gender: "male" },
+      { key: "jacopo", gender: "male" },
+      { key: "patron", gender: "male" }
+    ],
+    castPreview: [
+      { name: "爱德蒙", meta: "剃须易容的33岁水手", src: "./assets/ch01/edmond_neutral.webp", border: "#d95b5b" },
+      { name: "雅各布", meta: "忠义同舟的走私水手", src: "./assets/ch21/jacopo_neutral.webp", border: "#d48a4c" },
+      { name: "热那亚老船长", meta: "《小阿米莉亚号》舵主", src: "./assets/ch21/patron_neutral.webp", border: "#5c8791" }
+    ],
+    sharedGroups: ["edmond", "jacopo", "patron"],
+    chapterAssets: [
+      "./assets/ch22/bg_leghorn_barber.webp",
+      "./assets/ch22/bg_monte_cristo_horizon.webp",
+      "./assets/ch22/cg_via_dell_oglio_tavern.webp"
+    ],
+    audioAssets: [
+      "./assets/ch22/audio/c22_01.m4a",
+      "./assets/ch22/audio/c22_02.m4a",
+      "./assets/ch22/audio/c22_03.m4a",
+      "./assets/ch22/audio/c22_04.m4a",
+      "./assets/ch22/audio/c22_05.m4a",
+      "./assets/ch22/audio/c22_06.m4a",
+      "./assets/ch22/audio/c22_07.m4a",
+      "./assets/ch22/audio/c22_08.m4a",
+      "./assets/ch22/audio/c22_09.m4a",
+      "./assets/ch22/audio/c22_10.m4a",
+      "./assets/ch22/audio/c22_11.m4a",
+      "./assets/ch22/audio/c22_12.m4a",
+      "./assets/ch22/audio/c22_13.m4a",
+      "./assets/ch22/audio/c22_14.m4a",
+      "./assets/ch22/audio/c22_15.m4a",
+      "./assets/ch22/audio/c22_15__e1_0.m4a",
+      "./assets/ch22/audio/c22_15__e1_1.m4a",
+      "./assets/ch22/audio/c22_16.m4a",
+      "./assets/ch22/audio/c22_17.m4a",
+      "./assets/ch22/audio/c22_18.m4a",
+      "./assets/ch22/audio/c22_20.m4a",
+      "./assets/ch22/audio/c22_21.m4a",
+      "./assets/ch22/audio/c22_22.m4a",
+      "./assets/ch22/audio/c22_23.m4a",
+      "./assets/ch22/audio/c22_24.m4a",
+      "./assets/ch22/audio/c22_25.m4a",
+      "./assets/ch22/audio/c22_26.m4a",
+      "./assets/ch22/audio/c22_27.m4a",
+      "./assets/ch22/audio/c22_28.m4a",
+      "./assets/ch22/audio/c22_29.m4a",
+      "./assets/ch22/audio/c22_30.m4a",
+      "./assets/ch22/audio/c22_31.m4a",
+      "./assets/ch22/audio/c22_31b.m4a",
+      "./assets/ch22/audio/c22_32.m4a",
+      "./assets/ch22/audio/c22_32__e1_0.m4a",
+      "./assets/ch22/audio/c22_32__e1_1.m4a",
+      "./assets/ch22/audio/c22_33.m4a",
+      "./assets/ch22/audio/c22_34.m4a",
+      "./assets/ch22/audio/c22_35.m4a",
+      "./assets/ch22/audio/c22_36.m4a",
+      "./assets/ch22/audio/c22_37.m4a"
     ]
   }
 ];
