@@ -20,7 +20,7 @@ window.DRAMA_CHAPTERS.push({
     { name: "雅各布", meta: "忠义同舟的走私水手", src: "./assets/ch21/jacopo_neutral.webp", border: "#d48a4c" },
     { name: "热那亚老船长", meta: "《小阿米莉亚号》舵主", src: "./assets/ch21/patron_neutral.webp", border: "#5c8791" }
   ],
-  nextChapterId: null,
+  nextChapterId: "ch23",
   nextChapterPreview: "第二十三章《基督山岛》即将推出：《小阿米莉亚号》终抵荒凉孤岛，爱德蒙如何在同伴眼皮底下独留荒岩、寻觅斯帕达遗嘱中自小湾向东的第二十块岩石？",
   endingTitle: "第二十二章终 · 墨丘利之岛",
   endingQuote: "“凡大事欲成，贵在神速果决。”",

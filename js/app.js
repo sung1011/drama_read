@@ -504,7 +504,11 @@
     cg_alarm_cannon_1829: "harbor",
     bg_leghorn_barber: "harbor",
     bg_monte_cristo_horizon: "harbor",
-    cg_via_dell_oglio_tavern: "tavern"
+    cg_via_dell_oglio_tavern: "tavern",
+    bg_mc_moonlight_shore: "storm_cliff",
+    bg_mc_myrtle_marks: "catalan",
+    bg_mc_feigned_fall: "harbor",
+    cg_mc_open_sesame: "catalan"
   };
 
   const AMBIENT_PRESETS = {
@@ -3563,7 +3567,9 @@
     } else if (r.kind === "hold_burn") {
       let progress = 0;
       let holdTimer = null;
-      progPill.textContent = "0% 焚毁";
+      const burnUnit = r.progressUnit || "焚毁";
+      const burnBtnTxt = r.holdLabel || "长按焚信";
+      progPill.textContent = `0% ${burnUnit}`;
       stageEl.innerHTML = `
         <div class="ritual-burn-arena">
           <div class="ritual-burn-letter font-serif-cn" id="rt-burn-letter">
@@ -3576,7 +3582,7 @@
               <circle cx="44" cy="44" r="38" fill="none" stroke="rgba(214,181,117,0.22)" stroke-width="4"/>
               <circle id="rt-burn-ring" cx="44" cy="44" r="38" fill="none" stroke="#e3954b" stroke-width="4" stroke-dasharray="238.76" stroke-dashoffset="238.76" stroke-linecap="round"/>
             </svg>
-            <span class="ritual-hold-inner">${UI_ICONS.flame}<strong class="font-serif-cn">长按焚信</strong></span>
+            <span class="ritual-hold-inner">${UI_ICONS.flame}<strong class="font-serif-cn">${escapeHtml(burnBtnTxt)}</strong></span>
           </button>
         </div>
       `;
@@ -3587,7 +3593,7 @@
         const pct = Math.min(100, Math.round(progress));
         ash.style.height = `${pct}%`;
         ring.style.strokeDashoffset = String((238.76 * (1 - pct / 100)).toFixed(2));
-        progPill.textContent = `${pct}% 焚毁`;
+        progPill.textContent = `${pct}% ${burnUnit}`;
         if (pct >= 100) {
           if (holdTimer) { clearInterval(holdTimer); holdTimer = null; }
           finishRitual(r.successNote);
@@ -5446,7 +5452,8 @@
     { ch: "ch19", short: "红铁验尸", title: "伊夫堡27号法定红铁验尸纪要" },
     { ch: "ch20", short: "抛海规程", title: "伊夫堡夜葬抛海班次规程签条" },
     { ch: "ch21", short: "晨航简录", title: "1829年2月28日热那亚小船晨航纪要" },
-    { ch: "ch22", short: "走私账契", title: "《小阿米莉亚号》奥利奥街中立岛交割账契" }
+    { ch: "ch22", short: "走私账契", title: "《小阿米莉亚号》奥利奥街中立岛交割账契" },
+    { ch: "ch23", short: "荒岛手记", title: "《基督山岛勘查与留守物什手记》" }
   ];
 
   function resolveChoiceTraits(chapterId, node, opt, optIdx) {
@@ -5885,10 +5892,24 @@
       desc: "法利亚神父在罗马斯帕达公爵书斋借炉烬意外烤出 1498 年切萨雷·斯帕达枢机的隐墨遗嘱，揭开尘封三百年的二百万埃居秘藏。"
     },
     {
-      id: "montecristo", name: "✦ 基督山岛", sub: "CH.01 / 18–19 / 22", x: 362, y: 228, anchor: "middle", lx: 362, ly: 254,
-      color: "#7cb497", unlockChs: ["ch18", "ch19", "ch22"], jumpCh: "ch22", img: "./assets/ch22/bg_monte_cristo_horizon.webp",
-      badge: "玫瑰孤峰 · 墨丘利之岛",
-      desc: "爱德蒙在第一章曾随口提及的荒凉孤岛，在第十八、十九章成为法利亚托付的藏宝坐标，第二十二章终借《小阿米莉亚号》走私转驳大买卖迎来正大光明的登岛契机。"
+      id: "montecristo", name: "✦ 基督山岛", sub: "CH.01 / 18–19", x: 362, y: 228, anchor: "middle", lx: 362, ly: 254,
+      color: "#7cb497", unlockChs: ["ch18", "ch19", "ch22", "ch23"], jumpCh: "ch19", img: "./assets/ch19/bg_monte_cristo_map.webp",
+      badge: "法利亚秘藏坐标",
+      desc: "爱德蒙在第一章曾随口提及的荒凉孤岛，在第十八、十九章成为法利亚临终托付的 1498 年斯帕达藏宝坐标。",
+      stages: [
+        {
+          whenSolved: "ch23",
+          sub: "CH.01 / 18–19 / 22–23", jumpCh: "ch23", img: "./assets/ch23/cg_mc_open_sesame.webp",
+          badge: "玫瑰孤峰 · 芝麻开门",
+          desc: "爱德蒙在第二十三章随《小阿米莉亚号》月夜登岛，沿桃金娘岩隙寻见止于六十步圆岩的人工凿痕，以“断肋”苦肉计支走巴尔迪船长与雅各布，手执猎枪与十字镐高呼“芝麻开门”！"
+        },
+        {
+          whenStartedAny: ["ch22", "ch23"],
+          sub: "CH.01 / 18–19 / 22", jumpCh: "ch22", img: "./assets/ch22/bg_monte_cristo_horizon.webp",
+          badge: "玫瑰孤峰 · 墨丘利之岛",
+          desc: "爱德蒙在第一章曾随口提及的荒凉孤岛，在第十八、十九章成为法利亚托付的藏宝坐标，第二十二章终借《小阿米莉亚号》走私转驳大买卖迎来正大光明的登岛契机。"
+        }
+      ]
     },
     {
       id: "tiboulen", name: "蒂布朗岛 · 外海脱险", sub: "CH.21 · 1829.02.28", x: 144, y: 224, anchor: "end", lx: 128, ly: 242,
@@ -5907,7 +5928,16 @@
   function renderDossierAtlas(container) {
     const m = getBookOverviewMetrics();
     const startedSet = new Set(m.chapters.filter(it => it.started || it.solved).map(it => it.meta.id));
+    const solvedSet = new Set(m.chapters.filter(it => it.solved).map(it => it.meta.id));
     if (CH && CH.id) startedSet.add(CH.id);
+    const resolveAtlasPlace = (pl) => {
+      if (!pl || !Array.isArray(pl.stages)) return pl;
+      for (const st of pl.stages) {
+        if (st.whenSolved && solvedSet.has(st.whenSolved)) return { ...pl, ...st };
+        if (Array.isArray(st.whenStartedAny) && st.whenStartedAny.some(cid => startedSet.has(cid))) return { ...pl, ...st };
+      }
+      return pl;
+    };
 
     const isUnlockedPlace = (pl) => pl.unlockChs.length > 0 && pl.unlockChs.some(cid => startedSet.has(cid));
     const unlockedCount = ATLAS_PLACES.filter(isUnlockedPlace).length;
@@ -5921,11 +5951,13 @@
     card.className = "d-card atlas-card";
 
     const renderAtlas = () => {
-      const active = ATLAS_PLACES.find(p => p.id === selectedId) || ATLAS_PLACES[2];
-      const activeUnlocked = isUnlockedPlace(active);
+      const rawActive = ATLAS_PLACES.find(p => p.id === selectedId) || ATLAS_PLACES[2];
+      const active = resolveAtlasPlace(rawActive);
+      const activeUnlocked = isUnlockedPlace(rawActive);
 
-      const nodesSvg = ATLAS_PLACES.map(pl => {
-        const open = isUnlockedPlace(pl);
+      const nodesSvg = ATLAS_PLACES.map(rawPl => {
+        const pl = resolveAtlasPlace(rawPl);
+        const open = isUnlockedPlace(rawPl);
         const sel = pl.id === selectedId;
         const fill = open ? pl.color : "#5a5146";
         const label = open ? pl.name : `◇ 未探索水域`;

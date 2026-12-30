@@ -4,10 +4,10 @@
    voice casting, and priority multi-bucket Service Worker caching.
    ========================================================================== */
 
-window.DRAMA_CATALOG_VERSION = 29;
+window.DRAMA_CATALOG_VERSION = 30;
 
 window.DRAMA_UPCOMING_CHAPTERS = [
-  { shortLabel: "第二十三章", title: "基督山岛", badge: "即将推出" }
+  { shortLabel: "第二十四章", title: "密洞", badge: "即将推出" }
 ];
 
 window.DRAMA_ARCS = [
@@ -2440,7 +2440,7 @@ window.DRAMA_CATALOG = [
     sizeLabel: "1.4MB",
     factCount: 20,
     scriptLength: 38,
-    nextChapterId: null,
+    nextChapterId: "ch23",
     arcEvolution: {
       arcTag: "换颜 · 候机",
       conspiracyMilestone: "里窝那圣费迪南街剃须换颜连故我都难相认，随《小阿米莉亚号》历练两月半赢得雅各布生死义气，终借奥利奥街大买卖敲定次夜起锚直奔中立孤岛",
@@ -2505,6 +2505,94 @@ window.DRAMA_CATALOG = [
       "./assets/ch22/audio/c22_35.m4a",
       "./assets/ch22/audio/c22_36.m4a",
       "./assets/ch22/audio/c22_37.m4a"
+    ]
+   },
+  {
+    id: "ch23",
+    number: 23,
+    rev: 1,
+    scriptUrl: "./js/data-ch23.js",
+    sourceUrl: "./data/source-ch23.json",
+    shortLabel: "第二十三章",
+    title: "基督山岛",
+    fullTitle: "第一卷 第二十三章：基督山岛",
+    roadmapBadge: "有声精配 · 原著对质",
+    cover: "./assets/ch23/cg_mc_open_sesame.webp",
+    sizeLabel: "1.7MB",
+    factCount: 20,
+    scriptLength: 44,
+    nextChapterId: null,
+    arcEvolution: {
+      arcTag: "登岛 · 独留",
+      conspiracyMilestone: "月夜登岛惊闻“一个岩洞也没有”，借猎羊寻见止步于六十步圆岩的桃金娘凿痕，演“断肋”苦肉计支走全船高呼“芝麻开门”",
+      castEvolution: "爱德蒙由渴求自由跃升为渴求财富、铁心独留孤岛；老船长首度揭晓真名；雅各布甘弃分红请缨护友"
+    },
+    speakers: [
+      { key: "narrator", gender: "male" },
+      { key: "edmond", gender: "male" },
+      { key: "jacopo", gender: "male" },
+      { key: "patron", gender: "male" }
+    ],
+    castPreview: [
+      { name: "爱德蒙", meta: "孤岛寻踪的“马耳他人”", src: "./assets/ch01/edmond_neutral.webp", border: "#d95b5b" },
+      { name: "雅各布", meta: "肝胆相照的科西嘉水手", src: "./assets/ch21/jacopo_neutral.webp", border: "#d48a4c" },
+      { name: "热那亚老船长", meta: "铁面重义的走私舵主", src: "./assets/ch21/patron_neutral.webp", border: "#5c8791" }
+    ],
+    sharedGroups: ["edmond", "jacopo", "patron"],
+    chapterAssets: [
+      "./assets/ch23/bg_mc_moonlight_shore.webp",
+      "./assets/ch23/bg_mc_myrtle_marks.webp",
+      "./assets/ch23/bg_mc_feigned_fall.webp",
+      "./assets/ch23/cg_mc_open_sesame.webp"
+    ],
+    audioAssets: [
+      "./assets/ch23/audio/c23_01.m4a",
+      "./assets/ch23/audio/c23_02.m4a",
+      "./assets/ch23/audio/c23_03.m4a",
+      "./assets/ch23/audio/c23_04.m4a",
+      "./assets/ch23/audio/c23_05.m4a",
+      "./assets/ch23/audio/c23_06.m4a",
+      "./assets/ch23/audio/c23_07.m4a",
+      "./assets/ch23/audio/c23_08.m4a",
+      "./assets/ch23/audio/c23_09.m4a",
+      "./assets/ch23/audio/c23_10.m4a",
+      "./assets/ch23/audio/c23_11.m4a",
+      "./assets/ch23/audio/c23_12.m4a",
+      "./assets/ch23/audio/c23_12__e1_0.m4a",
+      "./assets/ch23/audio/c23_12__e1_1.m4a",
+      "./assets/ch23/audio/c23_13.m4a",
+      "./assets/ch23/audio/c23_14.m4a",
+      "./assets/ch23/audio/c23_15.m4a",
+      "./assets/ch23/audio/c23_16.m4a",
+      "./assets/ch23/audio/c23_17.m4a",
+      "./assets/ch23/audio/c23_18.m4a",
+      "./assets/ch23/audio/c23_19.m4a",
+      "./assets/ch23/audio/c23_20.m4a",
+      "./assets/ch23/audio/c23_21.m4a",
+      "./assets/ch23/audio/c23_22.m4a",
+      "./assets/ch23/audio/c23_23.m4a",
+      "./assets/ch23/audio/c23_25.m4a",
+      "./assets/ch23/audio/c23_26.m4a",
+      "./assets/ch23/audio/c23_27.m4a",
+      "./assets/ch23/audio/c23_28.m4a",
+      "./assets/ch23/audio/c23_29.m4a",
+      "./assets/ch23/audio/c23_30.m4a",
+      "./assets/ch23/audio/c23_31.m4a",
+      "./assets/ch23/audio/c23_32.m4a",
+      "./assets/ch23/audio/c23_32b.m4a",
+      "./assets/ch23/audio/c23_33.m4a",
+      "./assets/ch23/audio/c23_34.m4a",
+      "./assets/ch23/audio/c23_35.m4a",
+      "./assets/ch23/audio/c23_36.m4a",
+      "./assets/ch23/audio/c23_36__e1_0.m4a",
+      "./assets/ch23/audio/c23_36__e1_1.m4a",
+      "./assets/ch23/audio/c23_37.m4a",
+      "./assets/ch23/audio/c23_38.m4a",
+      "./assets/ch23/audio/c23_39.m4a",
+      "./assets/ch23/audio/c23_40.m4a",
+      "./assets/ch23/audio/c23_41.m4a",
+      "./assets/ch23/audio/c23_42.m4a",
+      "./assets/ch23/audio/c23_43.m4a"
     ]
   }
 ];
