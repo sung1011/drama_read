@@ -6191,35 +6191,35 @@
     const serifFont = '"Songti SC", "Noto Serif CJK SC", "STSong", "SimSun", Georgia, serif';
     const sansFont = '-apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif';
 
-    // 1. Deep Maritime Hardcover Backdrop
+    // 1. Warm Cinema Obsidian Hardcover Backdrop (Scheme C Gallery)
     const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
-    bgGrad.addColorStop(0, "#141d28");
-    bgGrad.addColorStop(0.5, "#0d1218");
-    bgGrad.addColorStop(1, "#090d12");
+    bgGrad.addColorStop(0, "#171411");
+    bgGrad.addColorStop(0.5, "#0b0a09");
+    bgGrad.addColorStop(1, "#070605");
     ctx.fillStyle = bgGrad;
     ctx.fillRect(0, 0, W, H);
 
-    // Subtle warm brass halo behind plate
+    // Subtle warm champagne halo behind plate
     const halo = ctx.createRadialGradient(W / 2, 560, 40, W / 2, 560, 520);
-    halo.addColorStop(0, "rgba(200, 162, 86, 0.16)");
-    halo.addColorStop(1, "rgba(200, 162, 86, 0)");
+    halo.addColorStop(0, "rgba(214, 176, 104, 0.16)");
+    halo.addColorStop(1, "rgba(214, 176, 104, 0)");
     ctx.fillStyle = halo;
     ctx.fillRect(0, 0, W, H);
 
-    // 2. Double Hairline Brass Folio Frame
-    ctx.strokeStyle = "rgba(200, 162, 86, 0.52)";
+    // 2. Double Hairline Gallery Frame
+    ctx.strokeStyle = "rgba(242, 217, 155, 0.44)";
     ctx.lineWidth = 2;
     ctx.strokeRect(28, 28, W - 56, H - 56);
-    ctx.strokeStyle = "rgba(200, 162, 86, 0.22)";
+    ctx.strokeStyle = "rgba(255, 245, 228, 0.14)";
     ctx.lineWidth = 1;
     ctx.strokeRect(40, 40, W - 80, H - 80);
 
     // 3. Top Editorial Masthead
     ctx.textAlign = "center";
-    ctx.fillStyle = "#c8a256";
+    ctx.fillStyle = "#d6b068";
     ctx.font = `600 20px ${sansFont}`;
-    ctx.fillText("剧 读  D R A M A R E A D   ·   精 装 有 声 互 动 剧 场", W / 2, 86);
-    ctx.fillStyle = "#e8dcc4";
+    ctx.fillText("剧 读  D R A M A R E A D   ·   电 影 画 廊 有 声 互 动 剧 场", W / 2, 86);
+    ctx.fillStyle = "#faf5ec";
     ctx.font = `700 26px ${serifFont}`;
     ctx.fillText(`《基督山伯爵》 · ${chapter.fullTitle}`, W / 2, 128);
 
@@ -6229,48 +6229,48 @@
     const plateImg = await loadPosterImage(plateSrc);
     const px = 132, py = 154, pw = 636, ph = 848; // exact 3:4
     ctx.save();
-    drawRoundedRectPath(ctx, px, py, pw, ph, 14);
+    drawRoundedRectPath(ctx, px, py, pw, ph, 16);
     ctx.clip();
     if (plateImg) {
       ctx.drawImage(plateImg, px, py, pw, ph);
     } else {
-      ctx.fillStyle = "#182230";
+      ctx.fillStyle = "#181512";
       ctx.fillRect(px, py, pw, ph);
     }
     const vig = ctx.createLinearGradient(0, py + ph - 220, 0, py + ph);
-    vig.addColorStop(0, "rgba(10, 14, 20, 0)");
-    vig.addColorStop(1, "rgba(10, 14, 20, 0.86)");
+    vig.addColorStop(0, "rgba(11, 10, 9, 0)");
+    vig.addColorStop(1, "rgba(11, 10, 9, 0.88)");
     ctx.fillStyle = vig;
     ctx.fillRect(px, py + ph - 220, pw, 220);
     ctx.restore();
 
-    ctx.strokeStyle = "rgba(235, 208, 140, 0.65)";
-    ctx.lineWidth = 2.5;
-    drawRoundedRectPath(ctx, px, py, pw, ph, 14);
+    ctx.strokeStyle = "rgba(255, 245, 228, 0.18)";
+    ctx.lineWidth = 2;
+    drawRoundedRectPath(ctx, px, py, pw, ph, 16);
     ctx.stroke();
 
     // Chapter Ending Title over bottom vignette of plate
     const endTitle = chapter.endingTitle || chapter.title;
     ctx.textAlign = "center";
-    ctx.fillStyle = "#f9f1e1";
+    ctx.fillStyle = "#fcf7ee";
     ctx.font = `700 42px ${serifFont}`;
     ctx.fillText(endTitle, W / 2, py + ph - 42);
 
     // 5. Literary Quote Card
     const qx = 76, qy = 1028, qw = W - 152, qh = 190;
-    ctx.fillStyle = "rgba(24, 30, 40, 0.88)";
-    drawRoundedRectPath(ctx, qx, qy, qw, qh, 12);
+    ctx.fillStyle = "rgba(24, 21, 18, 0.90)";
+    drawRoundedRectPath(ctx, qx, qy, qw, qh, 14);
     ctx.fill();
-    ctx.strokeStyle = "rgba(200, 162, 86, 0.36)";
+    ctx.strokeStyle = "rgba(255, 245, 228, 0.12)";
     ctx.lineWidth = 1.5;
     ctx.stroke();
 
     ctx.textAlign = "left";
-    ctx.fillStyle = "#ebd08c";
+    ctx.fillStyle = "#f2d99b";
     ctx.font = `700 22px ${serifFont}`;
     ctx.fillText("✦ 本章原著金句", qx + 28, qy + 38);
 
-    ctx.fillStyle = "#efe6d6";
+    ctx.fillStyle = "#f5ede0";
     ctx.font = `500 25px ${serifFont}`;
     const quoteLines = wrapCanvasLines(ctx, chapter.endingQuote || chapter.summary, qw - 56, 3);
     quoteLines.forEach((line, idx) => {
@@ -6279,10 +6279,10 @@
 
     // 6. Achievement & Deduction Verdict Strip
     const sx = 76, sy = 1242, sw = W - 152, sh = 212;
-    ctx.fillStyle = "rgba(15, 22, 30, 0.92)";
-    drawRoundedRectPath(ctx, sx, sy, sw, sh, 12);
+    ctx.fillStyle = "rgba(18, 16, 14, 0.94)";
+    drawRoundedRectPath(ctx, sx, sy, sw, sh, 14);
     ctx.fill();
-    ctx.strokeStyle = "rgba(127, 212, 173, 0.34)";
+    ctx.strokeStyle = "rgba(214, 176, 104, 0.30)";
     ctx.lineWidth = 1.5;
     ctx.stroke();
 
