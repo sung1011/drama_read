@@ -238,6 +238,20 @@ for (const ch of chapters) {
     referencedAssets.add(path.normalize(resolveLocal(u)));
     if (!fileExists(u)) fail(`[Asset] ${id} references missing file: ${u}`);
   }
+  const metaForAudio = catalog.find((m) => m.id === id);
+  const rawScriptPath = metaForAudio ? resolveLocal(metaForAudio.scriptUrl) : null;
+  if (rawScriptPath && fs.existsSync(rawScriptPath)) {
+    const rawScript = fs.readFileSync(rawScriptPath, "utf8");
+    const audioKeyHits = (rawScript.match(/(?:^|\n)\s*AUDIO_CLIPS\s*:/g) || []).length;
+    if (audioKeyHits > 1) {
+      fail(`[AudioSync] ${id} declares duplicate AUDIO_CLIPS keys (${audioKeyHits} occurrences) — trailing key silently overwrites synthesized clips`);
+    }
+  }
+  const runtimeClips = Object.keys(ch.AUDIO_CLIPS || {}).length;
+  const catalogClips = (metaForAudio?.audioAssets || []).length;
+  if (catalogClips > 0 && runtimeClips !== catalogClips) {
+    fail(`[AudioSync] ${id} runtime AUDIO_CLIPS (${runtimeClips}) !== catalog.audioAssets (${catalogClips})`);
+  }
   for (const [charKey, tuples] of Object.entries(ch.emotionSets || {})) {
     for (const pair of (tuples || [])) {
       const emoKey = Array.isArray(pair) ? pair[0] : pair;
