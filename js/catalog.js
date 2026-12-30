@@ -4,10 +4,10 @@
    voice casting, and priority multi-bucket Service Worker caching.
    ========================================================================== */
 
-window.DRAMA_CATALOG_VERSION = 31;
+window.DRAMA_CATALOG_VERSION = 32;
 
 window.DRAMA_UPCOMING_CHAPTERS = [
-  { shortLabel: "第二十五章", title: "神秘人", badge: "即将推出" }
+  { shortLabel: "第二十六章", title: "加尔桥客栈", badge: "即将推出" }
 ];
 
 window.DRAMA_ARCS = [
@@ -2609,7 +2609,7 @@ window.DRAMA_CATALOG = [
     sizeLabel: "1.6MB",
     factCount: 20,
     scriptLength: 36,
-    nextChapterId: null,
+    nextChapterId: "ch25",
     arcEvolution: {
       arcTag: "孤岩 · 探洞",
       conspiracyMilestone: "独留基督山荒岛后，爱德蒙循法利亚遗嘱踏上破解数吨圆岩与探寻斯帕达百年密洞的孤勇征途",
@@ -2669,6 +2669,83 @@ window.DRAMA_CATALOG = [
       "./assets/ch24/audio/c24_34.m4a",
       "./assets/ch24/audio/c24_35.m4a",
       "./assets/ch24/audio/c24_36.m4a"
+    ]
+  },
+  {
+    id: "ch25",
+    number: 25,
+    rev: 1,
+    scriptUrl: "./js/data-ch25.js",
+    sourceUrl: "./data/source-ch25.json",
+    shortLabel: "第二十五章",
+    title: "神秘人",
+    fullTitle: "第一卷 第二十五章：神秘人",
+    roadmapBadge: "有声精配 · 三港归程",
+    cover: "./assets/ch25/bg_genoa_yacht.webp",
+    sizeLabel: "1.3MB",
+    factCount: 20,
+    scriptLength: 29,
+    nextChapterId: null,
+    arcEvolution: {
+      arcTag: "三港 · 归来",
+      conspiracyMilestone: "孤岛破晓抹净密洞足迹后，爱德蒙告别走私船队辗转里窝那、热那亚与马赛三港，以全新面貌悄然踏回阔别十四年的故土",
+      castEvolution: "爱德蒙正式迈出重返人世的第一步，昔日水手已蜕变为行踪莫测的地中海神秘绅士"
+    },
+    speakers: [
+      { key: "narrator", gender: "male" },
+      { key: "edmond", gender: "male" },
+      { key: "jacopo", gender: "male" },
+      { key: "patron", gender: "male" },
+      { key: "pharaon_sailor", gender: "male" }
+    ],
+    castPreview: [
+      { name: "爱德蒙", meta: "重返地中海港口的神秘人", src: "./assets/ch01/edmond_neutral.webp", border: "#d95b5b" },
+      { name: "雅各布", meta: "守诺归航的科西嘉挚友", src: "./assets/ch21/jacopo_neutral.webp", border: "#d48a4c" },
+      { name: "巴尔迪船长", meta: "《小阿米莉亚号》老舵主", src: "./assets/ch21/patron_neutral.webp", border: "#5c8791" },
+      { name: "法老号老水手", meta: "马赛旧港的昔日船员", src: "./assets/ch25/pharaon_sailor_neutral.webp", border: "#6b8e9b" }
+    ],
+    sharedGroups: ["edmond", "jacopo", "patron"],
+    chapterAssets: [
+      "./assets/ch25/bg_genoa_yacht.webp",
+      "./assets/ch25/bg_canebiere_sailor.webp",
+      "./assets/ch25/bg_meilhan_fifth_floor.webp",
+      "./assets/ch25/cg_porte_daix_departure.webp",
+      "./assets/ch25/pharaon_sailor_neutral.webp",
+      "./assets/ch25/pharaon_sailor_astonished.webp"
+    ],
+    audioAssets: [
+      "./assets/ch25/audio/c25_01.m4a",
+      "./assets/ch25/audio/c25_02.m4a",
+      "./assets/ch25/audio/c25_03.m4a",
+      "./assets/ch25/audio/c25_04.m4a",
+      "./assets/ch25/audio/c25_05.m4a",
+      "./assets/ch25/audio/c25_06.m4a",
+      "./assets/ch25/audio/c25_07.m4a",
+      "./assets/ch25/audio/c25_08.m4a",
+      "./assets/ch25/audio/c25_10.m4a",
+      "./assets/ch25/audio/c25_11.m4a",
+      "./assets/ch25/audio/c25_12.m4a",
+      "./assets/ch25/audio/c25_13.m4a",
+      "./assets/ch25/audio/c25_14.m4a",
+      "./assets/ch25/audio/c25_15.m4a",
+      "./assets/ch25/audio/c25_16.m4a",
+      "./assets/ch25/audio/c25_16__e1_0.m4a",
+      "./assets/ch25/audio/c25_16__e1_1.m4a",
+      "./assets/ch25/audio/c25_17.m4a",
+      "./assets/ch25/audio/c25_18.m4a",
+      "./assets/ch25/audio/c25_19.m4a",
+      "./assets/ch25/audio/c25_20.m4a",
+      "./assets/ch25/audio/c25_21.m4a",
+      "./assets/ch25/audio/c25_22.m4a",
+      "./assets/ch25/audio/c25_23.m4a",
+      "./assets/ch25/audio/c25_24.m4a",
+      "./assets/ch25/audio/c25_25.m4a",
+      "./assets/ch25/audio/c25_25__e1_0.m4a",
+      "./assets/ch25/audio/c25_25__e1_1.m4a",
+      "./assets/ch25/audio/c25_26.m4a",
+      "./assets/ch25/audio/c25_27.m4a",
+      "./assets/ch25/audio/c25_28.m4a",
+      "./assets/ch25/audio/c25_29.m4a"
     ]
   }
 ];

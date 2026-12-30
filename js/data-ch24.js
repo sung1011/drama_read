@@ -18,7 +18,7 @@ window.DRAMA_CHAPTERS.push({
   castPreview: [
     { name: "爱德蒙", meta: "独留孤岛的寻宝者", src: "./assets/ch01/edmond_neutral.webp", border: "#d95b5b" }
   ],
-  nextChapterId: null,
+  nextChapterId: "ch25",
   nextChapterPreview: "第二十五章《神秘人》即将推出：坐拥斯帕达惊天财富的爱德蒙如何掩藏密洞重返尘世？阔别十四年的马赛故土，又将迎来怎样的无声归人？",
   endingTitle: "第二十四章终 · 斯帕达巨藏",
   endingQuote: "“他微笑着低声呢喃人类哲学最后的那句箴言——‘或许吧！’——迈步走下幽暗石阶，迎来狂喜与惊悸交织之夜。”",

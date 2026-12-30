@@ -512,7 +512,11 @@
     bg_spada_mine_blast: "catalan",
     bg_first_grotto_stucco: "dungeon_drip",
     bg_second_grotto_coffer: "dungeon_drip",
-    cg_spada_treasure_open: "dungeon_drip"
+    cg_spada_treasure_open: "dungeon_drip",
+    bg_genoa_yacht: "harbor",
+    bg_canebiere_sailor: "harbor",
+    bg_meilhan_fifth_floor: "attic",
+    cg_porte_daix_departure: "catalan"
   };
 
   const AMBIENT_PRESETS = {
@@ -2678,7 +2682,8 @@
     gravedigger1: "#8a6d4b",
     gravedigger2: "#6e7a64",
     jacopo: "#d48a4c",
-    patron: "#5c8791"
+    patron: "#5c8791",
+    pharaon_sailor: "#6b8e9b"
   };
 
   function getSpeakerAccentColor(speakerKey) {
@@ -5458,7 +5463,8 @@
     { ch: "ch21", short: "晨航简录", title: "1829年2月28日热那亚小船晨航纪要" },
     { ch: "ch22", short: "走私账契", title: "《小阿米莉亚号》奥利奥街中立岛交割账契" },
     { ch: "ch23", short: "荒岛手记", title: "《基督山岛勘查与留守物什手记》" },
-    { ch: "ch24", short: "密洞清点", title: "《基督山密洞勘查与斯帕达财富清点录》" }
+    { ch: "ch24", short: "密洞清点", title: "《基督山密洞勘查与斯帕达财富清点录》" },
+    { ch: "ch25", short: "三港密卷", title: "《里窝那—热那亚—马赛“神秘人”行踪密卷》" }
   ];
 
   function resolveChoiceTraits(chapterId, node, opt, optIdx) {
@@ -5874,9 +5880,17 @@
     },
     {
       id: "marseille", name: "马赛旧港 · 加泰罗尼亚村", sub: "CH.01–07, 09, 13", x: 204, y: 132, anchor: "start", lx: 224, ly: 124,
-      color: "#ebd29b", unlockChs: ["ch01"], jumpCh: "ch01", img: "./assets/ch01/bg_harbor.webp",
+      color: "#ebd29b", unlockChs: ["ch01", "ch25"], jumpCh: "ch01", img: "./assets/ch01/bg_harbor.webp",
       badge: "第一卷核心舞台",
-      desc: "圣约翰堡旧港、梅扬林荫道四楼、加泰罗尼亚枯叶色小屋、拉雷泽尔沃酒馆订婚宴与司法书房——爱德蒙的爱情、荣耀与冤狱皆于此交锋。"
+      desc: "圣约翰堡旧港、梅扬林荫道四楼、加泰罗尼亚枯叶色小屋、拉雷泽尔沃酒馆订婚宴与司法书房——爱德蒙的爱情、荣耀与冤狱皆于此交锋。",
+      stages: [
+        {
+          whenSolved: "ch25",
+          sub: "CH.01–07, 09, 13, 25", jumpCh: "ch25", img: "./assets/ch25/cg_porte_daix_departure.webp",
+          badge: "十四年后 · 神秘归人",
+          desc: "1829年春末，爱德蒙持英国护照以“威尔莫勋爵”大摇大摆停泊昔日押赴伊夫堡码头正对面：双拿破仑金币试探旧部、五楼无花窗台前铁汉静泪、两万五千法郎购下亡父旧居并厚赠渔家，终由艾克斯门策马北去。"
+        }
+      ]
     },
     {
       id: "paris", name: "巴黎 · 杜伊勒里宫", sub: "CH.10–12 · 1815.03", x: 152, y: 52, anchor: "start", lx: 170, ly: 49,
@@ -5930,9 +5944,31 @@
     },
     {
       id: "leghorn", name: "里窝那 · 圣费迪南街", sub: "CH.22 · 1829.03–05", x: 356, y: 112, anchor: "start", lx: 372, ly: 108,
-      color: "#5c8791", unlockChs: ["ch22"], jumpCh: "ch22", img: "./assets/ch22/bg_leghorn_barber.webp",
+      color: "#5c8791", unlockChs: ["ch22", "ch25"], jumpCh: "ch22", img: "./assets/ch22/bg_leghorn_barber.webp",
       badge: "托斯卡纳自由港",
-      desc: "《小阿米莉亚号》的走私母港。爱德蒙在圣费迪南街理发馆剃须换颜连故我都难识，终在奥利奥街“海上交易所”借土耳其地毯大买卖敲定次夜起锚直奔基督山岛。"
+      desc: "《小阿米莉亚号》的走私母港。爱德蒙在圣费迪南街理发馆剃须换颜连故我都难识，终在奥利奥街“海上交易所”借土耳其地毯大买卖敲定次夜起锚直奔基督山岛。",
+      stages: [
+        {
+          whenSolved: "ch25",
+          sub: "CH.22 & 25 · 1829", jumpCh: "ch25", img: "./assets/ch22/bg_leghorn_barber.webp",
+          badge: "变现赠船 · 重返起点",
+          desc: "《小阿米莉亚号》母港。爱德蒙先在圣费迪南街剃须换颜，又于第二十五章在此售出四颗最小钻石换得两万法郎，赠雅各布崭新大船与百皮阿斯特赴马赛探亲，随即告别旧船队启程前往热那亚。"
+        }
+      ]
+    },
+    {
+      id: "genoa", name: "热那亚 · 造船港", sub: "CH.25 · 1829春末", x: 296, y: 82, anchor: "start", lx: 310, ly: 70,
+      color: "#cfa962", unlockChs: ["ch25"], jumpCh: "ch25", img: "./assets/ch25/bg_genoa_yacht.webp",
+      badge: "地中海造船名港",
+      desc: "地中海公认最擅建造高速快艇的造船名港。告别《小阿米莉亚号》后的爱德蒙将由此开启重返尘世的新程。",
+      stages: [
+        {
+          whenSolved: "ch25",
+          sub: "CH.25 · 1829春末", jumpCh: "ch25", img: "./assets/ch25/bg_genoa_yacht.webp",
+          badge: "六万快艇 · 三格暗橱",
+          desc: "爱德蒙在热那亚海湾以六万法郎金币抢购英国绅士定制快艇并暗设床头三格机关暗橱，于满港误认“西班牙贵族”的赞叹中独驾出海，三十五小时抵基督山隐秘小湾装尽巨藏，随即挥帆直航马赛！"
+        }
+      ]
     }
   ];
 
@@ -6016,6 +6052,7 @@
             <path d="M432 192 Q396 216 362 228" stroke="#7cb497" stroke-width="1.4" stroke-dasharray="3 3" fill="none" opacity="${isUnlockedPlace(ATLAS_PLACES[5]) ? "0.85" : "0.18"}"/>
             <path d="M188 178 Q166 204 144 224" stroke="#cfa962" stroke-width="1.6" stroke-dasharray="3 3" fill="none" opacity="${isUnlockedPlace(ATLAS_PLACES[7]) ? "0.88" : "0.22"}"/>
             <path d="M144 224 Q256 170 356 112 Q358 172 362 228" stroke="#5c8791" stroke-width="1.5" stroke-dasharray="3 3" fill="none" opacity="${isUnlockedPlace(ATLAS_PLACES[8]) ? "0.88" : "0.16"}"/>
+            <path d="M356 112 Q328 96 296 82 Q248 104 204 132" stroke="#cfa962" stroke-width="1.5" stroke-dasharray="3 3" fill="none" opacity="${isUnlockedPlace(ATLAS_PLACES[9]) ? "0.88" : "0.16"}"/>
             <text x="304" y="308" fill="rgba(214,181,117,0.18)" font-size="11.5" letter-spacing="6" text-anchor="middle" font-family="Georgia,serif" font-style="italic">MARE MEDITERRANEUM</text>
             ${nodesSvg}
           </svg>
