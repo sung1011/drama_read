@@ -1,0 +1,631 @@
+{
+  "id": "ch26",
+  "number": 26,
+  "title": "加尔桥客栈",
+  "enTitle": "Chapter 26. The Pont du Gard Inn",
+  "edition": "1846 English Public Domain Translation (Project Gutenberg #1184)",
+  "sections": [
+    {
+      "act": 1,
+      "title": "第一幕：罗讷河畔的荒凉客栈 · 正午不速之客",
+      "paragraphs": [
+        {
+          "cn": "曾徒步游历法国南部的读者，或许曾留意到：在博凯尔镇与贝勒加德村差不多正中——离前者略近些——的路旁，立着一家小小客栈；门前悬着一块白铁皮招牌，随风嘎吱摇晃拍打，上面拙劣画着一幅加尔桥图案。这家近代落成的小客栈坐落在驿道左侧，背靠罗讷河，还颇为体面地辟有一处朗格多克人所谓“花园”的小块空地，位于接待客人的正门对面。几棵灰扑扑的橄榄树和发育不良的无花果树在园里艰难求生，干枯蒙尘的枝叶充分证明这场挣扎何其悬殊。病恹恹的灌木丛间稀稀拉拉长着些大蒜、番茄和青葱；角落里独独矗立着一棵高大的松树，宛如被人遗忘的哨兵，孤零零扬起忧郁的树冠，柔韧的树干与扇形枝顶已被近乎热带的烈日晒得干裂焦枯。",
+          "en": "Such of my readers as have made a pedestrian excursion to the south of France may perchance have noticed, about midway between the town of Beaucaire and the village of Bellegarde,—a little nearer to the former than to the latter,—a small roadside inn, from the front of which hung, creaking and flapping in the wind, a sheet of tin covered with a grotesque representation of the Pont du Gard. This modern place of entertainment stood on the left-hand side of the post road, and backed upon the Rhône. It also boasted of what in Languedoc is styled a garden, consisting of a small plot of ground, on the side opposite to the main entrance reserved for the reception of guests. A few dingy olives and stunted fig-trees struggled hard for existence, but their withered dusty foliage abundantly proved how unequal was the conflict. Between these sickly shrubs grew a scanty supply of garlic, tomatoes, and eschalots; while, lone and solitary, like a forgotten sentinel, a tall pine raised its melancholy head in one of the corners of this unattractive spot, and displayed its flexible stem and fan-shaped summit dried and cracked by the fierce heat of the sub-tropical sun."
+        },
+        {
+          "cn": "所有这些树木，无论大小，全都朝着密史脱拉风吹拂的方向倾斜——这股狂风正是普罗旺斯三大祸害之一，另外两害则是迪朗斯河与旧议会。",
+          "en": "All these trees, great or small, were turned in the direction to which the Mistral blows, one of the three curses of Provence, the others being the Durance and the Parliament."
+        },
+        {
+          "cn": "四周的田野与其说是坚实大地，倒更像一片尘土飞扬的干湖，其间零星散落着几株可怜巴巴的麦穗——无疑是当地农人出于好奇，想试试在这片焦渴土地上究竟能不能种出粮食。每根麦秆上都趴着一只蚱蜢，用尖利单调的鸣叫声款待穿过这片埃及般荒原的行人。",
+          "en": "In the surrounding plain, which more resembled a dusty lake than solid ground, were scattered a few miserable stalks of wheat, the effect, no doubt, of a curious desire on the part of the agriculturists of the country to see whether such a thing as the raising of grain in those parched regions was practicable. Each stalk served as a perch for a grasshopper, which regaled the passers-by through this Egyptian scene with its strident, monotonous note."
+        },
+        {
+          "cn": "大约七八年来，这家小客栈一直由一对夫妻带着两个仆人经营——女仆叫特里内特，马夫叫佩科。这点人手已绰绰有余，因为博凯尔至艾格莫尔特运河的开通彻底革了陆运的命，船只取代了大车与驿马车。仿佛嫌运河给这位日渐倾家荡产的可怜店东带来的日常苦痛还不够深重似的，那条繁华兴旺的运河竟就横贯在引水的罗讷河与客源枯竭的驿道之间，离我们方才简笔勾勒的这家客栈还不到一百步远。",
+          "en": "For about seven or eight years the little tavern had been kept by a man and his wife, with two servants,—a chambermaid named Trinette, and a hostler called Pecaud. This small staff was quite equal to all the requirements, for a canal between Beaucaire and Aiguemortes had revolutionized transportation by substituting boats for the cart and the stagecoach. And, as though to add to the daily misery which this prosperous canal inflicted on the unfortunate innkeeper, whose utter ruin it was fast accomplishing, it was situated between the Rhône from which it had its source and the post-road it had depleted, not a hundred steps from the inn, of which we have given a brief but faithful description."
+        },
+        {
+          "cn": "店东本人年纪看上去在四十到五十五岁之间，身材高大、结实瘦削，是南方居民的典型写照：深陷的眼窝里闪着炯炯黑眸，鹰钩鼻，一口白牙宛如食肉猛兽；他的头发和下巴底下的卷胡须同样浓密卷曲，虽上了年纪，其间却只夹杂着寥寥几根银丝。他本就黝黑的肤色如今更添了几分古铜深褐——只因这位落魄汉子养成了一个习惯，终日从早到晚伫立在门槛前，翘首张望寥寥无几的过客，任凭南方灼人的烈日直射头顶，头上却只像西班牙骡夫那样裹着一块红手帕遮阳。此人正是我们的老熟人——加斯帕尔·卡德鲁斯。",
+          "en": "The innkeeper himself was a man of from forty to fifty-five years of age, tall, strong, and bony, a perfect specimen of the natives of those southern latitudes; he had dark, sparkling, and deep-set eyes, hooked nose, and teeth white as those of a carnivorous animal; his hair, like his beard, which he wore under his chin, was thick and curly, and in spite of his age but slightly interspersed with a few silvery threads. His naturally dark complexion had assumed a still further shade of brown from the habit the unfortunate man had acquired of stationing himself from morning till eve at the threshold of his door, on the lookout for guests who seldom came, yet there he stood, day after day, exposed to the meridional rays of a burning sun, with no other protection for his head than a red handkerchief twisted around it, after the manner of the Spanish muleteers. This man was our old acquaintance, Gaspard Caderousse."
+        },
+        {
+          "cn": "他的妻子则恰恰相反：她娘家姓玛德莱娜·拉代尔，面色苍白、骨瘦如柴、病容满面。她生在阿尔勒附近，早年也曾分得阿尔勒女子闻名遐迩的娇美容颜；可惜那份美貌早已在艾格莫尔特池塘与卡马格沼泽居民常见的慢性疟热摧残下日渐凋零。她几乎整日躲在二楼卧房里，不是蜷在扶手椅里瑟瑟发抖，便是软绵绵瘫在床上；丈夫则乐得整天守在门口放哨，免得听这位怨偶没完没了的唠叨与哀叹——她只要一见丈夫，便忍不住大骂命运不公，而丈夫永远只用一句充满宿命哲理的老话平静作答：",
+          "en": "His wife, on the contrary, whose maiden name had been Madeleine Radelle, was pale, meagre, and sickly-looking. Born in the neighborhood of Arles, she had shared in the beauty for which its women are proverbial; but that beauty had gradually withered beneath the devastating influence of the slow fever so prevalent among dwellers by the ponds of Aiguemortes and the marshes of Camargue. She remained nearly always in her second-floor chamber, shivering in her chair, or stretched languid and feeble on her bed, while her husband kept his daily watch at the door—a duty he performed with so much the greater willingness, as it saved him the necessity of listening to the endless plaints and murmurs of his helpmate, who never saw him without breaking out into bitter invectives against fate; to all of which her husband would calmly return an unvarying reply, in these philosophic words:"
+        },
+        {
+          "cn": "“别吵了，拉·卡尔孔特。这是上帝的旨意。”",
+          "en": "“Hush, La Carconte. It is God’s pleasure that things should be so.”"
+        },
+        {
+          "cn": "“拉·卡尔孔特”这个绰号，源于玛德莱娜·拉代尔出生在萨隆与朗贝斯克之间一座叫卡尔孔特的村子；卡德鲁斯居住的那带法国乡间素有给每人起独特外号的习俗，于是丈夫便干脆唤她“拉·卡尔孔特”，取代了“玛德莱娜”这个柔和悦耳的芳名——多半也因为那粗重喉音的乡话压根儿念不顺这个名字。",
+          "en": "The sobriquet of La Carconte had been bestowed on Madeleine Radelle from the fact that she had been born in a village, so called, situated between Salon and Lambesc; and as a custom existed among the inhabitants of that part of France where Caderousse lived of styling every person by some particular and distinctive appellation, her husband had bestowed on her the name of La Carconte in place of her sweet and euphonious name of Madeleine, which, in all probability, his rude guttural language would not have enabled him to pronounce."
+        },
+        {
+          "cn": "不过，切莫以为在这副顺从天命的伪装之下，这位倒霉店东便不曾饱受双重煎熬：一面眼睁睁看着可恨的运河抢光客源与生计，一面日复一日忍受暴躁病妻的怨声载道。",
+          "en": "Still, let it not be supposed that amid this affected resignation to the will of Providence, the unfortunate innkeeper did not writhe under the double misery of seeing the hateful canal carry off his customers and his profits, and the daily infliction of his peevish partner’s murmurs and lamentations."
+        },
+        {
+          "cn": "与南方其他乡民一样，他平日生活节俭、欲望本不算奢，却极爱虚荣排场、好慕浮华。当年手头宽裕之际，逢有节庆集会，夫妻俩从来不肯缺席。盛大日子里，他身穿融合了加泰罗尼亚与安达卢西亚风情的法国南方华丽礼服，拉·卡尔孔特则打扮成兼具希腊与阿拉伯遗风的迷人阿尔勒装束。然而渐渐地，表链、项链、彩巾、绣花胸衣、天鹅绒背心、精织长袜、条纹绑腿和银鞋扣一样样化作乌有；加斯帕尔·卡德鲁斯既无力再以昔日风采示人，便索性偕妻绝迹于浮华盛会——只是每当欢庆人群的笑语与乐声顺风飘进这座如今与其说谋利、不如说仅堪遮风挡雨的破落客栈时，他心头总会翻涌起一阵酸楚妒恨。",
+          "en": "Like other dwellers in the south, he was a man of sober habits and moderate desires, but fond of external show, vain, and addicted to display. During the days of his prosperity, not a festivity took place without himself and wife being among the spectators. He dressed in the picturesque costume worn upon grand occasions by the inhabitants of the south of France, bearing equal resemblance to the style adopted both by the Catalans and Andalusians; while La Carconte displayed the charming fashion prevalent among the women of Arles, a mode of attire borrowed equally from Greece and Arabia. But, by degrees, watch-chains, necklaces, parti-colored scarves, embroidered bodices, velvet vests, elegantly worked stockings, striped gaiters, and silver buckles for the shoes, all disappeared; and Gaspard Caderousse, unable to appear abroad in his pristine splendor, had given up any further participation in the pomps and vanities, both for himself and wife, although a bitter feeling of envious discontent filled his mind as the sound of mirth and merry music from the joyous revellers reached even the miserable hostelry to which he still clung, more for the shelter than the profit it afforded."
+        },
+        {
+          "cn": "此刻，卡德鲁斯一如既往守在门前瞭望，眼神百无聊赖地从门前那片光秃草皮——几只家禽正在上头徒劳刨找谷粒与虫子——移向南北绵延的荒凉驿道；忽听楼上妻子尖声叫唤，他一面嘀咕一面走上楼梯，临行前却仍不忘把大门敞得大大的，好招徕万一经过的过路旅人。",
+          "en": "Caderousse, then, was, as usual, at his place of observation before the door, his eyes glancing listlessly from a piece of closely shaven grass—on which some fowls were industriously, though fruitlessly, endeavoring to turn up some grain or insect suited to their palate—to the deserted road, which led away to the north and south, when he was aroused by the shrill voice of his wife, and grumbling to himself as he went, he mounted to her chamber, first taking care, however, to set the entrance door wide open, as an invitation to any chance traveller who might be passing."
+        },
+        {
+          "cn": "就在卡德鲁斯离开门前哨位的那一刻，他方才极目张望的驿道空寂得宛如正午沙漠。那条无尽的尘沙大路两旁列着稀疏瘦树，望去荒凉刺目，凡是能够自己安排行程的正常人，谁也不肯在这种酷似撒哈拉的烈日下自讨苦吃。",
+          "en": "At the moment Caderousse quitted his sentry-like watch before the door, the road on which he so eagerly strained his sight was void and lonely as a desert at midday. There it lay stretching out into one interminable line of dust and sand, with its sides bordered by tall, meagre trees, altogether presenting so uninviting an appearance, that no one in his senses could have imagined that any traveller, at liberty to regulate his hours for journeying, would choose to expose himself in such a formidable Sahara."
+        },
+        {
+          "cn": "然而，倘若卡德鲁斯在门前再多站几分钟，便能瞥见贝勒加德方向隐约浮现出一个移动黑影；待来者渐近，他不难看清那是一人一马，人马之间仿佛透着无比融洽的默契。坐骑是一匹匈牙利骏马，正迈着轻快稳健的步子小跑前行；骑马人则是位身穿黑袍、头戴三角帽的神父，虽顶着正午灼人烈日，主仆二人行进速度仍颇为迅捷。",
+          "en": "Nevertheless, had Caderousse but retained his post a few minutes longer, he might have caught a dim outline of something approaching from the direction of Bellegarde; as the moving object drew nearer, he would easily have perceived that it consisted of a man and horse, between whom the kindest and most amiable understanding appeared to exist. The horse was of Hungarian breed, and ambled along at an easy pace. His rider was a priest, dressed in black, and wearing a three-cornered hat; and, despite of the ardent rays of a noonday sun, the pair came on with a fair degree of rapidity."
+        },
+        {
+          "cn": "行抵加尔桥客栈门前，骏马停下脚步，也难说究竟是马儿自愿还是骑手勒缰。无论如何，神父翻身下马，牵着缰绳四下寻觅拴马之处。他借着一扇半塌门扉上凸出的把手将马拴稳，自衣袋掏出一块红棉手帕擦去额头淌下的汗珠，随后踱至门口，举起包铁手杖笃、笃、笃敲了三下。",
+          "en": "Having arrived before the Pont du Gard, the horse stopped, but whether for his own pleasure or that of his rider would have been difficult to say. However that might have been, the priest, dismounting, led his steed by the bridle in search of some place to which he could secure him. Availing himself of a handle that projected from a half-fallen door, he tied the animal safely and having drawn a red cotton handkerchief, from his pocket, wiped away the perspiration that streamed from his brow, then, advancing to the door, struck thrice with the end of his iron-shod stick."
+        },
+        {
+          "cn": "这罕见的声响立刻惊出一只硕大黑狗，龇着锋利白牙狂吠着扑向这位胆敢惊扰它平日清静的大胆来客，那股凶狠敌意足见它极少见客。就在此时，楼上木梯响起沉重脚步声，加尔桥客栈店东一路躬身陪笑迎下楼来，殷勤请客人入内。",
+          "en": "At this unusual sound, a huge black dog came rushing to meet the daring assailant of his ordinarily tranquil abode, snarling and displaying his sharp white teeth with a determined hostility that abundantly proved how little he was accustomed to society. At that moment a heavy footstep was heard descending the wooden staircase that led from the upper floor, and, with many bows and courteous smiles, the host of the Pont du Gard besought his guest to enter."
+        },
+        {
+          "cn": "“欢迎光临，先生，热烈欢迎！”惊诧不已的卡德鲁斯连声道，“好啦，马戈坦，”他朝黑狗喝道，“快闭嘴！您千万别在意，先生！它光叫不咬人。这么酷热的天，来杯好酒准保痛快。”随即他头一回看清来客衣着，慌忙改口道，“恕罪恕罪！真没留神寒舍迎来了这般贵客。神父大人想用点什么？小店能奉上什么茶点？凡我所有的，任凭您吩咐。”",
+          "en": "“You are welcome, sir, most welcome!” repeated the astonished Caderousse. “Now, then, Margotin,” cried he, speaking to the dog, “will you be quiet? Pray don’t heed him, sir!—he only barks, he never bites. I make no doubt a glass of good wine would be acceptable this dreadfully hot day.” Then perceiving for the first time the garb of the traveller he had to entertain, Caderousse hastily exclaimed: “A thousand pardons! I really did not observe whom I had the honor to receive under my poor roof. What would the abbé please to have? What refreshment can I offer? All I have is at his service.”"
+        },
+        {
+          "cn": "神父以一道深长锐利的目光端详着眼前答话之人，甚至仿佛刻意迎向店东的回望，好让对方也细细打量自己；见对方脸上除了因自己迟迟不答这番殷勤问候而显露的极度错愕之外别无异色，他便觉无须再继续这场无声僵持，操着一口浓重的意大利口音开口道：“我想，您就是卡德鲁斯先生吧？”",
+          "en": "The priest gazed on the person addressing him with a long and searching gaze—there even seemed a disposition on his part to court a similar scrutiny on the part of the innkeeper; then, observing in the countenance of the latter no other expression than extreme surprise at his own want of attention to an inquiry so courteously worded, he deemed it as well to terminate this dumb show, and therefore said, speaking with a strong Italian accent, “You are, I presume, M. Caderousse?”"
+        },
+        {
+          "cn": "“正是，先生，”店东答道，对这个问题比方才的沉默还要吃惊，“小人正是加斯帕尔·卡德鲁斯，听候差遣。”",
+          "en": "“Yes, sir,” answered the host, even more surprised at the question than he had been by the silence which had preceded it; “I am Gaspard Caderousse, at your service.”"
+        },
+        {
+          "cn": "“加斯帕尔·卡德鲁斯，”神父重复一遍，“没错——名和姓分毫不差。您从前是不是住在梅扬林荫道四楼？”",
+          "en": "“Gaspard Caderousse,” rejoined the priest. “Yes,—Christian and surname are the same. You formerly lived, I believe in the Allées de Meilhan, on the fourth floor?”"
+        },
+        {
+          "cn": "“正是。”",
+          "en": "“I did.”"
+        },
+        {
+          "cn": "“而且干的是裁缝行当？”",
+          "en": "“And you followed the business of a tailor?”"
+        },
+        {
+          "cn": "“一点不错，我本是做裁缝的，后来生意清淡了。马赛天实在太热，我真觉着那儿的体面人迟早要光着身子出门呢。不过既然说到热，难道小店真没什么冷饮酒水能孝敬您？”",
+          "en": "“True, I was a tailor, till the trade fell off. It is so hot at Marseilles, that really I believe that the respectable inhabitants will in time go without any clothing whatever. But talking of heat, is there nothing I can offer you by way of refreshment?”"
+        },
+        {
+          "cn": "“有；请给我拿一瓶您这儿最好的酒，然后若蒙不弃，咱们再接着方才的话往下聊。”",
+          "en": "“Yes; let me have a bottle of your best wine, and then, with your permission, we will resume our conversation from where we left off.”"
+        },
+        {
+          "cn": "“遵命，先生，”卡德鲁斯唯恐错过把地窖里仅存几瓶卡奥尔红酒卖出一瓶的难得良机，连忙掀开这间兼作客厅与厨房的屋子地板上的一扇活板门，钻了下去。",
+          "en": "“As you please, sir,” said Caderousse, who, anxious not to lose the present opportunity of finding a customer for one of the few bottles of Cahors still remaining in his possession, hastily raised a trap-door in the floor of the apartment they were in, which served both as parlor and kitchen."
+        }
+      ]
+    },
+    {
+      "act": 2,
+      "title": "第二幕：卡奥尔酒与“诚实之人” · 十四年前的旧名",
+      "paragraphs": [
+        {
+          "cn": "五分钟后他自地窖爬上来，见神父正坐在一张木凳上，手肘支在桌沿；而马戈坦仿佛因来客破天荒破费要酒而消了敌意，悄悄蹭过来舒舒服服伏在神父双膝间，将瘦长脖颈搭在对方膝上，一双混浊狗眼直勾勾仰望着来客的脸庞。",
+          "en": "Upon issuing forth from his subterranean retreat at the expiration of five minutes, he found the abbé seated upon a wooden stool, leaning his elbow on a table, while Margotin, whose animosity seemed appeased by the unusual command of the traveller for refreshments, had crept up to him, and had established himself very comfortably between his knees, his long, skinny neck resting on his lap, while his dim eye was fixed earnestly on the traveller’s face."
+        },
+        {
+          "cn": "“屋里就您一个人吗？”待卡德鲁斯把酒瓶和酒杯摆到面前，来客开口问道。",
+          "en": "“Are you quite alone?” inquired the guest, as Caderousse placed before him the bottle of wine and a glass."
+        },
+        {
+          "cn": "“就我一人，实打实就我一人，”店东答道，“至少跟一个人也没两样，家里除了我只剩我那可怜的老婆，她病倒在床，半点忙也帮不上，真是个苦命人！”",
+          "en": "“Quite, quite alone,” replied the man—“or, at least, practically so, for my poor wife, who is the only person in the house besides myself, is laid up with illness, and unable to render me the least assistance, poor thing!”"
+        },
+        {
+          "cn": "“那么您成过家了？”神父显出几分关切，说话间环顾着室内简陋寒酸的陈设。",
+          "en": "“You are married, then?” said the priest, with a show of interest, glancing round as he spoke at the scanty furnishings of the apartment."
+        },
+        {
+          "cn": "“唉，先生，”卡德鲁斯叹了口气，“明眼人一看便知我不是阔佬；可这世道，老实人偏偏发不了财。”神父顿时把一道锐利洞穿的目光定在了他脸上。",
+          "en": "“Ah, sir,” said Caderousse with a sigh, “it is easy to perceive I am not a rich man; but in this world a man does not thrive the better for being honest.” The abbé fixed on him a searching, penetrating glance."
+        },
+        {
+          "cn": "“没错，老实——这点我拍胸脯敢替自己担保，”店东倒也稳稳接住了神父的审视，“我问心无愧敢说自己是个诚实人；而且，”他意味深长地按着胸口摇了摇头，“如今这年头，可不是人人都能这么说的。”",
+          "en": "“Yes, honest—I can certainly say that much for myself,” continued the innkeeper, fairly sustaining the scrutiny of the abbé’s gaze; “I can boast with truth of being an honest man; and,” continued he significantly, with a hand on his breast and shaking his head, “that is more than everyone can say nowadays.”"
+        },
+        {
+          "cn": "“倘若您所言非虚，那对您可再好不过，”神父说道，“因为我坚信不移，迟早有一天善有善报、恶有恶报。”",
+          "en": "“So much the better for you, if what you assert be true,” said the abbé; “for I am firmly persuaded that, sooner or later, the good will be rewarded, and the wicked punished.”"
+        },
+        {
+          "cn": "“这类话本是您这行当的本分，”卡德鲁斯答道，“您常挂嘴边理所应当；不过，”他脸色一苦，“信不信由各人自己定夺。”",
+          "en": "“Such words as those belong to your profession,” answered Caderousse, “and you do well to repeat them; but,” added he, with a bitter expression of countenance, “one is free to believe them or not, as one pleases.”"
+        },
+        {
+          "cn": "“您这么说就错了，”神父道，“兴许凭我亲自经手的一桩事，就能叫您瞧瞧自己错得多离谱。”",
+          "en": "“You are wrong to speak thus,” said the abbé; “and perhaps I may, in my own person, be able to prove to you how completely you are in error.”"
+        },
+        {
+          "cn": "“您这话什么意思？”卡德鲁斯诧异问道。",
+          "en": "“What mean you?” inquired Caderousse with a look of surprise."
+        },
+        {
+          "cn": "“首先，我必须确认您确是我要找的那个人。”",
+          "en": "“In the first place, I must be satisfied that you are the person I am in search of.”"
+        },
+        {
+          "cn": "“您需要什么凭证？”",
+          "en": "“What proofs do you require?”"
+        },
+        {
+          "cn": "“在 1814 年或 1815 年那会儿，您可曾认识一个叫唐泰斯的年轻水手？”",
+          "en": "“Did you, in the year 1814 or 1815, know anything of a young sailor named Dantès?”"
+        },
+        {
+          "cn": "“唐泰斯？可怜的好兄弟爱德蒙，我哪能不认识？爱德蒙·唐泰斯跟我可是知交好友啊！”卡德鲁斯高声嚷道；可当他撞上神父紧锁自己、清澈沉静却隐隐放大如炽热审视般的双眼时，脸色陡然涨得暗红。",
+          "en": "“Dantès? Did I know poor dear Edmond? Why, Edmond Dantès and myself were intimate friends!” exclaimed Caderousse, whose countenance flushed darkly as he caught the penetrating gaze of the abbé fixed on him, while the clear, calm eye of the questioner seemed to dilate with feverish scrutiny."
+        },
+        {
+          "cn": "“您倒提醒我了，”神父说，“我向您打听的那位年轻人，名好像正是叫爱德蒙。”",
+          "en": "“You remind me,” said the priest, “that the young man concerning whom I asked you was said to bear the name of Edmond.”"
+        },
+        {
+          "cn": "“好像叫这名字！”卡德鲁斯愈发激动急切，“他当然叫爱德蒙，就跟我叫加斯帕尔·卡德鲁斯千真万确一样！可快告诉我吧，可怜的爱德蒙如今究竟怎么样了？您认识他吗？他还活着、重获自由了吗？过得兴旺快活吗？”",
+          "en": "“Said to bear the name!” repeated Caderousse, becoming excited and eager. “Why, he was so called as truly as I myself bore the appellation of Gaspard Caderousse; but tell me, I pray, what has become of poor Edmond? Did you know him? Is he alive and at liberty? Is he prosperous and happy?”"
+        },
+        {
+          "cn": "“他死在了牢里——比土伦苦役犯监狱里那些受刑重囚还要凄惨、绝望、心碎地死去了。”",
+          "en": "“He died a more wretched, hopeless, heart-broken prisoner than the felons who pay the penalty of their crimes at the galleys of Toulon.”"
+        },
+        {
+          "cn": "卡德鲁斯脸上那阵潮红霎时褪成死灰般的惨白；他转过脸去，神父看见他扯下裹在头上的红手帕一角，悄悄揩去眼角泪水。",
+          "en": "A deadly pallor followed the flush on the countenance of Caderousse, who turned away, and the priest saw him wiping the tears from his eyes with the corner of the red handkerchief twisted round his head."
+        },
+        {
+          "cn": "“可怜的小伙子，可怜的兄弟！”卡德鲁斯喃喃道，“您瞧，先生，这不又是一桩铁证——好人在世上从来没好报，只有恶棍才大富大贵。唉，”卡德鲁斯操起南方人色彩浓烈的腔调感慨道，“这世道越来越糟了。上帝若真像书上说的那样憎恨恶人，怎么不降下硫磺烈火把他们统统烧成灰呢？”",
+          "en": "“Poor fellow, poor fellow!” murmured Caderousse. “Well, there, sir, is another proof that good people are never rewarded on this earth, and that none but the wicked prosper. Ah,” continued Caderousse, speaking in the highly colored language of the South, “the world grows worse and worse. Why does not God, if he really hates the wicked, as he is said to do, send down brimstone and fire, and consume them altogether?”"
+        },
+        {
+          "cn": "“听您这口气，您从前倒像是很疼爱这位小唐泰斯似的。”神父不动声色，压根没理会对方这番激愤。",
+          "en": "“You speak as though you had loved this young Dantès,” observed the abbé, without taking any notice of his companion’s vehemence."
+        },
+        {
+          "cn": "“我本来就很疼爱他嘛，”卡德鲁斯答道，“虽说我承认，有一回我也眼红过他的好运气。可我向您发誓，先生，我指着人世间一切最珍贵的东西发誓，打那以后，我一直打心眼儿里为他的悲惨遭遇痛心叹息。”",
+          "en": "“And so I did,” replied Caderousse; “though once, I confess, I envied him his good fortune. But I swear to you, sir, I swear to you, by everything a man holds dear, I have, since then, deeply and sincerely lamented his unhappy fate.”"
+        },
+        {
+          "cn": "屋里静默了片刻，神父那双紧盯不放、洞若观火的眼睛一直审视着店东心神不宁的眉眼。",
+          "en": "There was a brief silence, during which the fixed, searching eye of the abbé was employed in scrutinizing the agitated features of the innkeeper."
+        },
+        {
+          "cn": "“这么说，您认识那可怜的小伙子？”卡德鲁斯追问。",
+          "en": "“You knew the poor lad, then?” continued Caderousse."
+        },
+        {
+          "cn": "“他弥留之际，我奉召前往病榻旁，为他施行临终宗教慰藉。”",
+          "en": "“I was called to see him on his dying bed, that I might administer to him the consolations of religion.”"
+        },
+        {
+          "cn": "“他是得什么病死的？”卡德鲁斯嗓音发紧哽咽。",
+          "en": "“And of what did he die?” asked Caderousse in a choking voice."
+        },
+        {
+          "cn": "“一个年富力强、刚满三十岁不久的小伙子关在牢里，除了活活被监禁折磨死，您以为还会怎么死呢？”卡德鲁斯抬手擦去额头冒出的豆大汗珠。",
+          "en": "“Of what, think you, do young and strong men die in prison, when they have scarcely numbered their thirtieth year, unless it be of imprisonment?” Caderousse wiped away the large beads of perspiration that gathered on his brow."
+        },
+        {
+          "cn": "“可整件事最蹊跷的地方在于，”神父接着说，“唐泰斯直到咽气那一刻，仍指着被钉上十字架的救世主发誓，说自己至死都压根儿不知道究竟为何遭人囚禁。”",
+          "en": "“But the strangest part of the story is,” resumed the abbé, “that Dantès, even in his dying moments, swore by his crucified Redeemer, that he was utterly ignorant of the cause of his detention.”"
+        },
+        {
+          "cn": "“他本来就不知道嘛，”卡德鲁斯低声咕哝，“他哪儿能知道呢？唉，先生，那可怜人跟您说的句句是实话。”",
+          "en": "“And so he was,” murmured Caderousse. “How should he have been otherwise? Ah, sir, the poor fellow told you the truth.”"
+        },
+        {
+          "cn": "“正因如此，他苦苦恳求我设法查清这桩他生前始终百思不得其解的冤案，倘若他身后蒙受了什么污点冤屈，也好替他洗刷清名。”",
+          "en": "“And for that reason, he besought me to try and clear up a mystery he had never been able to penetrate, and to clear his memory should any foul spot or stain have fallen on it.”"
+        },
+        {
+          "cn": "说到这里，神父的目光愈发紧逼不放，带着一丝几乎不加掩饰的快意，静静凝视着卡德鲁斯脸上迅速蔓延开来的阴郁沮丧。",
+          "en": "And here the look of the abbé, becoming more and more fixed, seemed to rest with ill-concealed satisfaction on the gloomy depression which was rapidly spreading over the countenance of Caderousse."
+        }
+      ]
+    },
+    {
+      "act": 3,
+      "title": "第三幕：十四年旧托 · 尘封噩耗",
+      "paragraphs": [
+        {
+          "cn": "“有一位富有的英国人，”神父继续讲道，“曾与他在狱中同病相怜，后来在波旁王朝二次复辟期间获释出狱；这位英国人手头藏着一颗价值连城的钻石。在囚禁期间，英国人曾身患重病，蒙唐泰斯无微不至、如手足般照料，因此临出狱时便将这颗宝石赠与唐泰斯作为谢礼。唐泰斯既没拿这颗钻石去贿赂狱卒——免得狱卒吞了宝石反倒向典狱长告密——而是妥善珍藏起来，盼着万一有朝一日能走出高墙，靠卖掉这颗钻石便足以衣食无忧、发家致富。”",
+          "en": "“A rich Englishman,” continued the abbé, “who had been his companion in misfortune, but had been released from prison during the second restoration, was possessed of a diamond of immense value; this jewel he bestowed on Dantès upon himself quitting the prison, as a mark of his gratitude for the kindness and brotherly care with which Dantès had nursed him in a severe illness he underwent during his confinement. Instead of employing this diamond in attempting to bribe his jailers, who might only have taken it and then betrayed him to the governor, Dantès carefully preserved it, that in the event of his getting out of prison he might have wherewithal to live, for the sale of such a diamond would have quite sufficed to make his fortune.”"
+        },
+        {
+          "cn": "“这么说来，”卡德鲁斯两眼放光、急切插嘴，“那准是一颗价值惊人的大宝石喽？”",
+          "en": "“Then, I suppose,” asked Caderousse, with eager, glowing looks, “that it was a stone of immense value?”"
+        },
+        {
+          "cn": "“噢，凡事都是相对的，”神父答道，“对爱德蒙那种处境的人而言，这颗钻石确实贵重无比。据估价，值整整五万法郎。”",
+          "en": "“Why, everything is relative,” answered the abbé. “To one in Edmond’s position the diamond certainly was of great value. It was estimated at fifty thousand francs.”"
+        },
+        {
+          "cn": "“我的天哪！”卡德鲁斯失声惊呼，“五万法郎！那这颗钻石准得有胡桃那么大，才值这么多钱吧？”",
+          "en": "“Bless me!” exclaimed Caderousse, “fifty thousand francs! Surely the diamond was as large as a nut to be worth all that.”"
+        },
+        {
+          "cn": "“不，”神父答道，“倒没那么大；不过您不妨亲自过目判断——我随身带着呢。”",
+          "en": "“No,” replied the abbé, “it was not of such a size as that; but you shall judge for yourself. I have it with me.”"
+        },
+        {
+          "cn": "卡德鲁斯锐利的目光立时扫向神父的长袍衣襟，仿佛恨不得一眼穿透衣料瞧出宝物藏在何处。神父神色安详地从衣袋里摸出一个蒙着黑色鲨鱼皮的小盒，缓缓打开，把里面镶嵌在一枚做工绝伦的戒指上的璀璨钻石展现在卡德鲁斯目眩神迷的眼前。",
+          "en": "The sharp gaze of Caderousse was instantly directed towards the priest’s garments, as though hoping to discover the location of the treasure. Calmly drawing forth from his pocket a small box covered with black shagreen, the abbé opened it, and displayed to the dazzled eyes of Caderousse the sparkling jewel it contained, set in a ring of admirable workmanship."
+        },
+        {
+          "cn": "“您是说，这颗钻石，”卡德鲁斯几乎喘不过气来，满眼狂热赞叹，“就值五万法郎？”",
+          "en": "“And that diamond,” cried Caderousse, almost breathless with eager admiration, “you say, is worth fifty thousand francs?”"
+        },
+        {
+          "cn": "“单论钻石本身就值这个价，还不算同样贵重的戒托。”神父一面说，一面合上小盒揣回衣袋，可那夺目光彩仿佛仍在呆若木鸡的店东眼前跳跃闪烁。",
+          "en": "“It is, without the setting, which is also valuable,” replied the abbé, as he closed the box, and returned it to his pocket, while its brilliant hues seemed still to dance before the eyes of the fascinated innkeeper."
+        },
+        {
+          "cn": "“可这颗钻石怎么会到了您手里呢，先生？难道爱德蒙立您做了他的继承人？”",
+          "en": "“But how comes the diamond in your possession, sir? Did Edmond make you his heir?”"
+        },
+        {
+          "cn": "“不，我只是他的遗嘱执行人。‘我从前有过四位挚诚忠实的好友，外加我订下婚约的未婚妻，’他说道，‘我深信他们全都真心地为失去我而哀痛不已。这四位挚友之一，名叫卡德鲁斯。’”店东浑身猛地一颤。",
+          "en": "“No, merely his testamentary executor. ‘I once possessed four dear and faithful friends, besides the maiden to whom I was betrothed’ he said; ‘and I feel convinced they have all unfeignedly grieved over my loss. The name of one of the four friends is Caderousse.’” The innkeeper shivered."
+        },
+        {
+          "cn": "“‘另一位，’”神父仿佛浑然未觉卡德鲁斯的异样，继续念道，“‘名叫唐格拉尔；还有第三位，虽曾是我的情敌，对我却怀着十分真挚的情谊。’”",
+          "en": "“‘Another of the number,’” continued the abbé, without seeming to notice the emotion of Caderousse, “‘is called Danglars; and the third, in spite of being my rival, entertained a very sincere affection for me.’”"
+        },
+        {
+          "cn": "一抹近乎恶鬼般的怪笑掠过卡德鲁斯的嘴角，他正要开口打断，神父却挥了挥手：“请先听我把话说完，您若有什么高见，待会儿再说不迟。‘我这第三位朋友虽是我的情敌，待我却情深义重——他名叫费尔南；至于我的未婚妻……’等等，等等，”神父停顿下来，“我倒忘了他管她叫什么名字了。”",
+          "en": "A fiendish smile played over the features of Caderousse, who was about to break in upon the abbé’s speech, when the latter, waving his hand, said, “Allow me to finish first, and then if you have any observations to make, you can do so afterwards. ‘The third of my friends, although my rival, was much attached to me,—his name was Fernand; that of my betrothed was’—Stay, stay,” continued the abbé, “I have forgotten what he called her.”"
+        },
+        {
+          "cn": "“梅塞苔丝，”卡德鲁斯脱口而出，迫不及待。",
+          "en": "“Mercédès,” said Caderousse eagerly."
+        },
+        {
+          "cn": "“对，”神父压下一声几不可闻的叹息，“正是梅塞苔丝。”",
+          "en": "“True,” said the abbé, with a stifled sigh, “Mercédès it was.”"
+        },
+        {
+          "cn": "“您接着说，”卡德鲁斯催促道。",
+          "en": "“Go on,” urged Caderousse."
+        },
+        {
+          "cn": "“请给我拿一瓶凉水来。”神父说道。",
+          "en": "“Bring me a _carafe_ of water,” said the abbé."
+        },
+        {
+          "cn": "卡德鲁斯连忙照办；神父往杯里倒了些水，慢慢喝下去，待将空杯放回桌上，神态已恢复往常的平静从容，问道：",
+          "en": "Caderousse quickly performed the stranger’s bidding; and after pouring some into a glass, and slowly swallowing its contents, the abbé, resuming his usual placidity of manner, said, as he placed his empty glass on the table:"
+        },
+        {
+          "cn": "“咱们方才说到哪儿了？”",
+          "en": "“Where did we leave off?”"
+        },
+        {
+          "cn": "“说到爱德蒙的未婚妻名叫梅塞苔丝。”",
+          "en": "“The name of Edmond’s betrothed was Mercédès.”"
+        },
+        {
+          "cn": "“对极了。‘您请去马赛一趟，’唐泰斯说——您明白，我是照他临终原话一字不差地转述。您明白吗？”",
+          "en": "“To be sure. ‘You will go to Marseilles,’ said Dantès,—for you understand, I repeat his words just as he uttered them. Do you understand?”"
+        },
+        {
+          "cn": "“再明白不过。”",
+          "en": "“Perfectly.”"
+        },
+        {
+          "cn": "“‘您把这颗钻石卖掉，将所得银钱平分成五份，分给这几位好朋友——他们是人世间唯独爱过我的人。’”",
+          "en": "“‘You will sell this diamond; you will divide the money into five equal parts, and give an equal portion to these good friends, the only persons who have loved me upon earth.’”"
+        },
+        {
+          "cn": "“可为什么分成五份呢？”卡德鲁斯追问，“您刚才明明只提了四个人呀。”",
+          "en": "“But why into five parts?” asked Caderousse; “you only mentioned four persons.”"
+        },
+        {
+          "cn": "“因为据我打听，第五个人已经不在人世了。爱德蒙遗赠的第五位受赠人，正是他的亲生父亲。”",
+          "en": "“Because the fifth is dead, as I hear. The fifth sharer in Edmond’s bequest, was his own father.”"
+        },
+        {
+          "cn": "“太惨了，太惨了！”卡德鲁斯被胸中翻涌的复杂情绪噎得几乎喘不过气来，“那可怜的老人家确实故去了。”",
+          "en": "“Too true, too true!” ejaculated Caderousse, almost suffocated by the contending passions which assailed him, “the poor old man did die.”"
+        },
+        {
+          "cn": "“这点我在马赛已经听说了，”神父竭力装出淡漠平静的口吻，“只是老唐泰斯去世年头太久，我没能打听出他临终时的详情。您能给我说说吗？”",
+          "en": "“I learned so much at Marseilles,” replied the abbé, making a strong effort to appear indifferent; “but from the length of time that has elapsed since the death of the elder Dantès, I was unable to obtain any particulars of his end. Can you enlighten me on that point?”"
+        },
+        {
+          "cn": "“我要是不知道，那世上就没人知道啦，”卡德鲁斯说，“我从前几乎跟那可怜老头儿住在同一层楼上。唉，没错，就在儿子失踪大约一年后，可怜的老人家就咽气了。”",
+          "en": "“I do not know who could if I could not,” said Caderousse. “Why, I lived almost on the same floor with the poor old man. Ah, yes, about a year after the disappearance of his son the poor old man died.”"
+        },
+        {
+          "cn": "“他是得什么病死的？”",
+          "en": "“Of what did he die?”"
+        },
+        {
+          "cn": "“噢，医生管那病叫什么肠胃炎吧；熟人们都说他是悲伤过度而死；可我亲眼见过他临终模样，我说他是——”",
+          "en": "“Why, the doctors called his complaint gastro-enteritis, I believe; his acquaintances say he died of grief; but I, who saw him in his dying moments, I say he died of——”"
+        },
+        {
+          "cn": "卡德鲁斯顿住了。",
+          "en": "Caderousse paused."
+        },
+        {
+          "cn": "“是什么？”神父按捺不住，急切追问。",
+          "en": "“Of what?” asked the priest, anxiously and eagerly."
+        },
+        {
+          "cn": "“是活活饿死的。”",
+          "en": "“Why, of downright starvation.”"
+        },
+        {
+          "cn": "“饿死的！”神父霍然自凳上弹起，“连最卑贱的畜生都不会落得这般惨死！街头无家可归的流浪野狗，尚且会遇上好心人丢去一口面包；一个活生生的人、一个基督徒，竟在一群自诩基督徒的人眼皮底下活活饿死，这简直骇人听闻、令人难以置信！噢，这不可能——绝不可能！”",
+          "en": "“Starvation!” exclaimed the abbé, springing from his seat. “Why, the vilest animals are not suffered to die by such a death as that. The very dogs that wander houseless and homeless in the streets find some pitying hand to cast them a mouthful of bread; and that a man, a Christian, should be allowed to perish of hunger in the midst of other men who call themselves Christians, is too horrible for belief. Oh, it is impossible!—utterly impossible!”"
+        },
+        {
+          "cn": "“该说的我都说了。”卡德鲁斯答道。",
+          "en": "“What I have said, I have said,” answered Caderousse."
+        }
+      ]
+    },
+    {
+      "act": 4,
+      "title": "第四幕：楼梯栏杆后的病妻 · 忌惮与试探",
+      "paragraphs": [
+        {
+          "cn": "“你多嘴说这些，真是个大傻瓜！”楼梯上方忽地传来一个声音，“不干你事的闲话，你瞎掺和什么？”",
+          "en": "“And you are a fool for having said anything about it,” said a voice from the top of the stairs. “Why should you meddle with what does not concern you?”"
+        },
+        {
+          "cn": "屋里二人齐齐回头，只见拉·卡尔孔特那张病容惨白的脸正从楼梯木栏杆缝隙间探出张望；原来她听见楼下有人说话，强撑病体挪下楼梯，此刻正坐在下层台阶上，头抵膝盖，将方才这番对话一字不漏听了去。",
+          "en": "The two men turned quickly, and saw the sickly countenance of La Carconte peering between the baluster rails; attracted by the sound of voices, she had feebly dragged herself down the stairs, and, seated on the lower step, head on knees, she had listened to the foregoing conversation."
+        },
+        {
+          "cn": "“少管闲事，老婆子，”卡德鲁斯没好气地顶回去，“这位先生向我打听消息，出于起码的礼貌我也不能拒绝呀。”",
+          "en": "“Mind your own business, wife,” replied Caderousse sharply. “This gentleman asks me for information, which common politeness will not permit me to refuse.”"
+        },
+        {
+          "cn": "“礼貌，你个蠢货！”拉·卡尔孔特嗤笑反唇，“你还讲究什么礼貌？我倒劝你多长点心眼吧！你怎么知道这陌生人套你的话安的什么心？”",
+          "en": "“Politeness, you simpleton!” retorted La Carconte. “What have you to do with politeness, I should like to know? Better study a little common prudence. How do you know the motives that person may have for trying to extract all he can from you?”"
+        },
+        {
+          "cn": "“夫人，我以人格担保，”神父温和开口，“我绝无半分恶意；只要令夫坦诚相告，断然不会招致任何风险。”",
+          "en": "“I pledge you my word, madam,” said the abbé, “that my intentions are good; and that your husband can incur no risk, provided he answers me candidly.”"
+        },
+        {
+          "cn": "“哼，说得倒轻巧，”那女人冷笑反驳，“开头许些好听的空头诺言、打包票说绝无风险，哪有比这更容易的事？可等像我丈夫这种糊涂蠢人被哄着竹筒倒豆子全盘托出，那些诺言和保证转眼就被忘得一干二净；哪天冷不丁祸从天降，各种倒霉祸事与迫害全压到可怜虫头上，连灾祸打哪儿来的都摸不着头脑！”",
+          "en": "“Ah, that’s all very fine,” retorted the woman. “Nothing is easier than to begin with fair promises and assurances of nothing to fear; but when poor, silly folks, like my husband there, have been persuaded to tell all they know, the promises and assurances of safety are quickly forgotten; and at some moment when nobody is expecting it, behold trouble and misery, and all sorts of persecutions, are heaped on the unfortunate wretches, who cannot even see whence all their afflictions come.”"
+        },
+        {
+          "cn": "“不，不，好大嫂，请您务必放宽心。无论将来有什么灾祸降临，都绝不会由我而起——这点我向您郑重起誓。”",
+          "en": "“Nay, nay, my good woman, make yourself perfectly easy, I beg of you. Whatever evils may befall you, they will not be occasioned by my instrumentality, that I solemnly promise you.”"
+        },
+        {
+          "cn": "拉·卡尔孔特含糊不清地嘟囔了几句，重又把头埋在膝头，一阵疟疾寒战骤然发作；她不再插话，任由楼下二人继续交谈，自己却仍留在原处，好把他们说的每一句话听个清清楚楚。神父再次不得不端起凉水猛喝一大口，方才压下胸中险些决堤的翻涌情绪。",
+          "en": "La Carconte muttered a few inarticulate words, then let her head again drop upon her knees, and went into a fit of ague, leaving the two speakers to resume the conversation, but remaining so as to be able to hear every word they uttered. Again the abbé had been obliged to swallow a draught of water to calm the emotions that threatened to overpower him."
+        },
+        {
+          "cn": "待勉强稳住心神，神父开口道：“这么听来，您刚才说的那位可怜老人，当时竟遭所有人抛弃了？若非如此，他又怎会落得这般凄惨下场？”",
+          "en": "When he had sufficiently recovered himself, he said, “It appears, then, that the miserable old man you were telling me of was forsaken by everyone. Surely, had not such been the case, he would not have perished by so dreadful a death.”"
+        },
+        {
+          "cn": "“噢，倒也不是被所有人抛弃了，”卡德鲁斯接着说，“加泰罗尼亚姑娘梅塞苔丝和莫雷尔先生对他都极好；可不知怎的，可怜老头儿偏偏对费尔南恨之入骨——就是您方才点名说的那位所谓对唐泰斯忠心耿耿的挚友。”",
+          "en": "“Why, he was not altogether forsaken,” continued Caderousse, “for Mercédès the Catalan and Monsieur Morrel were very kind to him; but somehow the poor old man had contracted a profound hatred for Fernand—the very person,” added Caderousse with a bitter smile, “that you named just now as being one of Dantès’ faithful and attached friends.”"
+        },
+        {
+          "cn": "“难道他不是吗？”神父问。",
+          "en": "“And was he not so?” asked the abbé."
+        },
+        {
+          "cn": "“加斯帕尔，加斯帕尔！”女人从楼梯台阶上低声喝止，“管住你的嘴！”",
+          "en": "“Gaspard, Gaspard!” murmured the woman, from her seat on the stairs, “mind what you are saying!”"
+        },
+        {
+          "cn": "卡德鲁斯没理会妻子，尽管脸上显然已对她屡次打岔十分恼火，仍对着神父说道：“一个人要是垂涎朋友的未婚妻、一心想占为己有，还能算忠实朋友吗？偏偏唐泰斯本性太过正直厚道，逢人表白交情他就全信。可怜的爱德蒙，被人骗得好惨！幸好他至死蒙在鼓里，否则弥留之际，怕是更难宽恕仇人了。不管旁人怎么说，”卡德鲁斯又操起那带几分质朴诗意的南方土话，“比起活人的怨恨，我这人偏偏更怕死人的诅咒。”",
+          "en": "Caderousse made no reply to these words, though evidently irritated and annoyed by the interruption, but, addressing the abbé, said, “Can a man be faithful to another whose wife he covets and desires for himself? But Dantès was so honorable and true in his own nature, that he believed everybody’s professions of friendship. Poor Edmond, he was cruelly deceived; but it was fortunate that he never knew, or he might have found it more difficult, when on his deathbed, to pardon his enemies. And, whatever people may say,” continued Caderousse, in his native language, which was not altogether devoid of rude poetry, “I cannot help being more frightened at the idea of the malediction of the dead than the hatred of the living.”"
+        },
+        {
+          "cn": "“蠢材！”拉·卡尔孔特骂道。",
+          "en": "“Imbecile!” exclaimed La Carconte."
+        },
+        {
+          "cn": "“这么说，您知道费尔南究竟是怎么陷害唐泰斯的？”神父向卡德鲁斯追问。",
+          "en": "“Do you, then, know in what manner Fernand injured Dantès?” inquired the abbé of Caderousse."
+        },
+        {
+          "cn": "“知道吗？世上再没谁比我更清楚啦。”",
+          "en": "“Do I? No one better.”"
+        },
+        {
+          "cn": "“那就请直说吧，究竟是怎么回事！”",
+          "en": "“Speak out then, say what it was!”"
+        },
+        {
+          "cn": "“加斯帕尔！”拉·卡尔孔特高声喊道，“你是一门之主，爱怎么办随你——可要是听我一句劝，你就闭紧嘴巴！”",
+          "en": "“Gaspard!” cried La Carconte, “do as you will; you are master—but if you take my advice you’ll hold your tongue.”"
+        },
+        {
+          "cn": "“嗯，老婆，”卡德鲁斯答道，“说不定你还真有道理呢！”",
+          "en": "“Well, wife,” replied Caderousse, “I don’t know but what you’re right!”"
+        },
+        {
+          "cn": "“那么您什么也不肯说了？”神父问。",
+          "en": "“So you will say nothing?” asked the abbé."
+        },
+        {
+          "cn": "“唉，说了又有什么用呢？”卡德鲁斯反问，“要是那可怜小伙子还活着，亲自来求我坦白哪些是真朋友、哪些是假朋友，我或许二话不说就告诉他。可您说他已经不在人世了，既如此，怨恨复仇都与他无干，就让这些旧账随他一块儿入土吧。”",
+          "en": "“Why, what good would it do?” asked Caderousse. “If the poor lad were living, and came to me and begged that I would candidly tell which were his true and which his false friends, why, perhaps, I should not hesitate. But you tell me he is no more, and therefore can have nothing to do with hatred or revenge, so let all such feeling be buried with him.”"
+        },
+        {
+          "cn": "“那您宁可眼看着我把本该奖赏忠实情谊的遗赠，亲手交给您口中虚伪阴险的小人？”神父问。",
+          "en": "“You prefer, then,” said the abbé, “that I should bestow on men you say are false and treacherous, the reward intended for faithful friendship?”"
+        },
+        {
+          "cn": "“话倒也没错，”卡德鲁斯答道，“您说得有理，可怜爱德蒙的遗物本不该落到费尔南和唐格拉尔那两个叛徒手里；况且这点钱对他们算什么？不过沧海一粟罢了。”",
+          "en": "“That is true enough,” returned Caderousse. “You say truly, the gift of poor Edmond was not meant for such traitors as Fernand and Danglars; besides, what would it be to them? no more than a drop of water in the ocean.”"
+        },
+        {
+          "cn": "“别忘了，”拉·卡尔孔特插嘴提醒，“那两个家伙一击就能把你碾得粉碎！”",
+          "en": "“Remember,” chimed in La Carconte, “those two could crush you at a single blow!”"
+        },
+        {
+          "cn": "“何出此言？”神父追问，“那两个人如今竟如此富贵权势熏天吗？”",
+          "en": "“How so?” inquired the abbé. “Are these persons, then, so rich and powerful?”"
+        },
+        {
+          "cn": "“您竟不知道他们的发迹史？”",
+          "en": "“Do you not know their history?”"
+        },
+        {
+          "cn": "“一无所知。请务必讲给我听！”",
+          "en": "“I do not. Pray relate it to me!”"
+        },
+        {
+          "cn": "卡德鲁斯似乎盘算了片刻，摇摇头道：“算了吧，真要讲起来太费工夫了。”",
+          "en": "Caderousse seemed to reflect for a few moments, then said, “No, truly, it would take up too much time.”"
+        },
+        {
+          "cn": "“好吧，我的好朋友，”神父换上一副全然淡漠无所谓的语气，“您要说还是要瞒，悉听尊便；至于我，我尊重您的顾虑，也敬佩您的分寸，那此事就此作罢。我会凭良心尽力办事，履行对亡者的承诺。我头一桩要办的，便是把这颗钻石卖掉。”",
+          "en": "“Well, my good friend,” returned the abbé, in a tone that indicated utter indifference on his part, “you are at liberty, either to speak or be silent, just as you please; for my own part, I respect your scruples and admire your sentiments; so let the matter end. I shall do my duty as conscientiously as I can, and fulfil my promise to the dying man. My first business will be to dispose of this diamond.”"
+        }
+      ]
+    },
+    {
+      "act": 5,
+      "title": "第五幕：厅堂里的最后抉择 · 闭门与暗影聆听",
+      "paragraphs": [
+        {
+          "cn": "话音未落，神父再度从衣袋里掏出小盒打开，刻意斜迎着光线托在掌中——一道炫目璀璨的五彩宝光顿时掠过卡德鲁斯目眩神迷的双眼。",
+          "en": "So saying, the abbé again drew the small box from his pocket, opened it, and contrived to hold it in such a light, that a bright flash of brilliant hues passed before the dazzled gaze of Caderousse."
+        },
+        {
+          "cn": "“老婆，老婆！”他嗓音沙哑地喊道，“快下来瞧瞧！”",
+          "en": "“Wife, wife!” cried he in a hoarse voice, “come here!”"
+        },
+        {
+          "cn": "“钻石！”拉·卡尔孔特惊呼一声，竟稳稳当当站起身来，迈着颇有气力的步子走下楼梯，“你们说什么钻石？”",
+          "en": "“Diamond!” exclaimed La Carconte, rising and descending to the chamber with a tolerably firm step; “what diamond are you talking about?”"
+        },
+        {
+          "cn": "“怎么，你刚才没听全咱们的话？”卡德鲁斯道，“这是可怜的爱德蒙·唐泰斯留下的绝美钻石，遗命卖掉后将钱分给他父亲、未婚妻梅塞苔丝、费尔南、唐格拉尔和我五个人。这颗宝石起码值五万法郎！”",
+          "en": "“Why, did you not hear all we said?” inquired Caderousse. “It is a beautiful diamond left by poor Edmond Dantès, to be sold, and the money divided between his father, Mercédès, his betrothed bride, Fernand, Danglars, and myself. The jewel is worth at least fifty thousand francs.”"
+        },
+        {
+          "cn": "“噢，多么绝世罕见的宝石啊！”惊呆了的女人脱口赞叹。",
+          "en": "“Oh, what a magnificent jewel!” cried the astonished woman."
+        },
+        {
+          "cn": "“这么说，卖掉这颗宝石的五分之一归咱们所有，对吧？”卡德鲁斯问。",
+          "en": "“The fifth part of the profits from this stone belongs to us then, does it not?” asked Caderousse."
+        },
+        {
+          "cn": "“正是，”神父答道，“外加老唐泰斯那一份的均分——我自认有权把那一份平摊给在世的四个人。”",
+          "en": "“It does,” replied the abbé; “with the addition of an equal division of that part intended for the elder Dantès, which I believe myself at liberty to divide equally with the four survivors.”"
+        },
+        {
+          "cn": "“可为什么非得我们四个人分呢？”卡德鲁斯追问。",
+          "en": "“And why among us four?” inquired Caderousse."
+        },
+        {
+          "cn": "“因为他们正是爱德蒙生前视为最忠实深情的好友。”",
+          "en": "“As being the friends Edmond esteemed most faithful and devoted to him.”"
+        },
+        {
+          "cn": "“出卖你、毁掉你的人，可算不上什么朋友。”这回轮到妻子压低嗓门咕哝起来。",
+          "en": "“I don’t call those friends who betray and ruin you,” murmured the wife in her turn, in a low, muttering voice."
+        },
+        {
+          "cn": "“当然不算！”卡德鲁斯连忙附和，“我也不认他们是朋友，我方才正跟这位先生说呢——把遗赠拿去奖赏背叛甚至罪恶，在我看来简直是亵渎亡灵。”",
+          "en": "“Of course not!” rejoined Caderousse quickly; “no more do I, and that was what I was observing to this gentleman just now. I said I looked upon it as a sacrilegious profanation to reward treachery, perhaps crime.”"
+        },
+        {
+          "cn": "“请记住，”神父不紧不慢地将宝石连盒揣回黑袍口袋，“真要这么办，那可是您的过错，不是我的。劳驾把费尔南和唐格拉尔的住址告诉我，好让我去完成爱德蒙的遗愿。”",
+          "en": "“Remember,” answered the abbé calmly, as he replaced the jewel and its case in the pocket of his cassock, “it is your fault, not mine, that I do so. You will have the goodness to furnish me with the address of both Fernand and Danglars, in order that I may execute Edmond’s last wishes.”"
+        },
+        {
+          "cn": "卡德鲁斯顿时焦躁到了极点，大颗汗珠顺着发烫的额头滚落下来。眼见神父起身走向门口，仿佛要去瞧瞧马儿歇息够了没有、好继续上路，卡德鲁斯与妻子飞快交换了一个意味深长的眼神。",
+          "en": "The agitation of Caderousse became extreme, and large drops of perspiration rolled from his heated brow. As he saw the abbé rise from his seat and go towards the door, as though to ascertain if his horse were sufficiently refreshed to continue his journey, Caderousse and his wife exchanged looks of deep meaning."
+        },
+        {
+          "cn": "“你瞧，老婆，”丈夫压低嗓音说，“只要咱们愿意，这颗绝世大钻石兴许能全归咱们呢！”",
+          "en": "“There, you see, wife,” said the former, “this splendid diamond might all be ours, if we chose!”"
+        },
+        {
+          "cn": "“你信这话？”",
+          "en": "“Do you believe it?”"
+        },
+        {
+          "cn": "“嗨，人家堂堂神职人员，哪儿会哄骗咱们！”",
+          "en": "“Why, surely a man of his holy profession would not deceive us!”"
+        },
+        {
+          "cn": "“随你吧，”拉·卡尔孔特答道，“爱怎么办由你。反正我洗手不干，一概不管。”",
+          "en": "“Well,” replied La Carconte, “do as you like. For my part, I wash my hands of the affair.”"
+        },
+        {
+          "cn": "说罢，她转身重又迈上通往卧房的楼梯，尽管天气酷热难当，她浑身仍一阵阵发冷打颤，牙齿咯咯作响。行至楼梯顶端，她回过头来，语气森然地朝丈夫警告道：“加斯帕尔，你想清楚自己要干什么！”",
+          "en": "So saying, she once more climbed the staircase leading to her chamber, her body convulsed with chills, and her teeth rattling in her head, in spite of the intense heat of the weather. Arrived at the top stair, she turned round, and called out, in a warning tone, to her husband, “Gaspard, consider well what you are about to do!”"
+        },
+        {
+          "cn": "“我想清楚了，也拿定主意了。”他答道。",
+          "en": "“I have both reflected and decided,” answered he."
+        },
+        {
+          "cn": "拉·卡尔孔特走进卧房，脚下陈旧木地板在她沉重不稳的脚步下吱呀作响，直到她精疲力竭般跌坐进扶手椅里。",
+          "en": "La Carconte then entered her chamber, the flooring of which creaked beneath her heavy, uncertain tread, as she proceeded towards her armchair, into which she fell as though exhausted."
+        },
+        {
+          "cn": "“如何？”神父从门边折返厅堂问道，“您拿定主意了吗？”",
+          "en": "“Well,” asked the abbé, as he returned to the apartment below, “what have you made up your mind to do?”"
+        },
+        {
+          "cn": "“把我所知道的一切，全盘告诉您。”卡德鲁斯答道。",
+          "en": "“To tell you all I know,” was the reply."
+        },
+        {
+          "cn": "“我深信您这么做再明智不过，”神父说道，“倒并非我存心打听您想隐瞒什么，只是倘若借您相助，我能完全依照立嘱人的真意分配这笔遗产，那就再好不过了，仅此而已。”",
+          "en": "“I certainly think you act wisely in so doing,” said the priest. “Not because I have the least desire to learn anything you may please to conceal from me, but simply that if, through your assistance, I could distribute the legacy according to the wishes of the testator, why, so much the better, that is all.”"
+        },
+        {
+          "cn": "“但愿真能如此。”卡德鲁斯答道，贪婪之色涨红了整张脸。",
+          "en": "“I hope it may be so,” replied Caderousse, his face flushed with cupidity."
+        },
+        {
+          "cn": "“我洗耳恭听。”神父说。",
+          "en": "“I am all attention,” said the abbé."
+        },
+        {
+          "cn": "“等一下，”卡德鲁斯连忙拦住，“万一讲到最要紧的节骨眼上有人闯进来打断，那可太扫兴了；况且您今日造访这事，还是只有咱们自己知道为妙。”",
+          "en": "“Stop a minute,” answered Caderousse; “we might be interrupted in the most interesting part of my story, which would be a pity; and it is as well that your visit hither should be made known only to ourselves.”"
+        },
+        {
+          "cn": "说着，他鬼鬼祟祟走到门边，合上大门，为防万一，竟像夜里打烊那样插上门闩、顶上了厚木横杠。",
+          "en": "With these words he went stealthily to the door, which he closed, and, by way of still greater precaution, bolted and barred it, as he was accustomed to do at night."
+        },
+        {
+          "cn": "趁这工夫，神父已从容选好了便于倾听的位置：他把座椅挪进屋子一处深暗阴影里，使自己隐在暗处，而将光线毫无遮拦地投在讲述者身上；随即微微低头、双手交握——毋宁说紧紧攥在一起——凝神屏息，准备全神贯注聆听正坐在他对面小木凳上的卡德鲁斯开口。",
+          "en": "During this time the abbé had chosen his place for listening at his ease. He removed his seat into a corner of the room, where he himself would be in deep shadow, while the light would be fully thrown on the narrator; then, with head bent down and hands clasped, or rather clenched together, he prepared to give his whole attention to Caderousse, who seated himself on the little stool, exactly opposite to him."
+        },
+        {
+          "cn": "“记着，这事与我半点不相干！”拉·卡尔孔特发颤的嗓音仿佛穿透楼板直坠厅堂，宛如她正隔着地板俯视楼下上演的一切。",
+          "en": "“Remember, this is no affair of mine,” said the trembling voice of La Carconte, as though through the flooring of her chamber she viewed the scene that was enacting below."
+        },
+        {
+          "cn": "“够了，够了！”卡德鲁斯喝道，“别再啰嗦了！一切后果由我一人承担。”",
+          "en": "“Enough, enough!” replied Caderousse; “say no more about it; I will take all the consequences upon myself.”"
+        },
+        {
+          "cn": "于是，他开始讲述往事。",
+          "en": "And he began his story."
+        }
+      ]
+    }
+  ]
+}

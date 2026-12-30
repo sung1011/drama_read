@@ -21,7 +21,7 @@ window.DRAMA_CHAPTERS.push({
     { name: "巴尔迪船长", meta: "《小阿米莉亚号》老舵主", src: "./assets/ch21/patron_neutral.webp", border: "#5c8791" },
     { name: "法老号老水手", meta: "马赛旧港的昔日船员", src: "./assets/ch25/pharaon_sailor_neutral.webp", border: "#6b8e9b" }
   ],
-  nextChapterId: null,
+  nextChapterId: "ch26",
   nextChapterPreview: "第二十六章《加尔桥客栈》即将推出：驰出艾克斯门的神秘人直奔贝勒加德与博凯尔之间的乡间小客栈，昔日邻居卡德鲁斯面对这位陌生来客，将吐露怎样尘封十四年的惊天秘密？",
   endingTitle: "第二十五章终 · 神秘归人",
   endingQuote: "“那位神秘访客留下两桩令全城瞠目的奇闻，轻捷翻身上马，经由艾克斯门策马驰离了马赛。”",

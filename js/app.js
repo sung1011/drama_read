@@ -516,7 +516,11 @@
     bg_genoa_yacht: "harbor",
     bg_canebiere_sailor: "harbor",
     bg_meilhan_fifth_floor: "attic",
-    cg_porte_daix_departure: "catalan"
+    cg_porte_daix_departure: "catalan",
+    bg_pont_du_gard_exterior: "catalan",
+    bg_inn_parlor_wine: "tavern",
+    bg_stairs_carconte_diamond: "tavern",
+    cg_shadow_confessional_door: "tavern"
   };
 
   const AMBIENT_PRESETS = {
@@ -2683,7 +2687,9 @@
     gravedigger2: "#6e7a64",
     jacopo: "#d48a4c",
     patron: "#5c8791",
-    pharaon_sailor: "#6b8e9b"
+    pharaon_sailor: "#6b8e9b",
+    abbe: "#8b9bb4",
+    carconte: "#9c7a6b"
   };
 
   function getSpeakerAccentColor(speakerKey) {
@@ -5464,7 +5470,8 @@
     { ch: "ch22", short: "走私账契", title: "《小阿米莉亚号》奥利奥街中立岛交割账契" },
     { ch: "ch23", short: "荒岛手记", title: "《基督山岛勘查与留守物什手记》" },
     { ch: "ch24", short: "密洞清点", title: "《基督山密洞勘查与斯帕达财富清点录》" },
-    { ch: "ch25", short: "三港密卷", title: "《里窝那—热那亚—马赛“神秘人”行踪密卷》" }
+    { ch: "ch25", short: "三港密卷", title: "《里窝那—热那亚—马赛“神秘人”行踪密卷》" },
+    { ch: "ch26", short: "客栈探录", title: "《加尔桥客栈遗赠试探录》" }
   ];
 
   function resolveChoiceTraits(chapterId, node, opt, optIdx) {
@@ -5969,6 +5976,20 @@
           desc: "爱德蒙在热那亚海湾以六万法郎金币抢购英国绅士定制快艇并暗设床头三格机关暗橱，于满港误认“西班牙贵族”的赞叹中独驾出海，三十五小时抵基督山隐秘小湾装尽巨藏，随即挥帆直航马赛！"
         }
       ]
+    },
+    {
+      id: "pontdugard", name: "加尔桥客栈 · 罗讷河畔", sub: "CH.26 · 1829夏", x: 162, y: 112, anchor: "end", lx: 146, ly: 108,
+      color: "#d48a42", unlockChs: ["ch26"], jumpCh: "ch26", img: "./assets/ch26/bg_pont_du_gard_exterior.webp",
+      badge: "罗讷河谷 · 正午造访",
+      desc: "博凯尔至贝勒加德驿道旁被新运河扼杀生计的荒凉小客栈。正午烈日下，一位黑袍意大利神父骑匈牙利骏马驰至，直指梅扬林荫道四楼旧邻居卡德鲁斯。",
+      stages: [
+        {
+          whenSolved: "ch26",
+          sub: "CH.26 · 1829夏", jumpCh: "ch26", img: "./assets/ch26/cg_shadow_confessional_door.webp",
+          badge: "闭门暗影 · 往事将启",
+          desc: "意大利神父两度亮出黑鲨鱼皮小盒中估价五万法郎的璀璨钻戒并惊悉老唐泰斯“活活饿死”的噩耗，终引贪火攻心的卡德鲁斯插闩顶杠反锁大门，在暗影与强光之间正式开讲十四年往事。"
+        }
+      ]
     }
   ];
 
@@ -6053,6 +6074,7 @@
             <path d="M188 178 Q166 204 144 224" stroke="#cfa962" stroke-width="1.6" stroke-dasharray="3 3" fill="none" opacity="${isUnlockedPlace(ATLAS_PLACES[7]) ? "0.88" : "0.22"}"/>
             <path d="M144 224 Q256 170 356 112 Q358 172 362 228" stroke="#5c8791" stroke-width="1.5" stroke-dasharray="3 3" fill="none" opacity="${isUnlockedPlace(ATLAS_PLACES[8]) ? "0.88" : "0.16"}"/>
             <path d="M356 112 Q328 96 296 82 Q248 104 204 132" stroke="#cfa962" stroke-width="1.5" stroke-dasharray="3 3" fill="none" opacity="${isUnlockedPlace(ATLAS_PLACES[9]) ? "0.88" : "0.16"}"/>
+            <path d="M204 132 Q182 120 162 112" stroke="#d48a42" stroke-width="1.5" stroke-dasharray="3 3" fill="none" opacity="${isUnlockedPlace(ATLAS_PLACES[10]) ? "0.88" : "0.18"}"/>
             <text x="304" y="308" fill="rgba(214,181,117,0.18)" font-size="11.5" letter-spacing="6" text-anchor="middle" font-family="Georgia,serif" font-style="italic">MARE MEDITERRANEUM</text>
             ${nodesSvg}
           </svg>

@@ -4,17 +4,17 @@
    voice casting, and priority multi-bucket Service Worker caching.
    ========================================================================== */
 
-window.DRAMA_CATALOG_VERSION = 32;
+window.DRAMA_CATALOG_VERSION = 33;
 
 window.DRAMA_UPCOMING_CHAPTERS = [
-  { shortLabel: "第二十六章", title: "加尔桥客栈", badge: "即将推出" }
+  { shortLabel: "第二十七章", title: "往事", badge: "即将推出" }
 ];
 
 window.DRAMA_ARCS = [
   { id: "arc_marseille", label: "马赛阴谋", range: [1, 7] },
   { id: "arc_paris",     label: "暗潮巴黎", range: [8, 13] },
   { id: "arc_chateau",   label: "伊夫堡",   range: [14, 20] },
-  { id: "arc_sea",       label: "海岛风云", range: [21, 25] }
+  { id: "arc_sea",       label: "海岛风云", range: [21, 27] }
 ];
 
 window.DRAMA_SHARED_ASSETS = {
@@ -126,6 +126,16 @@ window.DRAMA_SHARED_ASSETS = {
     "./assets/ch21/patron_neutral.webp",
     "./assets/ch21/patron_suspicious.webp",
     "./assets/ch21/patron_amused.webp"
+  ],
+  abbe: [
+    "./assets/ch26/abbe_neutral.webp",
+    "./assets/ch26/abbe_serious.webp",
+    "./assets/ch26/abbe_grief.webp"
+  ],
+  carconte: [
+    "./assets/ch26/carconte_neutral.webp",
+    "./assets/ch26/carconte_suspicious.webp",
+    "./assets/ch26/carconte_greedy.webp"
   ]
 };
 
@@ -2685,7 +2695,7 @@ window.DRAMA_CATALOG = [
     sizeLabel: "1.3MB",
     factCount: 20,
     scriptLength: 29,
-    nextChapterId: null,
+    nextChapterId: "ch26",
     arcEvolution: {
       arcTag: "三港 · 归来",
       conspiracyMilestone: "孤岛破晓抹净密洞足迹后，爱德蒙告别走私船队辗转里窝那、热那亚与马赛三港，以全新面貌悄然踏回阔别十四年的故土",
@@ -2746,6 +2756,103 @@ window.DRAMA_CATALOG = [
       "./assets/ch25/audio/c25_27.m4a",
       "./assets/ch25/audio/c25_28.m4a",
       "./assets/ch25/audio/c25_29.m4a"
+    ]
+  },
+  {
+    id: "ch26",
+    number: 26,
+    rev: 1,
+    scriptUrl: "./js/data-ch26.js",
+    sourceUrl: "./data/source-ch26.json",
+    shortLabel: "第二十六章",
+    title: "加尔桥客栈",
+    fullTitle: "第一卷 第二十六章：加尔桥客栈",
+    roadmapBadge: "有声精配 · 客栈试探",
+    cover: "./assets/ch26/bg_pont_du_gard_exterior.webp",
+    sizeLabel: "1.8MB",
+    factCount: 20,
+    scriptLength: 53,
+    nextChapterId: null,
+    arcEvolution: {
+      arcTag: "驿道 · 访旧",
+      conspiracyMilestone: "正午烈日下，一位黑袍意大利神父策马造访罗讷河畔濒临破产的加尔桥客栈，直指梅扬林荫道四楼旧邻居卡德鲁斯",
+      castEvolution: "昔日裁缝卡德鲁斯与病弱妻子拉·卡尔孔特登场，一场围绕十四年旧案与试探人心的厅堂交锋悄然启幕"
+    },
+    speakers: [
+      { key: "narrator", gender: "male" },
+      { key: "abbe", gender: "male" },
+      { key: "caderousse", gender: "male" },
+      { key: "carconte", gender: "female" }
+    ],
+    castPreview: [
+      { name: "意大利神父", meta: "正午骑马而至的黑袍访客", src: "./assets/ch26/abbe_neutral.webp", border: "#8b9bb4" },
+      { name: "卡德鲁斯", meta: "加尔桥客栈落魄店东", src: "./assets/ch02/caderousse_neutral.webp", border: "#d48a42" },
+      { name: "拉·卡尔孔特", meta: "终日卧病二楼的客栈女主人", src: "./assets/ch26/carconte_neutral.webp", border: "#9c7a6b" }
+    ],
+    sharedGroups: ["caderousse", "abbe", "carconte"],
+    chapterAssets: [
+      "./assets/ch26/bg_pont_du_gard_exterior.webp",
+      "./assets/ch26/bg_inn_parlor_wine.webp",
+      "./assets/ch26/bg_stairs_carconte_diamond.webp",
+      "./assets/ch26/cg_shadow_confessional_door.webp"
+    ],
+    audioAssets: [
+      "./assets/ch26/audio/c26_01.m4a",
+      "./assets/ch26/audio/c26_02.m4a",
+      "./assets/ch26/audio/c26_03.m4a",
+      "./assets/ch26/audio/c26_04.m4a",
+      "./assets/ch26/audio/c26_05.m4a",
+      "./assets/ch26/audio/c26_06.m4a",
+      "./assets/ch26/audio/c26_07.m4a",
+      "./assets/ch26/audio/c26_08.m4a",
+      "./assets/ch26/audio/c26_09.m4a",
+      "./assets/ch26/audio/c26_09b.m4a",
+      "./assets/ch26/audio/c26_10.m4a",
+      "./assets/ch26/audio/c26_11.m4a",
+      "./assets/ch26/audio/c26_12.m4a",
+      "./assets/ch26/audio/c26_13.m4a",
+      "./assets/ch26/audio/c26_14.m4a",
+      "./assets/ch26/audio/c26_15.m4a",
+      "./assets/ch26/audio/c26_16.m4a",
+      "./assets/ch26/audio/c26_17.m4a",
+      "./assets/ch26/audio/c26_18.m4a",
+      "./assets/ch26/audio/c26_19.m4a",
+      "./assets/ch26/audio/c26_20.m4a",
+      "./assets/ch26/audio/c26_21.m4a",
+      "./assets/ch26/audio/c26_22.m4a",
+      "./assets/ch26/audio/c26_23.m4a",
+      "./assets/ch26/audio/c26_24.m4a",
+      "./assets/ch26/audio/c26_25.m4a",
+      "./assets/ch26/audio/c26_26.m4a",
+      "./assets/ch26/audio/c26_26__e1_0.m4a",
+      "./assets/ch26/audio/c26_26__e1_1.m4a",
+      "./assets/ch26/audio/c26_27.m4a",
+      "./assets/ch26/audio/c26_28.m4a",
+      "./assets/ch26/audio/c26_29.m4a",
+      "./assets/ch26/audio/c26_30.m4a",
+      "./assets/ch26/audio/c26_31.m4a",
+      "./assets/ch26/audio/c26_32.m4a",
+      "./assets/ch26/audio/c26_33.m4a",
+      "./assets/ch26/audio/c26_34.m4a",
+      "./assets/ch26/audio/c26_35.m4a",
+      "./assets/ch26/audio/c26_36.m4a",
+      "./assets/ch26/audio/c26_37.m4a",
+      "./assets/ch26/audio/c26_38.m4a",
+      "./assets/ch26/audio/c26_39.m4a",
+      "./assets/ch26/audio/c26_40.m4a",
+      "./assets/ch26/audio/c26_41.m4a",
+      "./assets/ch26/audio/c26_41b.m4a",
+      "./assets/ch26/audio/c26_43.m4a",
+      "./assets/ch26/audio/c26_45.m4a",
+      "./assets/ch26/audio/c26_46.m4a",
+      "./assets/ch26/audio/c26_44.m4a",
+      "./assets/ch26/audio/c26_44__e1_0.m4a",
+      "./assets/ch26/audio/c26_44__e1_1.m4a",
+      "./assets/ch26/audio/c26_47.m4a",
+      "./assets/ch26/audio/c26_48.m4a",
+      "./assets/ch26/audio/c26_49.m4a",
+      "./assets/ch26/audio/c26_50.m4a",
+      "./assets/ch26/audio/c26_51.m4a"
     ]
   }
 ];
