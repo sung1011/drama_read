@@ -1,0 +1,411 @@
+{
+  "id": "ch28",
+  "number": 28,
+  "title": "监狱名册",
+  "enTitle": "The Prison Register",
+  "edition": "1846 English Public Domain Translation (Project Gutenberg #1184)",
+  "sections": [
+    {
+      "act": 1,
+      "title": "第一幕：马赛市政厅 · 罗马银行访客",
+      "paragraphs": [
+        {
+          "cn": "就在上述贝勒加德通往博凯尔大路旁那一幕发生的次日，一位年约三十至三十二岁的男子来到马赛市长面前；他身穿亮蓝色礼服长外套、本色斜纹棉布长裤和白色马甲，无论仪态还是口音，活脱脱是一位英国人。",
+          "en": "The day after that in which the scene we have just described had taken place on the road between Bellegarde and Beaucaire, a man of about thirty or two-and-thirty, dressed in a bright blue frock coat, nankeen trousers, and a white waistcoat, having the appearance and accent of an Englishman, presented himself before the mayor of Marseilles."
+        },
+        {
+          "cn": "“先生，”他开口道，“我是罗马汤姆森与弗伦奇银行的首席职员。十年来，本行一直同马赛的莫雷尔父子公司保持业务往来。我们凭该商行的票据贷出了大约十万法郎，近日听到风声说这家商行已濒临破产，不免颇感不安。因此我专程自罗马赶来，向您打听确切消息。”",
+          "en": "“Sir,” said he, “I am chief clerk of the house of Thomson & French, of Rome. We are, and have been these ten years, connected with the house of Morrel & Son, of Marseilles. We have a hundred thousand francs or thereabouts loaned on their securities, and we are a little uneasy at reports that have reached us that the firm is on the brink of ruin. I have come, therefore, express from Rome, to ask you for information.”"
+        },
+        {
+          "cn": "“先生，”市长答道，“我非常清楚，近四五年来厄运似乎一直缠着莫雷尔先生不放。他接连损失了四五艘船，又被三四家商行破产连累；不过，尽管我自己也是他一万法郎的债权人，我却不便对他的财务状况发表意见。您若问我身为市长对莫雷尔先生的评价，我的回答是：他是一位无可挑剔的正派君子，直到今天，每一笔到期款项都守信履约、分毫不差。我能说的仅止于此，先生；若您想了解更详尽的情形，不妨去诺艾耶街十五号找监狱督察德·博维尔先生；据我所知，他存在莫雷尔那里的款项高达二十万法郎，既然他利害攸关更重，倘若真有什么值得忧虑的隐情，他想必比我知情得多。”",
+          "en": "“Sir,” replied the mayor. “I know very well that during the last four or five years misfortune has seemed to pursue M. Morrel. He has lost four or five vessels, and suffered by three or four bankruptcies; but it is not for me, although I am a creditor myself to the amount of ten thousand francs, to give any information as to the state of his finances. Ask of me, as mayor, what is my opinion of M. Morrel, and I shall say that he is a man honorable to the last degree, and who has up to this time fulfilled every engagement with scrupulous punctuality. This is all I can say, sir; if you wish to learn more, address yourself to M. de Boville, the inspector of prisons, No. 15, Rue de Nouailles; he has, I believe, two hundred thousand francs in Morrel’s hands, and if there be any grounds for apprehension, as this is a greater amount than mine, you will most probably find him better informed than myself.”"
+        },
+        {
+          "cn": "这位英国人似乎颇为赏识市长这份极度的审慎与分寸，欠身告辞，迈着典型的英国大步径直朝市长所指的街道走去。",
+          "en": "The Englishman seemed to appreciate this extreme delicacy, made his bow and went away, proceeding with a characteristic British stride towards the street mentioned."
+        }
+      ]
+    },
+    {
+      "act": 2,
+      "title": "第二幕：诺艾耶街十五号 · 债权之谈",
+      "paragraphs": [
+        {
+          "cn": "德·博维尔先生正在私室里。英国人一见到他，不禁露出一丝惊异的神色，仿佛这并非他平生头一回站在这位官长面前。至于德·博维尔先生，他此刻正深陷极度绝望之中，显然满脑子都被眼前的心事占得满满当当，丝毫容不下记忆或联想飘回往昔。",
+          "en": "M. de Boville was in his private room, and the Englishman, on perceiving him, made a gesture of surprise, which seemed to indicate that it was not the first time he had been in his presence. As to M. de Boville, he was in such a state of despair, that it was evident all the faculties of his mind, absorbed in the thought which occupied him at the moment, did not allow either his memory or his imagination to stray to the past."
+        },
+        {
+          "cn": "英国人带着本民族特有的沉着冷静，用与拜访马赛市长时近乎相同的措辞向他寒暄发问。",
+          "en": "The Englishman, with the coolness of his nation, addressed him in terms nearly similar to those with which he had accosted the mayor of Marseilles."
+        },
+        {
+          "cn": "“噢，先生，”德·博维尔先生失声叫道，“您的担忧不幸全都有凭有据，您眼前站的正是个陷入绝境的人。我在莫雷尔父子公司存有二十万法郎；这二十万法郎是我女儿的嫁妆，她半个月后就要出嫁，而这二十万法郎原定本月十五日兑付一半，下月十五日兑付另一半。我早已通知莫雷尔先生务必要按期如数付款，可就在不到半小时前，他刚来过这里，亲口告诉我：要是他的船‘法老号’十五日还进不了港，这笔款项他便彻底无力偿付了。”",
+          "en": "“Oh, sir,” exclaimed M. de Boville, “your fears are unfortunately but too well founded, and you see before you a man in despair. I had two hundred thousand francs placed in the hands of Morrel & Son; these two hundred thousand francs were the dowry of my daughter, who was to be married in a fortnight, and these two hundred thousand francs were payable, half on the 15th of this month, and the other half on the 15th of next month. I had informed M. Morrel of my desire to have these payments punctually, and he has been here within the last half-hour to tell me that if his ship, the _Pharaon_, did not come into port on the 15th, he would be wholly unable to make this payment.”"
+        },
+        {
+          "cn": "“可是，”英国人道，“这听起来倒很像是要停止兑付了。”",
+          "en": "“But,” said the Englishman, “this looks very much like a suspension of payment.”"
+        },
+        {
+          "cn": "“这简直就是破产！”德·博维尔先生绝望地惊呼。",
+          "en": "“It looks more like bankruptcy!” exclaimed M. de Boville despairingly."
+        },
+        {
+          "cn": "英国人似乎思忖片刻，随后问道：“照这么说，先生，这笔债权让您相当忧心忡忡了？”",
+          "en": "The Englishman appeared to reflect a moment, and then said, “From which it would appear, sir, that this credit inspires you with considerable apprehension?”"
+        },
+        {
+          "cn": "“老实告诉您，我已当它血本无归了。”",
+          "en": "“To tell you the truth, I consider it lost.”"
+        },
+        {
+          "cn": "“那好，我向您买下这笔债权！”",
+          "en": "“Well, then, I will buy it of you!”"
+        },
+        {
+          "cn": "“您买？”",
+          "en": "“You?”"
+        },
+        {
+          "cn": "“对，我买！”",
+          "en": "“Yes, I!”"
+        },
+        {
+          "cn": "“不过，想来是要打个极狠的折扣吧？”",
+          "en": "“But at a tremendous discount, of course?”"
+        },
+        {
+          "cn": "“不，就按二十万法郎十足买下。我们商行，”英国人笑了一声补充道，“素来不做乘人之危的买卖。”",
+          "en": "“No, for two hundred thousand francs. Our house,” added the Englishman with a laugh, “does not do things in that way.”"
+        },
+        {
+          "cn": "“而且您怎么付款——”",
+          "en": "“And you will pay——”"
+        },
+        {
+          "cn": "“付现钞。”",
+          "en": "“Ready money.”"
+        },
+        {
+          "cn": "说着，英国人从衣袋里掏出一厚叠银行钞票，那分量怕是有德·博维尔先生唯恐损失之数的两倍之多。德·博维尔先生脸上掠过一道狂喜的光亮，却仍强作克制，开口说道：",
+          "en": "And the Englishman drew from his pocket a bundle of bank-notes, which might have been twice the sum M. de Boville feared to lose. A ray of joy passed across M. de Boville’s countenance, yet he made an effort at self-control, and said:"
+        },
+        {
+          "cn": "“先生，我有义务告诉您，依眼下情势，这笔债您多半连百分之六都收不回来。”",
+          "en": "“Sir, I ought to tell you that, in all probability, you will not realize six per cent of this sum.”"
+        },
+        {
+          "cn": "“那不干我的事，”英国人答道，“那是罗马汤姆森与弗伦奇银行的事，我只是奉命行事。或许他们另有打算，想借机加速一家竞争对手的垮台也未可知。但我只知道一件事，先生：只要您把债权转让给我，我立刻把这笔现钞交到您手里。我只索要一笔佣金。”",
+          "en": "“That’s no affair of mine,” replied the Englishman, “that is the affair of the house of Thomson & French, in whose name I act. They have, perhaps, some motive to serve in hastening the ruin of a rival firm. But all I know, sir, is, that I am ready to hand you over this sum in exchange for your assignment of the debt. I only ask a brokerage.”"
+        },
+        {
+          "cn": "“那是自然，完全合情合理，”德·博维尔先生连忙喊道，“行规佣金通常是百分之一点五；您要百分之二、百分之三、百分之五，或者更多？您只管开口。”",
+          "en": "“Of course, that is perfectly just,” cried M. de Boville. “The commission is usually one and a half; will you have two—three—five per cent, or even more? Whatever you say.”"
+        },
+        {
+          "cn": "“先生，”英国人笑着回答，“我同我们商行一样，不做那种事——不，我要的这笔佣金完全是另一码事。”",
+          "en": "“Sir,” replied the Englishman, laughing, “I am like my house, and do not do such things—no, the commission I ask is quite different.”"
+        },
+        {
+          "cn": "“请讲，先生，我洗耳恭听。”",
+          "en": "“Name it, sir, I beg.”"
+        }
+      ]
+    },
+    {
+      "act": 3,
+      "title": "第三幕：伊夫堡旧闻 · 囚徒与铁弹",
+      "paragraphs": [
+        {
+          "cn": "“您是监狱督察？”",
+          "en": "“You are the inspector of prisons?”"
+        },
+        {
+          "cn": "“我已经担任此职十四年了。”",
+          "en": "“I have been so these fourteen years.”"
+        },
+        {
+          "cn": "“囚犯的入狱与离狱名册，全由您掌管？”",
+          "en": "“You keep the registers of entries and departures?”"
+        },
+        {
+          "cn": "“正是。”",
+          "en": "“I do.”"
+        },
+        {
+          "cn": "“这些名册上还附有关于各位囚犯的专门批注？”",
+          "en": "“To these registers there are added notes relative to the prisoners?”"
+        },
+        {
+          "cn": "“每一名囚犯都有专门的报告存档。”",
+          "en": "“There are special reports on every prisoner.”"
+        },
+        {
+          "cn": "“这就对了，先生。我幼年在罗马曾受教于一位可怜的神父，后来他突然下落不明。此后我听说他被关进了伊夫堡，很想打听一点他去世时的详情。”",
+          "en": "“Well, sir, I was educated at Rome by a poor devil of an abbé, who disappeared suddenly. I have since learned that he was confined in the Château d’If, and I should like to learn some particulars of his death.”"
+        },
+        {
+          "cn": "“他叫什么名字？”",
+          "en": "“What was his name?”"
+        },
+        {
+          "cn": "“法利亚神父。”",
+          "en": "“The Abbé Faria.”"
+        },
+        {
+          "cn": "“噢，我记得清清楚楚，”德·博维尔先生叫道，“他是个疯子。”",
+          "en": "“Oh, I recollect him perfectly,” cried M. de Boville; “he was crazy.”"
+        },
+        {
+          "cn": "“旁人也是这么说。”",
+          "en": "“So they said.”"
+        },
+        {
+          "cn": "“噢，他确确实实是疯了。”",
+          "en": "“Oh, he was, decidedly.”"
+        },
+        {
+          "cn": "“很有可能；不过他得的是哪一种疯病呢？”",
+          "en": "“Very possibly; but what sort of madness was it?”"
+        },
+        {
+          "cn": "“他声称自己知道一笔巨额宝藏的下落，还提出只要政府释放他，便愿献上巨款。”",
+          "en": "“He pretended to know of an immense treasure, and offered vast sums to the government if they would liberate him.”"
+        },
+        {
+          "cn": "“可怜的老头！——他已经死了？”",
+          "en": "“Poor devil!—and he is dead?”"
+        },
+        {
+          "cn": "“是的，先生，五六个月前，就在今年二月。”",
+          "en": "“Yes, sir, five or six months ago, last February.”"
+        },
+        {
+          "cn": "“先生记忆力真好，连日期都记得这般清楚。”",
+          "en": "“You have a good memory, sir, to recollect dates so well.”"
+        },
+        {
+          "cn": "“我记得这么牢，是因为那可怜老头临死时牵出了一件离奇古怪的事。”",
+          "en": "“I recollect this, because the poor devil’s death was accompanied by a singular incident.”"
+        },
+        {
+          "cn": "“冒昧请教，是什么奇事？”英国人问话时流露出一丝好奇，倘若有眼光毒辣的旁观者在场，定会惊异于他那张惯常冷淡木然的脸上竟浮现出这般神情。",
+          "en": "“May I ask what that was?” said the Englishman with an expression of curiosity, which a close observer would have been astonished at discovering in his phlegmatic countenance."
+        },
+        {
+          "cn": "“噢，当然可以讲，先生；那神父的地牢，离一名波拿巴党密探的牢房不过四五十英尺远——那家伙正是1815年竭力促成篡位者卷土重来的要犯之一，是个极度果决、极度危险的人物。”",
+          "en": "“Oh dear, yes, sir; the abbé’s dungeon was forty or fifty feet distant from that of one of Bonaparte’s emissaries,—one of those who had contributed the most to the return of the usurper in 1815, a very resolute and very dangerous man.”"
+        },
+        {
+          "cn": "“竟有此事！”英国人应道。",
+          "en": "“Indeed!” said the Englishman."
+        },
+        {
+          "cn": "“千真万确，”德·博维尔先生答道，“我自己在1816年或1817年还亲眼见过此人，当时我们进他地牢都必须带上一排士兵。那家伙给我留下了极深的印象；我一辈子也忘不了他那张脸！”",
+          "en": "“Yes,” replied M. de Boville; “I myself had occasion to see this man in 1816 or 1817, and we could only go into his dungeon with a file of soldiers. That man made a deep impression on me; I shall never forget his countenance!”"
+        },
+        {
+          "cn": "英国人不易察觉地微微一笑。",
+          "en": "The Englishman smiled imperceptibly."
+        },
+        {
+          "cn": "“方才先生说，那两间地牢——”他插口问道。",
+          "en": "“And you say, sir,” he interposed, “that the two dungeons——”"
+        },
+        {
+          "cn": "“彼此相距五十英尺；可看来这个爱德蒙·唐泰斯——”",
+          "en": "“Were separated by a distance of fifty feet; but it appears that this Edmond Dantès——”"
+        },
+        {
+          "cn": "“这个危险分子的名字叫——”",
+          "en": "“This dangerous man’s name was——”"
+        },
+        {
+          "cn": "“爱德蒙·唐泰斯。看来，先生，这个爱德蒙·唐泰斯不知从哪儿弄到了工具，或是自己造出了工具，因为狱方后来发现了一条地道，两名囚犯就是借着它暗中往来的。”",
+          "en": "“Edmond Dantès. It appears, sir, that this Edmond Dantès had procured tools, or made them, for they found a tunnel through which the prisoners held communication with one another.”"
+        },
+        {
+          "cn": "“这条地道想必是为了越狱才挖的吧？”",
+          "en": "“This tunnel was dug, no doubt, with an intention of escape?”"
+        },
+        {
+          "cn": "“毫无疑问；可惜对两名囚犯来说不凑巧，法利亚神父僵直症发作死了。”",
+          "en": "“No doubt; but unfortunately for the prisoners, the Abbé Faria had an attack of catalepsy, and died.”"
+        },
+        {
+          "cn": "“那越狱计划想必就此泡汤了。”",
+          "en": "“That must have cut short the projects of escape.”"
+        },
+        {
+          "cn": "“对死人来说是这样，”德·博维尔先生答道，“可对活着的那个却不然；恰恰相反，这唐泰斯反倒从中看出了加速逃生的门道。他多半以为死在伊夫堡里的囚犯会照常抬去普通墓地安葬，于是便把死尸搬进自己牢房，自己钻进狱方缝装尸体的麻袋里，静候抬出去下葬的那一刻。”",
+          "en": "“For the dead man, yes,” replied M. de Boville, “but not for the survivor; on the contrary, this Dantès saw a means of accelerating his escape. He, no doubt, thought that prisoners who died in the Château d’If were interred in an ordinary burial-ground, and he conveyed the dead man into his own cell, took his place in the sack in which they had sewed up the corpse, and awaited the moment of interment.”"
+        },
+        {
+          "cn": "“好大胆的举措，足见其胆色过人。”英国人评论道。",
+          "en": "“It was a bold step, and one that showed some courage,” remarked the Englishman."
+        },
+        {
+          "cn": "“方才我已告诉过您，先生，他是个极其危险的人物；幸好他弄巧成拙，反倒亲手替政府卸下了心腹大患。”",
+          "en": "“As I have already told you, sir, he was a very dangerous man; and, fortunately, by his own act disembarrassed the government of the fears it had on his account.”"
+        },
+        {
+          "cn": "“此话怎讲？”",
+          "en": "“How was that?”"
+        },
+        {
+          "cn": "“怎讲？您还没明白过来吗？”",
+          "en": "“How? Do you not comprehend?”"
+        },
+        {
+          "cn": "“不明白。”",
+          "en": "“No.”"
+        },
+        {
+          "cn": "“伊夫堡根本没有墓地，狱方对待死囚只消在脚上拴一颗三十六磅重的铁炮弹，径直抛进大海便了事。”",
+          "en": "“The Château d’If has no cemetery, and they simply throw the dead into the sea, after fastening a thirty-six-pound cannon-ball to their feet.”"
+        },
+        {
+          "cn": "“然后呢？”英国人神色木然，仿佛一时转不过弯来。",
+          "en": "“Well?” observed the Englishman as if he were slow of comprehension."
+        },
+        {
+          "cn": "“然后嘛，他们就在他脚上拴了一颗三十六磅的炮弹，把他扔进了海里。”",
+          "en": "“Well, they fastened a thirty-six-pound ball to his feet, and threw him into the sea.”"
+        },
+        {
+          "cn": "“当真如此！”英国人惊叹一声。",
+          "en": "“Really!” exclaimed the Englishman."
+        },
+        {
+          "cn": "“千真万确，先生，”监狱督察眉飞色舞地继续道，“您尽可想象，那逃犯猛然发现自己头朝下飞出礁岩悬崖时该是何等惊骇！我真想亲眼瞧瞧他那一瞬间的脸色。”",
+          "en": "“Yes, sir,” continued the inspector of prisons. “You may imagine the amazement of the fugitive when he found himself flung headlong over the rocks! I should like to have seen his face at that moment.”"
+        },
+        {
+          "cn": "“那倒委实难办。”",
+          "en": "“That would have been difficult.”"
+        },
+        {
+          "cn": "“不要紧，”德·博维尔因笃定能追回二十万法郎而心情大好，朗声答道，“不要紧，我闭着眼也想象得出。”说着，他放声大笑起来。",
+          "en": "“No matter,” replied De Boville, in supreme good-humor at the certainty of recovering his two hundred thousand francs,—“no matter, I can fancy it.” And he shouted with laughter."
+        },
+        {
+          "cn": "“我也想象得出，”英国人接口道，也跟着笑了起来；只是他笑得像英国人那样——皮笑肉不笑，笑意全停在牙尖上。",
+          "en": "“So can I,” said the Englishman, and he laughed too; but he laughed as the English do, “at the end of his teeth.”"
+        },
+        {
+          "cn": "“这么说来，”率先敛容止笑的英国人续问道，“他已经淹死了？”",
+          "en": "“And so,” continued the Englishman who first gained his composure, “he was drowned?”"
+        },
+        {
+          "cn": "“毫无疑问。”",
+          "en": "“Unquestionably.”"
+        },
+        {
+          "cn": "“如此一来，典狱长倒是一举两得，同时甩掉了那个危险犯和那个疯子？”",
+          "en": "“So that the governor got rid of the dangerous and the crazy prisoner at the same time?”"
+        },
+        {
+          "cn": "“丝毫不差。”",
+          "en": "“Precisely.”"
+        }
+      ]
+    },
+    {
+      "act": 4,
+      "title": "第四幕：档案书房 · 查阅监狱名册",
+      "paragraphs": [
+        {
+          "cn": "“不过，这桩事想必立有官方公文存案吧？”英国人问道。",
+          "en": "“But some official document was drawn up as to this affair, I suppose?” inquired the Englishman."
+        },
+        {
+          "cn": "“有，有，当然立有死亡笔录。您明白，唐泰斯倘若还有亲属，兴许会有利害关系，需要确证他究竟是死是活。”",
+          "en": "“Yes, yes, the mortuary deposition. You understand, Dantès’ relations, if he had any, might have some interest in knowing if he were dead or alive.”"
+        },
+        {
+          "cn": "“那么如今即便他身后留有遗产可承，旁人也可以心安理得地去继承了。他确实死了，绝无差错。”",
+          "en": "“So that now, if there were anything to inherit from him, they may do so with easy conscience. He is dead, and no mistake about it.”"
+        },
+        {
+          "cn": "“噢，千真万确；他们随时可以去开具正式证明。”",
+          "en": "“Oh, yes; and they may have the fact attested whenever they please.”"
+        },
+        {
+          "cn": "“如此甚好，”英国人道，“不过，言归正传，说说那些名册吧。”",
+          "en": "“So be it,” said the Englishman. “But to return to these registers.”"
+        },
+        {
+          "cn": "“说得是，这件奇闻把咱们的话头岔开了，失礼，失礼。”",
+          "en": "“True, this story has diverted our attention from them. Excuse me.”"
+        },
+        {
+          "cn": "“何必致歉？为讲这桩奇事吗？绝无必要；我倒真觉得十分耐人寻味。”",
+          "en": "“Excuse you for what? For the story? By no means; it really seems to me very curious.”"
+        },
+        {
+          "cn": "“的确如此。那么，先生，您是想查阅所有同那位可怜神父有关的档案——说起来，他本性真是温顺极了。”",
+          "en": "“Yes, indeed. So, sir, you wish to see all relating to the poor abbé, who really was gentleness itself.”"
+        },
+        {
+          "cn": "“正是，那就有劳先生了。”",
+          "en": "“Yes, you will much oblige me.”"
+        },
+        {
+          "cn": "“请进我这间书房来，我这就取给您看。”",
+          "en": "“Go into my study here, and I will show it to you.”"
+        },
+        {
+          "cn": "于是两人一同走进德·博维尔先生的书房。这里一切井井有条，每一卷名册都有编号，每一捆案卷各有归位。督察请英国人在一张扶手椅上就座，将涉及伊夫堡的名册与档案摆在他面前，任由他从容细阅；德·博维尔自己则坐到屋角里，摊开报纸看了起来。英国人毫不费力便查到了法利亚神父的条目；但显然方才督察讲的那桩奇闻引起了他极大兴趣，他草草浏览完前几份文书后，便翻动书页，一直翻到有关爱德蒙·唐泰斯的案卷处。这里一切依序归档——匿名诬告信、初审讯问笔录、莫雷尔的请愿书以及维尔福先生的眉批旁注，件件俱全。他不动声色地折起那封诬告信，同样不动声色地揣进了衣袋；接着细读初审笔录，发现里头只字未提诺瓦蒂埃之名；又细看那份落款为1815年4月10日的请愿书——当时拿破仑正重登皇位，莫雷尔在代理国王检察官的指点下，满怀最真挚的善意，极力渲染唐泰斯为帝国大业立下的汗马功劳，而维尔福亲笔写下的证明更使这些功绩显得确凿无疑。至此，他彻底洞穿了全部真相。这份呈给拿破仑的请愿书被维尔福刻意截留秘藏，到了第二次波旁复辟时，在国王检察官手中便成了置他于万劫不复的可怕凶器。因此，当他继续往后翻检，在名册上他名字旁的大括号里见到下面这行批注时，已毫不觉得意外：",
+          "en": "And they both entered M. de Boville’s study. Everything was here arranged in perfect order; each register had its number, each file of papers its place. The inspector begged the Englishman to seat himself in an armchair, and placed before him the register and documents relative to the Château d’If, giving him all the time he desired for the examination, while De Boville seated himself in a corner, and began to read his newspaper. The Englishman easily found the entries relative to the Abbé Faria; but it seemed that the history which the inspector had related interested him greatly, for after having perused the first documents he turned over the leaves until he reached the deposition respecting Edmond Dantès. There he found everything arranged in due order,—the accusation, examination, Morrel’s petition, M. de Villefort’s marginal notes. He folded up the accusation quietly, and put it as quietly in his pocket; read the examination, and saw that the name of Noirtier was not mentioned in it; perused, too, the application dated 10th April, 1815, in which Morrel, by the deputy procureur’s advice, exaggerated with the best intentions (for Napoleon was then on the throne) the services Dantès had rendered to the imperial cause—services which Villefort’s certificates rendered indisputable. Then he saw through the whole thing. This petition to Napoleon, kept back by Villefort, had become, under the second restoration, a terrible weapon against him in the hands of the king’s attorney. He was no longer astonished when he searched on to find in the register this note, placed in a bracket against his name:"
+        },
+        {
+          "cn": "爱德蒙·唐泰斯。",
+          "en": "Edmond Dantès."
+        },
+        {
+          "cn": "狂热的波拿巴党人；曾积极参与自厄尔巴岛卷土重来之举。",
+          "en": "An inveterate Bonapartist; took an active part in the return from the Island of Elba."
+        },
+        {
+          "cn": "务须施以最严密之单独监禁，严加看管与防范。",
+          "en": "To be kept in strict solitary confinement, and to be closely watched and guarded."
+        },
+        {
+          "cn": "在这几行字下方，另有一手笔迹写道：“见上条批注——无从置议。”",
+          "en": "Beneath these lines was written in another hand: “See note above—nothing can be done.”"
+        },
+        {
+          "cn": "他将括号里的字迹与莫雷尔请愿书底部的核准证明仔细一比对，立时确认：括号里的批注与底部证明出自同一手笔——也就是说，正是维尔福的亲笔。",
+          "en": "He compared the writing in the bracket with the writing of the certificate placed beneath Morrel’s petition, and discovered that the note in the bracket was the same writing as the certificate—that is to say, was in Villefort’s handwriting."
+        },
+        {
+          "cn": "至于紧随其后的那行小字，英国人一眼便明白了：这定是某位曾对唐泰斯境遇动过片刻恻隐之心的督察所添，但面对上面引述的那番铁证批语，也只能徒唤奈何，爱莫能助。",
+          "en": "As to the note which accompanied this, the Englishman understood that it might have been added by some inspector who had taken a momentary interest in Dantès’ situation, but who had, from the remarks we have quoted, found it impossible to give any effect to the interest he had felt."
+        }
+      ]
+    },
+    {
+      "act": 5,
+      "title": "第五幕：档案书房 · 尘埃落定",
+      "paragraphs": [
+        {
+          "cn": "正如前面所说，督察出于礼貌，免得打扰法利亚神父这位门生查档，便退坐一隅，捧着一份《白旗报》细读。他压根儿没看见英国人把那封匿名诬告信折好揣进了衣袋——那正是唐格拉尔在拉雷泽尔沃花棚下写就的信，信封上盖着清晰的邮戳：“马赛，二月二十七日，晚六时投递。”",
+          "en": "As we have said, the inspector, from discretion, and that he might not disturb the Abbé Faria’s pupil in his researches, had seated himself in a corner, and was reading _Le Drapeau Blanc_. He did not see the Englishman fold up and place in his pocket the accusation written by Danglars under the arbor of La Réserve, and which had the postmark, “Marseilles, 27th February, delivery 6 o’clock, P.M.”"
+        },
+        {
+          "cn": "但平心而论，就算他亲眼撞见了，他对这张碎纸片也压根没放在心上，满脑子只惦记着他的二十万法郎，因此无论英国人做出什么越规之举，他都断不会出言阻拦。",
+          "en": "But it must be said that if he had seen it, he attached so little importance to this scrap of paper, and so much importance to his two hundred thousand francs, that he would not have opposed whatever the Englishman might do, however irregular it might be."
+        },
+        {
+          "cn": "“谢谢，”英国人啪地一声合上名册说道，“我要的东西全都找齐了；现在轮到我履行诺言了。请您给我写一张简单的债权转让书，在上面注明现款已收讫，我这就把钱点给您。”",
+          "en": "“Thanks,” said the latter, closing the register with a slam, “I have all I want; now it is for me to perform my promise. Give me a simple assignment of your debt; acknowledge therein the receipt of the cash, and I will hand you over the money.”"
+        },
+        {
+          "cn": "他起身将座椅让给德·博维尔先生，督察也不客气，径直坐下飞快拟好了所需的转让文书，而英国人则在书桌另一侧从容不迫地清点出一张张银行钞票。",
+          "en": "He rose, gave his seat to M. de Boville, who took it without ceremony, and quickly drew up the required assignment, while the Englishman counted out the bank-notes on the other side of the desk."
+        }
+      ]
+    }
+  ]
+}

@@ -20,8 +20,8 @@ window.DRAMA_CHAPTERS.push({
     { name: "卡德鲁斯", meta: "反锁大门吐露十四年旧事的店东", src: "./assets/ch02/caderousse_neutral.webp", border: "#d48a42" },
     { name: "拉·卡尔孔特", meta: "楼上隔板静听动静的病妻", src: "./assets/ch26/carconte_neutral.webp", border: "#9c7a6b" }
   ],
-  nextChapterId: null,
-  nextChapterPreview: "第一卷（第 1–27 章）至此完整收官！第二卷第二十八章《监狱名册》敬请期待：手握莫雷尔褪色红丝钱袋的神秘归人即将重返马赛，正式拉开恩仇清算的宏大第二卷。",
+  nextChapterId: "ch28",
+  nextChapterPreview: "第二卷第二十八章《监狱名册》已启幕：加尔桥客栈长谈次日，一名穿亮蓝礼服外套的罗马银行英国访客踏入马赛市政厅，正式拉开第二卷序幕。",
   endingTitle: "第一卷大结局 · 往事落幕",
   endingQuote: "“五万法郎！这固然是一大笔钱，可还算不上泼天富贵呢。”",
   deduceSummary: "全景清算第一卷十四年恩仇，以红丝钱袋开启复仇报恩新篇",

@@ -4,17 +4,18 @@
    voice casting, and priority multi-bucket Service Worker caching.
    ========================================================================== */
 
-window.DRAMA_CATALOG_VERSION = 34;
+window.DRAMA_CATALOG_VERSION = 35;
 
 window.DRAMA_UPCOMING_CHAPTERS = [
-  { shortLabel: "第二卷 · 第二十八章", title: "监狱名册", badge: "敬请期待" }
+  { shortLabel: "第二卷 · 第二十九章", title: "莫雷尔父子公司", badge: "敬请期待" }
 ];
 
 window.DRAMA_ARCS = [
   { id: "arc_marseille", label: "马赛阴谋", range: [1, 7] },
   { id: "arc_paris",     label: "暗潮巴黎", range: [8, 13] },
   { id: "arc_chateau",   label: "伊夫堡",   range: [14, 20] },
-  { id: "arc_sea",       label: "海岛风云", range: [21, 27] }
+  { id: "arc_sea",       label: "海岛风云", range: [21, 27] },
+  { id: "arc_return",    label: "重返尘世", range: [28, 32] }
 ];
 
 window.DRAMA_SHARED_ASSETS = {
@@ -136,6 +137,12 @@ window.DRAMA_SHARED_ASSETS = {
     "./assets/ch26/carconte_neutral.webp",
     "./assets/ch26/carconte_suspicious.webp",
     "./assets/ch26/carconte_greedy.webp"
+  ],
+  inspector: [
+    "./assets/ch14/inspector_neutral.webp",
+    "./assets/ch14/inspector_stern.webp",
+    "./assets/ch28/inspector_anxious.webp",
+    "./assets/ch28/inspector_joy.webp"
   ]
 };
 
@@ -1640,13 +1647,11 @@ window.DRAMA_CATALOG = [
       { name: "典狱长", meta: "伊夫堡典狱长", src: "./assets/ch14/governor_neutral.webp", border: "#7d684c" },
       { name: "法利亚神父", meta: "27号学者囚犯", src: "./assets/ch14/faria_neutral.webp", border: "#b89658" }
     ],
-    sharedGroups: ["edmond", "jailer", "villefort", "faria"],
+    sharedGroups: ["edmond", "jailer", "villefort", "faria", "inspector"],
     chapterAssets: [
       "./assets/ch14/bg_dungeon_inspection.webp",
       "./assets/ch14/bg_faria_cell_geometry.webp",
       "./assets/ch14/cg_register_nothing_done.webp",
-      "./assets/ch14/inspector_neutral.webp",
-      "./assets/ch14/inspector_stern.webp",
       "./assets/ch14/governor_neutral.webp",
       "./assets/ch14/governor_amused.webp"
     ],
@@ -2858,7 +2863,7 @@ window.DRAMA_CATALOG = [
   {
     id: "ch27",
     number: 27,
-    rev: 1,
+    rev: 2,
     scriptUrl: "./js/data-ch27.js",
     sourceUrl: "./data/source-ch27.json",
     shortLabel: "第二十七章",
@@ -2869,7 +2874,7 @@ window.DRAMA_CATALOG = [
     sizeLabel: "1.7MB",
     factCount: 22,
     scriptLength: 54,
-    nextChapterId: null,
+    nextChapterId: "ch28",
     arcEvolution: {
       arcTag: "终章 · 往事",
       conspiracyMilestone: "大门紧闩的加尔桥客栈内，卡德鲁斯向暗影中的意大利神父索下保密誓言，正式吐露十四年来马赛旧人的全部命运浮沉",
@@ -2951,6 +2956,104 @@ window.DRAMA_CATALOG = [
       "./assets/ch27/audio/c27_46.m4a",
       "./assets/ch27/audio/c27_47.m4a",
       "./assets/ch27/audio/c27_48.m4a"
+    ]
+  },
+  {
+    id: "ch28",
+    number: 28,
+    rev: 1,
+    scriptUrl: "./js/data-ch28.js",
+    sourceUrl: "./data/source-ch28.json",
+    shortLabel: "第二十八章",
+    title: "监狱名册",
+    fullTitle: "第二卷 第二十八章：监狱名册",
+    roadmapBadge: "罗马银行访客重返马赛",
+    cover: "./assets/ch28/bg_mayor_office_marseille.webp",
+    sizeLabel: "1.9MB",
+    factCount: 20,
+    scriptLength: 48,
+    nextChapterId: null,
+    arcEvolution: {
+      arcTag: "卷二 · 名册",
+      conspiracyMilestone: "加尔桥长谈次日，罗马汤姆森与弗伦奇银行英国访客踏入马赛市政厅并叩响诺艾耶街十五号监狱督察之门",
+      castEvolution: "第二卷正式启幕：罗马银行英国访客踏入马赛市政厅并寻访诺艾耶街十五号，尘封旧案暗潮再起"
+    },
+    speakers: [
+      { key: "narrator", gender: "male" },
+      { key: "englishman", gender: "male" },
+      { key: "mayor", gender: "male" },
+      { key: "inspector", gender: "male" }
+    ],
+    castPreview: [
+      { name: "英国访客", meta: "罗马银行首席职员", src: "./assets/ch28/englishman_neutral.webp", border: "#4f7ca8" },
+      { name: "德·博维尔", meta: "马赛皇家监狱督察", src: "./assets/ch14/inspector_neutral.webp", border: "#5c6d82" },
+      { name: "马赛市长", meta: "恪守分寸的市政长官", src: "./assets/ch28/mayor_neutral.webp", border: "#9a8a74" }
+    ],
+    sharedGroups: ["inspector", "morrel", "faria", "edmond", "villefort", "noirtier", "danglars"],
+    chapterAssets: [
+      "./assets/ch28/bg_mayor_office_marseille.webp",
+      "./assets/ch28/bg_boville_parlor_notes.webp",
+      "./assets/ch28/bg_boville_study_register.webp",
+      "./assets/ch28/cg_handwriting_match_theft.webp",
+      "./assets/ch28/englishman_neutral.webp",
+      "./assets/ch28/englishman_amused.webp",
+      "./assets/ch28/englishman_serious.webp",
+      "./assets/ch28/mayor_neutral.webp"
+    ],
+    audioAssets: [
+      "./assets/ch28/audio/c28_01.m4a",
+      "./assets/ch28/audio/c28_02.m4a",
+      "./assets/ch28/audio/c28_03.m4a",
+      "./assets/ch28/audio/c28_04.m4a",
+      "./assets/ch28/audio/c28_05.m4a",
+      "./assets/ch28/audio/c28_06.m4a",
+      "./assets/ch28/audio/c28_07.m4a",
+      "./assets/ch28/audio/c28_08.m4a",
+      "./assets/ch28/audio/c28_09.m4a",
+      "./assets/ch28/audio/c28_10.m4a",
+      "./assets/ch28/audio/c28_11.m4a",
+      "./assets/ch28/audio/c28_12.m4a",
+      "./assets/ch28/audio/c28_13.m4a",
+      "./assets/ch28/audio/c28_14.m4a",
+      "./assets/ch28/audio/c28_14__e1_0.m4a",
+      "./assets/ch28/audio/c28_14__e1_1.m4a",
+      "./assets/ch28/audio/c28_14__e1_2.m4a",
+      "./assets/ch28/audio/c28_15.m4a",
+      "./assets/ch28/audio/c28_16.m4a",
+      "./assets/ch28/audio/c28_16b.m4a",
+      "./assets/ch28/audio/c28_17.m4a",
+      "./assets/ch28/audio/c28_18.m4a",
+      "./assets/ch28/audio/c28_19.m4a",
+      "./assets/ch28/audio/c28_20.m4a",
+      "./assets/ch28/audio/c28_21.m4a",
+      "./assets/ch28/audio/c28_22.m4a",
+      "./assets/ch28/audio/c28_23.m4a",
+      "./assets/ch28/audio/c28_24.m4a",
+      "./assets/ch28/audio/c28_25.m4a",
+      "./assets/ch28/audio/c28_26.m4a",
+      "./assets/ch28/audio/c28_26__e1_0.m4a",
+      "./assets/ch28/audio/c28_26__e1_1.m4a",
+      "./assets/ch28/audio/c28_26__e1_2.m4a",
+      "./assets/ch28/audio/c28_27.m4a",
+      "./assets/ch28/audio/c28_27b.m4a",
+      "./assets/ch28/audio/c28_28.m4a",
+      "./assets/ch28/audio/c28_29.m4a",
+      "./assets/ch28/audio/c28_30.m4a",
+      "./assets/ch28/audio/c28_31.m4a",
+      "./assets/ch28/audio/c28_32.m4a",
+      "./assets/ch28/audio/c28_33.m4a",
+      "./assets/ch28/audio/c28_34.m4a",
+      "./assets/ch28/audio/c28_35.m4a",
+      "./assets/ch28/audio/c28_36.m4a",
+      "./assets/ch28/audio/c28_37.m4a",
+      "./assets/ch28/audio/c28_38.m4a",
+      "./assets/ch28/audio/c28_39.m4a",
+      "./assets/ch28/audio/c28_41.m4a",
+      "./assets/ch28/audio/c28_42.m4a",
+      "./assets/ch28/audio/c28_43.m4a",
+      "./assets/ch28/audio/c28_43b.m4a",
+      "./assets/ch28/audio/c28_44.m4a",
+      "./assets/ch28/audio/c28_45.m4a"
     ]
   }
 ];

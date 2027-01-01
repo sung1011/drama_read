@@ -524,7 +524,11 @@
     bg_inn_confession_shadow: "tavern",
     bg_paris_fortunes_echo: "palace_hearth",
     cg_diamond_red_purse_exchange: "tavern",
-    cg_carconte_false_diamond: "catalan"
+    cg_carconte_false_diamond: "catalan",
+    bg_mayor_office_marseille: "harbor",
+    bg_boville_parlor_notes: "study_quill",
+    bg_boville_study_register: "study_quill",
+    cg_handwriting_match_theft: "study_quill"
   };
 
   const AMBIENT_PRESETS = {
@@ -1701,7 +1705,8 @@
 
     const roadmapEl = $("curtain-roadmap");
     if (roadmapEl) {
-      const summaryPill = `<span class="roadmap-pill live">第一卷已上线 ${CATALOG.length} 章 · 全角色精配 · 中英无删节</span>`;
+      const volPrefix = CATALOG.length > 27 ? "卷一至卷二" : "第一卷";
+      const summaryPill = `<span class="roadmap-pill live">${volPrefix}已上线 ${CATALOG.length} 章 · 全角色精配 · 中英无删节</span>`;
       const upcomingPills = (window.DRAMA_UPCOMING_CHAPTERS || []).map(u => {
         const badge = u.badge ? `（${escapeHtml(u.badge)}）` : "";
         return `<span class="roadmap-pill">下章预告 · ${escapeHtml(u.shortLabel)} ${escapeHtml(u.title)}${badge}</span>`;
@@ -2693,7 +2698,9 @@
     patron: "#5c8791",
     pharaon_sailor: "#6b8e9b",
     abbe: "#8b9bb4",
-    carconte: "#9c7a6b"
+    carconte: "#9c7a6b",
+    englishman: "#4f7ca8",
+    mayor: "#9a8a74"
   };
 
   function getSpeakerAccentColor(speakerKey) {
@@ -5476,7 +5483,8 @@
     { ch: "ch24", short: "密洞清点", title: "《基督山密洞勘查与斯帕达财富清点录》" },
     { ch: "ch25", short: "三港密卷", title: "《里窝那—热那亚—马赛“神秘人”行踪密卷》" },
     { ch: "ch26", short: "客栈探录", title: "《加尔桥客栈遗赠试探录》" },
-    { ch: "ch27", short: "往事清算", title: "《加尔桥客栈往事清算卷》" }
+    { ch: "ch27", short: "往事清算", title: "《加尔桥客栈往事清算卷》" },
+    { ch: "ch28", short: "监狱名册", title: "《伊夫堡监狱名册与三纸原档》" }
   ];
 
   function resolveChoiceTraits(chapterId, node, opt, optIdx) {
@@ -5892,10 +5900,16 @@
     },
     {
       id: "marseille", name: "马赛旧港 · 加泰罗尼亚村", sub: "CH.01–07, 09, 13", x: 204, y: 132, anchor: "start", lx: 224, ly: 124,
-      color: "#ebd29b", unlockChs: ["ch01", "ch25"], jumpCh: "ch01", img: "./assets/ch01/bg_harbor.webp",
+      color: "#ebd29b", unlockChs: ["ch01", "ch25", "ch28"], jumpCh: "ch01", img: "./assets/ch01/bg_harbor.webp",
       badge: "第一卷核心舞台",
       desc: "圣约翰堡旧港、梅扬林荫道四楼、加泰罗尼亚枯叶色小屋、拉雷泽尔沃酒馆订婚宴与司法书房——爱德蒙的爱情、荣耀与冤狱皆于此交锋。",
       stages: [
+        {
+          whenSolved: "ch28",
+          sub: "CH.01–07, 09, 13, 25, 28", jumpCh: "ch28", img: "./assets/ch28/bg_boville_study_register.webp",
+          badge: "诺艾耶街15号 · 名册取证",
+          desc: "第二卷启幕：罗马汤姆森与弗伦奇银行英国访客重返马赛，以二十万十足现钞买下监狱督察德·博维尔的莫雷尔债权，于书房比对确证维尔福双处亲笔并在《白旗报》后悄然折走二月廿七日邮戳诬告原信。"
+        },
         {
           whenSolved: "ch25",
           sub: "CH.01–07, 09, 13, 25", jumpCh: "ch25", img: "./assets/ch25/cg_porte_daix_departure.webp",
