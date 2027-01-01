@@ -24,7 +24,7 @@ window.DRAMA_CHAPTERS.push({
     { label: "红丝钱袋", value: "287,000法郎收讫票据与榛子大钻嫁妆" },
     { label: "复仇宣言", value: "新法老号入港，黑须恩人呼雅各布扬帆" }
   ],
-  nextChapterId: null,
+  nextChapterId: "ch31",
   nextChapterPreview: "第三十一章《意大利——水手辛巴德》即将启幕：时光飞跃至一八三八年初，年轻巴黎贵族弗朗茨乘舟夜近传闻荒无人烟的基督山岛，循着岩间孤火踏入一场异域奇遇。",
   sizeLabel: "2.1MB",
   roadmapBadge: "九月五日 · 生死大限",

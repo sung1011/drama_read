@@ -536,7 +536,11 @@
     bg_morrel_pistols_farewell: "study_quill",
     bg_meilhan_red_purse_note: "attic",
     cg_eleven_oclock_pistol_saved: "study_quill",
-    cg_new_pharaon_harbor_farewell: "harbor"
+    cg_new_pharaon_harbor_farewell: "harbor",
+    bg_mc_night_campfire_boat: "storm_cliff",
+    bg_sinbad_crimson_salon: "palace_hearth",
+    bg_marble_feast_ali: "palace_hearth",
+    cg_hashish_divan_dream: "palace_hearth"
   };
 
   const AMBIENT_PRESETS = {
@@ -2716,7 +2720,10 @@
     maximilian: "#4d78a8",
     mme_morrel: "#8f8394",
     messenger: "#7e8a97",
-    unknown: "#4f7ca8"
+    unknown: "#4f7ca8",
+    franz: "#5c8c72",
+    gaetano: "#c78b4a",
+    sinbad: "#c95a52"
   };
 
   function getSpeakerAccentColor(speakerKey) {
@@ -5504,7 +5511,8 @@
     { ch: "ch27", short: "往事清算", title: "《加尔桥客栈往事清算卷》" },
     { ch: "ch28", short: "监狱名册", title: "《伊夫堡监狱名册与三纸原档》" },
     { ch: "ch29", short: "展期清单", title: "《莫雷尔父子公司展期票据总清单》" },
-    { ch: "ch30", short: "红袋急函", title: "《水手辛巴德急函、收讫票据与嫁妆纸条》" }
+    { ch: "ch30", short: "红袋急函", title: "《水手辛巴德急函、收讫票据与嫁妆纸条》" },
+    { ch: "ch31", short: "夜宴札记", title: "《弗朗茨男爵托斯卡纳航程与基督山夜宴录》" }
   ];
 
   function resolveChoiceTraits(chapterId, node, opt, optIdx) {
@@ -5970,10 +5978,16 @@
     },
     {
       id: "montecristo", name: "✦ 基督山岛", sub: "CH.01 / 18–19", x: 362, y: 228, anchor: "middle", lx: 362, ly: 254,
-      color: "#7cb497", unlockChs: ["ch18", "ch19", "ch22", "ch23", "ch24"], jumpCh: "ch19", img: "./assets/ch19/bg_monte_cristo_map.webp",
+      color: "#7cb497", unlockChs: ["ch18", "ch19", "ch22", "ch23", "ch24", "ch31"], jumpCh: "ch19", img: "./assets/ch19/bg_monte_cristo_map.webp",
       badge: "法利亚秘藏坐标",
       desc: "爱德蒙在第一章曾随口提及的荒凉孤岛，在第十八、十九章成为法利亚临终托付的 1498 年斯帕达藏宝坐标。",
       stages: [
+        {
+          whenSolved: "ch31",
+          sub: "基督山 · 至CH.31", jumpCh: "ch31", img: "./assets/ch31/bg_sinbad_crimson_salon.webp",
+          badge: "1838 · 地下秘殿与大麻幻梦",
+          desc: "九年后的一八三八年初，巴黎青年贵族弗朗茨夜航荒岛基督山，蒙眼步入昔日斯帕达宝洞化成的绯红锦缎与大理石地下王宫，与神秘主人“水手辛巴德”夜宴交锋并在阿布·戈尔大麻膏中堕入东方奇梦。"
+        },
         {
           whenSolved: "ch24",
           sub: "CH.01 / 18–19 / 22–24", jumpCh: "ch24", img: "./assets/ch24/cg_spada_treasure_open.webp",
@@ -6184,29 +6198,35 @@
   function wrapCanvasLines(ctx, text, maxWidth, maxLines = 4) {
     const clean = String(text || "").replace(/\s+/g, " ").trim();
     if (!clean) return [];
+    const NO_LINE_START = /^[，。；！？、：”’》）】,.!?;:…]$/;
     const lines = [];
     let cur = "";
-    for (const ch of clean) {
+    let i = 0;
+    for (; i < clean.length; i++) {
+      const ch = clean[i];
       const test = cur + ch;
       if (ctx.measureText(test).width > maxWidth && cur) {
-        lines.push(cur);
-        cur = ch;
-        if (lines.length >= maxLines - 1) break;
+        if (lines.length >= maxLines - 1) {
+          let trimmed = cur;
+          while (trimmed.length > 1 && ctx.measureText(trimmed + "…").width > maxWidth) {
+            trimmed = trimmed.slice(0, -1);
+          }
+          lines.push(trimmed + "…");
+          cur = "";
+          break;
+        }
+        if (NO_LINE_START.test(ch) && cur.length > 1) {
+          lines.push(cur.slice(0, -1));
+          cur = cur.slice(-1) + ch;
+        } else {
+          lines.push(cur);
+          cur = ch;
+        }
       } else {
         cur = test;
       }
     }
-    if (cur) {
-      if (lines.length === maxLines - 1 && clean.length > lines.join("").length + cur.length) {
-        let trimmed = cur;
-        while (trimmed.length > 1 && ctx.measureText(trimmed + "…").width > maxWidth) {
-          trimmed = trimmed.slice(0, -1);
-        }
-        lines.push(trimmed + "…");
-      } else {
-        lines.push(cur);
-      }
-    }
+    if (cur) lines.push(cur);
     return lines;
   }
 

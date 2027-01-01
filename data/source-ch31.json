@@ -1,0 +1,995 @@
+{
+  "id": "ch31",
+  "number": 31,
+  "title": "意大利——水手辛巴德",
+  "enTitle": "Italy: Sinbad the Sailor",
+  "edition": "1846 English Public Domain Translation (Project Gutenberg #1184)",
+  "sections": [
+    {
+      "act": 1,
+      "title": "第一幕：托斯卡纳航程 · 荒岛奇闻",
+      "paragraphs": [
+        {
+          "cn": "一八三八年初，巴黎上流社会的两位青年贵族——阿尔贝·德·莫尔塞夫子爵与弗朗茨·德·埃皮奈男爵——正在佛罗伦萨逗留。他们约好当年同赴罗马观赏狂欢节，并由已在意大利旅居三四年的弗朗茨充当阿尔贝的向导。",
+          "en": "Towards the beginning of the year 1838, two young men belonging to the first society of Paris, the Viscount Albert de Morcerf and the Baron Franz d’Épinay, were at Florence. They had agreed to see the Carnival at Rome that year, and that Franz, who for the last three or four years had inhabited Italy, should act as _cicerone_ to Albert."
+        },
+        {
+          "cn": "在罗马过狂欢节绝非小事，尤其是当你并不想露宿人民广场或牛市广场之时；两人遂致信西班牙广场伦敦旅馆的老板帕斯特里尼先生，预订舒适寓所。帕斯特里尼回信称，自己仅剩三楼的两间卧室与一间小客厅，愿以每天一金路易的廉价租给他们。二人欣然应允；但为了善用余下时光，阿尔贝先动身去了那不勒斯。至于弗朗茨，则留在佛罗伦萨，用几天游览了卡希内园林胜景，又在佛罗伦萨贵族府邸消磨了两三个夜晚，忽发奇想——既然早已探访过波拿巴的摇篮科西嘉，不如再去凭吊拿破仑的蛰伏之地厄尔巴岛。",
+          "en": "As it is no inconsiderable affair to spend the Carnival at Rome, especially when you have no great desire to sleep on the Piazza del Popolo, or the Campo Vaccino, they wrote to Signor Pastrini, the proprietor of the Hôtel de Londres, Piazza di Spagna, to reserve comfortable apartments for them. Signor Pastrini replied that he had only two rooms and a parlor on the third floor, which he offered at the low charge of a louis per diem. They accepted his offer; but wishing to make the best use of the time that was left, Albert started for Naples. As for Franz, he remained at Florence, and after having passed a few days in exploring the paradise of the Cascine, and spending two or three evenings at the houses of the Florentine nobility, he took a fancy into his head (having already visited Corsica, the cradle of Bonaparte) to visit Elba, the waiting-place of Napoleon."
+        },
+        {
+          "cn": "一天傍晚，他在里窝那码头铁环上解开一艘帆船的缆绳，裹紧大衣躺下，对水手们吩咐道：“开往厄尔巴岛！”",
+          "en": "One evening he cast off the painter of a sailboat from the iron ring that secured it to the dock at Leghorn, wrapped himself in his coat and lay down, and said to the crew,—“To the Island of Elba!”"
+        },
+        {
+          "cn": "小船如飞鸟般箭离港口，次晨弗朗茨便在费拉约港登岸。他循着那位巨人留下的足迹走遍全岛，随后再度登舟驶往马尔恰纳。",
+          "en": "The boat shot out of the harbor like a bird and the next morning Franz disembarked at Porto-Ferrajo. He traversed the island, after having followed the traces which the footsteps of the giant have left, and re-embarked for Marciana."
+        },
+        {
+          "cn": "两小时后，他又登上皮亚诺萨岛——有人向他打包票，岛上红鹧鸪成群。不料行猎扫兴，弗朗茨只打下区区几只鹧鸪，像所有空手而归的猎手一样满腹懊恼地回到船上。",
+          "en": "Two hours after he again landed at Pianosa, where he was assured that red partridges abounded. The sport was bad; Franz only succeeded in killing a few partridges, and, like every unsuccessful sportsman, he returned to the boat very much out of temper."
+        },
+        {
+          "cn": "“啊，阁下若愿意的话，”船长说，“倒能痛痛快快大猎一场。”",
+          "en": "“Ah, if your excellency chose,” said the captain, “you might have capital sport.”"
+        },
+        {
+          "cn": "“上哪儿？”",
+          "en": "“Where?”"
+        },
+        {
+          "cn": "“阁下看见那座岛了吗？”船长续道，指着靛蓝海面上拔地而起的一座圆锥形山峰。",
+          "en": "“Do you see that island?” continued the captain, pointing to a conical pile rising from the indigo sea."
+        },
+        {
+          "cn": "“嗯，那是座什么岛？”",
+          "en": "“Well, what is this island?”"
+        },
+        {
+          "cn": "“基督山岛。”",
+          "en": "“The Island of Monte Cristo.”"
+        },
+        {
+          "cn": "“可我没有在那座岛上行猎的执照呀。”",
+          "en": "“But I have no permission to shoot over this island.”"
+        },
+        {
+          "cn": "“阁下根本不需要什么执照，那是一座无人荒岛。”",
+          "en": "“Your excellency does not require a permit, for the island is uninhabited.”"
+        },
+        {
+          "cn": "“哦，当真！”年轻人说，“地中海中央的一座荒岛，定然别有一番奇趣。”",
+          "en": "“Ah, indeed!” said the young man. “A desert island in the midst of the Mediterranean must be a curiosity.”"
+        },
+        {
+          "cn": "“再自然不过了；整座岛就是一堆乱岩，连一英亩可耕的土地也没有。”",
+          "en": "“It is very natural; this island is a mass of rocks, and does not contain an acre of land capable of cultivation.”"
+        },
+        {
+          "cn": "“这座岛归谁管辖？”",
+          "en": "“To whom does this island belong?”"
+        },
+        {
+          "cn": "“归托斯卡纳。”",
+          "en": "“To Tuscany.”"
+        },
+        {
+          "cn": "“岛上能打到什么猎物！”",
+          "en": "“What game shall I find there!”"
+        },
+        {
+          "cn": "“成千上万头野山羊。”",
+          "en": "“Thousands of wild goats.”"
+        },
+        {
+          "cn": "“我猜它们是靠啃石头活着的吧。”弗朗茨满脸狐疑地笑道。",
+          "en": "“Who live upon the stones, I suppose,” said Franz with an incredulous smile."
+        },
+        {
+          "cn": "“不，它们啃食岩缝里长出来的灌木和小树。”",
+          "en": "“No, but by browsing the shrubs and trees that grow out of the crevices of the rocks.”"
+        },
+        {
+          "cn": "“夜里我睡在哪儿？”",
+          "en": "“Where can I sleep?”"
+        },
+        {
+          "cn": "“上岸睡岩洞，或者裹着斗篷睡在船上；再说，只要阁下高兴，咱们随时可以返航——夜航跟日航一样顺当，没风时咱们还可以摇桨。”",
+          "en": "“On shore in the grottos, or on board in your cloak; besides, if your excellency pleases, we can leave as soon as you like—we can sail as well by night as by day, and if the wind drops we can use our oars.”"
+        },
+        {
+          "cn": "弗朗茨眼下闲暇充裕，罗马的寓所也尚未到期，便欣然采纳了这一提议。他刚一点头，水手们便低声交头接耳了几句。“怎么了？”他问，“出什么岔子了吗？路上有什么麻烦？”",
+          "en": "As Franz had sufficient time, and his apartments at Rome were not yet available, he accepted the proposition. Upon his answer in the affirmative, the sailors exchanged a few words together in a low tone. “Well,” asked he, “what now? Is there any difficulty in the way?”"
+        },
+        {
+          "cn": "“没什么，”船长答道，“但我们得先提醒阁下，那座岛算作疫区港口。”",
+          "en": "“No.” replied the captain, “but we must warn your excellency that the island is an infected port.”"
+        },
+        {
+          "cn": "“你这是什么意思？”",
+          "en": "“What do you mean?”"
+        },
+        {
+          "cn": "“基督山岛虽无人定居，却偶尔成了来自科西嘉、撒丁岛和非洲的走私犯与海盗的落脚点；一旦让人知道咱们去过那里，回到里窝那便得隔离检疫整整六天。”",
+          "en": "“Monte Cristo although uninhabited, yet serves occasionally as a refuge for the smugglers and pirates who come from Corsica, Sardinia, and Africa, and if it becomes known that we have been there, we shall have to perform quarantine for six days on our return to Leghorn.”"
+        },
+        {
+          "cn": "“见鬼！那可就另当别论了。六天！哎呀，全能的上帝创世也不过花了六天！等太久了——实在太久。”",
+          "en": "“The deuce! That puts a different face on the matter. Six days! Why, that’s as long as the Almighty took to make the world! Too long a wait—too long.”"
+        },
+        {
+          "cn": "“可谁会说阁下去过基督山岛呢？”",
+          "en": "“But who will say your excellency has been to Monte Cristo?”"
+        },
+        {
+          "cn": "“哦，我当然不会说。”弗朗茨叫道。",
+          "en": "“Oh, I shall not,” cried Franz."
+        },
+        {
+          "cn": "“我也不会，我也不会。”水手们齐声附和。",
+          "en": "“Nor I, nor I,” chorused the sailors."
+        },
+        {
+          "cn": "“那就调头驶向基督山岛！”",
+          "en": "“Then steer for Monte Cristo.”"
+        },
+        {
+          "cn": "船长一声令下，舵手扳舵，小船很快径直朝荒岛驶去。弗朗茨等一切安顿妥当、风帆鼓满、四名水手各就各位——三人在前、一人掌舵——才重续话头。“加埃塔诺，”他对船长说，“你刚才告诉我基督山岛是海盗的巢穴；听起来，这可跟野山羊截然不同啊。”",
+          "en": "The captain gave his orders, the helm was put up, and the boat was soon sailing in the direction of the island. Franz waited until all was in order, and when the sail was filled, and the four sailors had taken their places—three forward, and one at the helm—he resumed the conversation. “Gaetano,” said he to the captain, “you tell me Monte Cristo serves as a refuge for pirates, who are, it seems to me, a very different kind of game from the goats.”"
+        },
+        {
+          "cn": "“是的，阁下，千真万确。”",
+          "en": "“Yes, your excellency, and it is true.”"
+        },
+        {
+          "cn": "“走私犯我倒是知道有，可我还以为自从攻克阿尔及尔、铲平摄政国以来，海盗只活在库珀和马里亚特船长的小说里呢。”",
+          "en": "“I knew there were smugglers, but I thought that since the capture of Algiers, and the destruction of the regency, pirates existed only in the romances of Cooper and Captain Marryat.”"
+        },
+        {
+          "cn": "“阁下想错了；海盗依然横行，就像人们以为教皇利奥十二世早已剿灭强盗，可他们至今每天还在罗马城门口抢劫过客。阁下没听说过六个月前法国驻罗马代办在距韦莱特里不到五百步的地方遭劫吗？”",
+          "en": "“Your excellency is mistaken; there are pirates, like the bandits who were believed to have been exterminated by Pope Leo XII., and who yet, every day, rob travellers at the gates of Rome. Has not your excellency heard that the French _chargé d’affaires_ was robbed six months ago within five hundred paces of Velletri?”"
+        },
+        {
+          "cn": "“哦，是的，我听说过那桩事。”",
+          "en": "“Oh, yes, I heard that.”"
+        },
+        {
+          "cn": "“那么，阁下若像我们一样住在里窝那，就会隔三岔五听见消息，说某艘原本驶往巴斯蒂亚、费拉约港或奇维塔韦基亚的小商船，或某艘英国快艇逾期未至；谁也不知道她出了什么事，只当准是触礁沉没了。殊不知她撞上的所谓暗礁，其实是一条狭长快艇，船上坐着六到八名亡命之徒，趁着漆黑风暴之夜，在某座荒凉阴森的孤岛旁突袭洗劫，就跟强盗在密林深处打劫马车一般无二。”",
+          "en": "“Well, then, if, like us, your excellency lived at Leghorn, you would hear, from time to time, that a little merchant vessel, or an English yacht that was expected at Bastia, at Porto-Ferrajo, or at Civita Vecchia, has not arrived; no one knows what has become of it, but, doubtless, it has struck on a rock and foundered. Now this rock it has met has been a long and narrow boat, manned by six or eight men, who have surprised and plundered it, some dark and stormy night, near some desert and gloomy island, as bandits plunder a carriage in the recesses of a forest.”"
+        },
+        {
+          "cn": "“可是，”裹着斗篷躺在船底的弗朗茨问道，“那些遭劫的苦主为何不向法国、撒丁或托斯卡纳政府告发呢？”",
+          "en": "“But,” asked Franz, who lay wrapped in his cloak at the bottom of the boat, “why do not those who have been plundered complain to the French, Sardinian, or Tuscan governments?”"
+        },
+        {
+          "cn": "“为什么？”加埃塔诺微笑着反问。",
+          "en": "“Why?” said Gaetano with a smile."
+        },
+        {
+          "cn": "“对啊，为什么？”",
+          "en": "“Yes, why?”"
+        },
+        {
+          "cn": "“因为头一桩，他们把船上凡是值钱的东西统统搬上自己的小艇，接着把船员捆住手脚，给每人脖子上拴一颗二十四磅铁炮弹，在船底劈开一个大洞，然后扬长而去。十分钟后，那船便开始剧烈摇晃、缓缓下沉。先是一侧舷缘没入水面，接着另一侧也沉下去。随后船身浮起又下沉，两侧齐齐淹没。猛然间会传来一声宛如炮响的巨震——那是舱内空气炸开了甲板。转眼间海水从排水孔喷涌而出，活像鲸鱼喷水，整条船发出一声最后的哀鸣，打着旋儿沉没，在海面卷起一个巨大漩涡，一切便告终结；不出五分钟，除了上帝之眼，谁也休想再看见躺在海底的那条船。阁下现在明白了吧，”船长说，“为什么没人向官府报案，又为什么那船永远进不了港？”",
+          "en": "“Because, in the first place, they transfer from the vessel to their own boat whatever they think worth taking, then they bind the crew hand and foot, they attach to everyone’s neck a four-and-twenty-pound ball, a large hole is chopped in the vessel’s bottom, and then they leave her. At the end of ten minutes the vessel begins to roll heavily and settle down. First one gun’l goes under, then the other. Then they lift and sink again, and both go under at once. All at once there’s a noise like a cannon—that’s the air blowing up the deck. Soon the water rushes out of the scupper-holes like a whale spouting, the vessel gives a last groan, spins round and round, and disappears, forming a vast whirlpool in the ocean, and then all is over, so that in five minutes nothing but the eye of God can see the vessel where she lies at the bottom of the sea. Do you understand now,” said the captain, “why no complaints are made to the government, and why the vessel never reaches port?”"
+        },
+        {
+          "cn": "倘若加埃塔诺在提议出海之前便讲了这番话，弗朗茨或许还会犹豫；但既已扬帆启程，此时退缩在他看来未免怯懦。他属于那种绝不盲目招惹险境、却一旦危机临头便能以纹丝不乱的冷静迎战的人。他沉着果断，待一切危难皆如决斗场上的对手——先忖度其攻势来路；倘若后撤也只出于战法而非胆怯；一眼看准破绽，一剑便决胜负。",
+          "en": "It is probable that if Gaetano had related this previous to proposing the expedition, Franz would have hesitated, but now that they had started, he thought it would be cowardly to draw back. He was one of those men who do not rashly court danger, but if danger presents itself, combat it with the most unalterable coolness. Calm and resolute, he treated any peril as he would an adversary in a duel,—calculated its probable method of approach; retreated, if at all, as a point of strategy and not from cowardice; was quick to see an opening for attack, and won victory at a single thrust."
+        },
+        {
+          "cn": "“呸！”他说，“我游历过西西里和卡拉布里亚，又在爱琴海群岛航行了两个月，连强盗或海盗的影子都没见过半个。”",
+          "en": "“Bah!” said he, “I have travelled through Sicily and Calabria—I have sailed two months in the Archipelago, and yet I never saw even the shadow of a bandit or a pirate.”"
+        },
+        {
+          "cn": "“我告诉阁下这些，并非有意打消您的雅兴，”加埃塔诺答道，“只是您问起来，我便如实相告，仅此而已。”",
+          "en": "“I did not tell your excellency this to deter you from your project,” replied Gaetano, “but you questioned me, and I have answered; that’s all.”"
+        },
+        {
+          "cn": "“是啊，你的谈吐妙趣横生；为了能多听你聊一会儿，朝基督山岛全速前进吧。”",
+          "en": "“Yes, and your conversation is most interesting; and as I wish to enjoy it as long as possible, steer for Monte Cristo.”"
+        },
+        {
+          "cn": "风势强劲，小船时速达六七节，眼看便要驶抵目的地。越是迫近，孤岛越似自海面拔升而起；空气清澈透亮，甚至已能辨清层层叠压、宛如军械库炮弹堆般的巨岩，以及岩隙间丛生的青翠灌木与小树。水手们虽神态自若，却分明暗自戒备，紧盯着船下如镜般的海面——海面上唯见几叶白帆渔舟点缀其间。",
+          "en": "The wind blew strongly, the boat made six or seven knots an hour, and they were rapidly reaching the end of their voyage. As they drew near the island seemed to lift from the sea, and the air was so clear that they could already distinguish the rocks heaped on one another, like cannon balls in an arsenal, with green bushes and trees growing in the crevices. As for the sailors, although they appeared perfectly tranquil yet it was evident that they were on the alert, and that they carefully watched the glassy surface over which they were sailing, and on which a few fishing-boats, with their white sails, were alone visible."
+        }
+      ]
+    },
+    {
+      "act": 2,
+      "title": "第二幕：夜抵基督山 · 篝火暗号",
+      "paragraphs": [
+        {
+          "cn": "离基督山岛还有十五英里时，夕阳开始西沉至科西嘉群山之后，峻峭山峰在天际勾勒出凌厉轮廓；眼前这座岩山宛如巨人阿达马斯托尔横亘航道正前，成了一道森严屏障，截断了镀金峰顶的余晖，令船上旅人尽入暗影。暗影一点点攀升，仿佛驱赶着白昼最后几缕斜阳；末了，夕照停驻山巅片刻，恰似火山炽烈火冠，旋即暮色像吞没山脚般逐渐覆满峰顶，孤岛如今只剩一座愈来愈暗的灰山；半小时后，夜色已漆黑如墨。",
+          "en": "They were within fifteen miles of Monte Cristo when the sun began to set behind Corsica, whose mountains appeared against the sky, showing their rugged peaks in bold relief; this mass of rock, like the giant Adamastor, rose dead ahead, a formidable barrier, and intercepting the light that gilded its massive peaks so that the voyagers were in shadow. Little by little the shadow rose higher and seemed to drive before it the last rays of the expiring day; at last the reflection rested on the summit of the mountain, where it paused an instant, like the fiery crest of a volcano, then gloom gradually covered the summit as it had covered the base, and the island now only appeared to be a gray mountain that grew continually darker; half an hour after, the night was quite dark."
+        },
+        {
+          "cn": "幸而水手们熟谙这一带海域，对托斯卡纳群岛每一块暗礁都了如指掌；因为置身这片昏黑之中，弗朗茨不免心生忐忑——科西嘉早已隐没，连基督山岛本身亦难觅踪影；可水手们却仿佛生就猞猁夜眼，掌舵的领航员丝毫不见迟疑。",
+          "en": "Fortunately, the mariners were used to these latitudes, and knew every rock in the Tuscan Archipelago; for in the midst of this obscurity Franz was not without uneasiness—Corsica had long since disappeared, and Monte Cristo itself was invisible; but the sailors seemed, like the lynx, to see in the dark, and the pilot who steered did not evince the slightest hesitation."
+        },
+        {
+          "cn": "日落过了一小时，弗朗茨隐约觉察左前方四分之一英里处有一团黑影，却拿不准究竟是什么，又怕把浮云错认成陆地惹水手发笑，便缄口不言；蓦地，海岸上亮起一团熊熊火光；陆地兴许会像浮云，可火光绝不是流星。",
+          "en": "An hour had passed since the sun had set, when Franz fancied he saw, at a quarter of a mile to the left, a dark mass, but he could not precisely make out what it was, and fearing to excite the mirth of the sailors by mistaking a floating cloud for land, he remained silent; suddenly a great light appeared on the strand; land might resemble a cloud, but the fire was not a meteor."
+        },
+        {
+          "cn": "“那是什么火光？”他问。",
+          "en": "“What is this light?” asked he."
+        },
+        {
+          "cn": "“嘘！”船长低声道，“是篝火。”",
+          "en": "“Hush!” said the captain; “it is a fire.”"
+        },
+        {
+          "cn": "“可你不是说岛上无人居住吗？”",
+          "en": "“But you told me the island was uninhabited?”"
+        },
+        {
+          "cn": "“我说的是岛上没有固定居所，但也说过这里偶尔是走私犯的落脚港湾。”",
+          "en": "“I said there were no fixed habitations on it, but I said also that it served sometimes as a harbor for smugglers.”"
+        },
+        {
+          "cn": "“还有海盗的？”",
+          "en": "“And for pirates?”"
+        },
+        {
+          "cn": "“还有海盗的。”加埃塔诺重复着弗朗茨的话，“正因如此，我已下令绕过此岛，您瞧，那火光已经落到咱们船后了。”",
+          "en": "“And for pirates,” returned Gaetano, repeating Franz’s words. “It is for that reason I have given orders to pass the island, for, as you see, the fire is behind us.”"
+        },
+        {
+          "cn": "“可这堆火呢？”弗朗茨追问，“在我看来反倒令人安心才对；不想被人发现的家伙可不会生火。”",
+          "en": "“But this fire?” continued Franz. “It seems to me rather reassuring than otherwise; men who did not wish to be seen would not light a fire.”"
+        },
+        {
+          "cn": "“哦，那说明不了什么，”加埃塔诺说，“阁下若能在暗夜里推想出此岛方位，就会明白这堆火从侧面和皮亚诺萨岛都看不见，唯有从大海上才望得见。”",
+          "en": "“Oh, that goes for nothing,” said Gaetano. “If you can guess the position of the island in the darkness, you will see that the fire cannot be seen from the side or from Pianosa, but only from the sea.”"
+        },
+        {
+          "cn": "“这么说，你觉得这堆火意味着岛上有不好惹的邻居？”",
+          "en": "“You think, then, this fire indicates the presence of unpleasant neighbors?”"
+        },
+        {
+          "cn": "“这正是咱们必须查明的事。”加埃塔诺说着，目光紧锁着那颗人间星火。",
+          "en": "“That is what we must find out,” returned Gaetano, fixing his eyes on this terrestrial star."
+        },
+        {
+          "cn": "“你怎么查明？”",
+          "en": "“How can you find out?”"
+        },
+        {
+          "cn": "“阁下瞧着便是。”",
+          "en": "“You shall see.”"
+        },
+        {
+          "cn": "加埃塔诺与同伴商议了五分钟，随即操帆抢风调头，沿着来路折返；不出几分钟，火光便被高耸地形遮蔽消失。舵手再度变向，小船迅捷逼近荒岛，转眼已抵距岸五十步处。加埃塔诺落帆停舟。一切皆在静默中完成，自改变航向那一刻起，全船再无人吐露半字。",
+          "en": "Gaetano consulted with his companions, and after five minutes’ discussion a manœuvre was executed which caused the vessel to tack about, they returned the way they had come, and in a few minutes the fire disappeared, hidden by an elevation of the land. The pilot again changed the course of the boat, which rapidly approached the island, and was soon within fifty paces of it. Gaetano lowered the sail, and the boat came to rest. All this was done in silence, and from the moment that their course was changed not a word was spoken."
+        },
+        {
+          "cn": "加埃塔诺既是此行倡议者，便独自担下全部干系；四名水手目不转睛盯着他，一面备好船桨随时准备划逃——借着夜色掩护，脱身倒也不难。至于弗朗茨，则以极度冷静检视随身武器：他带着两支双管猎枪与一支来复枪，装好弹药、查验火帽，静静守候。",
+          "en": "Gaetano, who had proposed the expedition, had taken all the responsibility on himself; the four sailors fixed their eyes on him, while they got out their oars and held themselves in readiness to row away, which, thanks to the darkness, would not be difficult. As for Franz, he examined his arms with the utmost coolness; he had two double-barrelled guns and a rifle; he loaded them, looked at the priming, and waited quietly."
+        },
+        {
+          "cn": "此时船长脱去背心与衬衫，将长裤扎紧腰间；他本就赤足，省去脱鞋袜之劳；准备停当后，他将手指竖在唇边，悄无声息滑入海中，极为谨慎地向岸边游去，竟听不见半点水声，唯有身后一道磷光水痕显露行迹。那道光痕很快消逝，显然他已踏上陆地。",
+          "en": "During this time the captain had thrown off his vest and shirt, and secured his trousers round his waist; his feet were naked, so he had no shoes and stockings to take off; after these preparations he placed his finger on his lips, and lowering himself noiselessly into the sea, swam towards the shore with such precaution that it was impossible to hear the slightest sound; he could only be traced by the phosphorescent line in his wake. This track soon disappeared; it was evident that he had touched the shore."
+        },
+        {
+          "cn": "船上众人一动不动枯候了半小时，海面再度浮现那道荧光水痕，泅水者很快翻身回船。",
+          "en": "Everyone on board remained motionless for half an hour, when the same luminous track was again observed, and the swimmer was soon on board."
+        },
+        {
+          "cn": "“怎么样？”弗朗茨与水手们异口同声追问。",
+          "en": "“Well?” exclaimed Franz and the sailors in unison."
+        },
+        {
+          "cn": "“是西班牙走私犯，”他说，“他们还带着两名科西嘉强盗。”",
+          "en": "“They are Spanish smugglers,” said he; “they have with them two Corsican bandits.”"
+        },
+        {
+          "cn": "“这两名科西嘉强盗跟西班牙走私犯凑在这儿干什么？”",
+          "en": "“And what are these Corsican bandits doing here with Spanish smugglers?”"
+        },
+        {
+          "cn": "“唉，”船长带着满腔深沉同情的腔调答道，“人总该互相照应嘛。那些绿林好汉常常被宪兵或卡宾枪兵追得走投无路；碰巧看见一条船，船上又是咱们这样讲义气的好伙计，他们便来求个庇护；总不能对一个遭追捕的可怜人见死不救吧；咱们收留他们，为了稳妥起见再把船驶向深海。这于咱们分毫不损，却救了一条性命，至少保住了同胞的自由；而头一回有机会时，他们便会指点一处绝妙隐蔽的卸货点，让咱们顺顺当当卸货以作报答。”",
+          "en": "“Alas,” returned the captain with an accent of the most profound pity, “we ought always to help one another. Very often the bandits are hard pressed by gendarmes or carbineers; well, they see a vessel, and good fellows like us on board, they come and demand hospitality of us; you can’t refuse help to a poor hunted devil; we receive them, and for greater security we stand out to sea. This costs us nothing, and saves the life, or at least the liberty, of a fellow-creature, who on the first occasion returns the service by pointing out some safe spot where we can land our goods without interruption.”"
+        },
+        {
+          "cn": "“啊！”弗朗茨说，“这么说来，加埃塔诺，你偶尔也干走私？”",
+          "en": "“Ah!” said Franz, “then you are a smuggler occasionally, Gaetano?”"
+        },
+        {
+          "cn": "“阁下，人总得混口饭吃嘛。”对方露出一抹高深莫测的微笑答道。",
+          "en": "“Your excellency, we must live somehow,” returned the other, smiling impenetrably."
+        },
+        {
+          "cn": "“那你认识眼下基督山岛上这伙人了？”",
+          "en": "“Then you know the men who are now on Monte Cristo?”"
+        },
+        {
+          "cn": "“哦，当然，咱们水手就跟共济会会员似的，彼此靠暗号相认。”",
+          "en": "“Oh, yes, we sailors are like freemasons, and recognize each other by signs.”"
+        },
+        {
+          "cn": "“你觉得咱们要是登岸，没什么可怕的？”",
+          "en": "“And do you think we have nothing to fear if we land?”"
+        },
+        {
+          "cn": "“一点儿也不用怕；走私犯可不是窃贼。”",
+          "en": "“Nothing at all; smugglers are not thieves.”"
+        },
+        {
+          "cn": "“可那两名科西嘉强盗呢？”弗朗茨权衡着风险问道。",
+          "en": "“But these two Corsican bandits?” said Franz, calculating the chances of peril."
+        },
+        {
+          "cn": "“他们沦为强盗错不在己，全怪官府。”",
+          "en": "“It is not their fault that they are bandits, but that of the authorities.”"
+        },
+        {
+          "cn": "“此话怎讲？”",
+          "en": "“How so?”"
+        },
+        {
+          "cn": "“因为他们不过是弄死了一个仇家才遭通缉，仿佛报仇雪恨不是科西嘉人的天性似的。”",
+          "en": "“Because they are pursued for having made a stiff, as if it was not in a Corsican’s nature to revenge himself.”"
+        },
+        {
+          "cn": "“你说的弄死一个仇家是什么意思？——是暗杀了人吗？”弗朗茨继续追问。",
+          "en": "“What do you mean by having made a stiff?—having assassinated a man?” said Franz, continuing his investigation."
+        },
+        {
+          "cn": "“我是说他们杀了个仇敌，那可是截然不同的两码事。”船长答道。",
+          "en": "“I mean that they have killed an enemy, which is a very different thing,” returned the captain."
+        },
+        {
+          "cn": "“好吧，”年轻人说，“咱们就向这群走私犯和强盗讨个落脚处。你觉得他们会应允吗？”",
+          "en": "“Well,” said the young man, “let us demand hospitality of these smugglers and bandits. Do you think they will grant it?”"
+        },
+        {
+          "cn": "“毫无疑问。”",
+          "en": "“Without doubt.”"
+        },
+        {
+          "cn": "“他们一共有几个人？”",
+          "en": "“How many are they?”"
+        },
+        {
+          "cn": "“四个，加上那两名强盗，总共六个。”",
+          "en": "“Four, and the two bandits make six.”"
+        },
+        {
+          "cn": "“正好跟咱们人数相等，真要闹出麻烦，咱们也足可制衡他们；那么，最后说一遍，驶向基督山岛。”",
+          "en": "“Just our number, so that if they prove troublesome, we shall be able to hold them in check; so, for the last time, steer to Monte Cristo.”"
+        },
+        {
+          "cn": "“遵命，不过阁下须准许我们采取一切应有的戒备。”",
+          "en": "“Yes, but your excellency will permit us to take all due precautions.”"
+        },
+        {
+          "cn": "“尽管便行，尽可像涅斯托耳般睿智、像尤利西斯般谨慎；我不仅准许，还大力劝你如此。”",
+          "en": "“By all means, be as wise as Nestor and as prudent as Ulysses; I do more than permit, I exhort you.”"
+        },
+        {
+          "cn": "“那么，统统噤声！”加埃塔诺喝道。",
+          "en": "“Silence, then!” said Gaetano."
+        },
+        {
+          "cn": "众人齐声听令。对于像弗朗茨这样清醒看透处境的人而言，此刻局势着实凶险。他孤身置身暗夜，身边是一群素昧平生、毫无理由对他效忠的水手；他们明知他腰带里揣着数千法郎，又屡屡把玩审视他那几支极为精美的枪械——纵说不上垂涎，至少满眼好奇。另一方面，除了这伙人外他别无护卫，却即将登上一座名字虽颇具宗教意味、可因盘踞着走私犯与强盗而丝毫不像好客之地的荒岛。白天听来荒诞不经的凿船沉海旧闻，到了黑夜却显得无比逼真；夹在两重潜在杀机之间，他目光紧盯船员，猎枪一刻不离手。",
+          "en": "Everyone obeyed. For a man who, like Franz, viewed his position in its true light, it was a grave one. He was alone in the darkness with sailors whom he did not know, and who had no reason to be devoted to him; who knew that he had several thousand francs in his belt, and who had often examined his weapons,—which were very beautiful,—if not with envy, at least with curiosity. On the other hand, he was about to land, without any other escort than these men, on an island which had, indeed, a very religious name, but which did not seem to Franz likely to afford him much hospitality, thanks to the smugglers and bandits. The history of the scuttled vessels, which had appeared improbable during the day, seemed very probable at night; placed as he was between two possible sources of danger, he kept his eye on the crew, and his gun in his hand."
+        },
+        {
+          "cn": "水手们重又升帆，小船再度破浪前行。借着渐趋适应暗夜的目力，弗朗茨已能望见船侧巍然逼近的峭岸；旋即绕过一道礁石岬角，那堆篝火比先前更加耀眼，火畔围坐着五六条人影。火光映亮周遭百步海面。加埃塔诺绕开亮处，小心翼翼令小船贴着暗影滑行；待驶至篝火正对面，他便径直把舵转向光圈中央，放声唱起一支渔歌，众水手齐声合唱副歌。",
+          "en": "The sailors had again hoisted sail, and the vessel was once more cleaving the waves. Through the darkness Franz, whose eyes were now more accustomed to it, could see the looming shore along which the boat was sailing, and then, as they rounded a rocky point, he saw the fire more brilliant than ever, and about it five or six persons seated. The blaze illumined the sea for a hundred paces around. Gaetano skirted the light, carefully keeping the boat in the shadow; then, when they were opposite the fire, he steered to the centre of the circle, singing a fishing song, of which his companions sung the chorus."
+        },
+        {
+          "cn": "歌声刚起，围坐火旁的人纷纷起身逼近登岸处，目光死死钉在小船上，显然在打量来者何人、有何图谋。他们很快似已放心，除一人留在岸边外，其余皆折返火堆旁——火上正烤着一头剥皮山羊。待小船距岸仅二十步时，海滩上持卡宾枪的男子像哨兵般举枪致意，用撒丁方言喝问：“来者何人？”",
+          "en": "At the first words of the song the men seated round the fire arose and approached the landing-place, their eyes fixed on the boat, evidently seeking to know who the new-comers were and what were their intentions. They soon appeared satisfied and returned (with the exception of one, who remained at the shore) to their fire, at which the carcass of a goat was roasting. When the boat was within twenty paces of the shore, the man on the beach, who carried a carbine, presented arms after the manner of a sentinel, and cried, “Who comes there?” in Sardinian."
+        },
+        {
+          "cn": "弗朗茨冷静地扳起双管枪击锤。加埃塔诺随即与那人交谈了几句；旅人虽听不懂内容，却分明感到句句关乎自己。",
+          "en": "Franz coolly cocked both barrels. Gaetano then exchanged a few words with this man which the traveller did not understand, but which evidently concerned him."
+        },
+        {
+          "cn": "“阁下打算报上尊姓大名，还是隐姓埋名？”船长回身问道。",
+          "en": "“Will your excellency give your name, or remain _incognito_?” asked the captain."
+        },
+        {
+          "cn": "“我的名字必须保密，”弗朗茨答道，“只说我是个游山玩水的法国人罢了。”",
+          "en": "“My name must rest unknown,” replied Franz; “merely say I am a Frenchman travelling for pleasure.”"
+        },
+        {
+          "cn": "加埃塔诺刚将此话转达，哨兵便向火堆旁一人下令；那人起身隐没在乱岩之中。一时鸦雀无声，人人各忙各的：弗朗茨准备登岸，水手忙着收帆，走私犯翻转烤羊；可在这副漫不经心的表象之下，双方显然都在暗中互相紧盯。",
+          "en": "As soon as Gaetano had transmitted this answer, the sentinel gave an order to one of the men seated round the fire, who rose and disappeared among the rocks. Not a word was spoken, everyone seemed occupied, Franz with his disembarkment, the sailors with their sails, the smugglers with their goat; but in the midst of all this carelessness it was evident that they mutually observed each other."
+        },
+        {
+          "cn": "方才隐没之人忽从与去路相反的一侧折返，朝哨兵点了点头；哨兵转向小船道：“请便（S'accommodi）。”意大利语这个词实在难以直译，它同时包涵了“请进、欢迎光临、不必拘束、您便是主人”多重意味，恰似莫里哀笔下那句令贵人迷大为惊叹、一言含千意的土耳其话。",
+          "en": "The man who had disappeared returned suddenly on the opposite side to that by which he had left; he made a sign with his head to the sentinel, who, turning to the boat, said, “_S’accommodi_.” The Italian _s’accommodi_ is untranslatable; it means at once, “Come, enter, you are welcome; make yourself at home; you are the master.” It is like that Turkish phrase of Molière’s that so astonished the bourgeois gentleman by the number of things implied in its utterance."
+        },
+        {
+          "cn": "水手们不再等待第二声邀请，四桨划罢便抵岸边；加埃塔诺纵身跃岸，与哨兵低语几句，众同伴相继登岸，最后才轮到弗朗茨。他肩挎一支猎枪，加埃塔诺替他拎着另一支，一名水手扛着来复枪；他那身半像画家、半像纨绔公子的装束毫不引人起疑，自然也未招来半点戒心。系妥小船后，他们前行几步欲寻一处舒适露宿地，但选中的方位显然不合充当哨兵的走私犯之意，对方立刻喝止道：",
+          "en": "The sailors did not wait for a second invitation; four strokes of the oar brought them to land; Gaetano sprang to shore, exchanged a few words with the sentinel, then his comrades disembarked, and lastly came Franz. One of his guns was swung over his shoulder, Gaetano had the other, and a sailor held his rifle; his dress, half artist, half dandy, did not excite any suspicion, and, consequently, no disquietude. The boat was moored to the shore, and they advanced a few paces to find a comfortable bivouac; but, doubtless, the spot they chose did not suit the smuggler who filled the post of sentinel, for he cried out:"
+        },
+        {
+          "cn": "“请别往那边走。”",
+          "en": "“Not that way, if you please.”"
+        },
+        {
+          "cn": "加埃塔诺支吾致歉，转向相反方向，两名水手从火堆引燃火把照亮前路。",
+          "en": "Gaetano faltered an excuse, and advanced to the opposite side, while two sailors kindled torches at the fire to light them on their way."
+        },
+        {
+          "cn": "他们前行约三十步，在一处乱石环抱的小平地上停驻；岩石里凿出几处宛如哨亭般的石座。四周岩缝间丛生着几株矮栎树与茂密桃金娘灌木。弗朗茨放低火把，见地上积着厚厚一层余烬，便知自己绝非第一个发现这处避风窝的人——这无疑是基督山岛各路漂泊过客惯常歇脚之地。",
+          "en": "They advanced about thirty paces, and then stopped at a small esplanade surrounded with rocks, in which seats had been cut, not unlike sentry-boxes. Around in the crevices of the rocks grew a few dwarf oaks and thick bushes of myrtles. Franz lowered a torch, and saw by the mass of cinders that had accumulated that he was not the first to discover this retreat, which was, doubtless, one of the halting-places of the wandering visitors of Monte Cristo."
+        },
+        {
+          "cn": "至于他满腹疑虑，一踏上坚实的陆地、又见东道主们纵不算热络却也神色坦然，便登时烟消云散；倒不如说，一见火上烤羊，戒心全化作了食欲。他向加埃塔诺提起此事，后者答称这再容易不过：船上有面包、美酒、半打鹧鸪，眼前又有旺火可供炙烤。",
+          "en": "As for his suspicions, once on _terra firma_, once that he had seen the indifferent, if not friendly, appearance of his hosts, his anxiety had quite disappeared, or rather, at sight of the goat, had turned to appetite. He mentioned this to Gaetano, who replied that nothing could be more easy than to prepare a supper when they had in their boat, bread, wine, half a dozen partridges, and a good fire to roast them by."
+        },
+        {
+          "cn": "“再说，”他补了一句，“阁下若馋他们那头烤羊的香味，我去拿咱们的两只鹧鸪换他们一块肉如何？”",
+          "en": "“Besides,” added he, “if the smell of their roast meat tempts you, I will go and offer them two of our birds for a slice.”"
+        },
+        {
+          "cn": "“你真是个天生的外交家，”弗朗茨笑道，“去试试吧。”",
+          "en": "“You are a born diplomat,” returned Franz; “go and try.”"
+        },
+        {
+          "cn": "水手们趁机拾来干枝枯柴点起篝火。弗朗茨闻着随风飘来的烤肉焦香正自心痒难耐，船长却带着一脸神秘神色折返而来。",
+          "en": "Meanwhile the sailors had collected dried sticks and branches with which they made a fire. Franz waited impatiently, inhaling the aroma of the roasted meat, when the captain returned with a mysterious air."
+        }
+      ]
+    },
+    {
+      "act": 3,
+      "title": "第三幕：蒙眼赴约 · 孤岛秘客",
+      "paragraphs": [
+        {
+          "cn": "“怎么了？”弗朗茨问，“有什么新消息？——他们回绝了？”",
+          "en": "“Well,” said Franz, “anything new?—do they refuse?”"
+        },
+        {
+          "cn": "“恰恰相反，”加埃塔诺答道，“那位首领听说您是位法国年轻绅士，特邀您与他共进晚餐。”",
+          "en": "“On the contrary,” returned Gaetano, “the chief, who was told you were a young Frenchman, invites you to sup with him.”"
+        },
+        {
+          "cn": "“哟，”弗朗茨笑道，“这位首领倒挺知礼，我毫无异议——何况我还自带一份夜宵呢。”",
+          "en": "“Well,” observed Franz, “this chief is very polite, and I see no objection—the more so as I bring my share of the supper.”"
+        },
+        {
+          "cn": "“哦，倒不是为这个；他那儿吃食丰盛得很，吃不完呢；只不过，在迎阁下登门之前，他提了一个条件，而且颇为古怪。”",
+          "en": "“Oh, it is not that; he has plenty, and to spare, for supper; but he makes one condition, and rather a peculiar one, before he will receive you at his house.”"
+        },
+        {
+          "cn": "“登门？难不成他在这儿盖了幢宅子？”",
+          "en": "“His house? Has he built one here, then?”"
+        },
+        {
+          "cn": "“那倒没有，不过听人说，他那住处照样舒坦极了。”",
+          "en": "“No, but he has a very comfortable one all the same, so they say.”"
+        },
+        {
+          "cn": "“这么说，你认识这位首领？”",
+          "en": "“You know this chief, then?”"
+        },
+        {
+          "cn": "“我听说过他的传闻。”",
+          "en": "“I have heard talk of him.”"
+        },
+        {
+          "cn": "“风评是好是坏？”",
+          "en": "“Favorably or otherwise?”"
+        },
+        {
+          "cn": "“毁誉参半。”",
+          "en": "“Both.”"
+        },
+        {
+          "cn": "“见鬼！——那他提的究竟是什么条件？”",
+          "en": "“The deuce!—and what is this condition?”"
+        },
+        {
+          "cn": "“得蒙住您的双眼，除非他亲自请您解下，否则绝不许掀开布条。”",
+          "en": "“That you are blindfolded, and do not take off the bandage until he himself bids you.”"
+        },
+        {
+          "cn": "弗朗茨凝视着加埃塔诺，想瞧出他对这一提议作何感想。“啊，”船长猜透了他的心思，答道，“我知道这可是件非同小可的事。”",
+          "en": "Franz looked at Gaetano, to see, if possible, what he thought of this proposal. “Ah,” replied he, guessing Franz’s thought, “I know this is a serious matter.”"
+        },
+        {
+          "cn": "“换作你是我，你会怎么办？”",
+          "en": "“What should you do in my place?”"
+        },
+        {
+          "cn": "“我这号一无所有的人——我会去。”",
+          "en": "“I, who have nothing to lose,—I should go.”"
+        },
+        {
+          "cn": "“你会答应？”",
+          "en": "“You would accept?”"
+        },
+        {
+          "cn": "“是的，哪怕单单为了满足好奇心。”",
+          "en": "“Yes, were it only out of curiosity.”"
+        },
+        {
+          "cn": "“这么说，这位首领身上果真大有奇处？”",
+          "en": "“There is something very peculiar about this chief, then?”"
+        },
+        {
+          "cn": "“您听着，”加埃塔诺压低嗓音说，“我不知道外头传的是真是假——”他顿住话头，四下张望是否有人靠近。",
+          "en": "“Listen,” said Gaetano, lowering his voice, “I do not know if what they say is true”—he stopped to see if anyone was near."
+        },
+        {
+          "cn": "“外头都怎么说？”",
+          "en": "“What do they say?”"
+        },
+        {
+          "cn": "“他们说这位首领住在一座岩洞里，连碧提宫跟它一比都算不了什么。”",
+          "en": "“That this chief inhabits a cavern to which the Pitti Palace is nothing.”"
+        },
+        {
+          "cn": "“胡扯！”弗朗茨说着重新坐下。",
+          "en": "“What nonsense!” said Franz, reseating himself."
+        },
+        {
+          "cn": "“绝非胡扯，千真万确。圣费迪南号舵手卡马曾进去过一回，出来时惊得目瞪口呆，发誓说那里的珍宝只有在神仙故事里才听过。”",
+          "en": "“It is no nonsense; it is quite true. Cama, the pilot of the _Saint Ferdinand_, went in once, and he came back amazed, vowing that such treasures were only to be heard of in fairy tales.”"
+        },
+        {
+          "cn": "“你知道吗，”弗朗茨打趣道，“听你讲这些故事，简直让我联想到阿里巴巴的魔法宝洞了。”",
+          "en": "“Do you know,” observed Franz, “that with such stories you make me think of Ali Baba’s enchanted cavern?”"
+        },
+        {
+          "cn": "“我不过是照别人告诉我的原话转述罢了。”",
+          "en": "“I tell you what I have been told.”"
+        },
+        {
+          "cn": "“那你劝我答应赴约？”",
+          "en": "“Then you advise me to accept?”"
+        },
+        {
+          "cn": "“哦，我可没那么说；一切凭阁下自己拿主意；这种事我可不敢替您出谋划策。”",
+          "en": "“Oh, I don’t say that; your excellency will do as you please; I should be sorry to advise you in the matter.”"
+        },
+        {
+          "cn": "弗朗茨沉思片刻，料定如此豪富之人断无图谋自己这点微薄财物之心，眼前只剩一顿美餐可期，便欣然应允。加埃塔诺前去复命。弗朗茨为人谨慎，想把这位东道主的底细打听清楚。他转向那名水手——刚才谈话时，这人一直一本正经地拔着鹧鸪毛，俨然以掌厨自豪——问起这伙人究竟是怎么登岛的，海面上明明半条船影也没有。",
+          "en": "Franz pondered the matter for a few moments, concluded that a man so rich could not have any intention of plundering him of what little he had, and seeing only the prospect of a good supper, accepted. Gaetano departed with the reply. Franz was prudent, and wished to learn all he possibly could concerning his host. He turned towards the sailor, who, during this dialogue, had sat gravely plucking the partridges with the air of a man proud of his office, and asked him how these men had landed, as no vessel of any kind was visible."
+        },
+        {
+          "cn": "“那倒别管，”水手答道，“我认得他们的船。”",
+          "en": "“Never mind that,” returned the sailor, “I know their vessel.”"
+        },
+        {
+          "cn": "“那是条非常漂亮的船吗？”",
+          "en": "“Is it a very beautiful vessel?”"
+        },
+        {
+          "cn": "“就算周游世界，我也想不出比她更棒的船了。”",
+          "en": "“I would not wish for a better to sail round the world.”"
+        },
+        {
+          "cn": "“她有多大载重？”",
+          "en": "“Of what burden is she?”"
+        },
+        {
+          "cn": "“大约一百吨；不过造得结实无比，什么风浪都扛得住。就是英国人叫作快艇（yacht）的那种船。”",
+          "en": "“About a hundred tons; but she is built to stand any weather. She is what the English call a yacht.”"
+        },
+        {
+          "cn": "“在哪儿造的？”",
+          "en": "“Where was she built?”"
+        },
+        {
+          "cn": "“我说不准；但依我看，她是热那亚造的。”",
+          "en": "“I know not; but my own opinion is she is a Genoese.”"
+        },
+        {
+          "cn": "“一个走私首领，”弗朗茨追问道，“怎敢跑到热那亚去造一条专干走私营生的船？”",
+          "en": "“And how did a leader of smugglers,” continued Franz, “venture to build a vessel designed for such a purpose at Genoa?”"
+        },
+        {
+          "cn": "“我可没说船主是走私犯。”水手答道。",
+          "en": "“I did not say that the owner was a smuggler,” replied the sailor."
+        },
+        {
+          "cn": "“没有；可我听加埃塔诺刚才说是的。”",
+          "en": "“No; but Gaetano did, I thought.”"
+        },
+        {
+          "cn": "“加埃塔诺只远远瞧见过那条船，先前也没跟船上人搭过话。”",
+          "en": "“Gaetano had only seen the vessel from a distance, he had not then spoken to anyone.”"
+        },
+        {
+          "cn": "“倘若这人不是走私犯，那他究竟是谁？”",
+          "en": "“And if this person be not a smuggler, who is he?”"
+        },
+        {
+          "cn": "“一位周游四方寻乐的豪富绅士。”",
+          "en": "“A wealthy signor, who travels for his pleasure.”"
+        },
+        {
+          "cn": "“妙极，”弗朗茨暗想，“两种说法居然对不上，这人更神秘莫测了。”",
+          "en": "“Come,” thought Franz, “he is still more mysterious, since the two accounts do not agree.”"
+        },
+        {
+          "cn": "“他叫什么名字？”",
+          "en": "“What is his name?”"
+        },
+        {
+          "cn": "“您要是问他，他自称水手辛巴德；不过我怀疑那不是他的真名。”",
+          "en": "“If you ask him, he says Sinbad the Sailor; but I doubt if it be his real name.”"
+        },
+        {
+          "cn": "“水手辛巴德？”",
+          "en": "“Sinbad the Sailor?”"
+        },
+        {
+          "cn": "“是的。”",
+          "en": "“Yes.”"
+        },
+        {
+          "cn": "“他住在哪儿？”",
+          "en": "“And where does he reside?”"
+        },
+        {
+          "cn": "“住在海上。”",
+          "en": "“On the sea.”"
+        },
+        {
+          "cn": "“他是哪国人？”",
+          "en": "“What country does he come from?”"
+        },
+        {
+          "cn": "“我不知道。”",
+          "en": "“I do not know.”"
+        },
+        {
+          "cn": "“你见过他吗？”",
+          "en": "“Have you ever seen him?”"
+        },
+        {
+          "cn": "“见过几回。”",
+          "en": "“Sometimes.”"
+        },
+        {
+          "cn": "“他是个什么样的人？”",
+          "en": "“What sort of a man is he?”"
+        },
+        {
+          "cn": "“阁下待会儿自己瞧便知。”",
+          "en": "“Your excellency will judge for yourself.”"
+        },
+        {
+          "cn": "“他会在哪儿招待我？”",
+          "en": "“Where will he receive me?”"
+        },
+        {
+          "cn": "“八成就在加埃塔诺跟您提过的那座地下王宫里。”",
+          "en": "“No doubt in the subterranean palace Gaetano told you of.”"
+        },
+        {
+          "cn": "“你们以前登岛碰上荒岛空无一人时，难道从未起过好奇心，去寻一寻那座魔法王宫？”",
+          "en": "“Have you never had the curiosity, when you have landed and found this island deserted, to seek for this enchanted palace?”"
+        },
+        {
+          "cn": "“哦，找过，还不止一回，可每回都白费工夫；我们把那座岩洞里里外外翻了个遍，却连半点门缝的痕迹都找不到；大伙儿都说，那道门不是用钥匙开的，得靠一句咒语。”",
+          "en": "“Oh, yes, more than once, but always in vain; we examined the grotto all over, but we never could find the slightest trace of any opening; they say that the door is not opened by a key, but a magic word.”"
+        },
+        {
+          "cn": "“毫无疑问，”弗朗茨低声自语，“这简直是一场《一千零一夜》的奇遇。”",
+          "en": "“Decidedly,” muttered Franz, “this is an Arabian Nights’ adventure.”"
+        },
+        {
+          "cn": "“阁下正在等您呢。”一个声音说道，弗朗茨听出正是那名哨兵。他身后跟着两名快艇水手。",
+          "en": "“His excellency waits for you,” said a voice, which he recognized as that of the sentinel. He was accompanied by two of the yacht’s crew."
+        },
+        {
+          "cn": "弗朗茨自衣袋里掏出手帕递给开口之人。几人一言不发，极为细致地蒙住他的双眼，足见他们唯恐他偷窥泄密。随后又要他起誓绝不试图偷偷掀起布条。他慨然允诺。",
+          "en": "Franz drew his handkerchief from his pocket, and presented it to the man who had spoken to him. Without uttering a word, they bandaged his eyes with a care that showed their apprehensions of his committing some indiscretion. Afterwards he was made to promise that he would not make the least attempt to raise the bandage. He promised."
+        },
+        {
+          "cn": "两名向导挽住他的臂膀，哨兵在前引路，三人携他前行。走出约三十步，他嗅到烤小山羊诱人的焦香，便知正经过营地；接着又领他向前走了约五十步，显然正朝先前不许加埃塔诺靠近的那侧海岸走去——此刻他才彻底明白方才那声禁令的缘由。",
+          "en": "Then his two guides took his arms, and he went on, guided by them, and preceded by the sentinel. After going about thirty paces, he smelt the appetizing odor of the kid that was roasting, and knew thus that he was passing the bivouac; they then led him on about fifty paces farther, evidently advancing towards that part of the shore where they would not allow Gaetano to go—a refusal he could now comprehend."
+        },
+        {
+          "cn": "不一会儿，周遭空气骤变，他察觉自己步入了一座岩洞；又前行几秒，他听见一声轻微咔嚓声，空气仿佛再度一变，化作沁人心脾的幽香暖意。终于，脚下踩上了厚实柔软的地毯，两名向导松开了手。静默片刻，一个操着纯正法语却略带异国口音的声音响起：",
+          "en": "Presently, by a change in the atmosphere, he knew that they were entering a cave; after going on for a few seconds more he heard a crackling, and it seemed to him as though the atmosphere again changed, and became balmy and perfumed. At length his feet touched on a thick and soft carpet, and his guides let go their hold of him. There was a moment’s silence, and then a voice, in excellent French, although, with a foreign accent, said:"
+        },
+        {
+          "cn": "“欢迎光临，先生。请您自行解下眼罩吧。”",
+          "en": "“Welcome, sir. I beg you will remove your bandage.”"
+        },
+        {
+          "cn": "可想而知，弗朗茨绝不等对方重复第二遍，立时扯下手帕——眼前赫然立着一位年约三十八至四十岁的男子，身着突尼斯服饰：头戴缀着长条蓝丝流苏的红毡帽，身穿金线绣花黑呢背心、深红宽大马裤及同色金绣高筒绑腿，足蹬黄皮拖鞋；腰间束一条华美克什米尔长巾，巾中插着一柄小巧锋利的弯刃短刀。",
+          "en": "It may be supposed, then, Franz did not wait for a repetition of this permission, but took off the handkerchief, and found himself in the presence of a man from thirty-eight to forty years of age, dressed in a Tunisian costume, that is to say, a red cap with a long blue silk tassel, a vest of black cloth embroidered with gold, pantaloons of deep red, large and full gaiters of the same color, embroidered with gold like the vest, and yellow slippers; he had a splendid cashmere round his waist, and a small sharp and crooked cangiar was passed through his girdle."
+        },
+        {
+          "cn": "此人虽面色苍白近乎死灰，相貌却异常俊美；双眼炯炯有神、洞彻人心；鼻梁笔直，自眉心直落而下，呈纯正希腊轮廓；一口洁白如珍珠的牙齿，在四周乌黑髭须映衬下格外耀目。",
+          "en": "Although of a paleness that was almost livid, this man had a remarkably handsome face; his eyes were penetrating and sparkling; his nose, quite straight, and projecting direct from the brow, was of the pure Greek type, while his teeth, as white as pearls, were set off to admiration by the black moustache that encircled them."
+        },
+        {
+          "cn": "他那股苍白奇异非常，宛若久埋地下之人，再难恢复尘世生者的红润血色。他个头不算特别高大，却体格匀称矫健，且如南方人一般手足纤巧。但最令此前把加埃塔诺的话当作无稽之谈的弗朗茨目瞪口呆的，还是自己此刻置身其中的华美厅堂。",
+          "en": "His pallor was so peculiar, that it seemed to pertain to one who had been long entombed, and who was incapable of resuming the healthy glow and hue of life. He was not particularly tall, but extremely well made, and, like the men of the South, had small hands and feet. But what astonished Franz, who had treated Gaetano’s description as a fable, was the splendor of the apartment in which he found himself."
+        },
+        {
+          "cn": "整座厅室四壁皆衬着织满金花的绯红锦缎。壁龛内设着一张宽大长榻，上方悬挂一架银鞘阿拉伯弯刀，刀柄镶满璀璨宝石；穹顶垂下一盏造型与色泽俱绝的威尼斯玻璃吊灯；足下铺着厚厚的土耳其地毯，踩上去脚背都要陷进绒毛里；弗朗茨方才步入的门扉挂着挂毯，对面另一道门前亦垂着帷幕，门后透出耀眼灯火。",
+          "en": "The entire chamber was lined with crimson brocade, worked with flowers of gold. In a recess was a kind of divan, surmounted with a stand of Arabian swords in silver scabbards, and the handles resplendent with gems; from the ceiling hung a lamp of Venetian glass, of beautiful shape and color, while the feet rested on a Turkey carpet, in which they sunk to the instep; tapestry hung before the door by which Franz had entered, and also in front of another door, leading into a second apartment which seemed to be brilliantly illuminated."
+        },
+        {
+          "cn": "主人留出片刻让弗朗茨从惊愕中定神，同时直视着他，目光寸步不移。",
+          "en": "The host gave Franz time to recover from his surprise, and, moreover, returned look for look, not even taking his eyes off him."
+        },
+        {
+          "cn": "“先生，”他停顿片刻后开口道，“引您至此采取如此戒备，谨致万分歉意；只因一年中大半时光此岛荒无人烟，这处居所的秘密倘若泄露，等我归来时多半会见这座临时隐居之地被翻得一片狼藉——倒不是心疼财物损失，而是我便不再拥有如今这份随时与世隔绝的笃定把握。现在请容我竭力替您抹去方才片刻的不快，献上您在此地绝未料到的款待——一顿尚可入口的晚餐，和几张还算舒坦的床榻。”",
+          "en": "“Sir,” he said, after a pause, “a thousand excuses for the precaution taken in your introduction hither; but as, during the greater portion of the year, this island is deserted, if the secret of this abode were discovered, I should doubtless, find on my return my temporary retirement in a state of great disorder, which would be exceedingly annoying, not for the loss it occasioned me, but because I should not have the certainty I now possess of separating myself from all the rest of mankind at pleasure. Let me now endeavor to make you forget this temporary unpleasantness, and offer you what no doubt you did not expect to find here—that is to say, a tolerable supper and pretty comfortable beds.”"
+        },
+        {
+          "cn": "“天哪，亲爱的先生，”弗朗茨答道，“切莫道歉。我向来知道，凡步入魔法宫殿者皆须蒙眼，譬如歌剧《胡格诺教徒》里的拉乌尔；我实在毫无怨言，因为眼前所见简直令我置身《一千零一夜》的奇境。”",
+          "en": "“_Ma foi_, my dear sir,” replied Franz, “make no apologies. I have always observed that they bandage people’s eyes who penetrate enchanted palaces, for instance, those of Raoul in the _Huguenots_, and really I have nothing to complain of, for what I see makes me think of the wonders of the _Arabian Nights_.”"
+        },
+        {
+          "cn": "“唉！我倒真想效仿卢库卢斯叹一句：倘早知阁下大驾光临，我定会盛情筹备一番。可我的陋室纵然简朴，任凭阁下享用；粗茶淡饭，敬请赏光。阿里，晚餐备好了吗？”",
+          "en": "“Alas! I may say with Lucullus, if I could have anticipated the honor of your visit, I would have prepared for it. But such as is my hermitage, it is at your disposal; such as is my supper, it is yours to share, if you will. Ali, is the supper ready?”"
+        },
+        {
+          "cn": "话音刚落，挂毯微微掀开，一名黑如乌木、身着素白长衫的努比亚人走出来，朝主人打了个手势，示意餐厅一切就绪。",
+          "en": "At this moment the tapestry moved aside, and a Nubian, black as ebony, and dressed in a plain white tunic, made a sign to his master that all was prepared in the dining-room."
+        }
+      ]
+    },
+    {
+      "act": 4,
+      "title": "第四幕：山洞夜宴 · 主客交锋",
+      "paragraphs": [
+        {
+          "cn": "“眼下，”陌生人对弗朗茨说，“不知阁下是否同我所见略同，我觉得两个人共处两三个小时却不知该如何称呼彼此，实在是最别扭的事。请放心，我素来恪守待客之道，绝不打听您的尊姓与爵位，只请您赐我一个称呼以便交谈。至于我，为令您自在起见，不妨告诉您，世人通常唤我‘水手辛巴德’。”",
+          "en": "“Now,” said the unknown to Franz, “I do not know if you are of my opinion, but I think nothing is more annoying than to remain two or three hours together without knowing by name or appellation how to address one another. Pray observe, that I too much respect the laws of hospitality to ask your name or title. I only request you to give me one by which I may have the pleasure of addressing you. As for myself, that I may put you at your ease, I tell you that I am generally called ‘Sinbad the Sailor.’”"
+        },
+        {
+          "cn": "“那么我，”弗朗茨答道，“既然只差一盏神灯便与阿拉丁一般无二，倒看不出此刻为何不能自称阿拉丁。如此一来，咱们也就一直留在东方幻境里了——我几乎怀疑自己是给哪位好心精灵摄到这儿来的。”",
+          "en": "“And I,” replied Franz, “will tell you, as I only require his wonderful lamp to make me precisely like Aladdin, that I see no reason why at this moment I should not be called Aladdin. That will keep us from going away from the East whither I am tempted to think I have been conveyed by some good genius.”"
+        },
+        {
+          "cn": "“好吧，阿拉丁先生，”这位奇特的东道主答道，“您听见开席的禀报了，可否屈尊步入餐厅，容卑职在前引路？”",
+          "en": "“Well, then, Signor Aladdin,” replied the singular Amphitryon, “you heard our repast announced, will you now take the trouble to enter the dining-room, your humble servant going first to show the way?”"
+        },
+        {
+          "cn": "言罢，辛巴德掀开挂毯，领客人步入内室。弗朗茨眼前又现一片奇幻胜景：餐桌铺陈华丽，确认过这桩紧要之事后，他便抬眼环顾四周。餐厅之惊艳丝毫不逊于前厅：通体皆由大理石砌成，饰以价值连城的古浮雕；长方形厅堂四角矗立着四尊精美绝伦的雕像，手中各捧果篮，篮中堆起四座绝美鲜果金字塔——有西西里菠萝、马拉加石榴、巴利阿里群岛甜橙、法国蜜桃与突尼斯椰枣。",
+          "en": "At these words, moving aside the tapestry, Sinbad preceded his guest. Franz now looked upon another scene of enchantment; the table was splendidly covered, and once convinced of this important point he cast his eyes around him. The dining-room was scarcely less striking than the room he had just left; it was entirely of marble, with antique bas-reliefs of priceless value; and at the four corners of this apartment, which was oblong, were four magnificent statues, having baskets in their hands. These baskets contained four pyramids of most splendid fruit; there were Sicily pine-apples, pomegranates from Malaga, oranges from the Balearic Isles, peaches from France, and dates from Tunis."
+        },
+        {
+          "cn": "晚宴珍馐包括佐以科西嘉黑鸫的烤野鸡、冻汁野猪火腿、塔塔酱嫩山羊肉、肥美大比目鱼与一只硕大无比的龙虾。大菜之间错落摆着各式精致小馔。盛器皆为纯银，餐盘俱是日本瓷器。",
+          "en": "The supper consisted of a roast pheasant garnished with Corsican blackbirds; a boar’s ham with jelly, a quarter of a kid with tartar sauce, a glorious turbot, and a gigantic lobster. Between these large dishes were smaller ones containing various dainties. The dishes were of silver, and the plates of Japanese china."
+        },
+        {
+          "cn": "弗朗茨揉了揉眼睛，以确认自己并非身在梦中。席间唯有阿里一人侍膳，却服侍得无懈可击，令客人禁不住向主人连声称赞。",
+          "en": "Franz rubbed his eyes in order to assure himself that this was not a dream. Ali alone was present to wait at table, and acquitted himself so admirably, that the guest complimented his host thereupon."
+        },
+        {
+          "cn": "“是的，”主人一面优雅从容地布菜劝酒，一面答道，“是的，这可怜虫对我忠心耿耿，竭尽所能报答我。他记得是我救了他的命；既然他珍爱自己那颗脑袋，自然感激我替他把脑袋稳稳留在了肩膀上。”",
+          "en": "“Yes,” replied he, while he did the honors of the supper with much ease and grace—“yes, he is a poor devil who is much devoted to me, and does all he can to prove it. He remembers that I saved his life, and as he has a regard for his head, he feels some gratitude towards me for having kept it on his shoulders.”"
+        },
+        {
+          "cn": "阿里走近主人，执起他的手轻轻一吻。",
+          "en": "Ali approached his master, took his hand, and kissed it."
+        },
+        {
+          "cn": "“辛巴德先生，不知我可否冒昧打听这桩恩情的始末？”弗朗茨问。",
+          "en": "“Would it be impertinent, Signor Sinbad,” said Franz, “to ask you the particulars of this kindness?”"
+        },
+        {
+          "cn": "“哦，再简单不过，”主人答道，“这小子不知怎么晃荡得离突尼斯贝伊的后宫太近，逾越了他这肤色该守的规矩，贝伊便判他割舌、断手、斩首——头一天割舌，第二天砍手，第三天杀头。我素来想找个哑巴服侍左右，听闻他刚被割了舌头，便去见贝伊，愿用一支他垂涎已久的精美双管猎枪换下阿里。贝伊起初犹豫片刻，实在舍不得饶过这可怜虫余下的酷刑。可当我又添上一把曾在交手中将殿下弯刀劈得粉碎的英国水手短弯刀时，贝伊终于松口，准免他断手与砍头之刑，条件是这小子永世不得再踏足突尼斯半步。其实那条款纯属多余——如今这胆小鬼只要远远瞅见一丝非洲海岸线，便立刻躲进底舱，非得驶到彻底望不见非洲大陆才肯现身。”",
+          "en": "“Oh, they are simple enough,” replied the host. “It seems the fellow had been caught wandering nearer to the harem of the Bey of Tunis than etiquette permits to one of his color, and he was condemned by the Bey to have his tongue cut out, and his hand and head cut off; the tongue the first day, the hand the second, and the head the third. I always had a desire to have a mute in my service, so learning the day his tongue was cut out, I went to the Bey, and proposed to give him for Ali a splendid double-barreled gun, which I knew he was very desirous of having. He hesitated a moment, he was so very desirous to complete the poor devil’s punishment. But when I added to the gun an English cutlass with which I had shivered his highness’s yataghan to pieces, the Bey yielded, and agreed to forgive the hand and head, but on condition that the poor fellow never again set foot in Tunis. This was a useless clause in the bargain, for whenever the coward sees the first glimpse of the shores of Africa, he runs down below, and can only be induced to appear again when we are out of sight of that quarter of the globe.”"
+        },
+        {
+          "cn": "弗朗茨沉默沉思了片刻，一时竟拿不准该如何看待主人讲述这桩短事时那股半是仁慈、半是冷酷的口吻。",
+          "en": "Franz remained a moment silent and pensive, hardly knowing what to think of the half-kindness, half-cruelty, with which his host related the brief narrative."
+        },
+        {
+          "cn": "“这么说，您就像您借用名号的那位大航海家一样，以云游四海为生？”他借机岔开话题。",
+          "en": "“And like the celebrated sailor whose name you have assumed,” he said, by way of changing the conversation, “you pass your life in travelling?”"
+        },
+        {
+          "cn": "“是的。我在当年绝不敢指望能够如愿的时候曾立过一个誓，”陌生人露出一抹奇异微笑，“我还立过另一些誓言，但愿有朝一日也能一一践履。”",
+          "en": "“Yes. I made a vow at a time when I little thought I should ever be able to accomplish it,” said the unknown with a singular smile; “and I made some others also which I hope I may fulfil in due season.”"
+        },
+        {
+          "cn": "辛巴德说这番话时语气虽极平静，眼底却掠过几道异乎寻常的凌厉寒芒。",
+          "en": "Although Sinbad pronounced these words with much calmness, his eyes gave forth gleams of extraordinary ferocity."
+        },
+        {
+          "cn": "“先生，您一定曾饱经苦难吧？”弗朗茨试探着问。",
+          "en": "“You have suffered a great deal, sir?” said Franz inquiringly."
+        },
+        {
+          "cn": "辛巴德浑身微微一震，目光炯炯盯住他反问道：“何以见得？”",
+          "en": "Sinbad started and looked fixedly at him, as he replied, “What makes you suppose so?”"
+        },
+        {
+          "cn": "“处处可见，”弗朗茨答道，“您的嗓音、眼神、苍白面色，乃至您如今过的这种生活。”",
+          "en": "“Everything,” answered Franz,—“your voice, your look, your pallid complexion, and even the life you lead.”"
+        },
+        {
+          "cn": "“我？——我过着世间最幸福的日子，活脱脱一位帕夏的生涯。我是万物的主宰。中意哪处便停驻哪处，厌倦了便拂袖而去；我像飞鸟一样自由，也像飞鸟一样生有双翼；部下对我稍一动念便俯首听命。有时我以把某个强盗或罪犯从法网中救出为乐。此外，我自有我的一套行刑裁决之法——无声而精准，不容缓刑亦无处上诉，宣判生死抑或宽赦，皆无人窥见。啊，您若尝过我这种生活，便绝不再希求旁的人生，也绝不会重返尘世——除非尘世还有一桩宏图大业等着您去完成。”",
+          "en": "“I?—I live the happiest life possible, the real life of a pasha. I am king of all creation. I am pleased with one place, and stay there; I get tired of it, and leave it; I am free as a bird and have wings like one; my attendants obey my slightest wish. Sometimes I amuse myself by delivering some bandit or criminal from the bonds of the law. Then I have my mode of dispensing justice, silent and sure, without respite or appeal, which condemns or pardons, and which no one sees. Ah, if you had tasted my life, you would not desire any other, and would never return to the world unless you had some great project to accomplish there.”"
+        },
+        {
+          "cn": "“譬如复仇！”弗朗茨脱口而出。",
+          "en": "“Revenge, for instance!” observed Franz."
+        },
+        {
+          "cn": "陌生人向年轻人投去一道直透心脾、洞穿肺腑的目光。“为什么偏偏说是复仇呢？”他问。",
+          "en": "The unknown fixed on the young man one of those looks which penetrate into the depth of the heart and thoughts. “And why revenge?” he asked."
+        },
+        {
+          "cn": "“因为，”弗朗茨答道，“在我看来，您很像一个曾遭社会迫害、如今正有一笔骇人旧账要向社会清算的人。”",
+          "en": "“Because,” replied Franz, “you seem to me like a man who, persecuted by society, has a fearful account to settle with it.”"
+        },
+        {
+          "cn": "“啊！”辛巴德发出一声奇特的笑声，露出一排洁白锋利的牙齿，“您可猜错了。您瞧我眼下这副模样，不过是个带点哲学家脾气的人罢了；兴许哪天我会去一趟巴黎，同阿佩尔先生和穿蓝小斗篷的善人一较高下呢。”",
+          "en": "“Ah!” responded Sinbad, laughing with his singular laugh, which displayed his white and sharp teeth. “You have not guessed rightly. Such as you see me I am, a sort of philosopher, and one day perhaps I shall go to Paris to rival Monsieur Appert, and the man in the little blue cloak.”"
+        },
+        {
+          "cn": "“那将是您头一回赴巴黎之行吗？”",
+          "en": "“And will that be the first time you ever took that journey?”"
+        },
+        {
+          "cn": "“是的，头一回。我一定显得毫无好奇心，可我向您保证，耽搁这么久绝非我之过——迟早总有启程那一日。”",
+          "en": "“Yes; it will. I must seem to you by no means curious, but I assure you that it is not my fault I have delayed it so long—it will happen one day or the other.”"
+        },
+        {
+          "cn": "“您打算近期就动身吗？”",
+          "en": "“And do you propose to make this journey very shortly?”"
+        },
+        {
+          "cn": "“说不准；这要看某些安排所牵动的时局变化。”",
+          "en": "“I do not know; it depends on circumstances which depend on certain arrangements.”"
+        },
+        {
+          "cn": "“届时但愿我正好也在巴黎，好竭尽绵力报答您在基督山岛的盛情款待。”",
+          "en": "“I should like to be there at the time you come, and I will endeavor to repay you, as far as lies in my power, for your liberal hospitality displayed to me at Monte Cristo.”"
+        },
+        {
+          "cn": "“若有机会我定欣然领情，”主人答道，“只可惜，我若去巴黎，八成会隐姓埋名。”",
+          "en": "“I should avail myself of your offer with pleasure,” replied the host, “but, unfortunately, if I go there, it will be, in all probability, _incognito_.”"
+        },
+        {
+          "cn": "整桌盛宴仿佛专为弗朗茨一人而设，陌生人对着满席珍馐几乎只动了一两道菜，客人却大快朵颐。随后阿里端上甜点，或者说从雕像手中取下果篮摆上餐桌，并在两只果篮之间安放了一只带银盖的小银盅。阿里摆放小盅时那副格外谨慎的神情勾起了弗朗茨的好奇心。他揭开银盖，见里头盛着一种泛绿的膏状物，模样颇似蜜渍当归，却完全不知究竟是何物。他盖回盅盖，依旧一无所知，抬眼望向主人，只见对方正对他的困惑含笑不语。",
+          "en": "The supper appeared to have been supplied solely for Franz, for the unknown scarcely touched one or two dishes of the splendid banquet to which his guest did ample justice. Then Ali brought on the dessert, or rather took the baskets from the hands of the statues and placed them on the table. Between the two baskets he placed a small silver cup with a silver cover. The care with which Ali placed this cup on the table roused Franz’s curiosity. He raised the cover and saw a kind of greenish paste, something like preserved angelica, but which was perfectly unknown to him. He replaced the lid, as ignorant of what the cup contained as he was before he had looked at it, and then casting his eyes towards his host he saw him smile at his disappointment."
+        }
+      ]
+    },
+    {
+      "act": 5,
+      "title": "第五幕：东方秘饮 · 幽夜长梦",
+      "paragraphs": [
+        {
+          "cn": "“您猜不出那只小盅里装的是什么，对吧？”他问。",
+          "en": "“You cannot guess,” said he, “what there is in that small vase, can you?”"
+        },
+        {
+          "cn": "“确实猜不出。”",
+          "en": "“No, I really cannot.”"
+        },
+        {
+          "cn": "“那么告诉您，这抹绿色蜜膏正是青春女神赫柏在朱庇特宴席上奉上的仙馔。”",
+          "en": "“Well, then, that green preserve is nothing less than the ambrosia which Hebe served at the table of Jupiter.”"
+        },
+        {
+          "cn": "“可是，”弗朗茨答道，“这仙馔流传到凡人手里，想必已褪去天界芳名、换了尘世称呼吧；说句大白话，这究竟是什么东西？老实说，我眼下对它倒没多大胃口。”",
+          "en": "“But,” replied Franz, “this ambrosia, no doubt, in passing through mortal hands has lost its heavenly appellation and assumed a human name; in vulgar phrase, what may you term this composition, for which, to tell the truth, I do not feel any particular desire?”"
+        },
+        {
+          "cn": "“啊，凡胎肉眼于此可见一斑！”辛巴德叹道，“世人往往与幸福擦肩而过却视而不见、漠然置之，纵然看见留意了，却仍不识其真容。您若看重实利、视黄金如神明，尝一口它，秘鲁、古吉拉特与戈尔康达的宝矿便尽在眼前。您若富于想象、心怀诗意，尝一口它，可能性的藩篱登时消弭，无垠空间向您洞开，您便能心无挂碍、纵马驰骋于无边幻梦之境。您若野心勃勃、渴慕人间权势，尝一口它，不出一个小时便登基称王——绝非欧洲一隅如法、西、英那般弹丸小国之君，而是统御寰宇、主宰万物的世界之王；无须向撒旦屈膝，人间万国便俱归您掌中。我献上的这份厚礼难道不诱人吗？况且只需如此轻易一试——您瞧！”",
+          "en": "“Ah, thus it is that our material origin is revealed,” cried Sinbad; “we frequently pass so near to happiness without seeing, without regarding it, or if we do see and regard it, yet without recognizing it. Are you a man for the substantials, and is gold your god? taste this, and the mines of Peru, Guzerat, and Golconda are opened to you. Are you a man of imagination—a poet? taste this, and the boundaries of possibility disappear; the fields of infinite space open to you, you advance free in heart, free in mind, into the boundless realms of unfettered reverie. Are you ambitious, and do you seek after the greatnesses of the earth? taste this, and in an hour you will be a king, not a king of a petty kingdom hidden in some corner of Europe like France, Spain, or England, but king of the world, king of the universe, king of creation; without bowing at the feet of Satan, you will be king and master of all the kingdoms of the earth. Is it not tempting what I offer you, and is it not an easy thing, since it is only to do thus? look!”"
+        },
+        {
+          "cn": "说着，他揭开盛放奇膏的小银盅，舀起一茶匙魔幻蜜膏送入口中，半阖双目、微微仰首缓缓咽下。弗朗茨在主人品尝心爱蜜膏时静候未扰，待他咽毕才追问道：",
+          "en": "At these words he uncovered the small cup which contained the substance so lauded, took a teaspoonful of the magic sweetmeat, raised it to his lips, and swallowed it slowly with his eyes half shut and his head bent backwards. Franz did not disturb him whilst he absorbed his favorite sweetmeat, but when he had finished, he inquired:"
+        },
+        {
+          "cn": "“那么，这宝贝究竟是什么？”",
+          "en": "“What, then, is this precious stuff?”"
+        },
+        {
+          "cn": "“您可曾听说过试图行刺菲利普·奥古斯特的‘山中老人’？”他反问道。",
+          "en": "“Did you ever hear,” he replied, “of the Old Man of the Mountain, who attempted to assassinate Philippe Auguste?”"
+        },
+        {
+          "cn": "“当然听说过。”",
+          "en": "“Of course I have.”"
+        },
+        {
+          "cn": "“那么您也知道，他统辖着一座丰饶山谷，谷上奇峰矗立，他那充满画意的名号便由此而来。谷中有哈桑·本·萨巴赫营建的华美园林，园中错落建着幽静亭台。马可·波罗记载说，他引选中的信徒入亭，令其服食一种奇草，瞬间将其带入四季花繁、硕果永熟、绝色少女环侍的天国乐园。那些沉醉者奉为真实的，实则不过一梦；但那梦境如此温柔、迷醉而销魂，令他们甘愿将身心性命卖与赐梦之主，视其号令如神谕，手刃指定目标，纵受酷刑而死亦无一声怨言，深信死亡不过是迅速重返极乐天国的渡桥——而眼前这圣草，便是天国极乐的些微初尝。”",
+          "en": "“Well, you know he reigned over a rich valley which was overhung by the mountain whence he derived his picturesque name. In this valley were magnificent gardens planted by Hassen-ben-Sabah, and in these gardens isolated pavilions. Into these pavilions he admitted the elect, and there, says Marco Polo, gave them to eat a certain herb, which transported them to Paradise, in the midst of ever-blooming shrubs, ever-ripe fruit, and ever-lovely virgins. What these happy persons took for reality was but a dream; but it was a dream so soft, so voluptuous, so enthralling, that they sold themselves body and soul to him who gave it to them, and obedient to his orders as to those of a deity, struck down the designated victim, died in torture without a murmur, believing that the death they underwent was but a quick transition to that life of delights of which the holy herb, now before you, had given them a slight foretaste.”"
+        },
+        {
+          "cn": "“原来是大麻膏（hashish）！”弗朗茨脱口叫道，“这东西我倒是听说过名字。”",
+          "en": "“Then,” cried Franz, “it is hashish! I know that—by name at least.”"
+        },
+        {
+          "cn": "“正是如此，阿拉丁先生！正是大麻膏——亚历山大港最纯净、毫无杂质的极品大麻膏，出自名家阿布·戈尔之手；世人唯独该为这人建起一座宫殿，铭刻一行碑文：感恩的世界敬献幸福的缔造者。”",
+          "en": "“That is it precisely, Signor Aladdin; it is hashish—the purest and most unadulterated hashish of Alexandria,—the hashish of Abou-Gor, the celebrated maker, the only man, the man to whom there should be built a palace, inscribed with these words, _A grateful world to the dealer in happiness_.”"
+        },
+        {
+          "cn": "“您知道吗，”弗朗茨说，“我此刻倒大起兴致，想亲身验一验您的盛赞究竟所言不虚还是言过其实。”",
+          "en": "“Do you know,” said Franz, “I have a very great inclination to judge for myself of the truth or exaggeration of your eulogies.”"
+        },
+        {
+          "cn": "“您尽管亲自评判吧，阿拉丁先生——只管评判，但切莫浅尝辄止。与世间万物一样，感官须经驯化方能领略崭新滋味，无论温柔或猛烈、悲伤或欢愉。人的天性本能抗拒这神圣之物——只因人性并非为享乐而生，反倒执迷于痛苦。待天性俯首称臣，梦境便取代现实，继而梦境主宰一切，梦化为生，生亦化为梦。那番蜕变何其惊人！唯有将尘世苦痛与幻境至乐两相对照，您才会再不愿清醒度日，只愿长梦不醒。当您自幻境重返凡尘，便如辞别那不勒斯暖春堕入拉普兰寒冬——告别天堂重返人间，跌出极乐坠入地狱！尝尝大麻膏吧，我的贵客——尝尝大麻膏吧。”",
+          "en": "“Judge for yourself, Signor Aladdin—judge, but do not confine yourself to one trial. Like everything else, we must habituate the senses to a fresh impression, gentle or violent, sad or joyous. There is a struggle in nature against this divine substance,—in nature which is not made for joy and clings to pain. Nature subdued must yield in the combat, the dream must succeed to reality, and then the dream reigns supreme, then the dream becomes life, and life becomes the dream. But what changes occur! It is only by comparing the pains of actual being with the joys of the assumed existence, that you would desire to live no longer, but to dream thus forever. When you return to this mundane sphere from your visionary world, you would seem to leave a Neapolitan spring for a Lapland winter—to quit paradise for earth—heaven for hell! Taste the hashish, guest of mine—taste the hashish.”"
+        },
+        {
+          "cn": "弗朗茨一言不发，舀起一茶匙神奇蜜膏——分量约莫与主人方才所食相当——送入口中。",
+          "en": "Franz’s only reply was to take a teaspoonful of the marvellous preparation, about as much in quantity as his host had eaten, and lift it to his mouth."
+        },
+        {
+          "cn": "“见鬼！”他咽下这味神圣蜜膏后脱口道，“我不知道它的效力是否真如您说得那么美妙，可这滋味尝起来可绝没您吹的那么可口。”",
+          "en": "“_Diable!_” he said, after having swallowed the divine preserve. “I do not know if the result will be as agreeable as you describe, but the thing does not appear to me as palatable as you say.”"
+        },
+        {
+          "cn": "“只因您的味蕾尚未习惯这味稀世珍品的崇高格调。您老实说，头一回尝牡蛎、茶、黑啤、松露以及种种您如今嗜之如命的美味时，您喜欢吗？您能理解罗马人为何拿阿魏塞进野鸡肚里，中国人为何爱吃燕窝吗？嗯？当然不能！大麻膏也是同理；只要连吃上一星期，此刻令您觉得淡而无味的滋味，届时便会化作天下无双的绝顶佳味。咱们这就移步隔壁房间吧，那是您的寝室，阿里会奉上咖啡与烟斗。”",
+          "en": "“Because your palate his not yet been attuned to the sublimity of the substances it flavors. Tell me, the first time you tasted oysters, tea, porter, truffles, and sundry other dainties which you now adore, did you like them? Could you comprehend how the Romans stuffed their pheasants with assafœtida, and the Chinese eat swallows’ nests? Eh? no! Well, it is the same with hashish; only eat for a week, and nothing in the world will seem to you to equal the delicacy of its flavor, which now appears to you flat and distasteful. Let us now go into the adjoining chamber, which is your apartment, and Ali will bring us coffee and pipes.”"
+        },
+        {
+          "cn": "二人双双起身。自称辛巴德的主人——我们也暂且像他的客人一样如此称呼他，好有个名号相别——向仆人吩咐了几句，弗朗茨则步入另一间厅室。",
+          "en": "They both arose, and while he who called himself Sinbad—and whom we have occasionally named so, that we might, like his guest, have some title by which to distinguish him—gave some orders to the servant, Franz entered still another apartment."
+        },
+        {
+          "cn": "此室陈设简约却极尽奢华。房间呈圆形，一张宽大长榻环绕四周。长榻、墙壁、穹顶与地面，通体铺满柔软蓬松胜过顶级织毯的珍贵兽皮：阿特拉斯山脉的长鬃雄狮皮、孟加拉斑纹猛虎皮、好望角花豹皮——斑纹之美宛若但丁笔下所见——还有西伯利亚熊皮、挪威狐皮，不一而足；无数兽皮层层叠叠铺陈开来，踏上去宛如漫步最松软的苔原，卧上去胜过世间最奢华的锦榻。",
+          "en": "It was simply yet richly furnished. It was round, and a large divan completely encircled it. Divan, walls, ceiling, floor, were all covered with magnificent skins as soft and downy as the richest carpets; there were heavy-maned lion-skins from Atlas, striped tiger-skins from Bengal; panther-skins from the Cape, spotted beautifully, like those that appeared to Dante; bear-skins from Siberia, fox-skins from Norway, and so on; and all these skins were strewn in profusion one on the other, so that it seemed like walking over the most mossy turf, or reclining on the most luxurious bed."
+        },
+        {
+          "cn": "二人双双斜倚长榻；触手可及处备好了茉莉木杆、琥珀烟嘴的长烟斗，支支装填妥当，根本无须续抽同一支烟斗。二人各执一支，由阿里点燃后退下煮咖啡。",
+          "en": "Both laid themselves down on the divan; chibouques with jasmine tubes and amber mouthpieces were within reach, and all prepared so that there was no need to smoke the same pipe twice. Each of them took one, which Ali lighted and then retired to prepare the coffee."
+        },
+        {
+          "cn": "一时沉寂无声：辛巴德陷入某种纵在言谈间亦从未离心的深沉思绪；弗朗茨则沉醉于品吸上等烟草时特有的静谧遐思之中——缕缕青烟仿佛拂去尘世百忧，化作满怀灵动幻景。阿里端着咖啡进来。",
+          "en": "There was a moment’s silence, during which Sinbad gave himself up to thoughts that seemed to occupy him incessantly, even in the midst of his conversation; and Franz abandoned himself to that mute reverie, into which we always sink when smoking excellent tobacco, which seems to remove with its fume all the troubles of the mind, and to give the smoker in exchange all the visions of the soul. Ali brought in the coffee."
+        },
+        {
+          "cn": "“您惯喝哪种咖啡？”陌生人问，“法式还是土耳其式？浓的还是淡的？加糖还是不加？温的还是滚烫的？随您心意，样样俱备。”",
+          "en": "“How do you take it?” inquired the unknown; “in the French or Turkish style, strong or weak, sugar or none, cool or boiling? As you please; it is ready in all ways.”"
+        },
+        {
+          "cn": "“我要土耳其式的。”弗朗茨答道。",
+          "en": "“I will take it in the Turkish style,” replied Franz."
+        },
+        {
+          "cn": "“您选对了，”主人笑道，“足见您心向东方生活。啊，东方人——世上唯有他们才懂得如何生活。至于我，”他添了一句，唇角浮起一抹未能逃过年轻人目光的奇异微笑，“等我在巴黎办完要事，便去东方终老；阁下日后若想再见我，便到开罗、巴格达或伊斯法罕去寻我吧。”",
+          "en": "“And you are right,” said his host; “it shows you have a tendency for an Oriental life. Ah, those Orientals; they are the only men who know how to live. As for me,” he added, with one of those singular smiles which did not escape the young man, “when I have completed my affairs in Paris, I shall go and die in the East; and should you wish to see me again, you must seek me at Cairo, Bagdad, or Ispahan.”"
+        },
+        {
+          "cn": "“天哪，”弗朗茨笑道，“那再容易不过了；我正觉得双肩长出鹰翼，凭这对翅膀，二十四小时我便能环游世界一周呢。”",
+          "en": "“_Ma foi_,” said Franz, “it would be the easiest thing in the world; for I feel eagle’s wings springing out at my shoulders, and with those wings I could make a tour of the world in four-and-twenty hours.”"
+        },
+        {
+          "cn": "“啊，对了，大麻膏开始起效了。好吧，展开您的双翼，飞向超凡天境吧；莫要害怕，有人在此看护您；就算您的翅膀像伊卡洛斯一样在烈日下融化，我们也在这儿托住您。”",
+          "en": "“Ah, yes, the hashish is beginning its work. Well, unfurl your wings, and fly into superhuman regions; fear nothing, there is a watch over you; and if your wings, like those of Icarus, melt before the sun, we are here to ease your fall.”"
+        },
+        {
+          "cn": "说罢他用阿拉伯语向阿里吩咐了一句；阿里躬身领命退下，却并未走远。",
+          "en": "He then said something in Arabic to Ali, who made a sign of obedience and withdrew, but not to any distance."
+        },
+        {
+          "cn": "至于弗朗茨，一股奇异蜕变已在他体内涌动。白日奔波的倦意与今夜种种挂怀尽数消散，正如将眠未眠、神智尚清醒察觉睡意袭来那一瞬。他的躯体仿佛变得轻盈如羽，感知骤然澄明敏锐，五官百感倍增其力，眼前的天地不断向远方舒展；可这不再是睡前那片笼罩着莫名隐忧的阴暗天际，而是蔚蓝、澄澈、无边无际的苍穹，集碧海之湛蓝、日光之碎金与夏风之芬芳于一身；继而，在水手们清越宏亮、若谱成乐章必为天籁的歌声里，他望见基督山岛不再是骇浪中的狰狞险礁，而是一片大漠绿洲；小船越驶越近，歌声愈发嘹亮，一曲迷醉神秘的和声直冲云霄，仿佛莱茵水妖罗蕾莱施法牵魂，又似乐神安菲翁在此筑城。",
+          "en": "As to Franz a strange transformation had taken place in him. All the bodily fatigue of the day, all the preoccupation of mind which the events of the evening had brought on, disappeared as they do at the first approach of sleep, when we are still sufficiently conscious to be aware of the coming of slumber. His body seemed to acquire an airy lightness, his perception brightened in a remarkable manner, his senses seemed to redouble their power, the horizon continued to expand; but it was not the gloomy horizon of vague alarms, and which he had seen before he slept, but a blue, transparent, unbounded horizon, with all the blue of the ocean, all the spangles of the sun, all the perfumes of the summer breeze; then, in the midst of the songs of his sailors,—songs so clear and sonorous, that they would have made a divine harmony had their notes been taken down,—he saw the Island of Monte Cristo, no longer as a threatening rock in the midst of the waves, but as an oasis in the desert; then, as his boat drew nearer, the songs became louder, for an enchanting and mysterious harmony rose to heaven, as if some Loreley had decreed to attract a soul thither, or Amphion, the enchanter, intended there to build a city."
+        },
+        {
+          "cn": "终于，小船无声无息泊岸，轻柔如双唇相触；他在连绵不绝的绝美乐声中步入岩洞。他拾级而下，或者说仿佛步下数级石阶，呼吸着宛若喀耳刻仙洞中清冽芬芳的空气——那香气既令心神迷醉如梦，又如暗火灼烧感官；睡前所见一一重现眼前，从奇特的东道主辛巴德到哑仆阿里；旋即万象渐趋模糊交融，如魔法幻灯熄灭前最后一抹光影，他又置身于雕像林立的厅堂，唯有一盏守望深夜欢梦的惨白古灯幽幽照明。",
+          "en": "At length the boat touched the shore, but without effort, without shock, as lips touch lips; and he entered the grotto amidst continued strains of most delicious melody. He descended, or rather seemed to descend, several steps, inhaling the fresh and balmy air, like that which may be supposed to reign around the grotto of Circe, formed from such perfumes as set the mind a-dreaming, and such fires as burn the very senses; and he saw again all he had seen before his sleep, from Sinbad, his singular host, to Ali, the mute attendant; then all seemed to fade away and become confused before his eyes, like the last shadows of the magic lantern before it is extinguished, and he was again in the chamber of statues, lighted only by one of those pale and antique lamps which watch in the dead of the night over the sleep of pleasure."
+        },
+        {
+          "cn": "正是那几尊丰姿绰约、魅力无穷、充满诗意的雕像，眼神迷离摄魂、笑靥含情、秀发如瀑流泻。她们是芙丽涅、克娄巴特拉与梅萨利娜——古世三大绝色名姝。旋即，在她们之间如一缕纯洁清光、如奥林匹斯众神间一位基督圣洁天使般，悄然滑过一抹贞静幽影，温柔恬淡，仿佛在放荡大理石女神前轻掩贞洁额眉。",
+          "en": "They were the same statues, rich in form, in attraction, and poesy, with eyes of fascination, smiles of love, and bright and flowing hair. They were Phryne, Cleopatra, Messalina, those three celebrated courtesans. Then among them glided like a pure ray, like a Christian angel in the midst of Olympus, one of those chaste figures, those calm shadows, those soft visions, which seemed to veil its virgin brow before these marble wantons."
+        },
+        {
+          "cn": "随后三尊雕像眸含深情款款步近，行至他斜倚的卧榻之畔：素白长裙掩足，玉颈袒露，长发如波浪倾泻，姿态令众神难拒、唯圣徒可抗，目光炽烈冷峻宛如灵蛇慑鸟；他在那既令人煎熬又令感官沉醉如遭销魂一吻的凝视前节节退守。",
+          "en": "Then the three statues advanced towards him with looks of love, and approached the couch on which he was reposing, their feet hidden in their long white tunics, their throats bare, hair flowing like waves, and assuming attitudes which the gods could not resist, but which saints withstood, and looks inflexible and ardent like those with which the serpent charms the bird; and then he gave way before looks that held him in a torturing grasp and delighted his senses as with a voluptuous kiss."
+        },
+        {
+          "cn": "弗朗茨觉得自己闭上了双眸，最后一眼瞥见那贞静幻影已将面容彻底掩于轻纱之后；紧接着，一场宛如先知许诺选民的炽烈春梦席卷而来。石雕冰唇化作烈焰，寒玉酥胸燃如熔岩；初次屈从药力的弗朗茨，只觉爱意化作痛楚、欢愉成为煎熬，滚烫双唇紧贴他干渴的嘴唇，冰凉如蛇的双臂将他紧紧缠绕。他越是挣扎抗拒这场迷离妄情，感官便越深陷其魅惑之中；终于，他在一场耗尽魂魄的搏斗后精疲力竭，缴械软倒，气喘吁吁地沉沦在众大理石女神的亲吻与奇幻大梦的魔力之下。",
+          "en": "It seemed to Franz that he closed his eyes, and in a last look about him saw the vision of modesty completely veiled; and then followed a dream of passion like that promised by the Prophet to the elect. Lips of stone turned to flame, breasts of ice became like heated lava, so that to Franz, yielding for the first time to the sway of the drug, love was a sorrow and voluptuousness a torture, as burning mouths were pressed to his thirsty lips, and he was held in cool serpent-like embraces. The more he strove against this unhallowed passion the more his senses yielded to its thrall, and at length, weary of a struggle that taxed his very soul, he gave way and sank back breathless and exhausted beneath the kisses of these marble goddesses, and the enchantment of his marvellous dream."
+        }
+      ]
+    }
+  ]
+}

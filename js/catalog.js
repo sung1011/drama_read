@@ -4,10 +4,10 @@
    voice casting, and priority multi-bucket Service Worker caching.
    ========================================================================== */
 
-window.DRAMA_CATALOG_VERSION = 37;
+window.DRAMA_CATALOG_VERSION = 38;
 
 window.DRAMA_UPCOMING_CHAPTERS = [
-  { shortLabel: "第二卷 · 第三十一章", title: "意大利——水手辛巴德", badge: "敬请期待" }
+  { shortLabel: "第二卷 · 第三十二章", title: "苏醒", badge: "敬请期待" }
 ];
 
 window.DRAMA_ARCS = [
@@ -3190,7 +3190,7 @@ window.DRAMA_CATALOG = [
   {
     id: "ch30",
     number: 30,
-    rev: 1,
+    rev: 2,
     scriptUrl: "./js/data-ch30.js",
     sourceUrl: "./data/source-ch30.json",
     shortLabel: "第三十章",
@@ -3201,7 +3201,7 @@ window.DRAMA_CATALOG = [
     sizeLabel: "2.1MB",
     factCount: 20,
     scriptLength: 56,
-    nextChapterId: null,
+    nextChapterId: "ch31",
     arcEvolution: {
       arcTag: "卷二 · 大限",
       conspiracyMilestone: "三个月宽限飞逝，莫雷尔赴巴黎求借唐格拉尔遭冷拒，九月五日上午十一点将至",
@@ -3298,6 +3298,119 @@ window.DRAMA_CATALOG = [
       "./assets/ch30/audio/c30_53.m4a",
       "./assets/ch30/audio/c30_54.m4a",
       "./assets/ch30/audio/c30_55.m4a"
+    ]
+  },
+  {
+    id: "ch31",
+    number: 31,
+    rev: 1,
+    scriptUrl: "./js/data-ch31.js",
+    sourceUrl: "./data/source-ch31.json",
+    shortLabel: "第三十一章",
+    title: "意大利——水手辛巴德",
+    fullTitle: "第二卷 第三十一章：意大利——水手辛巴德",
+    roadmapBadge: "一八三八 · 荒岛夜航",
+    cover: "./assets/ch31/bg_mc_night_campfire_boat.webp",
+    sizeLabel: "2.3MB",
+    factCount: 20,
+    scriptLength: 58,
+    nextChapterId: null,
+    arcEvolution: {
+      arcTag: "卷二 · 孤岛",
+      conspiracyMilestone: "时光跃至一八三八年初，弗朗茨与阿尔贝相约罗马狂欢节，自皮亚诺萨夜航无人荒岛基督山",
+      castEvolution: "埃皮奈男爵弗朗茨与船长加埃塔诺登场，在荒礁暗夜里受邀走进神秘东道主“水手辛巴德”的传奇之夜"
+    },
+    speakers: [
+      { key: "narrator", gender: "male" },
+      { key: "franz", gender: "male" },
+      { key: "gaetano", gender: "male" },
+      { key: "sinbad", gender: "male" }
+    ],
+    castPreview: [
+      { name: "弗朗茨", meta: "埃皮奈男爵 · 巴黎贵族", src: "./assets/ch31/franz_neutral.webp", border: "#5c8c72" },
+      { name: "加埃塔诺", meta: "意大利帆船船长", src: "./assets/ch31/gaetano_neutral.webp", border: "#c78b4a" },
+      { name: "水手辛巴德", meta: "基督山岛神秘主人", src: "./assets/ch31/sinbad_neutral.webp", border: "#c95a52" }
+    ],
+    sharedGroups: [],
+    chapterAssets: [
+      "./assets/ch31/bg_mc_night_campfire_boat.webp",
+      "./assets/ch31/bg_sinbad_crimson_salon.webp",
+      "./assets/ch31/bg_marble_feast_ali.webp",
+      "./assets/ch31/cg_hashish_divan_dream.webp",
+      "./assets/ch31/franz_neutral.webp",
+      "./assets/ch31/franz_amazed.webp",
+      "./assets/ch31/franz_serious.webp",
+      "./assets/ch31/gaetano_neutral.webp",
+      "./assets/ch31/gaetano_amused.webp",
+      "./assets/ch31/gaetano_serious.webp",
+      "./assets/ch31/sinbad_neutral.webp",
+      "./assets/ch31/sinbad_amused.webp",
+      "./assets/ch31/sinbad_intense.webp"
+    ],
+    audioAssets: [
+      "./assets/ch31/audio/c31_01.m4a",
+      "./assets/ch31/audio/c31_02.m4a",
+      "./assets/ch31/audio/c31_03.m4a",
+      "./assets/ch31/audio/c31_04.m4a",
+      "./assets/ch31/audio/c31_05.m4a",
+      "./assets/ch31/audio/c31_06.m4a",
+      "./assets/ch31/audio/c31_07.m4a",
+      "./assets/ch31/audio/c31_08.m4a",
+      "./assets/ch31/audio/c31_09.m4a",
+      "./assets/ch31/audio/c31_10.m4a",
+      "./assets/ch31/audio/c31_11.m4a",
+      "./assets/ch31/audio/c31_12.m4a",
+      "./assets/ch31/audio/c31_13.m4a",
+      "./assets/ch31/audio/c31_14.m4a",
+      "./assets/ch31/audio/c31_15.m4a",
+      "./assets/ch31/audio/c31_16.m4a",
+      "./assets/ch31/audio/c31_16__e1_0.m4a",
+      "./assets/ch31/audio/c31_16__e1_1.m4a",
+      "./assets/ch31/audio/c31_16__e1_2.m4a",
+      "./assets/ch31/audio/c31_17.m4a",
+      "./assets/ch31/audio/c31_18.m4a",
+      "./assets/ch31/audio/c31_19.m4a",
+      "./assets/ch31/audio/c31_20.m4a",
+      "./assets/ch31/audio/c31_21.m4a",
+      "./assets/ch31/audio/c31_22.m4a",
+      "./assets/ch31/audio/c31_23.m4a",
+      "./assets/ch31/audio/c31_24.m4a",
+      "./assets/ch31/audio/c31_24__e1_0.m4a",
+      "./assets/ch31/audio/c31_24__e1_1.m4a",
+      "./assets/ch31/audio/c31_24__e1_2.m4a",
+      "./assets/ch31/audio/c31_25.m4a",
+      "./assets/ch31/audio/c31_26.m4a",
+      "./assets/ch31/audio/c31_27.m4a",
+      "./assets/ch31/audio/c31_28.m4a",
+      "./assets/ch31/audio/c31_29.m4a",
+      "./assets/ch31/audio/c31_30.m4a",
+      "./assets/ch31/audio/c31_31.m4a",
+      "./assets/ch31/audio/c31_32.m4a",
+      "./assets/ch31/audio/c31_33.m4a",
+      "./assets/ch31/audio/c31_34.m4a",
+      "./assets/ch31/audio/c31_35.m4a",
+      "./assets/ch31/audio/c31_36.m4a",
+      "./assets/ch31/audio/c31_37.m4a",
+      "./assets/ch31/audio/c31_38.m4a",
+      "./assets/ch31/audio/c31_39.m4a",
+      "./assets/ch31/audio/c31_40.m4a",
+      "./assets/ch31/audio/c31_41.m4a",
+      "./assets/ch31/audio/c31_42.m4a",
+      "./assets/ch31/audio/c31_43.m4a",
+      "./assets/ch31/audio/c31_45.m4a",
+      "./assets/ch31/audio/c31_46.m4a",
+      "./assets/ch31/audio/c31_47.m4a",
+      "./assets/ch31/audio/c31_48.m4a",
+      "./assets/ch31/audio/c31_49.m4a",
+      "./assets/ch31/audio/c31_50.m4a",
+      "./assets/ch31/audio/c31_51.m4a",
+      "./assets/ch31/audio/c31_52.m4a",
+      "./assets/ch31/audio/c31_53.m4a",
+      "./assets/ch31/audio/c31_54.m4a",
+      "./assets/ch31/audio/c31_55.m4a",
+      "./assets/ch31/audio/c31_56.m4a",
+      "./assets/ch31/audio/c31_57.m4a",
+      "./assets/ch31/audio/c31_58.m4a"
     ]
   }
 ];
