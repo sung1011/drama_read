@@ -4,10 +4,10 @@
    voice casting, and priority multi-bucket Service Worker caching.
    ========================================================================== */
 
-window.DRAMA_CATALOG_VERSION = 38;
+window.DRAMA_CATALOG_VERSION = 39;
 
 window.DRAMA_UPCOMING_CHAPTERS = [
-  { shortLabel: "第二卷 · 第三十二章", title: "苏醒", badge: "敬请期待" }
+  { shortLabel: "第二卷 · 第三十三章", title: "罗马强盗", badge: "敬请期待" }
 ];
 
 window.DRAMA_ARCS = [
@@ -167,6 +167,16 @@ window.DRAMA_SHARED_ASSETS = {
   penelon: [
     "./assets/ch29/penelon_neutral.webp",
     "./assets/ch29/penelon_serious.webp"
+  ],
+  franz: [
+    "./assets/ch31/franz_neutral.webp",
+    "./assets/ch31/franz_amazed.webp",
+    "./assets/ch31/franz_serious.webp"
+  ],
+  gaetano: [
+    "./assets/ch31/gaetano_neutral.webp",
+    "./assets/ch31/gaetano_amused.webp",
+    "./assets/ch31/gaetano_serious.webp"
   ]
 };
 
@@ -3303,7 +3313,7 @@ window.DRAMA_CATALOG = [
   {
     id: "ch31",
     number: 31,
-    rev: 1,
+    rev: 2,
     scriptUrl: "./js/data-ch31.js",
     sourceUrl: "./data/source-ch31.json",
     shortLabel: "第三十一章",
@@ -3314,7 +3324,7 @@ window.DRAMA_CATALOG = [
     sizeLabel: "2.3MB",
     factCount: 20,
     scriptLength: 58,
-    nextChapterId: null,
+    nextChapterId: "ch32",
     arcEvolution: {
       arcTag: "卷二 · 孤岛",
       conspiracyMilestone: "时光跃至一八三八年初，弗朗茨与阿尔贝相约罗马狂欢节，自皮亚诺萨夜航无人荒岛基督山",
@@ -3331,18 +3341,12 @@ window.DRAMA_CATALOG = [
       { name: "加埃塔诺", meta: "意大利帆船船长", src: "./assets/ch31/gaetano_neutral.webp", border: "#c78b4a" },
       { name: "水手辛巴德", meta: "基督山岛神秘主人", src: "./assets/ch31/sinbad_neutral.webp", border: "#c95a52" }
     ],
-    sharedGroups: [],
+    sharedGroups: ["franz", "gaetano"],
     chapterAssets: [
       "./assets/ch31/bg_mc_night_campfire_boat.webp",
       "./assets/ch31/bg_sinbad_crimson_salon.webp",
       "./assets/ch31/bg_marble_feast_ali.webp",
       "./assets/ch31/cg_hashish_divan_dream.webp",
-      "./assets/ch31/franz_neutral.webp",
-      "./assets/ch31/franz_amazed.webp",
-      "./assets/ch31/franz_serious.webp",
-      "./assets/ch31/gaetano_neutral.webp",
-      "./assets/ch31/gaetano_amused.webp",
-      "./assets/ch31/gaetano_serious.webp",
       "./assets/ch31/sinbad_neutral.webp",
       "./assets/ch31/sinbad_amused.webp",
       "./assets/ch31/sinbad_intense.webp"
@@ -3411,6 +3415,112 @@ window.DRAMA_CATALOG = [
       "./assets/ch31/audio/c31_56.m4a",
       "./assets/ch31/audio/c31_57.m4a",
       "./assets/ch31/audio/c31_58.m4a"
+    ]
+  },
+  {
+    id: "ch32",
+    number: 32,
+    rev: 1,
+    scriptUrl: "./js/data-ch32.js",
+    sourceUrl: "./data/source-ch32.json",
+    shortLabel: "第三十二章",
+    title: "苏醒",
+    fullTitle: "第二卷 第三十二章：苏醒",
+    roadmapBadge: "一八三八 · 孤洞苏醒",
+    cover: "./assets/ch32/bg_heather_grotto_morning.webp",
+    sizeLabel: "1.8MB",
+    factCount: 18,
+    scriptLength: 55,
+    nextChapterId: null,
+    arcEvolution: {
+      arcTag: "卷二 · 罗马",
+      conspiracyMilestone: "孤岛奇梦初醒，火把探壁无果、快艇隐没韦基奥港，弗朗茨抵罗马伦敦旅馆重逢阿尔贝",
+      castEvolution: "莫尔塞夫子爵阿尔贝与伦敦旅馆老板帕斯特里尼登场，同层神秘富绅与全城无马僵局初现"
+    },
+    speakers: [
+      { key: "narrator", gender: "male" },
+      { key: "franz", gender: "male" },
+      { key: "gaetano", gender: "male" },
+      { key: "albert", gender: "male" },
+      { key: "pastrini", gender: "male" }
+    ],
+    castPreview: [
+      { name: "弗朗茨", meta: "埃皮奈男爵 · 巴黎贵族", src: "./assets/ch31/franz_neutral.webp", border: "#5c8c72" },
+      { name: "加埃塔诺", meta: "意大利帆船船长", src: "./assets/ch31/gaetano_neutral.webp", border: "#c78b4a" },
+      { name: "阿尔贝", meta: "莫尔塞夫子爵 · 巴黎贵族", src: "./assets/ch32/albert_neutral.webp", border: "#6d96ba" },
+      { name: "帕斯特里尼", meta: "罗马伦敦旅馆老板", src: "./assets/ch32/pastrini_neutral.webp", border: "#b88b5a" }
+    ],
+    sharedGroups: ["franz", "gaetano"],
+    chapterAssets: [
+      "./assets/ch32/bg_heather_grotto_morning.webp",
+      "./assets/ch32/bg_torch_granite_search.webp",
+      "./assets/ch32/bg_rome_hotel_londres.webp",
+      "./assets/ch32/albert_neutral.webp",
+      "./assets/ch32/albert_amused.webp",
+      "./assets/ch32/pastrini_neutral.webp",
+      "./assets/ch32/pastrini_apologetic.webp"
+    ],
+    audioAssets: [
+      "./assets/ch32/audio/c32_01.m4a",
+      "./assets/ch32/audio/c32_02.m4a",
+      "./assets/ch32/audio/c32_03.m4a",
+      "./assets/ch32/audio/c32_04.m4a",
+      "./assets/ch32/audio/c32_05.m4a",
+      "./assets/ch32/audio/c32_06.m4a",
+      "./assets/ch32/audio/c32_07.m4a",
+      "./assets/ch32/audio/c32_08.m4a",
+      "./assets/ch32/audio/c32_09.m4a",
+      "./assets/ch32/audio/c32_10.m4a",
+      "./assets/ch32/audio/c32_11.m4a",
+      "./assets/ch32/audio/c32_12.m4a",
+      "./assets/ch32/audio/c32_13.m4a",
+      "./assets/ch32/audio/c32_14.m4a",
+      "./assets/ch32/audio/c32_15.m4a",
+      "./assets/ch32/audio/c32_16.m4a",
+      "./assets/ch32/audio/c32_17.m4a",
+      "./assets/ch32/audio/c32_18.m4a",
+      "./assets/ch32/audio/c32_18__e1_0.m4a",
+      "./assets/ch32/audio/c32_18__e1_1.m4a",
+      "./assets/ch32/audio/c32_18__e1_2.m4a",
+      "./assets/ch32/audio/c32_19.m4a",
+      "./assets/ch32/audio/c32_20.m4a",
+      "./assets/ch32/audio/c32_21.m4a",
+      "./assets/ch32/audio/c32_22.m4a",
+      "./assets/ch32/audio/c32_23.m4a",
+      "./assets/ch32/audio/c32_23b.m4a",
+      "./assets/ch32/audio/c32_24.m4a",
+      "./assets/ch32/audio/c32_25.m4a",
+      "./assets/ch32/audio/c32_26.m4a",
+      "./assets/ch32/audio/c32_27.m4a",
+      "./assets/ch32/audio/c32_28.m4a",
+      "./assets/ch32/audio/c32_29.m4a",
+      "./assets/ch32/audio/c32_30.m4a",
+      "./assets/ch32/audio/c32_31.m4a",
+      "./assets/ch32/audio/c32_32.m4a",
+      "./assets/ch32/audio/c32_33.m4a",
+      "./assets/ch32/audio/c32_34.m4a",
+      "./assets/ch32/audio/c32_35.m4a",
+      "./assets/ch32/audio/c32_35b.m4a",
+      "./assets/ch32/audio/c32_35c.m4a",
+      "./assets/ch32/audio/c32_36.m4a",
+      "./assets/ch32/audio/c32_37.m4a",
+      "./assets/ch32/audio/c32_38.m4a",
+      "./assets/ch32/audio/c32_39.m4a",
+      "./assets/ch32/audio/c32_40.m4a",
+      "./assets/ch32/audio/c32_40b.m4a",
+      "./assets/ch32/audio/c32_40c.m4a",
+      "./assets/ch32/audio/c32_41.m4a",
+      "./assets/ch32/audio/c32_42.m4a",
+      "./assets/ch32/audio/c32_42b.m4a",
+      "./assets/ch32/audio/c32_43.m4a",
+      "./assets/ch32/audio/c32_43__e1_0.m4a",
+      "./assets/ch32/audio/c32_43__e1_1.m4a",
+      "./assets/ch32/audio/c32_43__e1_2.m4a",
+      "./assets/ch32/audio/c32_43b.m4a",
+      "./assets/ch32/audio/c32_44.m4a",
+      "./assets/ch32/audio/c32_45.m4a",
+      "./assets/ch32/audio/c32_47.m4a",
+      "./assets/ch32/audio/c32_48.m4a"
     ]
   }
 ];

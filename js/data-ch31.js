@@ -24,7 +24,7 @@ window.DRAMA_CHAPTERS.push({
     { label: "秘宴奇人", value: "辛巴德与阿拉丁 · 哑仆阿里换命旧事" },
     { label: "东方幻梦", value: "阿布·戈尔大麻膏 · 兽皮圆厅与雕像梦" }
   ],
-  nextChapterId: null,
+  nextChapterId: "ch32",
   nextChapterPreview: "第三十二章《苏醒》即将启幕：晨光穿透基督山岩洞，大梦初醒的弗朗茨寻访昨夜痕迹，随即启程奔赴罗马与同伴阿尔贝会合。",
   sizeLabel: "2.3MB",
   roadmapBadge: "一八三八 · 荒岛夜航",
@@ -1033,6 +1033,7 @@ window.DRAMA_CHAPTERS.push({
       sourceIdx: 2,
       text: "弗朗茨扯下手帕惊呆：主人约四十岁、着突尼斯金绣装插弯刀，苍白俊美如久埋地下，四壁绯红锦缎。",
       covers: ["F31_12"],
+      unlockChars: ["sinbad"],
       callback: {
         fromLabel: "第二十四章 · 第三幕",
         title: "九年前的斯帕达荒洞旧址",
@@ -1480,7 +1481,7 @@ window.DRAMA_CHAPTERS.push({
         title: "《弗朗茨男爵托斯卡纳航程与基督山夜宴录》",
         subtitle: "点选四处带暗红虚线标记的原档线索，复核“水手辛巴德”的惊人真相碎片",
         envelope: "1838年意大利壮游札记 · 埃皮奈男爵私藏",
-        waxSeal: "基督山孤岛 · 秘宴手记",
+        waxSeal: "宴",
         dateLine: "托斯卡纳海域 · 一八三八年初",
         salutation: "自里窝那至基督山岛航行备忘：",
         handwritingStyle: "dossier",

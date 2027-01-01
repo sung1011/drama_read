@@ -540,7 +540,10 @@
     bg_mc_night_campfire_boat: "storm_cliff",
     bg_sinbad_crimson_salon: "palace_hearth",
     bg_marble_feast_ali: "palace_hearth",
-    cg_hashish_divan_dream: "palace_hearth"
+    cg_hashish_divan_dream: "palace_hearth",
+    bg_heather_grotto_morning: "catalan",
+    bg_torch_granite_search: "dungeon_drip",
+    bg_rome_hotel_londres: "tavern"
   };
 
   const AMBIENT_PRESETS = {
@@ -2723,7 +2726,9 @@
     unknown: "#4f7ca8",
     franz: "#5c8c72",
     gaetano: "#c78b4a",
-    sinbad: "#c95a52"
+    sinbad: "#c95a52",
+    albert: "#6d96ba",
+    pastrini: "#b88b5a"
   };
 
   function getSpeakerAccentColor(speakerKey) {
@@ -5512,7 +5517,8 @@
     { ch: "ch28", short: "监狱名册", title: "《伊夫堡监狱名册与三纸原档》" },
     { ch: "ch29", short: "展期清单", title: "《莫雷尔父子公司展期票据总清单》" },
     { ch: "ch30", short: "红袋急函", title: "《水手辛巴德急函、收讫票据与嫁妆纸条》" },
-    { ch: "ch31", short: "夜宴札记", title: "《弗朗茨男爵托斯卡纳航程与基督山夜宴录》" }
+    { ch: "ch31", short: "夜宴札记", title: "《弗朗茨男爵托斯卡纳航程与基督山夜宴录》" },
+    { ch: "ch32", short: "罗马重逢", title: "《基督山苏醒勘洞与罗马旅馆重逢记》" }
   ];
 
   function resolveChoiceTraits(chapterId, node, opt, optIdx) {
@@ -5972,9 +5978,17 @@
     },
     {
       id: "rome", name: "罗马 · 斯帕达旧宅", sub: "CH.18 · 1498 溯源", x: 432, y: 192, anchor: "start", lx: 448, ly: 190,
-      color: "#7cb497", unlockChs: ["ch18"], jumpCh: "ch18", img: "./assets/ch18/bg_burnt_parchment_morning.webp",
+      color: "#7cb497", unlockChs: ["ch18", "ch32"], jumpCh: "ch18", img: "./assets/ch18/bg_burnt_parchment_morning.webp",
       badge: "1498 毒宴与隐墨",
-      desc: "法利亚神父在罗马斯帕达公爵书斋借炉烬意外烤出 1498 年切萨雷·斯帕达枢机的隐墨遗嘱，揭开尘封三百年的二百万埃居秘藏。"
+      desc: "法利亚神父在罗马斯帕达公爵书斋借炉烬意外烤出 1498 年切萨雷·斯帕达枢机的隐墨遗嘱，揭开尘封三百年的二百万埃居秘藏。",
+      stages: [
+        {
+          whenSolved: "ch32",
+          sub: "罗马 · 至CH.32", jumpCh: "ch32", img: "./assets/ch32/bg_rome_hotel_londres.webp",
+          badge: "1838 · 狂欢节与伦敦旅馆",
+          desc: "一八三八年狂欢节前夜，自基督山岛梦醒离去的弗朗茨抵达罗马海关广场，在西班牙广场伦敦旅馆三楼重逢挚友阿尔贝，却撞见同层神秘富绅包房与全城无车无马的奇局。"
+        }
+      ]
     },
     {
       id: "montecristo", name: "✦ 基督山岛", sub: "CH.01 / 18–19", x: 362, y: 228, anchor: "middle", lx: 362, ly: 254,
