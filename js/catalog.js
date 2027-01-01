@@ -4,7 +4,7 @@
    voice casting, and priority multi-bucket Service Worker caching.
    ========================================================================== */
 
-window.DRAMA_CATALOG_VERSION = 39;
+window.DRAMA_CATALOG_VERSION = 40;
 
 window.DRAMA_UPCOMING_CHAPTERS = [
   { shortLabel: "第二卷 · 第三十三章", title: "罗马强盗", badge: "敬请期待" }
@@ -3090,7 +3090,7 @@ window.DRAMA_CATALOG = [
   {
     id: "ch29",
     number: 29,
-    rev: 2,
+    rev: 3,
     scriptUrl: "./js/data-ch29.js",
     sourceUrl: "./data/source-ch29.json",
     shortLabel: "第二十九章",
@@ -3200,7 +3200,7 @@ window.DRAMA_CATALOG = [
   {
     id: "ch30",
     number: 30,
-    rev: 2,
+    rev: 3,
     scriptUrl: "./js/data-ch30.js",
     sourceUrl: "./data/source-ch30.json",
     shortLabel: "第三十章",

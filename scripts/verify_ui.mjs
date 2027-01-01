@@ -752,6 +752,7 @@ async function main() {
                 document.querySelector('#deduce-link-canvas .link-suspect-card[data-sid="' + lid + '"]')?.click();
                 await wait(90);
               }
+              await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
               const paths = document.querySelectorAll("#deduce-link-svg path").length;
               const solved = !document.getElementById("io-footer")?.classList.contains("hidden");
               document.getElementById("interactive-overlay")?.classList.add("hidden");

@@ -362,7 +362,14 @@ for (const ch of chapters) {
         fail(`[Document] ${id}.SCRIPT[${idx}] DOCUMENT_INSPECT missing valid document { title, paragraphs, marks }`);
       } else {
         if (!doc.eyebrow) fail(`[Document] ${id}.SCRIPT[${idx}] missing canonical document.eyebrow`);
-        if (doc.waxSeal === undefined) fail(`[Document] ${id}.SCRIPT[${idx}] missing canonical document.waxSeal (do not use sealText)`);
+        if (doc.waxSeal === undefined) {
+          fail(`[Document] ${id}.SCRIPT[${idx}] missing canonical document.waxSeal (do not use sealText)`);
+        } else {
+          const sealTrimmed = String(doc.waxSeal).trim();
+          if (!sealTrimmed || sealTrimmed.length > 2) {
+            fail(`[Document] ${id}.SCRIPT[${idx}] document.waxSeal must be 1–2 chars for circular wax seal (got "${doc.waxSeal}")`);
+          }
+        }
         if (!doc.doneButtonLabel && !doc.closeLabel) fail(`[Document] ${id}.SCRIPT[${idx}] missing document.doneButtonLabel/closeLabel`);
         for (const [mi, m] of doc.marks.entries()) {
           if (!m.label) fail(`[Document] ${id}.SCRIPT[${idx}].document.marks[${mi}] missing canonical label (do not use title)`);
