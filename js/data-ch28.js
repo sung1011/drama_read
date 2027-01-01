@@ -20,7 +20,7 @@ window.DRAMA_CHAPTERS.push({
     { name: "德·博维尔", meta: "马赛皇家监狱督察", src: "./assets/ch14/inspector_neutral.webp", border: "#5c6d82" },
     { name: "马赛市长", meta: "恪守分寸的市政长官", src: "./assets/ch28/mayor_neutral.webp", border: "#9a8a74" }
   ],
-  nextChapterId: null,
+  nextChapterId: "ch29",
   nextChapterPreview: "第二十九章《莫雷尔父子公司》即将启幕：握有二十万债权的英国人，即将叩响莫雷尔商行冷清的大门。",
   sizeLabel: "1.9MB",
   roadmapBadge: "罗马银行访客重返马赛",

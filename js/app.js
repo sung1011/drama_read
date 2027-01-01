@@ -528,7 +528,11 @@
     bg_mayor_office_marseille: "harbor",
     bg_boville_parlor_notes: "study_quill",
     bg_boville_study_register: "study_quill",
-    cg_handwriting_match_theft: "study_quill"
+    cg_handwriting_match_theft: "study_quill",
+    bg_morrel_deserted_office: "study_quill",
+    bg_morrel_study_ledger: "study_quill",
+    bg_pharaon_crew_tidings: "harbor",
+    cg_staircase_sinbad_oath: "harbor"
   };
 
   const AMBIENT_PRESETS = {
@@ -2700,7 +2704,11 @@
     abbe: "#8b9bb4",
     carconte: "#9c7a6b",
     englishman: "#4f7ca8",
-    mayor: "#9a8a74"
+    mayor: "#9a8a74",
+    julie: "#d89aa6",
+    emmanuel: "#6d96ba",
+    cocles: "#a8987a",
+    penelon: "#b87a4b"
   };
 
   function getSpeakerAccentColor(speakerKey) {
@@ -5484,7 +5492,8 @@
     { ch: "ch25", short: "三港密卷", title: "《里窝那—热那亚—马赛“神秘人”行踪密卷》" },
     { ch: "ch26", short: "客栈探录", title: "《加尔桥客栈遗赠试探录》" },
     { ch: "ch27", short: "往事清算", title: "《加尔桥客栈往事清算卷》" },
-    { ch: "ch28", short: "监狱名册", title: "《伊夫堡监狱名册与三纸原档》" }
+    { ch: "ch28", short: "监狱名册", title: "《伊夫堡监狱名册与三纸原档》" },
+    { ch: "ch29", short: "展期清单", title: "《莫雷尔父子公司展期票据总清单》" }
   ];
 
   function resolveChoiceTraits(chapterId, node, opt, optIdx) {
@@ -5900,10 +5909,16 @@
     },
     {
       id: "marseille", name: "马赛旧港 · 加泰罗尼亚村", sub: "CH.01–07, 09, 13", x: 204, y: 132, anchor: "start", lx: 224, ly: 124,
-      color: "#ebd29b", unlockChs: ["ch01", "ch25", "ch28"], jumpCh: "ch01", img: "./assets/ch01/bg_harbor.webp",
+      color: "#ebd29b", unlockChs: ["ch01", "ch25", "ch28", "ch29"], jumpCh: "ch01", img: "./assets/ch01/bg_harbor.webp",
       badge: "第一卷核心舞台",
       desc: "圣约翰堡旧港、梅扬林荫道四楼、加泰罗尼亚枯叶色小屋、拉雷泽尔沃酒馆订婚宴与司法书房——爱德蒙的爱情、荣耀与冤狱皆于此交锋。",
       stages: [
+        {
+          whenSolved: "ch29",
+          sub: "CH.01–07, 09, 13, 25, 28–29", jumpCh: "ch29", img: "./assets/ch29/cg_staircase_sinbad_oath.webp",
+          badge: "莫雷尔商行 · 三月之约",
+          desc: "1829年6月5日，法老号沉没而八名船员获吉伦特号救起。罗马银行英国访客归集287,500法郎债单后独担全责展期三个月至九月五日上午十一时，阶前嘱托朱莉静候“水手辛巴德”密信并院中召见佩内隆。"
+        },
         {
           whenSolved: "ch28",
           sub: "CH.01–07, 09, 13, 25, 28", jumpCh: "ch28", img: "./assets/ch28/bg_boville_study_register.webp",

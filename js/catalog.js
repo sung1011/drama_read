@@ -4,10 +4,10 @@
    voice casting, and priority multi-bucket Service Worker caching.
    ========================================================================== */
 
-window.DRAMA_CATALOG_VERSION = 35;
+window.DRAMA_CATALOG_VERSION = 36;
 
 window.DRAMA_UPCOMING_CHAPTERS = [
-  { shortLabel: "第二卷 · 第二十九章", title: "莫雷尔父子公司", badge: "敬请期待" }
+  { shortLabel: "第二卷 · 第三十章", title: "九月五日", badge: "敬请期待" }
 ];
 
 window.DRAMA_ARCS = [
@@ -143,6 +143,11 @@ window.DRAMA_SHARED_ASSETS = {
     "./assets/ch14/inspector_stern.webp",
     "./assets/ch28/inspector_anxious.webp",
     "./assets/ch28/inspector_joy.webp"
+  ],
+  englishman: [
+    "./assets/ch28/englishman_neutral.webp",
+    "./assets/ch28/englishman_amused.webp",
+    "./assets/ch28/englishman_serious.webp"
   ]
 };
 
@@ -2961,7 +2966,7 @@ window.DRAMA_CATALOG = [
   {
     id: "ch28",
     number: 28,
-    rev: 1,
+    rev: 2,
     scriptUrl: "./js/data-ch28.js",
     sourceUrl: "./data/source-ch28.json",
     shortLabel: "第二十八章",
@@ -2972,7 +2977,7 @@ window.DRAMA_CATALOG = [
     sizeLabel: "1.9MB",
     factCount: 20,
     scriptLength: 48,
-    nextChapterId: null,
+    nextChapterId: "ch29",
     arcEvolution: {
       arcTag: "卷二 · 名册",
       conspiracyMilestone: "加尔桥长谈次日，罗马汤姆森与弗伦奇银行英国访客踏入马赛市政厅并叩响诺艾耶街十五号监狱督察之门",
@@ -2989,15 +2994,12 @@ window.DRAMA_CATALOG = [
       { name: "德·博维尔", meta: "马赛皇家监狱督察", src: "./assets/ch14/inspector_neutral.webp", border: "#5c6d82" },
       { name: "马赛市长", meta: "恪守分寸的市政长官", src: "./assets/ch28/mayor_neutral.webp", border: "#9a8a74" }
     ],
-    sharedGroups: ["inspector", "morrel", "faria", "edmond", "villefort", "noirtier", "danglars"],
+    sharedGroups: ["inspector", "englishman", "morrel", "faria", "edmond", "villefort", "noirtier", "danglars"],
     chapterAssets: [
       "./assets/ch28/bg_mayor_office_marseille.webp",
       "./assets/ch28/bg_boville_parlor_notes.webp",
       "./assets/ch28/bg_boville_study_register.webp",
       "./assets/ch28/cg_handwriting_match_theft.webp",
-      "./assets/ch28/englishman_neutral.webp",
-      "./assets/ch28/englishman_amused.webp",
-      "./assets/ch28/englishman_serious.webp",
       "./assets/ch28/mayor_neutral.webp"
     ],
     audioAssets: [
@@ -3054,6 +3056,127 @@ window.DRAMA_CATALOG = [
       "./assets/ch28/audio/c28_43b.m4a",
       "./assets/ch28/audio/c28_44.m4a",
       "./assets/ch28/audio/c28_45.m4a"
+    ]
+  },
+  {
+    id: "ch29",
+    number: 29,
+    rev: 1,
+    scriptUrl: "./js/data-ch29.js",
+    sourceUrl: "./data/source-ch29.json",
+    shortLabel: "第二十九章",
+    title: "莫雷尔父子公司",
+    fullTitle: "第二卷 第二十九章：莫雷尔父子公司",
+    roadmapBadge: "寂寥商行 · 债主登门",
+    cover: "./assets/ch29/bg_morrel_deserted_office.webp",
+    sizeLabel: "2.1MB",
+    factCount: 20,
+    scriptLength: 60,
+    nextChapterId: null,
+    arcEvolution: {
+      arcTag: "卷二 · 商行",
+      conspiracyMilestone: "拜访博维尔次日，罗马银行英国访客叩响仅剩埃马纽埃尔与独眼出纳科克莱斯留守的莫雷尔商行大门",
+      castEvolution: "莫雷尔父子公司全员登场：五十岁白发船东莫雷尔、爱女朱莉、留守职员埃马纽埃尔、独眼出纳科克莱斯与老舵手佩内隆"
+    },
+    speakers: [
+      { key: "narrator", gender: "male" },
+      { key: "morrel", gender: "male" },
+      { key: "englishman", gender: "male" },
+      { key: "julie", gender: "female" },
+      { key: "emmanuel", gender: "male" },
+      { key: "cocles", gender: "male" },
+      { key: "penelon", gender: "male" }
+    ],
+    castPreview: [
+      { name: "莫雷尔", meta: "马赛船东 · 50岁", src: "./assets/ch01/morrel_anxious.webp", border: "#d9a452" },
+      { name: "英国访客", meta: "罗马银行机要职员", src: "./assets/ch28/englishman_neutral.webp", border: "#4f7ca8" },
+      { name: "朱莉", meta: "莫雷尔之女 · 16–17岁", src: "./assets/ch29/julie_neutral.webp", border: "#d89aa6" },
+      { name: "科克莱斯", meta: "独眼老出纳", src: "./assets/ch29/cocles_neutral.webp", border: "#a8987a" }
+    ],
+    sharedGroups: ["morrel", "englishman"],
+    chapterAssets: [
+      "./assets/ch29/bg_morrel_deserted_office.webp",
+      "./assets/ch29/bg_morrel_study_ledger.webp",
+      "./assets/ch29/bg_pharaon_crew_tidings.webp",
+      "./assets/ch29/cg_staircase_sinbad_oath.webp",
+      "./assets/ch29/julie_neutral.webp",
+      "./assets/ch29/julie_tears.webp",
+      "./assets/ch29/julie_joy.webp",
+      "./assets/ch29/emmanuel_neutral.webp",
+      "./assets/ch29/emmanuel_serious.webp",
+      "./assets/ch29/emmanuel_joy.webp",
+      "./assets/ch29/cocles_neutral.webp",
+      "./assets/ch29/cocles_grief.webp",
+      "./assets/ch29/cocles_joy.webp",
+      "./assets/ch29/penelon_neutral.webp",
+      "./assets/ch29/penelon_serious.webp"
+    ],
+    audioAssets: [
+      "./assets/ch29/audio/c29_01.m4a",
+      "./assets/ch29/audio/c29_02.m4a",
+      "./assets/ch29/audio/c29_03.m4a",
+      "./assets/ch29/audio/c29_04.m4a",
+      "./assets/ch29/audio/c29_05.m4a",
+      "./assets/ch29/audio/c29_06.m4a",
+      "./assets/ch29/audio/c29_07.m4a",
+      "./assets/ch29/audio/c29_08.m4a",
+      "./assets/ch29/audio/c29_09.m4a",
+      "./assets/ch29/audio/c29_10.m4a",
+      "./assets/ch29/audio/c29_11.m4a",
+      "./assets/ch29/audio/c29_12.m4a",
+      "./assets/ch29/audio/c29_13.m4a",
+      "./assets/ch29/audio/c29_14.m4a",
+      "./assets/ch29/audio/c29_15.m4a",
+      "./assets/ch29/audio/c29_16.m4a",
+      "./assets/ch29/audio/c29_17.m4a",
+      "./assets/ch29/audio/c29_18.m4a",
+      "./assets/ch29/audio/c29_19.m4a",
+      "./assets/ch29/audio/c29_19__e1_0.m4a",
+      "./assets/ch29/audio/c29_19__e1_1.m4a",
+      "./assets/ch29/audio/c29_19__e1_2.m4a",
+      "./assets/ch29/audio/c29_20.m4a",
+      "./assets/ch29/audio/c29_21.m4a",
+      "./assets/ch29/audio/c29_22.m4a",
+      "./assets/ch29/audio/c29_23.m4a",
+      "./assets/ch29/audio/c29_24.m4a",
+      "./assets/ch29/audio/c29_25.m4a",
+      "./assets/ch29/audio/c29_26.m4a",
+      "./assets/ch29/audio/c29_27.m4a",
+      "./assets/ch29/audio/c29_28.m4a",
+      "./assets/ch29/audio/c29_29.m4a",
+      "./assets/ch29/audio/c29_30.m4a",
+      "./assets/ch29/audio/c29_31.m4a",
+      "./assets/ch29/audio/c29_32.m4a",
+      "./assets/ch29/audio/c29_33.m4a",
+      "./assets/ch29/audio/c29_34.m4a",
+      "./assets/ch29/audio/c29_35.m4a",
+      "./assets/ch29/audio/c29_36.m4a",
+      "./assets/ch29/audio/c29_37.m4a",
+      "./assets/ch29/audio/c29_38.m4a",
+      "./assets/ch29/audio/c29_39.m4a",
+      "./assets/ch29/audio/c29_40.m4a",
+      "./assets/ch29/audio/c29_41.m4a",
+      "./assets/ch29/audio/c29_42.m4a",
+      "./assets/ch29/audio/c29_43.m4a",
+      "./assets/ch29/audio/c29_44.m4a",
+      "./assets/ch29/audio/c29_45.m4a",
+      "./assets/ch29/audio/c29_45__e1_0.m4a",
+      "./assets/ch29/audio/c29_45__e1_1.m4a",
+      "./assets/ch29/audio/c29_45__e1_2.m4a",
+      "./assets/ch29/audio/c29_46.m4a",
+      "./assets/ch29/audio/c29_47.m4a",
+      "./assets/ch29/audio/c29_48.m4a",
+      "./assets/ch29/audio/c29_49.m4a",
+      "./assets/ch29/audio/c29_50.m4a",
+      "./assets/ch29/audio/c29_51.m4a",
+      "./assets/ch29/audio/c29_53.m4a",
+      "./assets/ch29/audio/c29_54.m4a",
+      "./assets/ch29/audio/c29_55.m4a",
+      "./assets/ch29/audio/c29_56.m4a",
+      "./assets/ch29/audio/c29_57.m4a",
+      "./assets/ch29/audio/c29_58.m4a",
+      "./assets/ch29/audio/c29_59.m4a",
+      "./assets/ch29/audio/c29_60.m4a"
     ]
   }
 ];
