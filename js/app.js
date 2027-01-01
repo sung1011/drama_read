@@ -532,7 +532,11 @@
     bg_morrel_deserted_office: "study_quill",
     bg_morrel_study_ledger: "study_quill",
     bg_pharaon_crew_tidings: "harbor",
-    cg_staircase_sinbad_oath: "harbor"
+    cg_staircase_sinbad_oath: "harbor",
+    bg_morrel_pistols_farewell: "study_quill",
+    bg_meilhan_red_purse_note: "attic",
+    cg_eleven_oclock_pistol_saved: "study_quill",
+    cg_new_pharaon_harbor_farewell: "harbor"
   };
 
   const AMBIENT_PRESETS = {
@@ -2708,7 +2712,11 @@
     julie: "#d89aa6",
     emmanuel: "#6d96ba",
     cocles: "#a8987a",
-    penelon: "#b87a4b"
+    penelon: "#b87a4b",
+    maximilian: "#4d78a8",
+    mme_morrel: "#8f8394",
+    messenger: "#7e8a97",
+    unknown: "#4f7ca8"
   };
 
   function getSpeakerAccentColor(speakerKey) {
@@ -3656,8 +3664,10 @@
         window.removeEventListener("pointercancel", stopHold);
       };
     } else {
-      // swipe_cut (Ch.20 Shroud canvas seam cut)
-      progPill.textContent = "0% 割开";
+      // swipe_cut (Ch.20 Shroud canvas seam cut / Ch.30 Sinbad wax seal)
+      const cutUnit = r.progressUnit || "割开";
+      const cutAria = r.rangeAriaLabel || "拖动划开麻袋缝线";
+      progPill.textContent = `0% ${cutUnit}`;
       stageEl.innerHTML = `
         <div class="ritual-cut-arena">
           <div class="ritual-canvas-fabric">
@@ -3666,7 +3676,7 @@
             <div class="ritual-fabric-label font-serif-cn">${escapeHtml(r.fabricLabel || "27 号粗帆布裹尸袋缝线 · 拖动神父小刀划开")}</div>
           </div>
           <div class="ritual-slider-wrap">
-            <input id="rt-cut-range" class="ritual-cut-range" type="range" min="0" max="100" value="0" aria-label="拖动划开麻袋缝线" />
+            <input id="rt-cut-range" class="ritual-cut-range" type="range" min="0" max="100" value="0" aria-label="${escapeHtml(cutAria)}" />
           </div>
         </div>
       `;
@@ -3677,7 +3687,7 @@
         if (completed) return;
         const v = Number(range.value || 0);
         split.style.width = `${v}%`;
-        progPill.textContent = `${v}% 割开`;
+        progPill.textContent = `${v}% ${cutUnit}`;
         if (v - lastTick >= 24) { lastTick = v; SoundEngine.playRitualSfx("slice"); }
         if (v >= 92) {
           range.value = "100";
@@ -4744,7 +4754,7 @@
     Object.entries(CH.SPEAKERS).forEach(([key, sp]) => {
       const card = document.createElement("div");
       card.className = "d-card";
-      const avatarAsset = CH.ASSETS[key + "_neutral"];
+      const avatarAsset = CH.ASSETS[key + "_neutral"] || (sp.avatar && CH.ASSETS[sp.avatar]);
       const ringColorStyle = sp.ringColor ? `border-color:${escapeHtml(sp.ringColor)};` : "";
       const imgHtml = key !== "narrator" && avatarAsset
         ? `<img src="${avatarAsset}" alt="${sp.name}" class="${sp.ring || ""}" style="width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid;${ringColorStyle}flex-shrink:0;" />`
@@ -5493,7 +5503,8 @@
     { ch: "ch26", short: "客栈探录", title: "《加尔桥客栈遗赠试探录》" },
     { ch: "ch27", short: "往事清算", title: "《加尔桥客栈往事清算卷》" },
     { ch: "ch28", short: "监狱名册", title: "《伊夫堡监狱名册与三纸原档》" },
-    { ch: "ch29", short: "展期清单", title: "《莫雷尔父子公司展期票据总清单》" }
+    { ch: "ch29", short: "展期清单", title: "《莫雷尔父子公司展期票据总清单》" },
+    { ch: "ch30", short: "红袋急函", title: "《水手辛巴德急函、收讫票据与嫁妆纸条》" }
   ];
 
   function resolveChoiceTraits(chapterId, node, opt, optIdx) {
@@ -5909,13 +5920,19 @@
     },
     {
       id: "marseille", name: "马赛旧港 · 加泰罗尼亚村", sub: "CH.01–07, 09, 13", x: 204, y: 132, anchor: "start", lx: 224, ly: 124,
-      color: "#ebd29b", unlockChs: ["ch01", "ch25", "ch28", "ch29"], jumpCh: "ch01", img: "./assets/ch01/bg_harbor.webp",
+      color: "#ebd29b", unlockChs: ["ch01", "ch25", "ch28", "ch29", "ch30"], jumpCh: "ch01", img: "./assets/ch01/bg_harbor.webp",
       badge: "第一卷核心舞台",
       desc: "圣约翰堡旧港、梅扬林荫道四楼、加泰罗尼亚枯叶色小屋、拉雷泽尔沃酒馆订婚宴与司法书房——爱德蒙的爱情、荣耀与冤狱皆于此交锋。",
       stages: [
         {
+          whenSolved: "ch30",
+          sub: "马赛 · 卷一二（至CH.30）", jumpCh: "ch30", img: "./assets/ch30/cg_new_pharaon_harbor_farewell.webp",
+          badge: "九月五日 · 善报已毕",
+          desc: "1829年9月5日上午十一点前夕，朱莉凭“水手辛巴德”急函自梅扬道五楼壁炉架取回莫雷尔十四年前的红丝钱袋、287,000法郎收讫票据与“朱莉的嫁妆”巨钻，险险救下欲饮弹护誉的老船东；崭新“法老号”满载胭脂虫与靛蓝驶入圣约翰塔前，黑须恩人连唤三声“雅各布”登艇远航，宣言告别仁慈、步入复仇时代！"
+        },
+        {
           whenSolved: "ch29",
-          sub: "CH.01–07, 09, 13, 25, 28–29", jumpCh: "ch29", img: "./assets/ch29/cg_staircase_sinbad_oath.webp",
+          sub: "马赛 · 卷一二（至CH.29）", jumpCh: "ch29", img: "./assets/ch29/cg_staircase_sinbad_oath.webp",
           badge: "莫雷尔商行 · 三月之约",
           desc: "1829年6月5日，法老号沉没而八名船员获吉伦特号救起。罗马银行英国访客归集287,500法郎债单后独担全责展期三个月至九月五日上午十一时，阶前嘱托朱莉静候“水手辛巴德”密信并院中召见佩内隆。"
         },

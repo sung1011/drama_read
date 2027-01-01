@@ -4,10 +4,10 @@
    voice casting, and priority multi-bucket Service Worker caching.
    ========================================================================== */
 
-window.DRAMA_CATALOG_VERSION = 36;
+window.DRAMA_CATALOG_VERSION = 37;
 
 window.DRAMA_UPCOMING_CHAPTERS = [
-  { shortLabel: "第二卷 · 第三十章", title: "九月五日", badge: "敬请期待" }
+  { shortLabel: "第二卷 · 第三十一章", title: "意大利——水手辛巴德", badge: "敬请期待" }
 ];
 
 window.DRAMA_ARCS = [
@@ -148,6 +148,25 @@ window.DRAMA_SHARED_ASSETS = {
     "./assets/ch28/englishman_neutral.webp",
     "./assets/ch28/englishman_amused.webp",
     "./assets/ch28/englishman_serious.webp"
+  ],
+  julie: [
+    "./assets/ch29/julie_neutral.webp",
+    "./assets/ch29/julie_tears.webp",
+    "./assets/ch29/julie_joy.webp"
+  ],
+  emmanuel: [
+    "./assets/ch29/emmanuel_neutral.webp",
+    "./assets/ch29/emmanuel_serious.webp",
+    "./assets/ch29/emmanuel_joy.webp"
+  ],
+  cocles: [
+    "./assets/ch29/cocles_neutral.webp",
+    "./assets/ch29/cocles_grief.webp",
+    "./assets/ch29/cocles_joy.webp"
+  ],
+  penelon: [
+    "./assets/ch29/penelon_neutral.webp",
+    "./assets/ch29/penelon_serious.webp"
   ]
 };
 
@@ -3061,7 +3080,7 @@ window.DRAMA_CATALOG = [
   {
     id: "ch29",
     number: 29,
-    rev: 1,
+    rev: 2,
     scriptUrl: "./js/data-ch29.js",
     sourceUrl: "./data/source-ch29.json",
     shortLabel: "第二十九章",
@@ -3072,7 +3091,7 @@ window.DRAMA_CATALOG = [
     sizeLabel: "2.1MB",
     factCount: 20,
     scriptLength: 60,
-    nextChapterId: null,
+    nextChapterId: "ch30",
     arcEvolution: {
       arcTag: "卷二 · 商行",
       conspiracyMilestone: "拜访博维尔次日，罗马银行英国访客叩响仅剩埃马纽埃尔与独眼出纳科克莱斯留守的莫雷尔商行大门",
@@ -3093,23 +3112,12 @@ window.DRAMA_CATALOG = [
       { name: "朱莉", meta: "莫雷尔之女 · 16–17岁", src: "./assets/ch29/julie_neutral.webp", border: "#d89aa6" },
       { name: "科克莱斯", meta: "独眼老出纳", src: "./assets/ch29/cocles_neutral.webp", border: "#a8987a" }
     ],
-    sharedGroups: ["morrel", "englishman"],
+    sharedGroups: ["morrel", "englishman", "julie", "emmanuel", "cocles", "penelon"],
     chapterAssets: [
       "./assets/ch29/bg_morrel_deserted_office.webp",
       "./assets/ch29/bg_morrel_study_ledger.webp",
       "./assets/ch29/bg_pharaon_crew_tidings.webp",
-      "./assets/ch29/cg_staircase_sinbad_oath.webp",
-      "./assets/ch29/julie_neutral.webp",
-      "./assets/ch29/julie_tears.webp",
-      "./assets/ch29/julie_joy.webp",
-      "./assets/ch29/emmanuel_neutral.webp",
-      "./assets/ch29/emmanuel_serious.webp",
-      "./assets/ch29/emmanuel_joy.webp",
-      "./assets/ch29/cocles_neutral.webp",
-      "./assets/ch29/cocles_grief.webp",
-      "./assets/ch29/cocles_joy.webp",
-      "./assets/ch29/penelon_neutral.webp",
-      "./assets/ch29/penelon_serious.webp"
+      "./assets/ch29/cg_staircase_sinbad_oath.webp"
     ],
     audioAssets: [
       "./assets/ch29/audio/c29_01.m4a",
@@ -3177,6 +3185,119 @@ window.DRAMA_CATALOG = [
       "./assets/ch29/audio/c29_58.m4a",
       "./assets/ch29/audio/c29_59.m4a",
       "./assets/ch29/audio/c29_60.m4a"
+    ]
+  },
+  {
+    id: "ch30",
+    number: 30,
+    rev: 1,
+    scriptUrl: "./js/data-ch30.js",
+    sourceUrl: "./data/source-ch30.json",
+    shortLabel: "第三十章",
+    title: "九月五日",
+    fullTitle: "第二卷 第三十章：九月五日",
+    roadmapBadge: "九月五日 · 生死大限",
+    cover: "./assets/ch30/bg_morrel_pistols_farewell.webp",
+    sizeLabel: "2.1MB",
+    factCount: 20,
+    scriptLength: 56,
+    nextChapterId: null,
+    arcEvolution: {
+      arcTag: "卷二 · 大限",
+      conspiracyMilestone: "三个月宽限飞逝，莫雷尔赴巴黎求借唐格拉尔遭冷拒，九月五日上午十一点将至",
+      castEvolution: "五十三团少尉马克西米利安自尼姆急归，莫雷尔夫人、朱莉与神秘意大利送信人齐聚生死大限之晨"
+    },
+    speakers: [
+      { key: "narrator", gender: "male" },
+      { key: "morrel", gender: "male" },
+      { key: "maximilian", gender: "male" },
+      { key: "julie", gender: "female" },
+      { key: "emmanuel", gender: "male" },
+      { key: "mme_morrel", gender: "female" },
+      { key: "cocles", gender: "male" },
+      { key: "messenger", gender: "male" },
+      { key: "unknown", gender: "male" }
+    ],
+    castPreview: [
+      { name: "莫雷尔", meta: "马赛船东 · 50岁", src: "./assets/ch01/morrel_anxious.webp", border: "#d9a452" },
+      { name: "马克西米利安", meta: "53团少尉 · 22岁", src: "./assets/ch30/maximilian_neutral.webp", border: "#4d78a8" },
+      { name: "朱莉", meta: "莫雷尔之女 · 16–17岁", src: "./assets/ch29/julie_neutral.webp", border: "#d89aa6" },
+      { name: "莫雷尔夫人", meta: "莫雷尔之妻", src: "./assets/ch30/mme_morrel_grief.webp", border: "#8f8394" }
+    ],
+    sharedGroups: ["morrel", "englishman", "julie", "emmanuel", "cocles", "penelon"],
+    chapterAssets: [
+      "./assets/ch30/bg_morrel_pistols_farewell.webp",
+      "./assets/ch30/bg_meilhan_red_purse_note.webp",
+      "./assets/ch30/cg_eleven_oclock_pistol_saved.webp",
+      "./assets/ch30/cg_new_pharaon_harbor_farewell.webp",
+      "./assets/ch30/maximilian_neutral.webp",
+      "./assets/ch30/maximilian_grief.webp",
+      "./assets/ch30/maximilian_joy.webp",
+      "./assets/ch30/mme_morrel_grief.webp",
+      "./assets/ch30/italian_messenger_neutral.webp"
+    ],
+    audioAssets: [
+      "./assets/ch30/audio/c30_01.m4a",
+      "./assets/ch30/audio/c30_02.m4a",
+      "./assets/ch30/audio/c30_03.m4a",
+      "./assets/ch30/audio/c30_04.m4a",
+      "./assets/ch30/audio/c30_05.m4a",
+      "./assets/ch30/audio/c30_06.m4a",
+      "./assets/ch30/audio/c30_07.m4a",
+      "./assets/ch30/audio/c30_08.m4a",
+      "./assets/ch30/audio/c30_09.m4a",
+      "./assets/ch30/audio/c30_10.m4a",
+      "./assets/ch30/audio/c30_11.m4a",
+      "./assets/ch30/audio/c30_12.m4a",
+      "./assets/ch30/audio/c30_13.m4a",
+      "./assets/ch30/audio/c30_13b.m4a",
+      "./assets/ch30/audio/c30_14.m4a",
+      "./assets/ch30/audio/c30_15.m4a",
+      "./assets/ch30/audio/c30_16.m4a",
+      "./assets/ch30/audio/c30_17.m4a",
+      "./assets/ch30/audio/c30_17__e1_0.m4a",
+      "./assets/ch30/audio/c30_17__e1_1.m4a",
+      "./assets/ch30/audio/c30_17__e1_2.m4a",
+      "./assets/ch30/audio/c30_18.m4a",
+      "./assets/ch30/audio/c30_19.m4a",
+      "./assets/ch30/audio/c30_20.m4a",
+      "./assets/ch30/audio/c30_21.m4a",
+      "./assets/ch30/audio/c30_22.m4a",
+      "./assets/ch30/audio/c30_23.m4a",
+      "./assets/ch30/audio/c30_24.m4a",
+      "./assets/ch30/audio/c30_25.m4a",
+      "./assets/ch30/audio/c30_26.m4a",
+      "./assets/ch30/audio/c30_27.m4a",
+      "./assets/ch30/audio/c30_28.m4a",
+      "./assets/ch30/audio/c30_29.m4a",
+      "./assets/ch30/audio/c30_29__e1_0.m4a",
+      "./assets/ch30/audio/c30_29__e1_1.m4a",
+      "./assets/ch30/audio/c30_29__e1_2.m4a",
+      "./assets/ch30/audio/c30_30.m4a",
+      "./assets/ch30/audio/c30_31.m4a",
+      "./assets/ch30/audio/c30_32.m4a",
+      "./assets/ch30/audio/c30_33.m4a",
+      "./assets/ch30/audio/c30_34.m4a",
+      "./assets/ch30/audio/c30_35.m4a",
+      "./assets/ch30/audio/c30_36.m4a",
+      "./assets/ch30/audio/c30_37.m4a",
+      "./assets/ch30/audio/c30_38.m4a",
+      "./assets/ch30/audio/c30_39.m4a",
+      "./assets/ch30/audio/c30_40.m4a",
+      "./assets/ch30/audio/c30_41.m4a",
+      "./assets/ch30/audio/c30_42.m4a",
+      "./assets/ch30/audio/c30_43.m4a",
+      "./assets/ch30/audio/c30_44.m4a",
+      "./assets/ch30/audio/c30_46.m4a",
+      "./assets/ch30/audio/c30_47.m4a",
+      "./assets/ch30/audio/c30_48.m4a",
+      "./assets/ch30/audio/c30_49.m4a",
+      "./assets/ch30/audio/c30_50.m4a",
+      "./assets/ch30/audio/c30_51.m4a",
+      "./assets/ch30/audio/c30_52.m4a",
+      "./assets/ch30/audio/c30_53.m4a",
+      "./assets/ch30/audio/c30_54.m4a",
+      "./assets/ch30/audio/c30_55.m4a"
     ]
   }
 ];

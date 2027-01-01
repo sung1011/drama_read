@@ -24,7 +24,7 @@ window.DRAMA_CHAPTERS.push({
     { label: "展期之约", value: "六月五日延至九月五日上午十一时" },
     { label: "阶前密嘱", value: "“水手辛巴德”来信与院中召见佩内隆" }
   ],
-  nextChapterId: null,
+  nextChapterId: "ch30",
   nextChapterPreview: "第三十章《九月五日》即将启幕：三个月期限转瞬将至，十一点钟声敲响前的莫雷尔家迎来生死一刻。",
   sizeLabel: "2.1MB",
   roadmapBadge: "寂寥商行 · 债主登门",
